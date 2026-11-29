@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-11-28T16:20:37.661Z",
+ "generatedAt": "2026-11-29T14:45:41.780Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
-   "openFindings": 26,
-   "clearedFindings": 170,
+   "openFindings": 25,
+   "clearedFindings": 171,
    "verifiedFindings": 0
   },
   {
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 3,
-   "clearedFindings": 225,
+   "clearedFindings": 227,
    "verifiedFindings": 0
   },
   {
@@ -54,8 +54,8 @@
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
   "total": 1073,
-  "open": 36,
-  "refreshQueue": 169,
+  "open": 35,
+  "refreshQueue": 167,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 129,
+   "oldestDays": 130,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,12 +79,12 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 844,
+  "cleared": 847,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 198,
+    "open": 195,
     "total": 575
    },
    "instrument": {
@@ -104,19 +104,19 @@
    },
    {
     "mode": "repo-gone",
-    "open": 26,
+    "open": 25,
     "refresh": 0,
     "blocked": 0,
-    "cleared": 159,
+    "cleared": 160,
     "verified": 0,
     "surface": "code"
    },
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 47,
+    "refresh": 45,
     "blocked": 0,
-    "cleared": 124,
+    "cleared": 126,
     "verified": 0,
     "surface": "directory"
    },
@@ -322,11 +322,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 18
+    "count": 15
    },
    {
     "bucket": "8–30d",
-    "count": 17
+    "count": 19
    },
    {
     "bucket": "31–60d",
@@ -338,6 +338,24 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://pakana.net",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-11-29"
+   },
+   {
+    "probe": "Tiago-Alcantara/awall-x402",
+    "surface": "code",
+    "failureMode": "repo-gone",
+    "clearedAt": "2026-11-29"
+   },
+   {
+    "probe": "https://cex.io",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-11-29"
+   },
    {
     "probe": "https://templarfi.org",
     "surface": "directory",
@@ -367,24 +385,6 @@
     "surface": "directory",
     "failureMode": "status-contradicted",
     "clearedAt": "2026-11-27"
-   },
-   {
-    "probe": "devtrak",
-    "surface": "directory",
-    "failureMode": "status-contradicted",
-    "clearedAt": "2026-11-27"
-   },
-   {
-    "probe": "expand-network",
-    "surface": "directory",
-    "failureMode": "status-contradicted",
-    "clearedAt": "2026-11-27"
-   },
-   {
-    "probe": "https://seevcash.com",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-11-26"
    }
   ],
   "closure": {
@@ -423,7 +423,7 @@
      {
       "class": "cross-surface-consistency",
       "total": 505,
-      "open": 192,
+      "open": 189,
       "firstSeen": "2026-07-22"
      },
      {
@@ -9708,7 +9708,7 @@
    "mainnetJoin": {
     "pool": 5905,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 138
+    "joined": 140
    }
   },
   "curatedShape": {
@@ -9758,7 +9758,7 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1460
+     "count": 1462
     },
     {
      "label": "slowing",
@@ -9766,7 +9766,7 @@
     },
     {
      "label": "active",
-     "count": 951
+     "count": 949
     },
     {
      "label": "unknown",
@@ -9823,7 +9823,7 @@
   },
   "withCodeDepth": 11552,
   "withNotes": 1085,
-  "withMainnet": 138,
+  "withMainnet": 140,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11010,7 +11010,7 @@
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 228
+    "value": 230
    },
    {
     "id": "f:code",
@@ -11046,13 +11046,13 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 844
+    "value": 847
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 222
+    "value": 219
    },
    {
     "id": "o:verified",
@@ -11158,7 +11158,7 @@
     "target": 25,
     "sourceId": "f:code",
     "targetId": "o:cleared",
-    "value": 170
+    "value": 171
    },
    {
     "source": 3,
@@ -11172,7 +11172,7 @@
     "target": 25,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 225
+    "value": 227
    },
    {
     "source": 6,
@@ -11228,7 +11228,7 @@
     "target": 26,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 144
+    "value": 143
    },
    {
     "source": 2,
@@ -11242,7 +11242,7 @@
     "target": 26,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 54
+    "value": 52
    },
    {
     "source": 1,

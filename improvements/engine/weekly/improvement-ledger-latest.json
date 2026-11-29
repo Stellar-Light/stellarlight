@@ -1,57 +1,57 @@
 {
-	"generatedAt": "2026-11-28T14:42:45.806Z",
+	"generatedAt": "2026-11-29T14:45:31.633Z",
 	"total": 1073,
-	"open": 36,
-	"refreshQueue": 169,
+	"open": 35,
+	"refreshQueue": 167,
 	"blockedUpstream": 17,
 	"lagPastGrace": {
 		"count": 11,
 		"graceDays": 20,
-		"oldestDays": 129,
+		"oldestDays": 130,
 		"probes": [
 			{
 				"id": "raven-routing:reflector-oracle-on-stellar",
-				"days": 129
+				"days": 130
 			},
 			{
 				"id": "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
-				"days": 129
+				"days": 130
 			},
 			{
 				"id": "raven-routing:how-does-the-blend-lending-pool-calculate-intere",
-				"days": 92
+				"days": 93
 			},
 			{
 				"id": "raven-routing:who-gives-out-grants-for-building-on-stellar",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:show-me-some-example-stellar-projects-i-can-copy",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:which-stellar-wallets-support-soroban-contracts",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:which-stellar-projects-had-a-smart-contract-audi",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:how-does-blend-calculate-interest-accrual",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:which-anchors-actually-implement-sep-24",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:how-much-has-the-stellar-community-fund-awarded-",
-				"days": 84
+				"days": 85
 			},
 			{
 				"id": "raven-routing:which-verticals-on-stellar-have-the-least-compet",
-				"days": 84
+				"days": 85
 			}
 		]
 	},
@@ -59,11 +59,11 @@
 		"raven-scorer": 6,
 		"raven-catalog-lag": 11
 	},
-	"closed": 851,
+	"closed": 854,
 	"verified": 7,
-	"cleared": 844,
+	"cleared": 847,
 	"clearedByReprobe": 216,
-	"clearedOnSilence": 628,
+	"clearedOnSilence": 631,
 	"closingRate": 0.21,
 	"silenceShare": 0.59,
 	"recurrence": {
@@ -83,14 +83,14 @@
 			}
 		}
 	},
-	"oldestOpenDays": 33,
+	"oldestOpenDays": 34,
 	"inWave": 0,
-	"highOpen": 33,
+	"highOpen": 32,
 	"staleHighOpen": 1,
 	"bySurface": [
 		{
 			"surface": "code",
-			"open": 26,
+			"open": 25,
 			"total": 314
 		},
 		{
@@ -129,7 +129,7 @@
 		{
 			"source": "raven-routing",
 			"open": 17,
-			"days": 75
+			"days": 76
 		}
 	],
 	"topOpen": [
