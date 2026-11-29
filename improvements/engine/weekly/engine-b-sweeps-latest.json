@@ -1,6 +1,6 @@
 {
   "s1_prose_structure_divergence": {
-    "count": 56,
+    "count": 61,
     "sample": [
       {
         "slug": "circle",
@@ -63,6 +63,18 @@
         "missing": "solana"
       },
       {
+        "slug": "apay",
+        "field": "supportedNetworks",
+        "prose": "ethereum",
+        "missing": "evm"
+      },
+      {
+        "slug": "apay",
+        "field": "supportedNetworks",
+        "prose": "bitcoin",
+        "missing": "bitcoin"
+      },
+      {
         "slug": "python-stellar-sdk",
         "field": "supportedNetworks",
         "prose": "base",
@@ -93,16 +105,22 @@
         "missing": "evm"
       },
       {
-        "slug": "expand-network",
-        "field": "supportedNetworks",
-        "prose": "evm",
-        "missing": "evm"
-      },
-      {
         "slug": "pollar",
         "field": "supportedNetworks",
         "prose": "solana",
         "missing": "solana"
+      },
+      {
+        "slug": "styx",
+        "field": "supportedNetworks",
+        "prose": "cosmos",
+        "missing": "cosmos"
+      },
+      {
+        "slug": "expand-network",
+        "field": "supportedNetworks",
+        "prose": "evm",
+        "missing": "evm"
       },
       {
         "slug": "hana",
@@ -133,24 +151,6 @@
         "field": "supportedNetworks",
         "prose": "base",
         "missing": "evm"
-      },
-      {
-        "slug": "lendwise",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
-        "missing": "evm"
-      },
-      {
-        "slug": "lendwise",
-        "field": "supportedNetworks",
-        "prose": "evm",
-        "missing": "evm"
-      },
-      {
-        "slug": "lendwise",
-        "field": "supportedNetworks",
-        "prose": "arbitrum",
-        "missing": "evm"
       }
     ]
   },
@@ -158,32 +158,32 @@
     "Infrastructure": {
       "shortDescription": "98% (202/206)",
       "types": "99% (204/206)",
-      "supportedNetworks": "66% (136/206)",
+      "supportedNetworks": "69% (142/206)",
       "logoUrl": "76% (157/206)"
     },
     "Tooling": {
-      "shortDescription": "98% (183/187)",
-      "types": "100% (187/187)",
-      "logoUrl": "84% (157/187)"
+      "shortDescription": "98% (187/191)",
+      "types": "100% (191/191)",
+      "logoUrl": "84% (161/191)"
     },
     "User-Facing App": {
-      "shortDescription": "99% (404/409)",
-      "types": "100% (407/409)",
-      "supportedNetworks": "84% (344/409)",
-      "logoUrl": "85% (346/409)"
+      "shortDescription": "99% (408/413)",
+      "types": "100% (411/413)",
+      "supportedNetworks": "85% (353/413)",
+      "logoUrl": "85% (350/413)"
     },
     "Asset": {
       "shortDescription": "33% (12/36)",
       "types": "100% (36/36)",
-      "supportedNetworks": "64% (23/36)",
+      "supportedNetworks": "72% (26/36)",
       "logoUrl": "81% (29/36)"
     },
     "Protocol/Contract": {
-      "shortDescription": "100% (158/158)",
-      "types": "99% (157/158)",
-      "supportedNetworks": "85% (134/158)",
-      "logoUrl": "83% (131/158)",
-      "tvlUSD": "9% (15/158)"
+      "shortDescription": "100% (159/159)",
+      "types": "99% (158/159)",
+      "supportedNetworks": "87% (139/159)",
+      "logoUrl": "83% (132/159)",
+      "tvlUSD": "9% (15/159)"
     },
     "Anchor": {
       "shortDescription": "93% (14/15)",
@@ -239,6 +239,11 @@
             "scfAwarded": true
           },
           {
+            "slug": "soroban-contract-source-verification-service",
+            "name": "Soroban Contract Source Verification Service",
+            "scfAwarded": true
+          },
+          {
             "slug": "agentsmith-x402",
             "name": "AgentSmith x402",
             "scfAwarded": true
@@ -291,6 +296,21 @@
         ]
       },
       {
+        "apex": "bossmoney.com",
+        "records": [
+          {
+            "slug": "boss-revolution",
+            "name": "Boss Revolution",
+            "scfAwarded": true
+          },
+          {
+            "slug": "boss-pay",
+            "name": "Boss Pay",
+            "scfAwarded": false
+          }
+        ]
+      },
+      {
         "apex": "nouns.build",
         "records": [
           {
@@ -302,21 +322,6 @@
             "slug": "nouns-builder-protocol",
             "name": "Nouns Builder Protocol",
             "scfAwarded": true
-          }
-        ]
-      },
-      {
-        "apex": "bossmoney.com",
-        "records": [
-          {
-            "slug": "boss-revolution",
-            "name": "Boss Revolution",
-            "scfAwarded": false
-          },
-          {
-            "slug": "boss-pay",
-            "name": "Boss Pay",
-            "scfAwarded": false
           }
         ]
       },
@@ -338,20 +343,20 @@
     ]
   },
   "s4_staleness": {
-    "liveNoDatedSignal": 367,
-    "liveStale365": 136,
+    "liveNoDatedSignal": 368,
+    "liveStale365": 133,
     "sample": [
       {
         "slug": "nodies",
         "name": "Nodies",
-        "ageDays": 629,
+        "ageDays": 636,
         "hasDated": true,
         "tvlUSD": null
       },
       {
         "slug": "band",
         "name": "Band",
-        "ageDays": 997,
+        "ageDays": 1004,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -393,7 +398,7 @@
       {
         "slug": "lightecho",
         "name": "Lightecho",
-        "ageDays": 440,
+        "ageDays": 447,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -483,6 +488,6 @@
       }
     ]
   },
-  "generatedAt": "2026-11-22T17:05:46Z",
+  "generatedAt": "2026-11-29T17:38:32Z",
   "evalKey": "engine-b-sweeps"
 }

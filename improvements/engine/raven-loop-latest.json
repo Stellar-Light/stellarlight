@@ -1,26 +1,13 @@
 {
-	"generatedAt": "2026-11-22T17:05:46.680Z",
+	"generatedAt": "2026-11-29T17:38:32.738Z",
 	"gateway": "https://agents.stellar.buzz/mcp",
 	"frame": {
 		"graded": 47,
-		"passed": 45,
-		"failed": 2
+		"passed": 47,
+		"failed": 0
 	},
-	"okRate": 0.96,
-	"misses": [
-		{
-			"query": "latest soroban release",
-			"mode": "research",
-			"failureMode": "mismatch",
-			"expected": "protocol\\s*2[6-9]|zipper"
-		},
-		{
-			"query": "recent mainnet upgrade",
-			"mode": "research",
-			"failureMode": "mismatch",
-			"expected": "protocol\\s*2[6-9]|zipper"
-		}
-	],
+	"okRate": 1,
+	"misses": [],
 	"demand": {
 		"checked": 1,
 		"parityHeld": 1,

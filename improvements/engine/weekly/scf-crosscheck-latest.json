@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-22T17:05:46Z",
+  "generatedAt": "2026-11-29T17:38:32Z",
   "frame": {
     "scf": 531,
-    "directory": 1012,
-    "matched": 344,
-    "roundsChecked": 344
+    "directory": 1021,
+    "matched": 345,
+    "roundsChecked": 345
   },
   "overstated": [],
   "understated": [],
@@ -87,22 +87,22 @@
       "reason": "no submission verdict found for round(s) #41"
     },
     {
-      "slug": "canary-protocol",
-      "name": "Canary Protocol",
-      "ourRounds": [
-        "45"
-      ],
-      "url": "https://communityfund.stellar.org/project/canary-protocol-y4l",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
       "slug": "pods",
       "name": "Pods",
       "ourRounds": [
         "45"
       ],
       "url": "https://communityfund.stellar.org/project/pods-dxl",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "canary-protocol",
+      "name": "Canary Protocol",
+      "ourRounds": [
+        "45"
+      ],
+      "url": "https://communityfund.stellar.org/project/canary-protocol-y4l",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
@@ -174,6 +174,19 @@
         "31"
       ],
       "reason": "no submission verdict found for round(s) #41"
+    },
+    {
+      "slug": "raum-network",
+      "name": "Raum Network",
+      "ourRounds": [
+        "27",
+        "29"
+      ],
+      "url": "https://communityfund.stellar.org/project/raum-network-7nr",
+      "officialAwardedRounds": [
+        "27"
+      ],
+      "reason": "no submission verdict found for round(s) #29"
     },
     {
       "slug": "unstoppable-wallet",

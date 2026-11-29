@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-22T17:05:46Z",
-  "total": 14,
-  "ok": 14,
+  "generatedAt": "2026-11-29T17:38:32Z",
+  "total": 21,
+  "ok": 21,
   "failed": 0,
   "rows": [
     {
@@ -91,6 +91,76 @@
       "url": "https://stellar.org/quarterly-reports",
       "ingestedBy": "ingest-sdf-org.ts",
       "chunkCount": 3,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "strategy",
+      "family": "strategy",
+      "source": "sdf-org",
+      "url": "https://stellar.org/foundation/strategy",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 10,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "roadmap",
+      "family": "strategy",
+      "source": "sdf-org",
+      "url": "https://stellar.org/foundation/roadmap",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 21,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "north-stars",
+      "family": "strategy",
+      "source": "sdf-org",
+      "url": "https://stellar.org/foundation/north-stars",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 2,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "code-of-conduct",
+      "family": "foundation",
+      "source": "sdf-org",
+      "url": "https://stellar.org/foundation/code-of-conduct",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 9,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "next-gen",
+      "family": "foundation",
+      "source": "sdf-org",
+      "url": "https://stellar.org/foundation/next-gen",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 4,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "service-providers",
+      "family": "service-providers",
+      "source": "sdf-org",
+      "url": "https://stellar.org/ecosystem/service-providers",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 8,
+      "missingSignatures": [],
+      "status": "OK"
+    },
+    {
+      "id": "community",
+      "family": "community",
+      "source": "sdf-org",
+      "url": "https://stellar.org/community",
+      "ingestedBy": "ingest-sdf-org.ts",
+      "chunkCount": 7,
       "missingSignatures": [],
       "status": "OK"
     },
