@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-28T14:46:07.483Z",
+	"generatedAt": "2026-11-29T14:46:01.537Z",
 	"specVersion": "1.9.173",
 	"graceDays": 10,
 	"expectedOps": [
@@ -92,12 +92,12 @@
 		{
 			"op": "getTokenIntegrations",
 			"addedAt": "2026-11-23",
-			"ageDays": 5
+			"ageDays": 6
 		},
 		{
 			"op": "listContracts",
 			"addedAt": "2026-11-22",
-			"ageDays": 6
+			"ageDays": 7
 		}
 	],
 	"extraInCatalog": [],
