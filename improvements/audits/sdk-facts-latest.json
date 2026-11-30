@@ -1,10 +1,10 @@
 {
-	"generatedAt": "2026-11-23T18:12:49.981Z",
+	"generatedAt": "2026-11-30T19:16:56.408Z",
 	"source": "scripts/check-sdk-facts.ts",
 	"factsAsOf": "2026-11-12",
 	"rule": "Every advisory, package deprecation, yank, latest major and inherited range in src/data/sdk-facts.ts is re-read from its own source; renamed and moved statements and idiom source pages are not. A row is drift between the source and the list. A source that could not be read is listed under unchecked, adds no row, and keeps the rows the previous run held for it (carriedFrom).",
 	"tally": {
-		"drift": 0,
+		"drift": 2,
 		"carried": 0,
 		"unchecked": 0,
 		"advisoriesRead": 7,
@@ -12,5 +12,20 @@
 		"registriesRead": 16
 	},
 	"unchecked": [],
-	"rows": []
+	"rows": [
+		{
+			"kind": "major-unlisted",
+			"subject": "crates.io:soroban-sdk",
+			"detail": "registry latest major 30, listed 29",
+			"url": "https://crates.io/crates/soroban-sdk",
+			"source": "crates.io:soroban-sdk"
+		},
+		{
+			"kind": "major-unlisted",
+			"subject": "crates.io:soroban-sdk-macros",
+			"detail": "registry latest major 30, listed 29",
+			"url": "https://crates.io/crates/soroban-sdk-macros",
+			"source": "crates.io:soroban-sdk-macros"
+		}
+	]
 }
