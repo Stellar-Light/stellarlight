@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-11-29T16:28:52.960Z",
+ "generatedAt": "2026-11-30T20:29:01.378Z",
  "consumer": "stellar-experimental/stellar-raven",
  "definition": "Defects filed against this service by stellar-raven, its largest agent consumer, from that project's own evaluation battery. These carry more signal than our internal detectors because the answer key is not ours. Status is whatever THEIR record says, never our opinion of it. records = the records in their active folder. retired = the records that left it with a receipt in their improvements/resolved.json, the ledger their own process appends to when a distinct reviewer re-checks the fix; each gives the receipt date and the commit or PR that deleted it.",
  "counts": {
   "declined-upstream": 1,
-  "reported-upstream": 2,
-  "retired": 118
+  "reported-upstream": 1,
+  "retired": 119
  },
  "ourResponse": {
   "fixShipped": 0,
   "fixShippedIds": [],
-  "fixApplicable": 2,
+  "fixApplicable": 1,
   "declined": 1,
   "distinctIssuesClosed": 0,
   "scoredBy": "our own linked GitHub issue state, over the records still in their active queue. This is NOT the consumer's verdict and must never be rendered as one.",
@@ -31,21 +31,6 @@
     "state": "closed",
     "closedAt": "2026-07-14",
     "url": "https://github.com/Stellar-Light/stellarlight/issues/522"
-   }
-  },
-  {
-   "id": "sls-116",
-   "title": "SCF award records miss source-backed earlier-round awards and keep an unsourced StellarPay round-30 award",
-   "status": "reported-upstream",
-   "discovered": "2026-11-12",
-   "disposition": null,
-   "sourceUrl": "https://github.com/stellar-experimental/stellar-raven/blob/main/improvements/stellar-light-scout/sls-116-scf-earlier-round-award-coverage.md",
-   "ourIssue": 1952,
-   "ourResponse": {
-    "issue": 1952,
-    "state": "open",
-    "closedAt": null,
-    "url": "https://github.com/Stellar-Light/stellarlight/issues/1952"
    }
   },
   {
@@ -624,6 +609,11 @@
    "id": "sls-115",
    "retired": "2026-11-12",
    "retiredBy": "https://github.com/stellar-experimental/stellar-raven/pull/423"
+  },
+  {
+   "id": "sls-116",
+   "retired": "2026-11-30",
+   "retiredBy": "https://github.com/stellar-experimental/stellar-raven/pull/583"
   },
   {
    "id": "sls-117",
