@@ -366,6 +366,20 @@ describe("a 1% top-up, and a share that never falls", () => {
 		expect(shares(s)).toEqual({ 45: 1 });
 	});
 
+	it("a 1% top-up is read only on an award paid in full", () => {
+		// 61,000 on one #44 award of 100,000 would be 0.6 plus 1%
+		const s = splitPaidPage(
+			paidOf(
+				page("part-m7n", { awarded: 100000, paid: 61000 }, [
+					{ id: "recP44", round: "SCF #44", budget: 100000, type: "Build" },
+				]),
+				"part-m7n",
+			),
+		);
+		expect(s.split).toBe("no-fit");
+		expect(s.builds[0].paidShare).toBeNull();
+	});
+
 	it("the served rows come back, dated to the 24 Nov read, not to the fix", () => {
 		// what the 25 Nov run recorded and stored (the misread)
 		const read25 = new Map([

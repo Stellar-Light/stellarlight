@@ -17,7 +17,7 @@
  * The page gives one paid total, so a share per award exists only where the
  * total splits one way: every award's share comes from its schedule and the
  * shares times the budgets sum to the paid total, less at most one top-up of
- * 1% of one Build award's budget (TOP_UP). Where it does not split, the share
+ * 1% of the budget of one Build award paid in full (TOP_UP). Where it does not split, the share
  * is null, never a guess.
  *
  * A share never falls between reads unless SCF's own paid total for the page
@@ -110,8 +110,10 @@ export interface PreviousPaidRead {
  * Between the 2026-11-24 and 11-25 reads, 20 SCF pages' paid totals rose by
  * exactly 1% of one Build award's budget and by nothing else (fastbuka 94,000
  * to 94,700 beside a #38 award of 70,000; lendwise 66,670 to 67,336.7 on its
- * one #45 award). The page does not say what the 1% is, so the split reads
- * through it and states no share for it.
+ * one #45 award). On all 20 pages (read 2026-12-02) that award was paid in
+ * full, so a top-up is read only on an award paid in full. The page does not
+ * say what the 1% is, so the split reads through it and states no share for
+ * it.
  */
 const TOP_UP = 0.01;
 
@@ -180,7 +182,10 @@ export function splitPaidPage(page: PaidPage): {
 		return (
 			Math.abs(rest) <= tol ||
 			page.awards.some(
-				(a, i) => isBuild(a) && Math.abs(rest - TOP_UP * budgets[i]) <= tol,
+				(a, i) =>
+					isBuild(a) &&
+					c[i] === 1 &&
+					Math.abs(rest - TOP_UP * budgets[i]) <= tol,
 			)
 		);
 	});
