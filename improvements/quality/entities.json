@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T00:37:03.851Z",
+ "generatedAt": "2026-12-02T04:52:44.929Z",
  "surfaces": [
   {
    "surface": "code",
@@ -8707,11 +8707,11 @@
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 909
+    "count": 907
    },
    {
     "network": "mainnet",
-    "count": 109
+    "count": 111
    },
    {
     "network": "testnet",
@@ -8719,8 +8719,8 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 909,
-   "applicableUnknown": 195,
+   "unknown": 907,
+   "applicableUnknown": 193,
    "notApplicable": 714,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
@@ -8737,9 +8737,9 @@
    "livePopulation": 821,
    "weakLiveOnly": 445,
    "weakLiveRows": 473,
-   "onchainEligible": 10,
-   "appOnly": 463,
-   "deploymentStrongStatusWeak": 6,
+   "onchainEligible": 12,
+   "appOnly": 461,
+   "deploymentStrongStatusWeak": 8,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
@@ -11358,10 +11358,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 909,
+    "missing": 907,
     "of": 1021,
-    "share": 89,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 909 unknown rows, 195 are on-chain product types where the question applies and an agent will ask it; the other 714 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "share": 88.8,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 907 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 714 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 4,
@@ -11407,7 +11407,7 @@
     "missing": 473,
     "of": 1021,
     "share": 46.3,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 10 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 463 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 12 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 461 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
