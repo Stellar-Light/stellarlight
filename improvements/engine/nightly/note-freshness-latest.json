@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-30T17:37:07.759Z",
+	"generatedAt": "2026-12-02T00:35:54.941Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-11-30 (published 2026-11-30)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-01 (published 2026-12-01)",
 			"surface": "code"
 		},
 		{
@@ -229,7 +229,7 @@
 		},
 		{
 			"probe": "note-stale:NethermindEth/stellar-private-payments:npm:stellar-private-payments",
-			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.4.0 (published 2026-11-18)",
+			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.5.0 (published 2026-12-01)",
 			"surface": "code"
 		},
 		{
@@ -343,6 +343,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-predates-archival:stellarchain/soroban-auditor",
+			"note": "public note asOf 2026-02-11; repo archived 2026-11-30 — the note describes a live repo",
+			"surface": "code"
+		},
+		{
 			"probe": "note-repo-gone:comzzy-comzzy/datavend",
 			"note": "public note asOf 2026-04-11; github.com/comzzy-comzzy/datavend is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
@@ -403,6 +408,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-predates-archival:stellarchain/v4",
+			"note": "public note asOf 2026-09-14; repo archived 2026-11-30 — the note describes a live repo",
+			"surface": "code"
+		},
+		{
 			"probe": "note-predates-archival:stellar/mcp-stellar-xdr",
 			"note": "public note asOf 2026-09-14; repo archived 2026-09-24 — the note describes a live repo",
 			"surface": "code"
@@ -415,6 +425,11 @@
 		{
 			"probe": "note-repo-gone:Kali-Decoder/stellar-crates-tinder",
 			"note": "public note asOf 2026-09-14; github.com/Kali-Decoder/stellar-crates-tinder is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-predates-archival:stellarchain/v4-api",
+			"note": "public note asOf 2026-09-14; repo archived 2026-11-30 — the note describes a live repo",
 			"surface": "code"
 		},
 		{

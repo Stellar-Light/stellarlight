@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-11-30T20:28:57.158Z",
+ "generatedAt": "2026-12-02T00:37:03.851Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
-   "openFindings": 25,
+   "openFindings": 26,
    "clearedFindings": 171,
    "verifiedFindings": 0
   },
@@ -12,7 +12,7 @@
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 3,
-   "clearedFindings": 252,
+   "clearedFindings": 254,
    "verifiedFindings": 0
   },
   {
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1076,
-  "open": 32,
-  "refreshQueue": 145,
+  "total": 1084,
+  "open": 33,
+  "refreshQueue": 150,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 131,
+   "oldestDays": 132,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,13 +79,13 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 875,
+  "cleared": 877,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 173,
-    "total": 578
+    "open": 179,
+    "total": 586
    },
    "instrument": {
     "open": 21,
@@ -104,7 +104,7 @@
    },
    {
     "mode": "repo-gone",
-    "open": 25,
+    "open": 26,
     "refresh": 0,
     "blocked": 0,
     "cleared": 160,
@@ -116,7 +116,7 @@
     "open": 0,
     "refresh": 22,
     "blocked": 0,
-    "cleared": 151,
+    "cleared": 153,
     "verified": 0,
     "surface": "directory"
    },
@@ -222,7 +222,7 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 93,
+    "refresh": 96,
     "blocked": 0,
     "cleared": 6,
     "verified": 0,
@@ -317,12 +317,21 @@
     "cleared": 0,
     "verified": 0,
     "surface": "code"
+   },
+   {
+    "mode": "sdk-major-unlisted",
+    "open": 0,
+    "refresh": 2,
+    "blocked": 0,
+    "cleared": 0,
+    "verified": 0,
+    "surface": "code"
    }
   ],
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 15
+    "count": 16
    },
    {
     "bucket": "8–30d",
@@ -338,6 +347,18 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://polycry.pt",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-02"
+   },
+   {
+    "probe": "https://web3.bitget.com",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-02"
+   },
    {
     "probe": "https://x.com/boundless_xyz",
     "surface": "directory",
@@ -373,32 +394,20 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-11-30"
-   },
-   {
-    "probe": "https://x.com/janusfreight",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-11-30"
-   },
-   {
-    "probe": "https://x.com/myshopcatlog",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-11-30"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 202,
-     "recurred": 173,
-     "ratePct": 85.6
+     "newFindings": 184,
+     "recurred": 156,
+     "ratePct": 84.8
     },
     "lifetime": {
-     "newFindings": 1076,
-     "recurred": 497,
-     "ratePct": 46.2
+     "newFindings": 1084,
+     "recurred": 503,
+     "ratePct": 46.4
     }
    },
    "reopened": {
@@ -410,20 +419,20 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 202,
-     "repeats": 202,
+     "newFindings": 184,
+     "repeats": 184,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1076,
-     "repeats": 1069,
-     "ratePct": 99.3
+     "newFindings": 1084,
+     "repeats": 1077,
+     "ratePct": 99.4
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 507,
-      "open": 166,
+      "total": 513,
+      "open": 170,
       "firstSeen": "2026-07-22"
      },
      {
@@ -458,8 +467,8 @@
      },
      {
       "class": "unclassified",
-      "total": 10,
-      "open": 7,
+      "total": 12,
+      "open": 9,
       "firstSeen": "2026-10-26"
      }
     ]
@@ -9641,19 +9650,19 @@
   ]
  },
  "repos": {
-  "read": 13941,
-  "population": 13941,
+  "read": 13988,
+  "population": 13988,
   "coveragePct": 100,
   "duplicateRows": 0,
   "duplicateNote": "no duplicate fullName rows",
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 13941,
+  "sampled": 13988,
   "coverage": {
    "curatedIndex": {
-    "repos": 3928,
+    "repos": 3975,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 3603,
-    "depthPct": 92
+    "withCodeDepth": 3632,
+    "depthPct": 91
    },
    "tail": {
     "repos": 10013,
@@ -9661,12 +9670,13 @@
     "withCodeDepth": 7949
    },
    "knowledgeNotes": {
-    "pool": 434,
+    "pool": 437,
     "poolMeans": "curated-index rows with repoScore >= 50, the set curation actually targets",
-    "withNotes": 367,
+    "withNotes": 369,
     "triaged": 31,
     "triagedMeans": "examined by the curation pass and recorded as yielding no durable, source-citable fact (internal verdict, never served) — re-examined when the repo gains a registry package or a mainnet deployment",
     "missing": [
+     "57blocks/soroban-verification-service",
      "BWB-Labs/bwb-stellar",
      "BootNodeDev/strata-vault-kit",
      "EduNodeOrg/server",
@@ -9706,17 +9716,17 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 5904,
+    "pool": 5917,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 141
+    "joined": 148
    }
   },
   "curatedShape": {
-   "repos": 3928,
+   "repos": 3975,
    "scoreHistogram": [
     {
      "bucket": "0–9",
-     "count": 1047
+     "count": 1067
     },
     {
      "bucket": "10–19",
@@ -9724,27 +9734,27 @@
     },
     {
      "bucket": "20–29",
-     "count": 723
+     "count": 744
     },
     {
      "bucket": "30–39",
-     "count": 495
+     "count": 499
     },
     {
      "bucket": "40–49",
-     "count": 328
+     "count": 327
     },
     {
      "bucket": "50–59",
-     "count": 264
+     "count": 267
     },
     {
      "bucket": "60–69",
-     "count": 101
+     "count": 100
     },
     {
      "bucket": "70–79",
-     "count": 27
+     "count": 28
     },
     {
      "bucket": "80–89",
@@ -9758,45 +9768,45 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1464
+     "count": 1462
     },
     {
      "label": "slowing",
-     "count": 1259
+     "count": 1254
     },
     {
      "label": "active",
-     "count": 945
+     "count": 969
     },
     {
      "label": "unknown",
-     "count": 194
+     "count": 215
     },
     {
      "label": "archived",
-     "count": 66
+     "count": 75
     }
    ],
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1397
+     "count": 1404
     },
     {
      "label": "unknown",
-     "count": 642
+     "count": 664
     },
     {
      "label": "Rust",
-     "count": 571
+     "count": 580
     },
     {
      "label": "JavaScript",
-     "count": 419
+     "count": 420
     },
     {
      "label": "Python",
-     "count": 150
+     "count": 152
     },
     {
      "label": "Go",
@@ -9804,15 +9814,15 @@
     },
     {
      "label": "Solidity",
-     "count": 119
+     "count": 120
     },
     {
      "label": "HTML",
-     "count": 107
+     "count": 109
     },
     {
      "label": "Shell",
-     "count": 45
+     "count": 47
     },
     {
      "label": "PHP",
@@ -9821,9 +9831,9 @@
    ],
    "languageOther": 48
   },
-  "withCodeDepth": 11552,
+  "withCodeDepth": 11581,
   "withNotes": 1085,
-  "withMainnet": 141,
+  "withMainnet": 148,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -9873,7 +9883,7 @@
     "language": "TypeScript",
     "projectSlug": "tansu",
     "notes": 2,
-    "codeDepth": 69,
+    "codeDepth": 65,
     "deployable": true,
     "mainnetJoined": true
    },
@@ -9901,19 +9911,6 @@
     "notes": 6,
     "codeDepth": 46,
     "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "stellar/anchor-platform",
-    "repoScore": 94,
-    "tier": "quality",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Kotlin",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 1,
-    "codeDepth": 59,
-    "deployable": false,
     "mainnetJoined": false
    },
    {
@@ -9982,6 +9979,19 @@
     "mainnetJoined": false
    },
    {
+    "fullName": "stellar/anchor-platform",
+    "repoScore": 92,
+    "tier": "quality",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Kotlin",
+    "projectSlug": "stellar-development-foundation",
+    "notes": 1,
+    "codeDepth": 59,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
     "fullName": "stellar/laboratory",
     "repoScore": 92,
     "tier": "community",
@@ -10035,7 +10045,7 @@
    },
    {
     "fullName": "hyperledger-solang/solang",
-    "repoScore": 89,
+    "repoScore": 88,
     "tier": "community",
     "source": "project-link",
     "activity": "active",
@@ -10294,19 +10304,6 @@
     "mainnetJoined": true
    },
    {
-    "fullName": "daccred/attestprotocol",
-    "repoScore": 84,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": "attest",
-    "notes": 3,
-    "codeDepth": 94,
-    "deployable": true,
-    "mainnetJoined": true
-   },
-   {
     "fullName": "AquariusDeFi/aquarius-sdk",
     "repoScore": 83,
     "tier": "community",
@@ -10344,9 +10341,295 @@
     "codeDepth": 53,
     "deployable": false,
     "mainnetJoined": false
+   },
+   {
+    "fullName": "lightsail-network/crossmesh-ingress-contracts",
+    "repoScore": 82,
+    "tier": "quality",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Solidity",
+    "projectSlug": "lightsail",
+    "notes": 1,
+    "codeDepth": 96,
+    "deployable": true,
+    "mainnetJoined": false
    }
   ],
   "thinnest": [
+   {
+    "fullName": "Gabrululu/Advent-of-Soroban",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "salazarsebas/stellar-build",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "devodii/trawl",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "devodii/soroban-audit-probes",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "devodii/state-of-soroban",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "devodii/stellar-expert-xray",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Timi16/spendguard",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Timi16/pesabridge",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Timi16/counterpay",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Timi16/Settlr",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "santinofuentesAI/Pymesolve",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Emanuel250YT/und3r",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "leocagli/citypooling-stellar-payments",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Olvisgil/stellar-pilots-community-call",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "mariaelisaaraya/Lendara-monorepo",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "jfacundoayala/fidedigno",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "jfacundoayala/boleto-lleno",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "mihaieremia/soroban-lean",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "manukyancloud/Otolith",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "devndesigner6/helixbox-stellar",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "midasbal/Otolith",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
    {
     "fullName": "wmendes/create-stellar-next",
     "repoScore": 0,
@@ -10593,279 +10876,6 @@
     "codeDepth": null,
     "deployable": false,
     "mainnetJoined": false
-   },
-   {
-    "fullName": "alex0tico/stellar-academy",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Dione-b/Stellar-Notify",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": null,
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "nsdBRoficial/gamefinow_game",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 96,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Tiago-Alcantara/awall-x402",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": null,
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "josiasdev/oficina-stellar-eu2026",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "josiasdev/stellar-attestation-service",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Villarley/aval",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 73,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "veetin/awall-x402",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "FabianSanchezD/aval",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": null,
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Nursca/Lyra",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 46,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "developerfred/drips-leaderboard",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Olvisgil/stellar-pg-aegis-frontend",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": null,
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "jedi-dtechmaker/stellar-hackathon",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 87,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Penivera/privacy-payroll-on-stellar",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": null,
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Caneryy/stellar-challanges",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 78,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Caneryy/stellar-auction",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 55,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Caneryy/stellar-home-domain",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": "HTML",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 30,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Caneryy/stolla",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 77,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Afristore/AfriStore-Frontend",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Afristore/Royalty-Splitter",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": null,
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Afristore/Afristore-Backend",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "slowing",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 92,
-    "deployable": false,
-    "mainnetJoined": false
    }
   ]
  },
@@ -10885,7 +10895,7 @@
   {
    "area": "repo knowledge notes",
    "limit": "Curated, dated repo facts (knowledgeNotes) exist on a minority of indexed repositories.",
-   "measurement": "367 of 434 rows in the curation pool (curated index, repoScore >= 50)",
+   "measurement": "369 of 437 rows in the curation pool (curated index, repoScore >= 50)",
    "instead": "Absence of notes is absence of curation, never evidence about the repo; fall back to codeVerified and activity fields."
   }
  ],
@@ -10902,13 +10912,13 @@
     "id": "s:gone-repos",
     "label": "gone-repos",
     "column": 0,
-    "value": 185
+    "value": 186
    },
    {
     "id": "s:link-health",
     "label": "link-health",
     "column": 0,
-    "value": 179
+    "value": 181
    },
    {
     "id": "s:engine-d-demand",
@@ -10920,7 +10930,7 @@
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
     "column": 0,
-    "value": 99
+    "value": 102
    },
    {
     "id": "s:raven-routing",
@@ -11001,6 +11011,12 @@
     "value": 3
    },
    {
+    "id": "s:sdk-facts",
+    "label": "sdk-facts",
+    "column": 0,
+    "value": 2
+   },
+   {
     "id": "f:retrieval",
     "label": "retrieval",
     "column": 1,
@@ -11010,13 +11026,13 @@
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 255
+    "value": 257
    },
    {
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 196
+    "value": 197
    },
    {
     "id": "f:contract",
@@ -11046,13 +11062,13 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 875
+    "value": 877
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 194
+    "value": 200
    },
    {
     "id": "o:verified",
@@ -11064,241 +11080,248 @@
   "links": [
    {
     "source": 12,
-    "target": 18,
+    "target": 19,
     "sourceId": "s:golden-eval",
     "targetId": "f:retrieval",
     "value": 7
    },
    {
-    "source": 18,
-    "target": 25,
+    "source": 19,
+    "target": 26,
     "sourceId": "f:retrieval",
     "targetId": "o:cleared",
     "value": 348
    },
    {
     "source": 3,
-    "target": 18,
+    "target": 19,
     "sourceId": "s:engine-d-demand",
     "targetId": "f:retrieval",
     "value": 53
    },
    {
     "source": 0,
-    "target": 18,
+    "target": 19,
     "sourceId": "s:engine-a-recall",
     "targetId": "f:retrieval",
     "value": 289
    },
    {
     "source": 10,
-    "target": 24,
+    "target": 25,
     "sourceId": "s:scf-crosscheck",
     "targetId": "f:scf",
     "value": 16
    },
    {
-    "source": 24,
-    "target": 25,
+    "source": 25,
+    "target": 26,
     "sourceId": "f:scf",
     "targetId": "o:cleared",
     "value": 16
    },
    {
     "source": 11,
-    "target": 21,
+    "target": 22,
     "sourceId": "s:engine-e-contract",
     "targetId": "f:contract",
     "value": 13
    },
    {
-    "source": 21,
-    "target": 27,
+    "source": 22,
+    "target": 28,
     "sourceId": "f:contract",
     "targetId": "o:verified",
     "value": 7
    },
    {
-    "source": 21,
-    "target": 25,
+    "source": 22,
+    "target": 26,
     "sourceId": "f:contract",
     "targetId": "o:cleared",
     "value": 40
    },
    {
     "source": 5,
-    "target": 23,
+    "target": 24,
     "sourceId": "s:raven-routing",
     "targetId": "f:consumer",
     "value": 36
    },
    {
-    "source": 23,
-    "target": 25,
+    "source": 24,
+    "target": 26,
     "sourceId": "f:consumer",
     "targetId": "o:cleared",
     "value": 21
    },
    {
-    "source": 23,
-    "target": 26,
+    "source": 24,
+    "target": 27,
     "sourceId": "f:consumer",
     "targetId": "o:open",
     "value": 17
    },
    {
     "source": 17,
-    "target": 20,
+    "target": 21,
     "sourceId": "s:raven-loop",
     "targetId": "f:code",
     "value": 1
    },
    {
-    "source": 20,
-    "target": 25,
+    "source": 21,
+    "target": 26,
     "sourceId": "f:code",
     "targetId": "o:cleared",
     "value": 171
    },
    {
     "source": 3,
-    "target": 19,
+    "target": 20,
     "sourceId": "s:engine-d-demand",
     "targetId": "f:directory",
     "value": 63
    },
    {
-    "source": 19,
-    "target": 25,
+    "source": 20,
+    "target": 26,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 252
+    "value": 254
    },
    {
     "source": 6,
-    "target": 21,
+    "target": 22,
     "sourceId": "s:nightly-drift",
     "targetId": "f:contract",
     "value": 31
    },
    {
     "source": 7,
-    "target": 22,
+    "target": 23,
     "sourceId": "s:nightly-battery",
     "targetId": "f:corpus",
     "value": 29
    },
    {
-    "source": 22,
-    "target": 25,
+    "source": 23,
+    "target": 26,
     "sourceId": "f:corpus",
     "targetId": "o:cleared",
     "value": 27
    },
    {
     "source": 14,
-    "target": 20,
+    "target": 21,
     "sourceId": "s:nightly-field-population",
     "targetId": "f:code",
     "value": 4
    },
    {
     "source": 8,
-    "target": 19,
+    "target": 20,
     "sourceId": "s:nightly-completeness",
     "targetId": "f:directory",
     "value": 29
    },
    {
     "source": 15,
-    "target": 21,
+    "target": 22,
     "sourceId": "s:nightly-claims",
     "targetId": "f:contract",
     "value": 4
    },
    {
     "source": 4,
-    "target": 20,
+    "target": 21,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 99
+    "value": 102
    },
    {
-    "source": 20,
-    "target": 26,
+    "source": 21,
+    "target": 27,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 143
+    "value": 149
    },
    {
     "source": 2,
-    "target": 19,
+    "target": 20,
     "sourceId": "s:link-health",
     "targetId": "f:directory",
-    "value": 179
+    "value": 181
    },
    {
-    "source": 19,
-    "target": 26,
+    "source": 20,
+    "target": 27,
     "sourceId": "f:directory",
     "targetId": "o:open",
     "value": 30
    },
    {
     "source": 1,
-    "target": 20,
+    "target": 21,
     "sourceId": "s:gone-repos",
     "targetId": "f:code",
-    "value": 185
+    "value": 186
    },
    {
     "source": 9,
-    "target": 20,
+    "target": 21,
     "sourceId": "s:supersession-freshness",
     "targetId": "f:code",
     "value": 25
    },
    {
     "source": 13,
-    "target": 19,
+    "target": 20,
     "sourceId": "s:weak-basis-liveness",
     "targetId": "f:directory",
     "value": 7
    },
    {
     "source": 16,
-    "target": 19,
+    "target": 20,
     "sourceId": "s:packet-recheck",
     "targetId": "f:directory",
     "value": 4
    },
    {
     "source": 17,
-    "target": 23,
+    "target": 24,
     "sourceId": "s:raven-loop",
     "targetId": "f:consumer",
     "value": 2
    },
    {
-    "source": 18,
-    "target": 26,
+    "source": 19,
+    "target": 27,
     "sourceId": "f:retrieval",
     "targetId": "o:open",
     "value": 1
    },
    {
-    "source": 22,
-    "target": 26,
+    "source": 23,
+    "target": 27,
     "sourceId": "f:corpus",
     "targetId": "o:open",
     "value": 2
    },
    {
-    "source": 21,
-    "target": 26,
+    "source": 22,
+    "target": 27,
     "sourceId": "f:contract",
     "targetId": "o:open",
     "value": 1
+   },
+   {
+    "source": 18,
+    "target": 21,
+    "sourceId": "s:sdk-facts",
+    "targetId": "f:code",
+    "value": 2
    }
   ]
  },
@@ -11308,8 +11331,8 @@
    {
     "entity": "repo",
     "field": "knowledgeNotes",
-    "missing": 12856,
-    "of": 13941,
+    "missing": 12903,
+    "of": 13988,
     "share": 92.2,
     "whyItMatters": "Curated dated facts are what let an agent cite a repo claim. Without them only raw scan fields are available.",
     "closedBy": "The repo-intel enrich pass, which writes dated notes with sources.",
@@ -11319,9 +11342,9 @@
     "exampleTruncated": true,
     "examples": [
      "luanlabs/fluxity-interface",
-     "Stellar-Light/stellar-pay",
      "SoroWill/sorowill-sdk",
      "stellar-experimental/walleterm",
+     "Stellar-Light/stellar-pay",
      "Certora/CertoraProver",
      "Vellar-Wallet/vellar-sdk",
      "ravendevteam/alternet",
@@ -11330,33 +11353,6 @@
      "AbdulmalikAlayande/sorokeep",
      "Neko-Protocol/neko-mainnet",
      "official-jumpa/jumpa-web-app"
-    ]
-   },
-   {
-    "entity": "repo",
-    "field": "mainnet contract join",
-    "missing": 344,
-    "of": 383,
-    "share": 89.8,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5521 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
-    "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
-    "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
-    "examplePoolSize": 344,
-    "exampleCap": 12,
-    "exampleTruncated": true,
-    "examples": [
-     "fazzatti/colibri",
-     "stellar/passkey-kit",
-     "Shamba-Records-Limited/microvault",
-     "blend-capital/blend-contracts-v2",
-     "stellar/sep45-reference",
-     "Trustless-Work/trustlesswork-smart-contract-stellar",
-     "lightsail-network/crossmesh-ingress-contracts",
-     "Soneso/stellar-ios-mac-sdk",
-     "devasignhq/bounty-escrow",
-     "stellar/stellar-disbursement-platform-backend",
-     "Soneso/stellar-php-sdk",
-     "stellar/soroban-examples"
     ]
    },
    {
@@ -11376,6 +11372,33 @@
      "wisdomtree",
      "redswan",
      "spacewalk"
+    ]
+   },
+   {
+    "entity": "repo",
+    "field": "mainnet contract join",
+    "missing": 353,
+    "of": 398,
+    "share": 88.7,
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5519 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
+    "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
+    "examplePoolSize": 353,
+    "exampleCap": 12,
+    "exampleTruncated": true,
+    "examples": [
+     "fazzatti/colibri",
+     "stellar/passkey-kit",
+     "Shamba-Records-Limited/microvault",
+     "blend-capital/blend-contracts-v2",
+     "stellar/sep45-reference",
+     "Trustless-Work/trustlesswork-smart-contract-stellar",
+     "lightsail-network/crossmesh-ingress-contracts",
+     "Soneso/stellar-ios-mac-sdk",
+     "devasignhq/bounty-escrow",
+     "stellar/stellar-disbursement-platform-backend",
+     "Soneso/stellar-php-sdk",
+     "stellar/soroban-examples"
     ]
    },
    {
@@ -11400,28 +11423,28 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2389,
-    "of": 13941,
-    "share": 17.1,
+    "missing": 2407,
+    "of": 13988,
+    "share": 17.2,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2389,
+    "examplePoolSize": 2407,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "ALIPHATICHYD/Tush",
-     "Josue19-08/bienstar",
-     "agamafinance/agama-qorechain",
-     "ceciliaromao/stellar-anchor-skill",
-     "Dione-b/Stellar-Notify",
-     "Tiago-Alcantara/awall-x402",
-     "FabianSanchezD/aval",
-     "Olvisgil/stellar-pg-aegis-frontend",
-     "Penivera/privacy-payroll-on-stellar",
-     "PeerPesa/PeerPesa_Pay",
-     "alexanderkoh/stellar-quest-bot",
-     "alexanderkoh/soroban-quest--pioneer"
+     "Gabrululu/Advent-of-Soroban",
+     "salazarsebas/stellar-build",
+     "devodii/trawl",
+     "devodii/soroban-audit-probes",
+     "devodii/state-of-soroban",
+     "devodii/stellar-expert-xray",
+     "Timi16/spendguard",
+     "Timi16/pesabridge",
+     "Timi16/counterpay",
+     "Timi16/Settlr",
+     "santinofuentesAI/Pymesolve",
+     "Emanuel250YT/und3r"
     ]
    },
    {
