@@ -219,6 +219,7 @@ describe("dating a payment between two sync reads", () => {
 	});
 	const previous: PreviousPaidRead = {
 		startedAt: T0,
+		readAt: "2026-11-25T06:55:00.000Z",
 		pages: new Map([["liqvid-hrr", paidReadPage(at45(166750))]]),
 	};
 
@@ -233,7 +234,7 @@ describe("dating a payment between two sync reads", () => {
 		const again = nextScfPaid({
 			pages: [at45(166750)],
 			stored: first,
-			previous,
+			reads: [previous],
 			now: T1end,
 		});
 		expect(samePaid(again, first)).toBe(true);
@@ -245,7 +246,7 @@ describe("dating a payment between two sync reads", () => {
 		const next = nextScfPaid({
 			pages: [at45(196000)],
 			stored: first,
-			previous: { ...previous, startedAt: T1 },
+			reads: [{ ...previous, startedAt: T1 }],
 			now: T1end,
 		});
 		expect(samePaid(next, first)).toBe(false);
@@ -278,15 +279,294 @@ describe("dating a payment between two sync reads", () => {
 		const next = nextScfPaid({
 			pages: [at45(196000)],
 			stored: first,
-			previous: {
-				startedAt: T1,
-				pages: new Map([["liqvid-hrr", paidReadPage(at45(196000))]]),
-			},
+			reads: [
+				{
+					startedAt: T1,
+					readAt: T1end,
+					pages: new Map([["liqvid-hrr", paidReadPage(at45(196000))]]),
+				},
+			],
 			now: T1end,
 		});
 		expect(
 			next?.builds.find((b) => b.round === 45)?.paidShareNotSeenAt,
 		).toBeNull();
+	});
+});
+
+describe("a 1% top-up, and a share that never falls", () => {
+	// SCF's pages as read 2026-12-02: 20 paid totals rose by exactly 1% of one
+	// Build award's budget between the 24 and 25 Nov reads, and nothing else.
+	const chop = (paid: number) =>
+		paidOf(
+			page("choppaddi-vmf", { awarded: 150000, paid }, [
+				{
+					id: "recgP37fNORj33Hlt",
+					round: "SCF #44",
+					budget: 80000,
+					type: "Build",
+				},
+				{
+					id: "recXUXrowPzwvX8EZ",
+					round: "SCF #38",
+					budget: 70000,
+					type: "Build",
+				},
+				{
+					id: "recbSDYUiqDJxtjb0",
+					status: "Not Awarded",
+					round: "SCF #35",
+					budget: 100000,
+					type: "Build",
+				},
+			]),
+			"choppaddi-vmf",
+		);
+	const lend = (paid: number) =>
+		paidOf(
+			page("lendwise-snq", { awarded: 66670, paid }, [
+				{
+					id: "recmK8tdxCKvSU3GS",
+					round: "SCF #45",
+					budget: 66670,
+					type: "Build",
+				},
+				{
+					id: "recnVbM6thDOxmE6p",
+					status: "Not Awarded",
+					round: "SCF #44",
+					budget: 120000,
+					type: "Build",
+				},
+			]),
+			"lendwise-snq",
+		);
+	const R24 = {
+		startedAt: "2026-11-24T04:07:01.017Z",
+		readAt: "2026-11-24T04:20:00.000Z",
+	};
+	const R25 = {
+		startedAt: "2026-11-25T17:35:00.000Z",
+		readAt: "2026-11-25T17:50:00.000Z",
+	};
+	const NOW = "2026-12-09T07:00:00.000Z";
+	const shares = (s: ReturnType<typeof splitPaidPage>) =>
+		Object.fromEntries(s.builds.map((b) => [b.award.round, b.paidShare]));
+
+	it("fastbuka: 94,000 to 94,700 is 1% of #38's 70,000, not #38 falling to 2/3", () => {
+		expect(shares(splitPaidPage(chop(94000)))).toEqual({ 44: 0.3, 38: 1 });
+		const s = splitPaidPage(chop(94700));
+		expect(s.split).toBe("exact");
+		expect(shares(s)).toEqual({ 44: 0.3, 38: 1 });
+	});
+
+	it("lendwise: 66,670 to 67,336.7 is paid in full plus 1%", () => {
+		const s = splitPaidPage(lend(67336.7));
+		expect(s.split).toBe("exact");
+		expect(shares(s)).toEqual({ 45: 1 });
+	});
+
+	it("the served rows come back, dated to the 24 Nov read, not to the fix", () => {
+		// what the 25 Nov run recorded and stored (the misread)
+		const read25 = new Map([
+			[
+				"choppaddi-vmf",
+				{
+					page: "choppaddi-vmf",
+					totalAwarded: 150000,
+					totalPaid: 94700,
+					split: "exact" as const,
+					builds: [
+						{ submission: "recgP37fNORj33Hlt", paidShare: 0.6 },
+						{ submission: "recXUXrowPzwvX8EZ", paidShare: 2 / 3 },
+					],
+				},
+			],
+			[
+				"lendwise-snq",
+				{
+					page: "lendwise-snq",
+					totalAwarded: 66670,
+					totalPaid: 67336.7,
+					split: "no-fit" as const,
+					builds: [{ submission: "recmK8tdxCKvSU3GS", paidShare: null }],
+				},
+			],
+		]);
+		const read24 = new Map([
+			["choppaddi-vmf", paidReadPage(chop(94000))],
+			["lendwise-snq", paidReadPage(lend(66670))],
+		]);
+		const reads: PreviousPaidRead[] = [
+			{ ...R25, pages: read25 },
+			{ ...R24, pages: read24 },
+		];
+		const storedChop = {
+			totalAwarded: 150000,
+			totalPaid: 94700,
+			seenBy: "2026-11-25T17:42:52.971Z",
+			notSeenAt: R24.startedAt,
+			split: "exact" as const,
+			builds: [
+				{
+					submission: "recgP37fNORj33Hlt",
+					sourceUrl: `${PAGE}choppaddi-vmf`,
+					round: 44,
+					budgetUSD: 80000,
+					schedule: "four-tranche" as const,
+					paidShare: 0.6,
+					paidShareSeenBy: "2026-11-25T17:42:52.971Z",
+					paidShareNotSeenAt: R24.startedAt,
+				},
+				{
+					submission: "recXUXrowPzwvX8EZ",
+					sourceUrl: `${PAGE}choppaddi-vmf`,
+					round: 38,
+					budgetUSD: 70000,
+					schedule: "thirds" as const,
+					paidShare: 2 / 3,
+					paidShareSeenBy: "2026-11-25T17:42:52.971Z",
+					paidShareNotSeenAt: R24.startedAt,
+				},
+			],
+		};
+		const chopNext = nextScfPaid({
+			pages: [chop(94700)],
+			stored: storedChop,
+			reads,
+			now: NOW,
+		});
+		expect(samePaid(chopNext, storedChop)).toBe(false);
+		const served = servedScfPaid(chopNext);
+		expect(served?.split).toBe("exact");
+		// the totals did not change: their dates stand
+		expect(served).toMatchObject({
+			totalPaidUSD: 94700,
+			seenBy: storedChop.seenBy,
+			notSeenAt: R24.startedAt,
+		});
+		expect(served?.buildAwards).toMatchObject([
+			{
+				round: 44,
+				paidShare: 0.3,
+				tranchesPaid: 2,
+				paidShareSeenBy: R24.readAt,
+				paidShareNotSeenAt: null,
+			},
+			{
+				round: 38,
+				paidShare: 1,
+				finalTranchePaid: true,
+				paidShareSeenBy: R24.readAt,
+				paidShareNotSeenAt: null,
+			},
+		]);
+
+		const lendNext = servedScfPaid(
+			nextScfPaid({
+				pages: [lend(67336.7)],
+				stored: {
+					totalAwarded: 66670,
+					totalPaid: 67336.7,
+					seenBy: "2026-11-25T17:40:31.811Z",
+					notSeenAt: R24.startedAt,
+					split: "no-fit",
+					builds: [
+						{
+							submission: "recmK8tdxCKvSU3GS",
+							sourceUrl: `${PAGE}lendwise-snq`,
+							round: 45,
+							budgetUSD: 66670,
+							schedule: "four-tranche",
+							paidShare: null,
+							paidShareSeenBy: null,
+							paidShareNotSeenAt: null,
+						},
+					],
+				},
+				reads,
+				now: NOW,
+			}),
+		);
+		expect(lendNext?.buildAwards[0]).toMatchObject({
+			paidShare: 1,
+			finalTranchePaid: true,
+			paidShareSeenBy: R24.readAt,
+			paidShareNotSeenAt: null,
+		});
+	});
+
+	// two awards whose earlier and later totals each split one way
+	const two = (paid: number) =>
+		paidOf(
+			page("two-k6l", { awarded: 172000, paid }, [
+				{ id: "recT36", round: "SCF #36", budget: 72000, type: "Build" },
+				{ id: "recF44", round: "SCF #44", budget: 100000, type: "Build" },
+			]),
+			"two-k6l",
+		);
+	const at = (paid: number, r: { startedAt: string; readAt: string }) => ({
+		...r,
+		pages: new Map([["two-k6l", paidReadPage(two(paid))]]),
+	});
+
+	it("an award paid in full stays so while SCF's paid total does not fall", () => {
+		// 24 Nov: #36 1, #44 0.1. Now 108,000 splits as #36 2/3, #44 0.6: a
+		// higher total cannot unpay #36
+		expect(shares(splitPaidPage(two(82000)))).toEqual({ 36: 1, 44: 0.1 });
+		expect(shares(splitPaidPage(two(108000)))).toEqual({ 36: 2 / 3, 44: 0.6 });
+		const next = nextScfPaid({
+			pages: [two(108000)],
+			reads: [at(82000, R24)],
+			now: NOW,
+		});
+		expect(next?.builds).toMatchObject([
+			{ round: 36, paidShare: 1, paidShareSeenBy: R24.readAt },
+			{ round: 44, paidShare: 0.6, paidShareNotSeenAt: R24.startedAt },
+		]);
+		// and on a page that no longer splits at all, across the next run too
+		const odd = nextScfPaid({
+			pages: [two(108123)],
+			reads: [at(108123, R25), at(82000, R24)],
+			now: NOW,
+		});
+		expect(odd?.split).toBe("no-fit");
+		expect(odd?.builds).toMatchObject([
+			{ round: 36, paidShare: 1, paidShareSeenBy: R24.readAt },
+			{ round: 44, paidShare: null },
+		]);
+	});
+
+	it("a part-paid share a later read puts lower is unknown, not the lower reading", () => {
+		// #36 at 2/3 then read at 1/3 on a higher total
+		expect(shares(splitPaidPage(two(58000)))).toEqual({ 36: 2 / 3, 44: 0.1 });
+		expect(shares(splitPaidPage(two(124000)))).toEqual({ 36: 1 / 3, 44: 1 });
+		const next = servedScfPaid(
+			nextScfPaid({
+				pages: [two(124000)],
+				reads: [at(58000, R24)],
+				now: NOW,
+			}),
+		);
+		expect(next?.buildAwards[0]).toMatchObject({
+			round: 36,
+			paidShare: null,
+			finalTranchePaid: null,
+		});
+		expect(next?.buildAwards[1]).toMatchObject({ round: 44, paidShare: 1 });
+	});
+
+	it("SCF's own paid total falling lowers a share, dated between the reads", () => {
+		const next = nextScfPaid({
+			pages: [lend(40002)],
+			reads: [{ ...R24, pages: new Map([["lendwise-snq", paidReadPage(lend(66670))]]) }],
+			now: NOW,
+		});
+		expect(next?.builds[0]).toMatchObject({
+			paidShare: 0.6,
+			paidShareSeenBy: NOW,
+			paidShareNotSeenAt: R24.startedAt,
+		});
 	});
 });
 

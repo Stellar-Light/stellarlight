@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-02",
+		surfaces: ["api"],
+		version: "spec@1.9.174",
+		type: "fixed",
+		summary:
+			"SCF paid shares read through a 1% top-up and never fall. Between the 24 and 25 Nov 2026 reads SCF added exactly 1% of one Build award's budget to 20 project pages' paid totals; the split now reads through it, so `scfPaid` on those rows serves the shares again (fastbuka's SCF #38 award paid in full, not 2/3; lendwise's #45 paid in full, not null).",
+		detail:
+			"`scfPaid.split` exact may leave over exactly 1% of one Build award's budget; no share is read for it, and the page does not say what it is. A fit must now land within $1 of SCF's paid total (it was 0.2% of the awarded total, which let fastbuka's 94,700 read as #44 at 0.6 and #38 at 2/3). A `buildAwards[].paidShare` never falls while SCF's paid total for the page does not fall: an award read as paid in full stays at 1 with its dates, and a part-paid share that a later read puts lower, or cannot split, is null. Earlier reads are re-split by the same rule, so the restored shares are dated to the read that first showed them (24 Nov 2026 for fastbuka and lendwise), not to the run that applies the fix. No field, enum or parameter changed.",
+	},
+	{
 		date: "2026-11-24",
 		surfaces: ["mcp"],
 		version: "scout-mcp@1.10.1",
