@@ -295,7 +295,7 @@ describe("dating a payment between two sync reads", () => {
 });
 
 describe("a 1% top-up, and a share that never falls", () => {
-	// SCF's pages as read 2026-12-02: 20 paid totals rose by exactly 1% of one
+	// SCF's pages as read 2026-12-02: at least 20 paid totals rose by exactly 1% of one
 	// Build award's budget between the 24 and 25 Nov reads, and nothing else.
 	const chop = (paid: number) =>
 		paidOf(
@@ -534,9 +534,10 @@ describe("a 1% top-up, and a share that never falls", () => {
 			reads: [at(82000, R24)],
 			now: NOW,
 		});
+		// and the split that puts #36 lower is not used for #44 (see below)
 		expect(next?.builds).toMatchObject([
 			{ round: 36, paidShare: 1, paidShareSeenBy: R24.readAt },
-			{ round: 44, paidShare: 0.6, paidShareNotSeenAt: R24.startedAt },
+			{ round: 44, paidShare: null },
 		]);
 		// and on a page that no longer splits at all, across the next run too
 		const odd = nextScfPaid({
@@ -567,13 +568,90 @@ describe("a 1% top-up, and a share that never falls", () => {
 			paidShare: null,
 			finalTranchePaid: null,
 		});
-		expect(next?.buildAwards[1]).toMatchObject({ round: 44, paidShare: 1 });
+		// the split that puts #36 lower is not used for #44 either: #36 at
+		// 2/3 or more leaves at most 76,000 for #44, so 1 is not known
+		expect(next?.buildAwards[1]).toMatchObject({
+			round: 44,
+			paidShare: null,
+			finalTranchePaid: null,
+		});
+	});
+
+	it("the hold outlasts the run that holds it: a replan plans nothing", () => {
+		// the execute stores today's read as split; the next run reads it
+		const R2 = {
+			startedAt: "2026-12-09T06:40:00.000Z",
+			readAt: "2026-12-09T06:55:00.000Z",
+		};
+		const LATER = "2026-12-09T08:00:00.000Z";
+		for (const [before, after, held] of [
+			[82000, 108000, 1],
+			[58000, 124000, null],
+		] as const) {
+			const run = nextScfPaid({
+				pages: [two(after)],
+				reads: [at(before, R24)],
+				now: NOW,
+			});
+			const replan = nextScfPaid({
+				pages: [two(after)],
+				stored: run,
+				reads: [at(after, R2), at(before, R24)],
+				now: LATER,
+			});
+			expect(run?.builds[0].paidShare).toBe(held);
+			expect(replan?.builds.map((b) => b.paidShare)).toEqual(
+				run?.builds.map((b) => b.paidShare),
+			);
+			expect(samePaid(replan, run)).toBe(true);
+		}
+	});
+
+	it("a split the rule disowns never serves, holds or dates a sibling's share", () => {
+		// 108,000 splits #36 2/3 and #44 0.6; #36 was paid in full at 82,000,
+		// so 36,000 is left for #44: 0.36, no step of its schedule
+		const held = nextScfPaid({
+			pages: [two(108000)],
+			reads: [at(82000, R24)],
+			now: NOW,
+		});
+		expect(held?.split).toBe("exact");
+		expect(held?.builds.map((b) => b.paidShare)).toEqual([1, null]);
+		// 124,000 (disowned, #44 read as 1) and then 148,000, which splits
+		// #36 2/3 and #44 1: #44's 1 was first seen now, not at 124,000
+		const R2 = {
+			startedAt: "2026-12-09T06:40:00.000Z",
+			readAt: "2026-12-09T06:55:00.000Z",
+		};
+		const later = nextScfPaid({
+			pages: [two(148000)],
+			reads: [at(124000, R2), at(58000, R24)],
+			now: "2026-12-16T07:00:00.000Z",
+		});
+		expect(later?.builds[1]).toMatchObject({
+			round: 44,
+			paidShare: 1,
+			paidShareSeenBy: "2026-12-16T07:00:00.000Z",
+			paidShareNotSeenAt: null,
+		});
+		// nor is it held to that read's 1: 132,000 splits #36 1 and #44 0.6
+		const after = nextScfPaid({
+			pages: [two(132000)],
+			reads: [at(124000, R2), at(58000, R24)],
+			now: "2026-12-16T07:00:00.000Z",
+		});
+		expect(after?.builds.map((b) => b.paidShare)).toEqual([1, 0.6]);
 	});
 
 	it("SCF's own paid total falling lowers a share, dated between the reads", () => {
 		const next = nextScfPaid({
 			pages: [lend(40002)],
-			reads: [{ ...R24, pages: new Map([["lendwise-snq", paidReadPage(lend(66670))]]) }],
+			reads: [
+				{
+					...R24,
+					pages: new Map([["lendwise-snq", paidReadPage(lend(66670))]]),
+				},
+			],
 			now: NOW,
 		});
 		expect(next?.builds[0]).toMatchObject({

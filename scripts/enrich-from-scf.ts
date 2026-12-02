@@ -296,6 +296,7 @@ async function main() {
 					collection: "scf-paid-reads",
 					sort: "-readAt",
 					pagination: false,
+					select: { startedAt: true, readAt: true, pages: true },
 					depth: 0,
 					overrideAccess: true,
 				})

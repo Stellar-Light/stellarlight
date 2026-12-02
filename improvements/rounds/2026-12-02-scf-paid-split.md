@@ -24,8 +24,13 @@ gate replica. No database, no production run.
 
 ## Review
 
-Owed: AGENTS.md step 4 (a Claude review on another model, then a
-cross-family code review, and the reviewer's re-check of any fix).
+Claude Fable 5.2 (fresh context): fix, 2 medium. M1: the hold lasted one
+run, because the next run compared against the split the holding run
+recorded. M2: a split the hold disowned still gave the page's other
+awards their shares. Fixed by replaying the rule over the stored reads in
+order (a later read is held to what a read served, not to its split) and,
+where a split puts any award below that, serving only the page's held 1s.
+Owed: the cross-family (Grok) code pass and the reviewer's re-check.
 
 ## Log
 
@@ -65,6 +70,12 @@ cross-family code review, and the reviewer's re-check of any fix).
   fresh clone): ACCEPT 1.9.174, the same totals as origin/main's spec, 0
   questions moved, 0 top-5 lists changed. origin/main's own replica is
   pinned to Raven c41c0f9 and exits 2 against Raven's head.
+
+- Fix pass: tests for both findings fail on e20d47cf (4) and origin/main
+  (9) and pass on the branch. Re-measured all 727 rows with the fix: the
+  plan, shares and dates are identical (the rule still changes no row on
+  today's pages). Gate replica against a fresh Raven clone (677deb04):
+  ACCEPT 1.9.174, 0 questions moved, 0 top-5 lists changed.
 
 ## Outcome
 
