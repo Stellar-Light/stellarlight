@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-11-24T19:06:18.694Z",
+	"generatedAt": "2026-12-02T05:00:30.635Z",
 	"basis": "archived repos from the public repos API (isArchived=true), restricted to the curated pool (project-linked or repoScore >= 60), compared against REPO_SUPERSESSIONS keys",
-	"archivedTotal": 292,
-	"archivedInPool": 64,
+	"archivedTotal": 306,
+	"archivedInPool": 74,
 	"covered": 39,
 	"missing": [
 		{
@@ -48,10 +48,34 @@
 			"url": "https://github.com/Wadzzo2023/wadzz0"
 		},
 		{
+			"fullName": "stellar/debit-card-reference",
+			"projectSlug": "stellar-development-foundation",
+			"repoScore": 34,
+			"url": "https://github.com/stellar/debit-card-reference"
+		},
+		{
+			"fullName": "boundless-xyz/signal-on-stellar",
+			"projectSlug": "boundless",
+			"repoScore": 33,
+			"url": "https://github.com/boundless-xyz/signal-on-stellar"
+		},
+		{
+			"fullName": "boundless-xyz/stellar-risc0-verifier",
+			"projectSlug": "boundless",
+			"repoScore": 31,
+			"url": "https://github.com/boundless-xyz/stellar-risc0-verifier"
+		},
+		{
 			"fullName": "RozoAI/rozo-stellar-demo-wallet",
 			"projectSlug": "rozo",
 			"repoScore": 29,
 			"url": "https://github.com/RozoAI/rozo-stellar-demo-wallet"
+		},
+		{
+			"fullName": "calimero-network/design-system",
+			"projectSlug": "calimero",
+			"repoScore": 28,
+			"url": "https://github.com/calimero-network/design-system"
 		},
 		{
 			"fullName": "tracefinance/frontend-challenge",
@@ -144,16 +168,52 @@
 			"url": "https://github.com/bidalihq/giftcards-contract"
 		},
 		{
+			"fullName": "etherfuse/superteach",
+			"projectSlug": "etherfuse",
+			"repoScore": 8,
+			"url": "https://github.com/etherfuse/superteach"
+		},
+		{
 			"fullName": "inventure/Forex_Rate_Service",
 			"projectSlug": "tala",
 			"repoScore": 7,
 			"url": "https://github.com/inventure/Forex_Rate_Service"
 		},
 		{
+			"fullName": "etherfuse/solana-course",
+			"projectSlug": "etherfuse",
+			"repoScore": 7,
+			"url": "https://github.com/etherfuse/solana-course"
+		},
+		{
 			"fullName": "dfns/dfns-connect",
 			"projectSlug": "dfns",
 			"repoScore": 7,
 			"url": "https://github.com/dfns/dfns-connect"
+		},
+		{
+			"fullName": "etherfuse/measure",
+			"projectSlug": "etherfuse",
+			"repoScore": 6,
+			"url": "https://github.com/etherfuse/measure"
+		},
+		{
+			"fullName": "etherfuse/ts",
+			"projectSlug": "etherfuse",
+			"repoScore": 6,
+			"url": "https://github.com/etherfuse/ts"
+		},
+		{
+			"fullName": "etherfuse/prices",
+			"projectSlug": "etherfuse",
+			"repoScore": 6,
+			"url": "https://github.com/etherfuse/prices"
+		},
+		{
+			"fullName": "etherfuse/arb",
+			"projectSlug": "etherfuse",
+			"repoScore": 6,
+			"url": "https://github.com/etherfuse/arb"
 		}
 	]
 }
