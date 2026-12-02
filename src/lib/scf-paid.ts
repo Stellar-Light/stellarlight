@@ -317,7 +317,7 @@ export function nextScfPaid(input: {
 			// the page: an award paid in full stays so, every other share is null
 			const disowned = shares.some((x, i) => {
 				const b = floor.get(i);
-				return b !== undefined && (x === null ? b === 1 : x < b);
+				return b !== undefined && b > 0 && (x === null || x < b);
 			});
 			const out = disowned
 				? shares.map((_, i) => (floor.get(i) === 1 ? 1 : null))

@@ -643,6 +643,48 @@ describe("a 1% top-up, and a share that never falls", () => {
 		expect(after?.builds.map((b) => b.paidShare)).toEqual([1, 0.6]);
 	});
 
+	it("an ambiguous split that puts a part-paid award below its floor serves no sibling", () => {
+		const three = (paid: number) =>
+			paidOf(
+				page("three-q2w", { awarded: 240000, paid }, [
+					{ id: "recA44", round: "SCF #44", budget: 100000, type: "Build" },
+					{ id: "recB38", round: "SCF #38", budget: 60000, type: "Build" },
+					{ id: "recC45", round: "SCF #45", budget: 80000, type: "Build" },
+				]),
+				"three-q2w",
+			);
+		// 64,000: #44 0, #38 2/3, #45 0.3. 110,000 fits (0.1, 1/3, 1) and
+		// (0.3, 0, 1): both put #38 below 2/3, so #45's 1 rests on a split
+		// the floor rules out
+		expect(shares(splitPaidPage(three(64000)))).toEqual({
+			44: 0,
+			38: 2 / 3,
+			45: 0.3,
+		});
+		const amb = splitPaidPage(three(110000));
+		expect(amb.split).toBe("ambiguous");
+		expect(shares(amb)).toEqual({ 44: null, 38: null, 45: 1 });
+		const next = servedScfPaid(
+			nextScfPaid({
+				pages: [three(110000)],
+				reads: [
+					{
+						...R24,
+						pages: new Map([["three-q2w", paidReadPage(three(64000))]]),
+					},
+				],
+				now: NOW,
+			}),
+		);
+		expect(
+			next?.buildAwards.map((b) => [b.paidShare, b.finalTranchePaid]),
+		).toEqual([
+			[null, null],
+			[null, null],
+			[null, null],
+		]);
+	});
+
 	it("SCF's own paid total falling lowers a share, dated between the reads", () => {
 		const next = nextScfPaid({
 			pages: [lend(40002)],
