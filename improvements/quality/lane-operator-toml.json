@@ -1,16 +1,16 @@
 {
  "lane": "operator-toml",
- "generatedAt": "2026-12-02T04:52:50.136Z",
+ "generatedAt": "2026-12-03T09:19:59.364Z",
  "stage": 1,
- "cleanWeeks": 1,
+ "cleanWeeks": 2,
  "stageEntryThresholdWeeks": 2,
  "lastRun": {
-  "id": 45465279444,
-  "at": "2026-11-24T18:58:45Z",
+  "id": 46812402480,
+  "at": "2026-12-02T04:47:37Z",
   "event": "schedule",
   "conclusion": "success"
  },
- "lastCountedRunId": 45465279444,
+ "lastCountedRunId": 46812402480,
  "stamps": [
   {
    "slug": "agtrail",

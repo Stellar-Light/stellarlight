@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T05:48:14.869Z",
+ "generatedAt": "2026-12-03T09:19:52.899Z",
  "surfaces": [
   {
    "surface": "code",
@@ -1504,10 +1504,9 @@
    {
     "slug": "neko",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "sourced"
+     "strongBasis"
     ],
     "status": "Live"
    },
@@ -8756,7 +8755,7 @@
    },
    {
     "basis": "source-inherited",
-    "count": 77
+    "count": 78
    },
    {
     "basis": "onchain-activity",
@@ -8768,7 +8767,7 @@
    },
    {
     "basis": "unverified",
-    "count": 40
+    "count": 39
    },
    {
     "basis": "operator-announcement",
@@ -9310,27 +9309,6 @@
     ]
    },
    {
-    "slug": "neko",
-    "name": "Neko",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
     "slug": "pigfi",
     "name": "PigFi",
     "status": "Live",
@@ -9623,6 +9601,27 @@
      "strongBasis",
      "sourced"
     ]
+   },
+   {
+    "slug": "soroban-react",
+    "name": "Soroban React",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "SDK"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
    }
   ],
   "missingCounts": [
@@ -9636,7 +9635,7 @@
    },
    {
     "field": "sourced",
-    "count": 36
+    "count": 35
    },
    {
     "field": "typed",
@@ -9715,9 +9714,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 5927,
+    "pool": 5928,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 149
+    "joined": 150
    }
   },
   "curatedShape": {
@@ -9832,7 +9831,7 @@
   },
   "withCodeDepth": 11599,
   "withNotes": 1086,
-  "withMainnet": 149,
+  "withMainnet": 150,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10882,7 +10881,7 @@
   {
    "area": "project status",
    "limit": "40% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "406 of 1021 rows (census)",
+   "measurement": "407 of 1021 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
@@ -11379,7 +11378,7 @@
     "missing": 353,
     "of": 398,
     "share": 88.7,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5529 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5530 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 353,
@@ -11449,19 +11448,18 @@
    {
     "entity": "project",
     "field": "sourced",
-    "missing": 36,
+    "missing": 35,
     "of": 1021,
-    "share": 3.5,
+    "share": 3.4,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
     "exampleSource": "highest-prominence rows missing a source URL",
-    "examplePoolSize": 36,
+    "examplePoolSize": 35,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
      "open-gamefi-sdk",
      "roberto-sanz-criptomonedas",
-     "neko",
      "soroban-decompiler",
      "stellar-command-insights",
      "web3dev",
@@ -11470,7 +11468,8 @@
      "stellar-nest",
      "stellar-c-sdk",
      "sstream",
-     "sorobanmath"
+     "sorobanmath",
+     "soroban-pre-order-contract"
     ]
    },
    {
