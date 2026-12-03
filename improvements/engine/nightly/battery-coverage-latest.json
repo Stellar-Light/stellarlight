@@ -1,10 +1,10 @@
 {
-	"generatedAt": "2026-12-02T00:35:09.100Z",
+	"generatedAt": "2026-12-03T05:46:45.139Z",
 	"detector": "battery-coverage",
 	"failures": [
 		{
 			"probe": "battery:q-sdf-2026-strategy-priorities",
-			"note": "top 0.46 < 0.6 via research/confidence for \"What are SDF's stated strategic priorities for 2026, and where are its strategy \" (history-org-tokenomics); best: https://lumenloop.com/news/sentora-launches-usdc-vault-stellar-upshift",
+			"note": "top 0.45 < 0.6 via research/confidence for \"What are SDF's stated strategic priorities for 2026, and where are its strategy \" (history-org-tokenomics); best: https://stellar.org/blog/foundation-news/meridian-2026-institutional-briefing",
 			"surface": "corpus"
 		},
 		{

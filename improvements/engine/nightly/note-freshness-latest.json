@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-02T00:35:54.941Z",
+	"generatedAt": "2026-12-03T05:47:29.106Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-01 (published 2026-12-01)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-02 (published 2026-12-02)",
 			"surface": "code"
 		},
 		{
@@ -100,6 +100,11 @@
 		{
 			"probe": "note-stale:openzeppelin/openzeppelin-monitor:docker:openzeppelin/openzeppelin-monitor",
 			"note": "note (asOf 2026-09-02) cites 2026-07-16; registry latest is 2026-10-22 (published 2026-10-22)",
+			"surface": "code"
+		},
+		{
+			"probe": "note-stale:openzeppelin/openzeppelin-adapters:npm:@openzeppelin/adapter-stellar",
+			"note": "note (asOf 2026-09-13) cites 6.0.0; registry latest is 6.0.2 (published 2026-12-02)",
 			"surface": "code"
 		},
 		{
@@ -214,7 +219,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/js-stellar-sdk:npm:@stellar/stellar-sdk",
-			"note": "note (asOf 2026-09-14) cites 17.1.0; registry latest is 17.4.0 (published 2026-10-25)",
+			"note": "note (asOf 2026-09-14) cites 17.1.0; registry latest is 17.5.0 (published 2026-12-02)",
 			"surface": "code"
 		},
 		{
@@ -234,7 +239,7 @@
 		},
 		{
 			"probe": "note-stale:Scopuly/x402-stellar-guard:npm:@scopuly/x402-stellar-guard",
-			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.2.0 (published 2026-10-15)",
+			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.2.1 (published 2026-12-02)",
 			"surface": "code"
 		},
 		{
@@ -249,7 +254,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/rs-stellar-strkey:crates:stellar-strkey",
-			"note": "note (asOf 2026-09-14) cites 0.0.18; registry latest is 1.0.0 (published 2026-10-08)",
+			"note": "note (asOf 2026-09-14) cites 0.0.18; registry latest is 1.0.1 (published 2026-12-03)",
 			"surface": "code"
 		},
 		{
@@ -329,7 +334,7 @@
 		},
 		{
 			"probe": "note-stale:Dione-b/caatinga:npm:@caatinga/cli",
-			"note": "note (asOf 2026-09-14) cites 3.9.2; registry latest is 3.14.0 (published 2026-11-18)",
+			"note": "note (asOf 2026-09-14) cites 3.9.2; registry latest is 3.14.1 (published 2026-11-30)",
 			"surface": "code"
 		},
 		{
@@ -425,6 +430,11 @@
 		{
 			"probe": "note-repo-gone:Kali-Decoder/stellar-crates-tinder",
 			"note": "public note asOf 2026-09-14; github.com/Kali-Decoder/stellar-crates-tinder is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:stellar/stellar-rpc-blaster",
+			"note": "public note asOf 2026-09-14; github.com/stellar/stellar-rpc-blaster is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{

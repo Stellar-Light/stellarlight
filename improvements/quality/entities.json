@@ -1,18 +1,25 @@
 {
- "generatedAt": "2026-12-02T04:52:44.929Z",
+ "generatedAt": "2026-12-03T05:48:14.869Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
-   "openFindings": 26,
-   "clearedFindings": 171,
+   "openFindings": 33,
+   "clearedFindings": 170,
    "verifiedFindings": 0
   },
   {
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 3,
-   "clearedFindings": 254,
+   "clearedFindings": 255,
+   "verifiedFindings": 0
+  },
+  {
+   "surface": "retrieval",
+   "means": "search and ranking across projects, repos, research",
+   "openFindings": 2,
+   "clearedFindings": 348,
    "verifiedFindings": 0
   },
   {
@@ -20,13 +27,6 @@
    "means": "indexed research/audit documents and their chunking",
    "openFindings": 2,
    "clearedFindings": 27,
-   "verifiedFindings": 0
-  },
-  {
-   "surface": "retrieval",
-   "means": "search and ranking across projects, repos, research",
-   "openFindings": 1,
-   "clearedFindings": 348,
    "verifiedFindings": 0
   },
   {
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1084,
-  "open": 33,
-  "refreshQueue": 150,
+  "total": 1103,
+  "open": 41,
+  "refreshQueue": 161,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 132,
+   "oldestDays": 133,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -84,12 +84,12 @@
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 179,
-    "total": 586
+    "open": 197,
+    "total": 604
    },
    "instrument": {
-    "open": 21,
-    "total": 498
+    "open": 22,
+    "total": 499
    }
   },
   "byFailureMode": [
@@ -104,7 +104,7 @@
    },
    {
     "mode": "repo-gone",
-    "open": 26,
+    "open": 33,
     "refresh": 0,
     "blocked": 0,
     "cleared": 160,
@@ -114,9 +114,9 @@
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 22,
+    "refresh": 21,
     "blocked": 0,
-    "cleared": 153,
+    "cleared": 154,
     "verified": 0,
     "surface": "directory"
    },
@@ -185,7 +185,7 @@
    },
    {
     "mode": "golden-fail",
-    "open": 1,
+    "open": 2,
     "refresh": 0,
     "blocked": 0,
     "cleared": 6,
@@ -222,9 +222,9 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 96,
+    "refresh": 98,
     "blocked": 0,
-    "cleared": 6,
+    "cleared": 5,
     "verified": 0,
     "surface": "code"
    },
@@ -312,7 +312,7 @@
    {
     "mode": "supersession-unrecorded",
     "open": 0,
-    "refresh": 25,
+    "refresh": 35,
     "blocked": 0,
     "cleared": 0,
     "verified": 0,
@@ -331,11 +331,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 16
+    "count": 12
    },
    {
     "bucket": "8–30d",
-    "count": 17
+    "count": 29
    },
    {
     "bucket": "31–60d",
@@ -347,6 +347,12 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://blox.global",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-03"
+   },
    {
     "probe": "https://polycry.pt",
     "surface": "directory",
@@ -388,30 +394,24 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-11-30"
-   },
-   {
-    "probe": "https://x.com/decentriolabs",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-11-30"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 184,
-     "recurred": 156,
-     "ratePct": 84.8
+     "newFindings": 202,
+     "recurred": 164,
+     "ratePct": 81.2
     },
     "lifetime": {
-     "newFindings": 1084,
-     "recurred": 503,
+     "newFindings": 1103,
+     "recurred": 512,
      "ratePct": 46.4
     }
    },
    "reopened": {
-    "count": 20,
+    "count": 21,
     "shareOfClosures": 0.02,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -419,26 +419,26 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 184,
-     "repeats": 184,
+     "newFindings": 202,
+     "repeats": 202,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1084,
-     "repeats": 1077,
+     "newFindings": 1103,
+     "repeats": 1096,
      "ratePct": 99.4
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 513,
-      "open": 170,
+      "total": 531,
+      "open": 188,
       "firstSeen": "2026-07-22"
      },
      {
       "class": "identity",
-      "total": 332,
-      "open": 18,
+      "total": 333,
+      "open": 19,
       "firstSeen": "2026-07-22"
      },
      {
@@ -477,7 +477,7 @@
  },
  "projects": {
   "read": 1021,
-  "population": 1163,
+  "population": 1164,
   "servedPopulation": 1021,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
@@ -1504,8 +1504,11 @@
    {
     "slug": "neko",
     "prominence": 0,
-    "factsPresent": 5,
-    "missing": [],
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ],
     "status": "Live"
    },
    {
@@ -1875,10 +1878,8 @@
    {
     "slug": "terwa",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2913,10 +2914,8 @@
    {
     "slug": "helix",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Development"
    },
    {
@@ -8726,8 +8725,8 @@
   },
   "strongByBasis": {
    "human-verified": 313,
-   "onchain-activity": 62,
-   "product-integration": 53,
+   "onchain-activity": 64,
+   "product-integration": 52,
    "repo-activity": 113,
    "package-release": 7
   },
@@ -8736,16 +8735,16 @@
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
    "livePopulation": 821,
    "weakLiveOnly": 445,
-   "weakLiveRows": 473,
-   "onchainEligible": 12,
-   "appOnly": 461,
-   "deploymentStrongStatusWeak": 8,
+   "weakLiveRows": 472,
+   "onchainEligible": 10,
+   "appOnly": 462,
+   "deploymentStrongStatusWeak": 6,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
    {
     "basis": "site-liveness",
-    "count": 330
+    "count": 329
    },
    {
     "basis": "human-verified",
@@ -8761,19 +8760,19 @@
    },
    {
     "basis": "onchain-activity",
-    "count": 62
+    "count": 64
    },
    {
     "basis": "product-integration",
-    "count": 53
+    "count": 52
    },
    {
     "basis": "unverified",
-    "count": 39
+    "count": 40
    },
    {
     "basis": "operator-announcement",
-    "count": 27
+    "count": 26
    },
    {
     "basis": "package-release",
@@ -8781,7 +8780,7 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 503,
+  "weakestTotal": 502,
   "weakestTruncated": true,
   "weakest": [
    {
@@ -9311,6 +9310,27 @@
     ]
    },
    {
+    "slug": "neko",
+    "name": "Neko",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": true,
+    "types": [
+     "RWA"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
+   },
+   {
     "slug": "pigfi",
     "name": "PigFi",
     "status": "Live",
@@ -9603,33 +9623,12 @@
      "strongBasis",
      "sourced"
     ]
-   },
-   {
-    "slug": "soroban-react",
-    "name": "Soroban React",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 473
+    "count": 472
    },
    {
     "field": "dated",
@@ -9637,7 +9636,7 @@
    },
    {
     "field": "sourced",
-    "count": 35
+    "count": 36
    },
    {
     "field": "typed",
@@ -9661,8 +9660,8 @@
    "curatedIndex": {
     "repos": 3975,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 3632,
-    "depthPct": 91
+    "withCodeDepth": 3650,
+    "depthPct": 92
    },
    "tail": {
     "repos": 10013,
@@ -9716,9 +9715,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 5917,
+    "pool": 5927,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 148
+    "joined": 149
    }
   },
   "curatedShape": {
@@ -9772,15 +9771,15 @@
     },
     {
      "label": "slowing",
-     "count": 1254
+     "count": 1258
     },
     {
      "label": "active",
-     "count": 969
+     "count": 983
     },
     {
      "label": "unknown",
-     "count": 215
+     "count": 197
     },
     {
      "label": "archived",
@@ -9790,15 +9789,15 @@
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1404
+     "count": 1415
     },
     {
      "label": "unknown",
-     "count": 664
+     "count": 646
     },
     {
      "label": "Rust",
-     "count": 580
+     "count": 583
     },
     {
      "label": "JavaScript",
@@ -9806,7 +9805,7 @@
     },
     {
      "label": "Python",
-     "count": 152
+     "count": 154
     },
     {
      "label": "Go",
@@ -9818,7 +9817,7 @@
     },
     {
      "label": "HTML",
-     "count": 109
+     "count": 110
     },
     {
      "label": "Shell",
@@ -9829,11 +9828,11 @@
      "count": 28
     }
    ],
-   "languageOther": 48
+   "languageOther": 49
   },
-  "withCodeDepth": 11581,
-  "withNotes": 1085,
-  "withMainnet": 148,
+  "withCodeDepth": 11599,
+  "withNotes": 1086,
+  "withMainnet": 149,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10362,12 +10361,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 51,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10375,11 +10374,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10388,11 +10387,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 31,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10401,12 +10400,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 62,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10414,11 +10413,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 31,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10427,11 +10426,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10440,12 +10439,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 68,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10453,11 +10452,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 79,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10466,11 +10465,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "HTML",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 100,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10479,11 +10478,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 79,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10492,12 +10491,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 85,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10505,12 +10504,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 65,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10544,11 +10543,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 85,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10557,12 +10556,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 65,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10570,12 +10569,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 49,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10583,11 +10582,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Lean",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 38,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10609,12 +10608,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 24,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10622,12 +10621,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 47,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10883,7 +10882,7 @@
   {
    "area": "project status",
    "limit": "40% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "407 of 1021 rows (census)",
+   "measurement": "406 of 1021 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
@@ -10912,7 +10911,7 @@
     "id": "s:gone-repos",
     "label": "gone-repos",
     "column": 0,
-    "value": 186
+    "value": 193
    },
    {
     "id": "s:link-health",
@@ -10930,13 +10929,19 @@
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
     "column": 0,
-    "value": 102
+    "value": 103
    },
    {
     "id": "s:raven-routing",
     "label": "raven-routing",
     "column": 0,
     "value": 36
+   },
+   {
+    "id": "s:supersession-freshness",
+    "label": "supersession-freshness",
+    "column": 0,
+    "value": 35
    },
    {
     "id": "s:nightly-drift",
@@ -10957,12 +10962,6 @@
     "value": 29
    },
    {
-    "id": "s:supersession-freshness",
-    "label": "supersession-freshness",
-    "column": 0,
-    "value": 25
-   },
-   {
     "id": "s:scf-crosscheck",
     "label": "scf-crosscheck",
     "column": 0,
@@ -10978,7 +10977,7 @@
     "id": "s:golden-eval",
     "label": "golden-eval",
     "column": 0,
-    "value": 7
+    "value": 8
    },
    {
     "id": "s:weak-basis-liveness",
@@ -11020,19 +11019,19 @@
     "id": "f:retrieval",
     "label": "retrieval",
     "column": 1,
-    "value": 349
+    "value": 350
    },
    {
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 257
+    "value": 258
    },
    {
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 197
+    "value": 203
    },
    {
     "id": "f:contract",
@@ -11068,7 +11067,7 @@
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 200
+    "value": 219
    },
    {
     "id": "o:verified",
@@ -11083,7 +11082,7 @@
     "target": 19,
     "sourceId": "s:golden-eval",
     "targetId": "f:retrieval",
-    "value": 7
+    "value": 8
    },
    {
     "source": 19,
@@ -11174,7 +11173,7 @@
     "target": 26,
     "sourceId": "f:code",
     "targetId": "o:cleared",
-    "value": 171
+    "value": 170
    },
    {
     "source": 3,
@@ -11188,17 +11187,17 @@
     "target": 26,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 254
+    "value": 255
    },
    {
-    "source": 6,
+    "source": 7,
     "target": 22,
     "sourceId": "s:nightly-drift",
     "targetId": "f:contract",
     "value": 31
    },
    {
-    "source": 7,
+    "source": 8,
     "target": 23,
     "sourceId": "s:nightly-battery",
     "targetId": "f:corpus",
@@ -11219,7 +11218,7 @@
     "value": 4
    },
    {
-    "source": 8,
+    "source": 9,
     "target": 20,
     "sourceId": "s:nightly-completeness",
     "targetId": "f:directory",
@@ -11237,14 +11236,14 @@
     "target": 21,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 102
+    "value": 103
    },
    {
     "source": 21,
     "target": 27,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 149
+    "value": 168
    },
    {
     "source": 2,
@@ -11258,21 +11257,21 @@
     "target": 27,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 30
+    "value": 29
    },
    {
     "source": 1,
     "target": 21,
     "sourceId": "s:gone-repos",
     "targetId": "f:code",
-    "value": 186
+    "value": 193
    },
    {
-    "source": 9,
+    "source": 6,
     "target": 21,
     "sourceId": "s:supersession-freshness",
     "targetId": "f:code",
-    "value": 25
+    "value": 35
    },
    {
     "source": 13,
@@ -11300,7 +11299,7 @@
     "target": 27,
     "sourceId": "f:retrieval",
     "targetId": "o:open",
-    "value": 1
+    "value": 2
    },
    {
     "source": 23,
@@ -11331,7 +11330,7 @@
    {
     "entity": "repo",
     "field": "knowledgeNotes",
-    "missing": 12903,
+    "missing": 12902,
     "of": 13988,
     "share": 92.2,
     "whyItMatters": "Curated dated facts are what let an agent cite a repo claim. Without them only raw scan fields are available.",
@@ -11380,7 +11379,7 @@
     "missing": 353,
     "of": 398,
     "share": 88.7,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5519 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5529 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 353,
@@ -11404,10 +11403,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 473,
+    "missing": 472,
     "of": 1021,
-    "share": 46.3,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 12 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 461 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "share": 46.2,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 10 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 462 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -11423,45 +11422,46 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2407,
+    "missing": 2389,
     "of": 13988,
-    "share": 17.2,
+    "share": 17.1,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2407,
+    "examplePoolSize": 2389,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "Gabrululu/Advent-of-Soroban",
-     "salazarsebas/stellar-build",
-     "devodii/trawl",
-     "devodii/soroban-audit-probes",
-     "devodii/state-of-soroban",
-     "devodii/stellar-expert-xray",
-     "Timi16/spendguard",
-     "Timi16/pesabridge",
-     "Timi16/counterpay",
-     "Timi16/Settlr",
-     "santinofuentesAI/Pymesolve",
-     "Emanuel250YT/und3r"
+     "leocagli/citypooling-stellar-payments",
+     "Olvisgil/stellar-pilots-community-call",
+     "manukyancloud/Otolith",
+     "ALIPHATICHYD/Tush",
+     "Josue19-08/bienstar",
+     "agamafinance/agama-qorechain",
+     "ceciliaromao/stellar-anchor-skill",
+     "Dione-b/Stellar-Notify",
+     "FabianSanchezD/aval",
+     "Olvisgil/stellar-pg-aegis-frontend",
+     "Penivera/privacy-payroll-on-stellar",
+     "PeerPesa/PeerPesa_Pay"
     ]
    },
    {
     "entity": "project",
     "field": "sourced",
-    "missing": 35,
+    "missing": 36,
     "of": 1021,
-    "share": 3.4,
+    "share": 3.5,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
     "exampleSource": "highest-prominence rows missing a source URL",
-    "examplePoolSize": 35,
+    "examplePoolSize": 36,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
      "open-gamefi-sdk",
      "roberto-sanz-criptomonedas",
+     "neko",
      "soroban-decompiler",
      "stellar-command-insights",
      "web3dev",
@@ -11470,8 +11470,7 @@
      "stellar-nest",
      "stellar-c-sdk",
      "sstream",
-     "sorobanmath",
-     "soroban-pre-order-contract"
+     "sorobanmath"
     ]
    },
    {

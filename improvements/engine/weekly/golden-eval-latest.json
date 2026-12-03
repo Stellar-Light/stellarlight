@@ -5,19 +5,21 @@
       "id": "agentic-payments-x402",
       "category": "agentic-payments",
       "mode": "research",
-      "status": "PASS",
-      "matched": true,
-      "missingRegexes": [],
+      "status": "FAIL",
+      "matched": false,
+      "missingRegexes": [
+        "x402|machine payment|agentic payment"
+      ],
       "forbiddenHits": [],
-      "topScore": 0.7558936476707458,
-      "urlOk": true,
-      "scoreOk": true,
+      "topScore": null,
+      "urlOk": null,
+      "scoreOk": null,
       "top1Ok": null,
       "uniqueOk": null,
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Agentic Payments: HTTP-Native Payment Protocols for AI Agent"
+      "sample": "ERROR: fetch failed"
     },
     {
       "id": "standards-anchor-deposit",
@@ -243,7 +245,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8266752362251282,
+      "topScore": 0.8264362215995789,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -729,7 +731,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7051819562911987,
+      "topScore": 0.7038772702217102,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -783,7 +785,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.694424033164978,
+      "topScore": 0.6948015689849854,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -809,7 +811,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Stellar Weekly Roundup: Week of Nov 27, 2026"
+      "sample": "Meridian 2026: Institutional Briefing"
     },
     {
       "id": "q-org-sdf-structure-mandate",
@@ -819,7 +821,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.862212598323822,
+      "topScore": 0.86220782995224,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -958,5 +960,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-02T00:28:37Z"
+  "generatedAt": "2026-12-03T05:41:02Z"
 }
