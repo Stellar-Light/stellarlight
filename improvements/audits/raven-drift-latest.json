@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-02T00:44:14.274Z",
+	"generatedAt": "2026-12-03T05:55:21.872Z",
 	"specVersion": "1.9.173",
 	"graceDays": 10,
 	"expectedOps": [
@@ -85,18 +85,14 @@
 	"missingFromCatalog": [],
 	"undiscoverable": [
 		"getChanges",
-		"getStablecoins"
+		"getStablecoins",
+		"listContracts"
 	],
 	"uncataloged": [],
 	"laggingInCatalog": [
 		{
 			"op": "getTokenIntegrations",
 			"addedAt": "2026-11-23",
-			"ageDays": 9
-		},
-		{
-			"op": "listContracts",
-			"addedAt": "2026-11-22",
 			"ageDays": 10
 		}
 	],
