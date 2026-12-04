@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T06:33:55.740Z",
+ "generatedAt": "2026-12-04T16:18:34.383Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 134,
+   "oldestDays": 135,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -331,11 +331,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 15
+    "count": 14
    },
    {
     "bucket": "8–30d",
-    "count": 30
+    "count": 31
    },
    {
     "bucket": "31–60d",
@@ -9665,7 +9665,7 @@
    "tail": {
     "repos": 10013,
     "means": "Electric Capital taxonomy rows, indexed for completeness, scanned opportunistically — low coverage here is intended",
-    "withCodeDepth": 7949
+    "withCodeDepth": 7950
    },
    "knowledgeNotes": {
     "pool": 437,
@@ -9716,7 +9716,7 @@
    "mainnetJoin": {
     "pool": 5928,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 150
+    "joined": 153
    }
   },
   "curatedShape": {
@@ -9770,11 +9770,11 @@
     },
     {
      "label": "slowing",
-     "count": 1254
+     "count": 1257
     },
     {
      "label": "active",
-     "count": 982
+     "count": 979
     },
     {
      "label": "unknown",
@@ -9829,9 +9829,9 @@
    ],
    "languageOther": 49
   },
-  "withCodeDepth": 11599,
+  "withCodeDepth": 11600,
   "withNotes": 1086,
-  "withMainnet": 150,
+  "withMainnet": 153,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11421,13 +11421,13 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2389,
+    "missing": 2388,
     "of": 13988,
     "share": 17.1,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2389,
+    "examplePoolSize": 2388,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
