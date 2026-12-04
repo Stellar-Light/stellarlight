@@ -1,17 +1,17 @@
 {
-	"generatedAt": "2026-11-26T18:26:10.539Z",
+	"generatedAt": "2026-12-04T06:51:27.071Z",
 	"source": "scripts/check-weak-basis-liveness.ts",
 	"rule": "A Live row on a weak basis whose every repo is over a year silent is re-probed at the PRODUCT's own URL. Every other Live row is asked one thing only: does its own domain still exist (NXDOMAIN from two public resolvers is a contradiction). Repo staleness is not death and is never judged here; a contradiction is a queue for a human, never an auto-flip.",
 	"tally": {
-		"poolSize": 94,
+		"poolSize": 95,
 		"checked": 53,
 		"holds": 44,
-		"contradicted": 1,
-		"couldNotCheck": 8,
+		"contradicted": 0,
+		"couldNotCheck": 9,
 		"domainSweep": {
 			"checked": 723,
 			"gone": 0,
-			"unknown": 4
+			"unknown": 3
 		}
 	},
 	"rows": [
@@ -21,8 +21,8 @@
 			"sourceUrl": "https://github.com/astroband/astrocore",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 5301 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:19.726Z"
+			"reason": "200, 5319 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:24.106Z"
 		},
 		{
 			"slug": "amber",
@@ -31,7 +31,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4643 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:19.625Z"
+			"checkedAt": "2026-12-04T06:50:24.079Z"
 		},
 		{
 			"slug": "bidali",
@@ -40,7 +40,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 9030 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:19.876Z"
+			"checkedAt": "2026-12-04T06:50:24.430Z"
 		},
 		{
 			"slug": "bitwage",
@@ -49,7 +49,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4038 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:19.655Z"
+			"checkedAt": "2026-12-04T06:50:24.125Z"
 		},
 		{
 			"slug": "solar-wallet",
@@ -58,7 +58,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1289 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:20.330Z"
+			"checkedAt": "2026-12-04T06:50:24.891Z"
 		},
 		{
 			"slug": "soroban-pre-order-contract",
@@ -66,8 +66,8 @@
 			"sourceUrl": "https://github.com/aolieman/soroban-pre-order",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 7917 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:20.522Z"
+			"reason": "200, 7935 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:25.061Z"
 		},
 		{
 			"slug": "rehive",
@@ -76,7 +76,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5362 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:20.216Z"
+			"checkedAt": "2026-12-04T06:50:25.077Z"
 		},
 		{
 			"slug": "mica",
@@ -85,16 +85,16 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"Mica Rent\"",
-			"checkedAt": "2026-11-26T18:25:20.287Z"
+			"checkedAt": "2026-12-04T06:50:24.930Z"
 		},
 		{
 			"slug": "bes-metaverse",
 			"to": "Live",
 			"sourceUrl": "https://azores.group/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 10481 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:21.125Z"
+			"httpStatus": null,
+			"verdict": "COULD-NOT-CHECK",
+			"reason": "fetch failed: UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error (attempted addresses: 185.230.63.186:443, 185.230.63.107:443, 185.230.63.171:443, timeout: 10000ms)",
+			"checkedAt": "2026-12-04T06:50:35.439Z"
 		},
 		{
 			"slug": "paychant",
@@ -103,7 +103,7 @@
 			"httpStatus": 403,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "HTTP 403 — refused this probe, not judged (a 401/405 on a GET is an endpoint's method or auth policy, not a product state)",
-			"checkedAt": "2026-11-26T18:25:20.648Z"
+			"checkedAt": "2026-12-04T06:50:25.172Z"
 		},
 		{
 			"slug": "block-time-financial",
@@ -112,7 +112,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (0 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-11-26T18:25:20.806Z"
+			"checkedAt": "2026-12-04T06:50:25.706Z"
 		},
 		{
 			"slug": "cyvers",
@@ -121,7 +121,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1681 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:21.041Z"
+			"checkedAt": "2026-12-04T06:50:25.540Z"
 		},
 		{
 			"slug": "stellargpt",
@@ -130,7 +130,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"StellarGPT\"",
-			"checkedAt": "2026-11-26T18:25:21.285Z"
+			"checkedAt": "2026-12-04T06:50:35.596Z"
 		},
 		{
 			"slug": "soroban-copilot",
@@ -138,8 +138,8 @@
 			"sourceUrl": "https://github.com/mootz12/soroban-copilot",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3483 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:21.745Z"
+			"reason": "200, 3501 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:36.189Z"
 		},
 		{
 			"slug": "bingtellar",
@@ -148,7 +148,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 7159 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:21.794Z"
+			"checkedAt": "2026-12-04T06:50:36.214Z"
 		},
 		{
 			"slug": "okashi",
@@ -157,7 +157,7 @@
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "fetch failed: UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error (attempted address: okashi.dev:443, timeout: 10000ms)",
-			"checkedAt": "2026-11-26T18:25:31.508Z"
+			"checkedAt": "2026-12-04T06:50:45.932Z"
 		},
 		{
 			"slug": "chainlink-oracles-relayer",
@@ -166,7 +166,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1617 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:31.906Z"
+			"checkedAt": "2026-12-04T06:50:46.297Z"
 		},
 		{
 			"slug": "sorosan",
@@ -175,7 +175,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell whose head names nothing usable (\"Create Next App\") — needs a browser",
-			"checkedAt": "2026-11-26T18:25:31.703Z"
+			"checkedAt": "2026-12-04T06:50:46.180Z"
 		},
 		{
 			"slug": "blockedenxyz",
@@ -184,7 +184,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2705 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:31.881Z"
+			"checkedAt": "2026-12-04T06:50:46.327Z"
 		},
 		{
 			"slug": "kyc-token",
@@ -192,8 +192,8 @@
 			"sourceUrl": "https://github.com/tigerblocks/bbf",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3402 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:32.277Z"
+			"reason": "200, 3420 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:46.746Z"
 		},
 		{
 			"slug": "chef",
@@ -202,7 +202,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (0 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-11-26T18:25:32.528Z"
+			"checkedAt": "2026-12-04T06:50:46.948Z"
 		},
 		{
 			"slug": "cryptoconexin",
@@ -211,7 +211,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 13402 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:34.171Z"
+			"checkedAt": "2026-12-04T06:50:48.581Z"
 		},
 		{
 			"slug": "js-worker-sdk",
@@ -219,8 +219,8 @@
 			"sourceUrl": "https://github.com/cloudouble/stellar-js-worker-sdk",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 13007 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:32.864Z"
+			"reason": "200, 13025 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:47.314Z"
 		},
 		{
 			"slug": "smart-deploy",
@@ -229,7 +229,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"SmartDeploy || Ready. Set. SmartDeploy!\"",
-			"checkedAt": "2026-11-26T18:25:32.760Z"
+			"checkedAt": "2026-12-04T06:50:47.054Z"
 		},
 		{
 			"slug": "sanctum",
@@ -237,8 +237,8 @@
 			"sourceUrl": "https://github.com/zkbricks/mpc-zexe",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 4419 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:35.044Z"
+			"reason": "200, 4437 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:49.405Z"
 		},
 		{
 			"slug": "stellar-c-sdk",
@@ -246,8 +246,8 @@
 			"sourceUrl": "https://github.com/lightsail-network/libstellar",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3677 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:34.948Z"
+			"reason": "200, 3695 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:49.286Z"
 		},
 		{
 			"slug": "mojoflower",
@@ -256,7 +256,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (241 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-11-26T18:25:34.537Z"
+			"checkedAt": "2026-12-04T06:50:49.163Z"
 		},
 		{
 			"slug": "sendin",
@@ -264,8 +264,8 @@
 			"sourceUrl": "https://github.com/sendin-org/sendin",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 4107 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:34.852Z"
+			"reason": "200, 4125 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:49.313Z"
 		},
 		{
 			"slug": "borderless",
@@ -274,7 +274,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"Borderless — Cross-border payments API\"",
-			"checkedAt": "2026-11-26T18:25:35.713Z"
+			"checkedAt": "2026-12-04T06:50:50.168Z"
 		},
 		{
 			"slug": "sstream",
@@ -282,8 +282,8 @@
 			"sourceUrl": "https://github.com/rahimklaber/sstream",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 5000 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:35.657Z"
+			"reason": "200, 5018 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:50.015Z"
 		},
 		{
 			"slug": "gladius",
@@ -292,16 +292,16 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1737 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:35.440Z"
+			"checkedAt": "2026-12-04T06:50:49.671Z"
 		},
 		{
 			"slug": "ziriz",
 			"to": "Live",
 			"sourceUrl": "https://ziriz.app/",
-			"httpStatus": 406,
-			"verdict": "CONTRADICTED",
-			"reason": "HTTP 406",
-			"checkedAt": "2026-11-26T18:25:35.745Z"
+			"httpStatus": 200,
+			"verdict": "HOLDS",
+			"reason": "200, 5651 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:49.771Z"
 		},
 		{
 			"slug": "rampmedaddy",
@@ -310,7 +310,7 @@
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "fetch failed: EAI_AGAIN: getaddrinfo EAI_AGAIN rampmedaddy.com: domain does not resolve from this runner, and two public resolvers did not confirm it gone (a death signal for a human to confirm, never an auto-flip)",
-			"checkedAt": "2026-11-26T18:25:46.061Z"
+			"checkedAt": "2026-12-04T06:51:00.234Z"
 		},
 		{
 			"slug": "quasar",
@@ -319,7 +319,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 3676 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:35.930Z"
+			"checkedAt": "2026-12-04T06:50:50.279Z"
 		},
 		{
 			"slug": "stellar-rust-sdk",
@@ -327,8 +327,8 @@
 			"sourceUrl": "https://baseflow.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 7368 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:35.942Z"
+			"reason": "200, 7603 chars, no markers",
+			"checkedAt": "2026-12-04T06:50:50.420Z"
 		},
 		{
 			"slug": "omnilumen",
@@ -337,7 +337,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"OmniLumen: Streamlining Stellar and Soroban Development\"",
-			"checkedAt": "2026-11-26T18:25:36.311Z"
+			"checkedAt": "2026-12-04T06:50:50.535Z"
 		},
 		{
 			"slug": "constellation",
@@ -345,8 +345,8 @@
 			"sourceUrl": "https://github.com/constellation-protocol",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3402 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:46.474Z"
+			"reason": "200, 3420 chars, no markers",
+			"checkedAt": "2026-12-04T06:51:00.638Z"
 		},
 		{
 			"slug": "sytemap",
@@ -354,8 +354,8 @@
 			"sourceUrl": "https://sytemap.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 11711 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:46.406Z"
+			"reason": "200, 12702 chars, no markers",
+			"checkedAt": "2026-12-04T06:51:00.627Z"
 		},
 		{
 			"slug": "domipago",
@@ -364,7 +364,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4968 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:46.909Z"
+			"checkedAt": "2026-12-04T06:51:01.034Z"
 		},
 		{
 			"slug": "zilt",
@@ -373,7 +373,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1560 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:46.348Z"
+			"checkedAt": "2026-12-04T06:51:00.462Z"
 		},
 		{
 			"slug": "autoaction",
@@ -382,7 +382,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5134 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:48.199Z"
+			"checkedAt": "2026-12-04T06:51:01.994Z"
 		},
 		{
 			"slug": "bitgifty",
@@ -391,7 +391,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 9059 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:47.122Z"
+			"checkedAt": "2026-12-04T06:51:01.283Z"
 		},
 		{
 			"slug": "legacy-suite",
@@ -400,7 +400,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 10443 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:47.516Z"
+			"checkedAt": "2026-12-04T06:51:01.656Z"
 		},
 		{
 			"slug": "womenbiz",
@@ -409,7 +409,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5698 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:47.332Z"
+			"checkedAt": "2026-12-04T06:51:01.472Z"
 		},
 		{
 			"slug": "ortege",
@@ -417,8 +417,8 @@
 			"sourceUrl": "https://ortege.ai/",
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR: 40FE2AC2797D0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL aler",
-			"checkedAt": "2026-11-26T18:25:48.368Z"
+			"reason": "fetch failed: ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR: 403EB2C370760000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL aler",
+			"checkedAt": "2026-12-04T06:51:02.178Z"
 		},
 		{
 			"slug": "alula",
@@ -427,7 +427,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4633 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:48.538Z"
+			"checkedAt": "2026-12-04T06:51:02.425Z"
 		},
 		{
 			"slug": "neftwerk",
@@ -436,7 +436,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1820 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:48.610Z"
+			"checkedAt": "2026-12-04T06:51:02.549Z"
 		},
 		{
 			"slug": "kmac-state-machine-template",
@@ -444,8 +444,8 @@
 			"sourceUrl": "https://github.com/huitemagico/kmac",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 7438 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:48.788Z"
+			"reason": "200, 7456 chars, no markers",
+			"checkedAt": "2026-12-04T06:51:02.651Z"
 		},
 		{
 			"slug": "stellarprodev",
@@ -454,7 +454,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 727 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:49.010Z"
+			"checkedAt": "2026-12-04T06:51:02.876Z"
 		},
 		{
 			"slug": "loto-punto",
@@ -463,7 +463,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2131 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:49.289Z"
+			"checkedAt": "2026-12-04T06:51:03.227Z"
 		},
 		{
 			"slug": "bondhive",
@@ -472,7 +472,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1706 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:49.121Z"
+			"checkedAt": "2026-12-04T06:51:02.994Z"
 		},
 		{
 			"slug": "solarkraft",
@@ -480,8 +480,8 @@
 			"sourceUrl": "https://github.com/freespek/solarkraft",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 5129 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:49.420Z"
+			"reason": "200, 5147 chars, no markers",
+			"checkedAt": "2026-12-04T06:51:03.300Z"
 		},
 		{
 			"slug": "soroban-react",
@@ -489,8 +489,8 @@
 			"sourceUrl": "https://github.com/paltalabs/soroban-react",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 8794 chars, no markers",
-			"checkedAt": "2026-11-26T18:25:50.045Z"
+			"reason": "200, 8812 chars, no markers",
+			"checkedAt": "2026-12-04T06:51:03.884Z"
 		}
 	]
 }
