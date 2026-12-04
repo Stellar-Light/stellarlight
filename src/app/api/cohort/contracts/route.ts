@@ -1,0 +1,83 @@
+/**
+ * GET /api/cohort/contracts: every mainnet contract, account, asset and
+ * deployer tied to a directory project, one row per id, with what ties it and
+ * how strongly; plus the verified contracts no listed project holds.
+ * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
+ *
+ *   ?slug=blend&kind=contract&tier=proved&limit=1000&offset=0
+ */
+import { type NextRequest, NextResponse } from "next/server";
+import { clampLimit, clampOffset } from "@/lib/http-params";
+import { methodNotAllowed } from "@/lib/method-not-allowed";
+import {
+	COHORT_DEFINITIONS,
+	cohortBadRequest,
+	cohortMeta,
+	cohortRequest,
+	filterIds,
+	ID_KINDS,
+	ID_TIERS,
+} from "@/lib/sdf-cohort";
+
+export const dynamic = "force-dynamic";
+
+const KNOWN = ["slug", "kind", "tier", "limit", "offset"];
+
+export async function GET(req: NextRequest) {
+	const gate = cohortRequest(req, "/api/cohort/contracts");
+	if ("response" in gate) return gate.response;
+	const { bundle, headers } = gate;
+	const sp = req.nextUrl.searchParams;
+	const unknown = [...sp.keys()].find((k) => !KNOWN.includes(k));
+	if (unknown)
+		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
+			validParams: KNOWN,
+		});
+	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
+	const filters = {
+		slug: read("slug"),
+		kind: read("kind"),
+		tier: read("tier"),
+	};
+	if (filters.slug && !bundle.projects.some((p) => p.slug === filters.slug))
+		return NextResponse.json(
+			{
+				error: `Unknown project '${filters.slug}'.`,
+				hint: "Pass a project slug from /api/cohort/projects.",
+			},
+			{ status: 404, headers },
+		);
+	if (filters.kind && !(ID_KINDS as readonly string[]).includes(filters.kind))
+		return cohortBadRequest(`Invalid kind '${filters.kind}'.`, {
+			validValues: ID_KINDS,
+		});
+	if (filters.tier && !(ID_TIERS as readonly string[]).includes(filters.tier))
+		return cohortBadRequest(`Invalid tier '${filters.tier}'.`, {
+			validValues: ID_TIERS,
+		});
+	const limit = clampLimit(sp.get("limit"), 1000, 5000);
+	const offset = clampOffset(sp.get("offset"));
+	const rows = filterIds(bundle, filters);
+	const page = rows.slice(offset, offset + limit);
+	return NextResponse.json(
+		{
+			meta: {
+				...cohortMeta(bundle),
+				filters: { ...filters, limit, offset },
+				counts: { returned: page.length, total: rows.length },
+				order: "By project slug, then kind, then id. Order is not a rank.",
+				definitions: {
+					tiers: COHORT_DEFINITIONS.idTiers,
+					onchainIds: COHORT_DEFINITIONS.onchainIds,
+				},
+			},
+			ids: page,
+		},
+		{ headers },
+	);
+}
+
+export const POST = methodNotAllowed(["GET"]);
+export const PUT = methodNotAllowed(["GET"]);
+export const DELETE = methodNotAllowed(["GET"]);
+export const PATCH = methodNotAllowed(["GET"]);

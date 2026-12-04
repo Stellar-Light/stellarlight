@@ -4,7 +4,8 @@
  *
  *   COHORT_DATA_KEY=<base64 32 bytes> pnpm exec tsx scripts/build-sdf-cohort.ts \
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
- *     --scf <dir with live_rows.json, scf_membership.json and scf_rounds.json>
+ *     --scf <dir with live_rows.json, scf_membership.json and scf_rounds.json> \
+ *     --extras <dir with ids.json, status_history.json and hackathons.json>
  *
  * Read only: nothing is fetched and no database is touched. The SCF pages
  * and statuses come from one read of the live directory (live_rows.json),
@@ -21,14 +22,17 @@ import {
 	BANNED_IN_BUNDLE,
 	COHORT_FILE,
 	type CohortBundle,
+	type CohortId,
 	type CohortProject,
 	cohortRetention,
 	decryptBundle,
 	encryptBundle,
+	type HackathonEntry,
 	type JourneyTuple,
 	parseRegister,
 	planTypeOf,
 	type ScfPage,
+	type StatusChange,
 	servedText,
 } from "../src/lib/sdf-cohort";
 
@@ -38,10 +42,11 @@ const arg = (name: string) => {
 };
 const COHORT = arg("--cohort");
 const SCF = arg("--scf");
+const EXTRAS = arg("--extras");
 const KEY = process.env.COHORT_DATA_KEY?.trim();
-if (!COHORT || !SCF || !KEY) {
+if (!COHORT || !SCF || !EXTRAS || !KEY) {
 	console.error(
-		"usage: COHORT_DATA_KEY=... tsx scripts/build-sdf-cohort.ts --cohort <dir> --scf <dir>",
+		"usage: COHORT_DATA_KEY=... tsx scripts/build-sdf-cohort.ts --cohort <dir> --scf <dir> --extras <dir>",
 	);
 	process.exit(2);
 }
@@ -84,6 +89,9 @@ const csv = (file: string) =>
 	);
 const json = <T>(file: string) =>
 	JSON.parse(readFileSync(join(SCF, file), "utf8")) as T;
+
+const extra = <T>(file: string) =>
+	JSON.parse(readFileSync(join(EXTRAS, file), "utf8")) as T;
 
 const str = (v: string | undefined) => (v ? v : null);
 const int = (v: string | undefined) => (v ? Number.parseInt(v, 10) : null);
@@ -193,6 +201,31 @@ const AWARD_TYPE: Record<string, CohortProject["firstAwardType"]> = {
 	unknown: "unknown",
 };
 
+const ids = extra<CohortId[]>("ids.json");
+const statusHistory = extra<
+	Record<
+		string,
+		{
+			changes: StatusChange[];
+			shutdown: { date: string; url: string } | null;
+		}
+	>
+>("status_history.json");
+const hackathons = extra<Record<string, HackathonEntry[]>>("hackathons.json");
+const mentioned = new Map<string, number>();
+for (const x of ids)
+	if (x.slug && x.tier === "mentioned")
+		mentioned.set(x.slug, (mentioned.get(x.slug) ?? 0) + 1);
+
+// The page a launch date can be checked on: its own journey event's.
+const launchUrls = new Map<string, string>();
+const journeyRows = parseCsv(
+	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
+);
+for (const e of journeyRows)
+	if (e.stage === "launched" && e.evidence_url)
+		launchUrls.set(`${e.slug} ${e.date}`, e.evidence_url);
+
 const projects: CohortProject[] = [...fingerprint.values()]
 	.map((f): CohortProject => {
 		const c = cohort.get(f.slug) ?? {};
@@ -255,6 +288,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			daysAwardToLaunch: int(f.days_award_to_launch),
 			plannedMainnetBy: str(c.planned_mainnet_by),
 			planReading: str(c.plan_reading),
+			launchEvidenceUrl: launchUrls.get(`${f.slug} ${f.launch_date}`) ?? null,
 			launchKnownDate: x.launchKnownDate,
 			launchKnownBasis: x.launchKnownBasis,
 			day180Date: str(c.day180_date),
@@ -305,6 +339,10 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			lastActivity: str(f.last_activity),
 			lastActivityEvent: str(f.last_activity_event),
 			stoppedOn: str(f.stopped_on),
+			statusHistory: statusHistory[f.slug]?.changes ?? [],
+			shutdownAnnounced: statusHistory[f.slug]?.shutdown ?? null,
+			hackathons: hackathons[f.slug] ?? [],
+			contractsMentioned: mentioned.get(f.slug) ?? 0,
 			onchainIds: x.onchainIds,
 			usage: x.usage,
 			evidenceNotes: x.evidenceNotes,
@@ -317,9 +355,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 
 const journey: Record<string, JourneyTuple[]> = {};
 let events = 0;
-for (const e of parseCsv(
-	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
-)) {
+for (const e of journeyRows) {
 	events++;
 	// A store listing's developer can be a person: their name is left out.
 	const detail = e.detail.replace(/, developer [^;]*/, "") || null;
@@ -353,15 +389,46 @@ const bundle: CohortBundle = {
 		"Ledger facts: contract creation and upgrades proved in ledger metadata, close times from SDF's history archive; contract events, protocol registry and asset trustline history from Stellar Index (stellarindex.io); issued assets and accounts from Horizon.",
 		"Address labels from stellar-expert/public-directory (MIT).",
 		"Repositories, releases, manifests and commit counts from GitHub; packages from npm, crates.io and PyPI; app dates from the App Store and Google Play; domains from RDAP; captures from the Internet Archive; TVL from DefiLlama.",
-		"Product checks: the directory's own product probe (no AI), run 2026-11-23; each operating project's own stellar.toml network, read 2026-11-24.",
-		"Contract callers: Stellar Index events and Horizon transactions, read 2026-11-24.",
+		"Product checks: the directory's own product probe (no AI) and each operating project's own stellar.toml network.",
+		"Contract callers: Stellar Index events and Horizon transactions.",
+		"Launch announcements: the team's own pages, SDF's and SCF's, each with its link.",
+		"Contract ids named in public repositories: our own scan, and the MIT index of github.com/devodii/stellar-expert-xray.",
+		"Hackathon entries and results: DoraHacks event pages and organisers' own records.",
 		"One incident record checked on the ledger (Comet's BLND:USDC pool, 2026-08-25): Horizon, archive ledger metadata and Soroban RPC.",
 	],
 	register,
 	projects,
 	journey,
 	scfPages,
+	ids: [...ids].sort((a, z) =>
+		[a.slug ?? "~", a.kind, a.id]
+			.join(" ")
+			.localeCompare([z.slug ?? "~", z.kind, z.id].join(" ")),
+	),
 };
+
+// Every extra row names a served project, and no id is both proved and not.
+const served = new Set(projects.map((p) => p.slug));
+for (const slug of [
+	...ids.map((x) => x.slug),
+	...Object.keys(statusHistory),
+	...Object.keys(hackathons),
+])
+	if (slug && !served.has(slug)) throw new Error(`extras name '${slug}'`);
+const own = new Set(
+	ids
+		.filter((x) => x.tier === "proved" || x.tier === "labelled")
+		.map((x) => x.id),
+);
+for (const x of ids)
+	if ((x.tier === "mentioned" || x.tier === "unattached") && own.has(x.id))
+		throw new Error(`${x.id} is ${x.tier} and somebody's own`);
+for (const p of projects) {
+	const held = ids.filter((x) => x.slug === p.slug && own.has(x.id));
+	for (const id of p.onchainIds.contracts)
+		if (!held.some((x) => x.id === id))
+			throw new Error(`${p.slug}: ${id} is in onchainIds and not in ids.json`);
+}
 
 // Nothing private may ride along: no local paths and no internal ids
 // (ledger rows, lanes, the routing gate) in served text.

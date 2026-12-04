@@ -103,6 +103,8 @@ import {
 	COHORT_DEFINITIONS,
 	CONFIDENCE_LEVELS,
 	DAY180_TWO_SIGNAL_READINGS,
+	ID_KINDS,
+	ID_TIERS,
 	LAUNCH_EVIDENCE,
 	LAUNCH_KNOWN_BASES,
 	PLAN_TYPES,
@@ -1739,6 +1741,9 @@ const COHORT_PROJECT = {
 		planReading: cs(
 			"The plan against what is seen, once the planned date is over 90 days past (meta.definitions.planReading).",
 		),
+		launchEvidenceUrl: cs(
+			"The page or record the launch date can be checked on; null when the source has none.",
+		),
 		launchKnownDate: cd(
 			"The launch date used for launch ages: launchDate, else mainnetPaidBy, else meta.launchAgesCountedTo when no capture bounds SCF's payment. mainnetPaidBy also when our dated launch is later than it (evidenceNotes says so).",
 		),
@@ -1866,6 +1871,62 @@ const COHORT_PROJECT = {
 		stoppedOn: cd(
 			"The first day a daily snapshot recorded it Inactive: when we recorded the verdict, not when it stopped (meta.definitions.stoppedOn).",
 		),
+		statusHistory: {
+			type: "array",
+			description:
+				"Status changes on record, oldest first; [] when none is recorded (meta.definitions.statusHistory).",
+			items: {
+				type: "object",
+				properties: {
+					date: { type: "string", format: "date" },
+					from: cs("The status before; null when the row was not listed."),
+					to: { type: "string" },
+					dateMeans: {
+						type: "string",
+						enum: ["recorded", "reported"],
+						description:
+							"recorded: the day the directory recorded it. reported: the day a source gives for the change itself.",
+					},
+					basis: cs("What the new status rested on."),
+					url: cs("The record behind it."),
+				},
+			},
+		},
+		shutdownAnnounced: {
+			type: "object",
+			nullable: true,
+			description:
+				"The team's own closing notice; null when none was found (meta.definitions.shutdownAnnounced).",
+			properties: {
+				date: { type: "string" },
+				url: { type: "string" },
+			},
+		},
+		hackathons: {
+			type: "array",
+			description:
+				"Hackathon entries tied to it, oldest first; [] when none is tied (meta.definitions.hackathons).",
+			items: {
+				type: "object",
+				properties: {
+					event: { type: "string" },
+					endedAt: cd("When the event ended."),
+					name: { type: "string", description: "The entry's own name." },
+					placement: cs("Placement the results give; null when none."),
+					prizeUsd: {
+						type: "number",
+						nullable: true,
+						description: "Prize the results give; null when none is given.",
+					},
+					url: cs("The entry's page."),
+				},
+			},
+		},
+		contractsMentioned: {
+			type: "integer",
+			description:
+				"Live mainnet contracts its own repositories name that are not shown to be its own (meta.definitions.contractsMentioned); never part of contracts.",
+		},
 		onchainIds: {
 			type: "object",
 			description:
@@ -16486,6 +16547,140 @@ export const partnerSpec: OpenAPISpec = {
 				},
 			},
 		},
+		"/api/cohort/contracts": {
+			get: {
+				operationId: "listCohortIds",
+				tags: ["Partner-only"],
+				summary: "Partner-only cohort on-chain ids",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). One row per mainnet contract, account, asset or deployer to leave out, with the project it belongs to, what ties it and how strongly; plus contracts a project's repositories only name, and verified contracts no listed project holds (slug null). Filter by slug, kind, tier.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				parameters: [
+					{
+						name: "slug",
+						in: "query",
+						description: "One project's ids.",
+						schema: { type: "string" },
+					},
+					{
+						name: "kind",
+						in: "query",
+						description: "One kind of id.",
+						schema: { type: "string", enum: [...ID_KINDS] },
+					},
+					{
+						name: "tier",
+						in: "query",
+						description: "One strength of tie (meta.definitions.tiers).",
+						schema: { type: "string", enum: [...ID_TIERS] },
+					},
+					{
+						name: "limit",
+						in: "query",
+						description: "Rows per page (default 1000, max 5000).",
+						schema: { type: "integer", default: 1000, maximum: 5000 },
+					},
+					{
+						name: "offset",
+						in: "query",
+						description: "Rows to skip.",
+						schema: { type: "integer", default: 0, minimum: 0 },
+					},
+				],
+				responses: {
+					"200": {
+						description:
+							"Ids by project slug, kind, then id (not a rank), with meta.counts.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta", "ids"],
+									properties: {
+										meta: {
+											allOf: [
+												{ $ref: "#/components/schemas/CohortMeta" },
+												{
+													type: "object",
+													properties: {
+														filters: {
+															type: "object",
+															description:
+																"Echo of the request parameters, not served facts; absent or null = not applied.",
+															properties: {
+																slug: { type: "string", nullable: true },
+																kind: { type: "string", nullable: true },
+																tier: { type: "string", nullable: true },
+																limit: { type: "integer" },
+																offset: { type: "integer" },
+															},
+														},
+														counts: {
+															type: "object",
+															description:
+																"total = ids matching every filter before limit and offset; returned = ids in this page.",
+															properties: {
+																returned: { type: "integer" },
+																total: { type: "integer" },
+															},
+														},
+														order: { type: "string" },
+														definitions: {
+															type: "object",
+															properties: {
+																tiers: { type: "string" },
+																onchainIds: { type: "string" },
+															},
+														},
+													},
+												},
+											],
+										},
+										ids: {
+											type: "array",
+											items: {
+												type: "object",
+												properties: {
+													slug: cs(
+														"The project; null for a contract no listed project holds.",
+													),
+													kind: { type: "string", enum: [...ID_KINDS] },
+													id: {
+														type: "string",
+														description:
+															"Contract or account address; an asset as CODE-ISSUER.",
+													},
+													tier: {
+														type: "string",
+														enum: [...ID_TIERS],
+														description:
+															"How strongly it is tied (meta.definitions.tiers).",
+													},
+													evidence: {
+														type: "string",
+														description: "What ties it, in words.",
+													},
+													evidenceUrl: cs("Where that can be checked."),
+													created: cd("First day on the ledger, when proved."),
+													lastSeen: cd("Latest event or movement seen."),
+													note: cs(
+														"Anything else known, such as why it is not proved or whose repository names it.",
+													),
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"503": COHORT_503,
+				},
+			},
+		},
 		"/api/cohort/journey": {
 			get: {
 				operationId: "getCohortJourney",
@@ -16718,6 +16913,55 @@ export const partnerSpec: OpenAPISpec = {
 											],
 										},
 										notScf: { $ref: "#/components/schemas/CohortLaunchSplit" },
+										sorobanEra: {
+											type: "object",
+											description:
+												"Launches since Soroban's mainnet and how many were active at day 180 by SDF's plan definition, SCF-funded and everyone else (meta.definitions.sorobanEra).",
+											properties: {
+												since: { type: "string", format: "date" },
+												groups: {
+													type: "array",
+													items: {
+														type: "object",
+														properties: {
+															group: { type: "string" },
+															launched: { type: "integer" },
+															dated: { type: "integer" },
+															bySCFPaymentOnly: { type: "integer" },
+															reachedDay180: { type: "integer" },
+															withReading: { type: "integer" },
+															active: { type: "integer" },
+															oneSignalKind: { type: "integer" },
+															noActivitySeen: { type: "integer" },
+															couldNotCheck: { type: "integer" },
+															tooEarly: { type: "integer" },
+															launchUnknown: { type: "integer" },
+														},
+													},
+												},
+											},
+										},
+										ids: {
+											type: "object",
+											description:
+												"Contracts in GET /api/cohort/contracts by strength of tie, and how many projects hold a proved or labelled one, or only mentioned ones.",
+											properties: {
+												byTier: {
+													type: "object",
+													properties: {
+														proved: { type: "integer" },
+														labelled: { type: "integer" },
+														weaker: { type: "integer" },
+														mentioned: { type: "integer" },
+														unattached: { type: "integer" },
+													},
+												},
+												projectsWithProvedOrLabelledContract: {
+													type: "integer",
+												},
+												projectsWithMentionedOnly: { type: "integer" },
+											},
+										},
 										funnel: {
 											type: "array",
 											description:
@@ -17003,9 +17247,10 @@ export const partnerSpec: OpenAPISpec = {
 					launchBasis: {
 						type: "object",
 						description:
-							"Launch evidence: on chain, product, a planned date only, none.",
+							"Launch evidence: on chain, announced, product, a planned date only, none.",
 						properties: {
 							onChain: { type: "integer" },
+							announced: { type: "integer" },
 							product: { type: "integer" },
 							plannedOnly: { type: "integer" },
 							none: { type: "integer" },
@@ -17109,6 +17354,12 @@ export const partnerSpec: OpenAPISpec = {
 				type: "object",
 				properties: {
 					partnerOnly: { type: "boolean" },
+					endpoints: {
+						type: "object",
+						description:
+							"A short note on each cohort endpoint: what it answers and its parameters.",
+						additionalProperties: { type: "string" },
+					},
 					asOf: {
 						type: "string",
 						description: "The date the snapshot's figures describe.",

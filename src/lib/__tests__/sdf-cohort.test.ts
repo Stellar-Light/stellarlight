@@ -9,6 +9,7 @@
  */
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { GET as contractsGET } from "@/app/api/cohort/contracts/route";
 import { GET as journeyGET } from "@/app/api/cohort/journey/route";
 import { GET as projectsGET } from "@/app/api/cohort/projects/route";
 import { GET as retentionGET } from "@/app/api/cohort/retention/route";
@@ -79,6 +80,10 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		usage: null,
 		evidenceNotes: [],
 		gaps: [],
+		statusHistory: [],
+		shutdownAnnounced: null,
+		hackathons: [],
+		contractsMentioned: 0,
 		...over,
 	} as CohortProject;
 }
@@ -130,6 +135,29 @@ const BUNDLE: CohortBundle = {
 				},
 			],
 			evidenceNotes: ["fixture note"],
+			launchEvidenceUrl: "https://api.stellarindex.io/v1/contracts/CABC",
+			contracts: 1,
+			contractsMentioned: 1,
+			statusHistory: [
+				{
+					date: "2026-10-04",
+					from: "Pre-Release",
+					to: "Live",
+					dateMeans: "recorded",
+					basis: "human-verified",
+					url: null,
+				},
+			],
+			hackathons: [
+				{
+					event: "Stellar Hacks: Agents",
+					endedAt: "2026-04-13",
+					name: "Alpha",
+					placement: "1st",
+					prizeUsd: 2000,
+					url: "https://dorahacks.io/buidl/1",
+				},
+			],
 		}),
 		// launch known only from SCF's payment, 30 days ago
 		proj({
@@ -194,6 +222,41 @@ const BUNDLE: CohortBundle = {
 			],
 		],
 	},
+	ids: [
+		{
+			slug: "alpha",
+			kind: "contract",
+			id: "CABC",
+			tier: "proved",
+			evidence: "the deployed code is defined in its repository",
+			evidenceUrl: "https://github.com/alpha/alpha",
+			created: "2025-06-01",
+			lastSeen: "2026-11-20",
+			note: null,
+		},
+		{
+			slug: "alpha",
+			kind: "contract",
+			id: "CMEN",
+			tier: "mentioned",
+			evidence: "named in its repository",
+			evidenceUrl: "https://github.com/alpha/alpha/blob/HEAD/README.md",
+			created: null,
+			lastSeen: null,
+			note: "code not matched",
+		},
+		{
+			slug: null,
+			kind: "contract",
+			id: "CUNA",
+			tier: "unattached",
+			evidence: "source matched to a repository",
+			evidenceUrl: null,
+			created: null,
+			lastSeen: null,
+			note: "a hackathon entry's repository",
+		},
+	],
 	scfPages: [
 		{
 			scfSlug: "alpha-x",
@@ -230,6 +293,7 @@ describe("cohort key gate", () => {
 		["/api/cohort/projects", projectsGET],
 		["/api/cohort/journey?slug=alpha", journeyGET],
 		["/api/cohort/retention", retentionGET],
+		["/api/cohort/contracts", contractsGET],
 	] as const;
 
 	it.each(routes)("%s: no key is a 401 and nothing else", async (path, get) => {
@@ -308,6 +372,72 @@ describe("cohort projects", () => {
 			expect(
 				(await projectsGET(req(`/api/cohort/projects?${q}`, ok))).status,
 			).toBe(400);
+	});
+});
+
+describe("cohort contracts", () => {
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	const get = async (q: string) =>
+		contractsGET(req(`/api/cohort/contracts${q}`, ok));
+	const idsOf = async (q: string) =>
+		(await (await get(q)).json()).ids.map((x: { id: string }) => x.id);
+
+	it("keeps proved, mentioned and unattached contracts apart", async () => {
+		expect(await idsOf("")).toEqual(["CABC", "CMEN", "CUNA"]);
+		expect(await idsOf("?tier=proved")).toEqual(["CABC"]);
+		expect(await idsOf("?tier=unattached")).toEqual(["CUNA"]);
+		expect(await idsOf("?slug=alpha")).toEqual(["CABC", "CMEN"]);
+		expect(await idsOf("?kind=asset")).toEqual([]);
+		expect(await idsOf("?limit=1&offset=1")).toEqual(["CMEN"]);
+	});
+
+	it("rejects values it does not know, and a project it does not hold", async () => {
+		for (const q of ["?tier=strong", "?kind=wallet", "?x=1"])
+			expect((await get(q)).status).toBe(400);
+		expect((await get("?slug=nope")).status).toBe(404);
+	});
+
+	it("a mentioned contract never counts as the project's own", () => {
+		const r = cohortRetention(BUNDLE);
+		expect(r.ids.byTier).toMatchObject({
+			proved: 1,
+			mentioned: 1,
+			unattached: 1,
+		});
+		expect(r.ids.projectsWithProvedOrLabelledContract).toBe(1);
+		expect(r.ids.projectsWithMentionedOnly).toBe(0);
+	});
+});
+
+describe("launches since Soroban's mainnet", () => {
+	it("places only dated launches at day 180, and counts the rest apart", () => {
+		const [scf, rest] = cohortRetention(BUNDLE).sorobanEra.groups;
+		expect(scf).toMatchObject({
+			group: "SCF-funded",
+			launched: 2,
+			dated: 1,
+			bySCFPaymentOnly: 1,
+			reachedDay180: 1,
+			withReading: 1,
+			active: 1,
+			launchUnknown: 1,
+		});
+		expect(rest).toMatchObject({ launched: 0, launchUnknown: 1 });
+	});
+
+	it("leaves a launch from before Soroban out", () => {
+		const old = proj({
+			slug: "old",
+			launchEvidence: "product",
+			launchKnownBasis: "dated",
+			launchKnownDate: "2024-02-19",
+			day180TwoSignals: "active",
+		});
+		const r = cohortRetention({
+			...BUNDLE,
+			projects: [...BUNDLE.projects, old],
+		});
+		expect(r.sorobanEra.groups[0].launched).toBe(2);
 	});
 });
 
@@ -398,6 +528,7 @@ describe("cohort funnel", () => {
 const COHORT_SPEC_CHECKED = [
 	"/api/cohort/retention",
 	"/api/cohort/projects",
+	"/api/cohort/contracts",
 	"/api/cohort/journey?slug=alpha",
 ] as const;
 
@@ -410,10 +541,11 @@ const partnerOnlyOps = (s: { paths: Record<string, unknown> }) =>
 	);
 
 describe("partner-only operations stay out of the public spec", () => {
-	it("the partner document carries the three cohort operations", () => {
+	it("the partner document carries the four cohort operations", () => {
 		expect(partnerOnlyOps(partnerSpec).sort()).toEqual([
 			"getCohortFigures",
 			"getCohortJourney",
+			"listCohortIds",
 			"listCohortRows",
 		]);
 	});
@@ -427,6 +559,7 @@ describe("cohort bodies against the partner document", () => {
 	const gets = {
 		"/api/cohort/retention": retentionGET,
 		"/api/cohort/projects": projectsGET,
+		"/api/cohort/contracts": contractsGET,
 		"/api/cohort/journey?slug=alpha": journeyGET,
 	};
 	it.each(COHORT_SPEC_CHECKED)(

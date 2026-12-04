@@ -113,9 +113,10 @@ function Table({
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((r) => (
+					{rows.map((r, n) => (
 						<tr
-							key={String(r[0])}
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed rows; a project can repeat
+							key={n}
 							className="border-b border-border/40 last:border-0"
 						>
 							{r.map((c, i) => (
@@ -234,6 +235,17 @@ export function SdfCohortDashboard() {
 			.slice(0, 12);
 	}, [q, projects]);
 
+	const changes = useMemo(
+		() =>
+			projects
+				.flatMap((p) =>
+					p.statusHistory.map((c) => ({ ...c, name: p.name ?? p.slug })),
+				)
+				.sort((a, z) => z.date.localeCompare(a.date))
+				.slice(0, 40),
+		[projects],
+	);
+
 	if (!data)
 		return (
 			<div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
@@ -312,6 +324,40 @@ export function SdfCohortDashboard() {
 					))}
 				</dl>
 			</header>
+
+			<Card
+				title="Launched since Soroban went live, and active at day 180"
+				description={`The plan's recommended scope: launches on or after ${data.sorobanEra.since}. Active needs two independent kinds of signal around day 180. Only a launch with its own date can be placed there.`}
+				className="mb-6"
+			>
+				<Table
+					head={[
+						"",
+						"Launched",
+						"With a launch date",
+						"Reached day 180",
+						"Could be read",
+						"Active at day 180",
+						"One signal only",
+						"Launch not known",
+					]}
+					rows={data.sorobanEra.groups.map((g) => [
+						g.group,
+						fmt(g.launched),
+						fmt(g.dated),
+						fmt(g.reachedDay180),
+						fmt(g.withReading),
+						ofCell(g.active, g.withReading),
+						fmt(g.oneSignalKind),
+						fmt(g.launchUnknown),
+					])}
+				/>
+				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+					Launch not known counts every project with no launch evidence, from
+					any period. Social posts and news are not among the signals read here,
+					so a project with one signal may pass once they are added.
+				</p>
+			</Card>
 
 			<Card
 				title="Day 180: SDF's plan definition, and ours"
@@ -631,6 +677,40 @@ export function SdfCohortDashboard() {
 			</Card>
 
 			<Card
+				title="Contracts tied to projects"
+				description={defs.idTiers}
+				className="mb-6"
+			>
+				<Table
+					head={["How it is tied", "Contracts"]}
+					rows={Object.entries(data.ids.byTier).map(([k, n]) => [k, fmt(n)])}
+				/>
+				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+					{fmt(data.ids.projectsWithProvedOrLabelledContract)} projects hold a
+					proved or labelled contract. {fmt(data.ids.projectsWithMentionedOnly)}{" "}
+					more only name a live mainnet contract in their own code. The full
+					list, with evidence links, is /api/cohort/contracts.
+				</p>
+			</Card>
+
+			<Card
+				title="Status changes on record"
+				description={defs.statusHistory}
+				className="mb-6"
+			>
+				<Table
+					head={["Project", "Date", "The date is when", "From", "To"]}
+					rows={changes.map((c) => [
+						c.name,
+						c.date,
+						c.dateMeans === "recorded" ? "we recorded it" : "it was reported",
+						c.from ?? "not listed",
+						c.to,
+					])}
+				/>
+			</Card>
+
+			<Card
 				title="SCF delivery by round"
 				description={defs.deliveryByRound}
 				className="mb-6"
@@ -670,9 +750,9 @@ export function SdfCohortDashboard() {
 									{p.name ?? p.slug}
 								</button>{" "}
 								<span className="text-muted-foreground">
-									{p.slug} · {p.status ?? "no status"}
+									{p.slug}, {p.status ?? "no status"}
 									{p.inCohort ? "" : " (not in the cohort)"}
-									{p.scfAwarded ? " · SCF-funded" : ""}
+									{p.scfAwarded ? ", SCF-funded" : ""}
 								</span>
 							</li>
 						))}

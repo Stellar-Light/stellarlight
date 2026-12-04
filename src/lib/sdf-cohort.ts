@@ -66,7 +66,32 @@ const PLAN_TYPE_OF: Record<string, (typeof PLAN_TYPES)[number]> = {
 };
 export const planTypeOf = (category: string | null) =>
 	(category && PLAN_TYPE_OF[category]) || null;
-export const LAUNCH_EVIDENCE = ["on-chain", "product", "none"] as const;
+export const LAUNCH_EVIDENCE = [
+	"on-chain",
+	"announced",
+	"product",
+	"none",
+] as const;
+/** Soroban's mainnet day: SDF's plan counts projects launched since. */
+export const SOROBAN_MAINNET = "2024-02-20";
+export const ID_KINDS = [
+	"contract",
+	"deployer-to-exclude",
+	"account",
+	"asset",
+] as const;
+/** proved: code, ledger, registry or the project's own record ties the id to
+ * it. labelled: a third party's attribution. weaker: named on the project's
+ * own pages or sharing its deployer only. mentioned: a live mainnet contract
+ * its own repository names, not shown to be its own. unattached: a verified
+ * mainnet contract in our contract list that no listed project holds. */
+export const ID_TIERS = [
+	"proved",
+	"labelled",
+	"weaker",
+	"mentioned",
+	"unattached",
+] as const;
 export const LAUNCH_KNOWN_BASES = [
 	"dated",
 	"scf-mainnet-paid-by",
@@ -137,6 +162,8 @@ export interface CohortProject {
 	daysAwardToLaunch: number | null;
 	plannedMainnetBy: string | null;
 	planReading: string | null;
+	/** Where the launch date can be checked; null when the source has no page. */
+	launchEvidenceUrl: string | null;
 	launchKnownDate: string | null;
 	launchKnownBasis: (typeof LAUNCH_KNOWN_BASES)[number] | null;
 	day180Date: string | null;
@@ -185,6 +212,15 @@ export interface CohortProject {
 	lastActivity: string | null;
 	lastActivityEvent: string | null;
 	stoppedOn: string | null;
+	/** Recorded status changes, oldest first; [] means none recorded. */
+	statusHistory: StatusChange[];
+	/** The team's own shutdown notice; null when none was found. */
+	shutdownAnnounced: { date: string; url: string } | null;
+	/** Hackathon entries tied to the project, oldest first. */
+	hackathons: HackathonEntry[];
+	/** Live mainnet contracts its own repos name that are not proved its own
+	 * (GET /api/cohort/contracts?tier=mentioned); never part of contracts. */
+	contractsMentioned: number;
 	onchainIds: {
 		contracts: string[];
 		deployersToExclude: string[];
@@ -194,6 +230,42 @@ export interface CohortProject {
 	usage: UsageReading[] | null;
 	evidenceNotes: string[];
 	gaps: string[];
+}
+
+export interface StatusChange {
+	date: string;
+	from: string | null;
+	to: string;
+	/** recorded: the day the directory recorded it. reported: the day a source
+	 * (a notice, a verdict's own evidence) gives for the change itself. */
+	dateMeans: "recorded" | "reported";
+	/** What the status rested on, as the row named it. */
+	basis: string | null;
+	url: string | null;
+}
+
+export interface HackathonEntry {
+	event: string;
+	endedAt: string | null;
+	name: string;
+	placement: string | null;
+	prizeUsd: number | null;
+	url: string | null;
+}
+
+/** One id to query in chain data, with what ties it to its project. */
+export interface CohortId {
+	slug: string | null;
+	kind: (typeof ID_KINDS)[number];
+	id: string;
+	tier: (typeof ID_TIERS)[number];
+	evidence: string;
+	evidenceUrl: string | null;
+	/** Day it first existed on the ledger; null when not proved. */
+	created: string | null;
+	/** Last event or movement seen; null when none was seen or none is read. */
+	lastSeen: string | null;
+	note: string | null;
 }
 
 /** Distinct non-team callers and events, one tier of the project's ids. */
@@ -252,6 +324,7 @@ export interface CohortBundle {
 	projects: CohortProject[];
 	journey: Record<string, JourneyTuple[]>;
 	scfPages: ScfPage[];
+	ids: CohortId[];
 }
 
 // ------------------------------------------------------------ the gate
@@ -337,10 +410,21 @@ export const cohortBadRequest = (
 		{ status: 400, headers: COHORT_PRIVATE_HEADERS },
 	);
 
+/** Every answer names the others, so one URL and a key are enough to start. */
+export const COHORT_ENDPOINTS = {
+	"/api/cohort/projects":
+		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?scfAwarded= &status= &category= &awardType= &firstAwardYear= &limit= (max 1000) &offset=",
+	"/api/cohort/contracts":
+		"One row per contract, account, asset or deployer to leave out, with how strongly it is tied. ?slug= &kind= &tier= &limit= (max 5000) &offset=",
+	"/api/cohort/journey": "One project's dated events with links. ?slug=",
+	"/api/cohort/retention": "Every total, with its denominator. No parameters.",
+} as const;
+
 /** meta every cohort response carries. */
 export function cohortMeta(b: CohortBundle, cannotSee: string[] = []) {
 	return {
 		partnerOnly: true,
+		endpoints: COHORT_ENDPOINTS,
 		asOf: b.asOf,
 		launchAgesCountedTo: b.retentionAsOf,
 		asOfDates: b.asOfDates,
@@ -414,13 +498,13 @@ export const COHORT_CANNOT_SEE = [
 
 export const COHORT_DEFINITIONS = {
 	cohort:
-		"Ours. Every directory project, of the 1,012 listed on 2026-11-21, with status Live or Inactive on the live read (meta.asOfDates.statuses). The directory's Live means the product answers (often: its site loads), not that it is on mainnet. SCF-funded rows that have not launched (Development, Pre-Release, Draft) are outside the cohort and counted apart (cohort.scfFundedOutsideCohort).",
+		"Ours. Every directory project except drafts, as listed on the live read, with status Live or Inactive on the live read (meta.asOfDates.statuses). The directory's Live means the product answers (often: its site loads), not that it is on mainnet. SCF-funded rows that have not launched (Development, Pre-Release) are outside the cohort and counted apart (cohort.scfFundedOutsideCohort).",
 	scfFunded:
 		"SCF's own award records list at least one award for the project, of any type: Build, Public Goods, Liquidity, Legacy (v1 to v5), or unknown when SCF records no type (scfAwardKinds). Read from the live directory rows, which carry SCF's records. Not SDF's plan's wider builder-support funded origin (see cannotSee).",
 	firstScfAward:
 		"The first award's round decision date; an award with no round (quarterly Public Goods, Liquidity) is dated to the last day of its quarter, so the award is no later than that day (firstScfAwardDateBasis).",
 	launchDate:
-		"Ours, with SDF's plan's final-tranche fallback in launchKnown. The earliest dated evidence of the strongest kind: on chain (the project's own contract created on mainnet, proved in the ledger; its first Stellar TVL day; its own asset first held), else product (first store release, first package, first GitHub release). A planned date from an SCF proposal is never a launch. Where SDF's plan asks a developer tool for a public release with at least one downstream mainnet user, we count any first release or package and do not test for a user (usedByProjects is the nearest reading).",
+		"Ours, with SDF's plan's final-tranche fallback in launchKnown. The earliest dated evidence of the strongest kind: on chain (the project's own contract created on mainnet, proved in the ledger; its first Stellar TVL day; its own asset first held), else announced (the team, SDF or SCF says in a dated public page that it is live on Stellar), else product (first store release, first package, first GitHub release). launchEvidenceUrl is where the date can be checked. A planned date from an SCF proposal is never a launch. Where SDF's plan asks a developer tool for a public release with at least one downstream mainnet user, we count any first release or package and do not test for a user (usedByProjects is the nearest reading).",
 	launchKnown:
 		"A dated launch, or SCF's own record that it paid the mainnet tranche of a Build award (SDF's plan's fallback). For a launch known only from SCF's payment, the date is the first web archive capture showing it paid (an upper bound: the launch was no later), or the date launch ages are counted to when no capture bounds it. When our dated launch is later than SCF's paid-by bound, the bound is used and evidenceNotes says so.",
 	launchBeforeFirstAward:
@@ -430,7 +514,7 @@ export const COHORT_DEFINITIONS = {
 	day180:
 		"Ours, shown beside SDF's plan definition: one signal is enough. The window is day 150 to day 210 after launch. activity seen: at least one signal showed activity in the window. no activity seen: a signal source held a value for the window and none showed activity (read it with day180SignalsChecked). could not check: nothing we hold has a value for that window. too early: day 210 is after the readings' date. A project that launched on chain is only called quiet by its contract events or its asset's trustlines.",
 	operatingNow:
-		"Ours, not in SDF's plan. For SCF projects whose first award is at least 180 days old on the readings' date: the strongest current evidence it operates. on-chain: an event on a contract proved to be the project's, or a movement of its own asset, in the last 90 days; any caller counts, the team's own and keeper calls included and no deployer excluded, so this is activity on chain, not use by others (usage measures that). product: the live product shows Stellar (product probe, 2026-11-23). person: a person's check recorded in the directory in the last 90 days. app: a store release in the last 180 days (a longer window). code: commits in the last 3 months, maintenance, counted apart. recorded inactive: the directory's status, served as recorded and read before any evidence; evidenceNotes says where our own data contradicts it. none: no reading, never inactive. null: first award under 180 days old or no SCF award, not read, and left out of every denominator.",
+		"Ours, not in SDF's plan. For SCF projects whose first award is at least 180 days old on the readings' date: the strongest current evidence it operates. on-chain: an event on a contract proved to be the project's, or a movement of its own asset, in the last 90 days; any caller counts, the team's own and keeper calls included and no deployer excluded, so this is activity on chain, not use by others (usage measures that). product: the live product shows Stellar (product probe, meta.asOfDates.productProbe). person: a person's check recorded in the directory in the last 90 days. app: a store release in the last 180 days (a longer window). code: commits in the last 3 months, maintenance, counted apart. recorded inactive: the directory's status, served as recorded and read before any evidence; evidenceNotes says where our own data contradicts it. none: no reading, never inactive. null: first award under 180 days old or no SCF award, not read, and left out of every denominator.",
 	observable:
 		"The project has an on-chain id or an app store listing, so operating can be seen. A group with more of these looks healthier overall even when it is not: compare groups within the same column.",
 	scfConfirmedRetention:
@@ -442,11 +526,23 @@ export const COHORT_DEFINITIONS = {
 	planType:
 		"SDF's plan's project types, mapped from the directory category: User-Facing App and Protocol/Contract to application, Infrastructure and Anchor to infrastructure, Tooling to developer tool, Asset to asset issuer (a type the plan leaves undecided). null without a category.",
 	usedByProjects:
-		"How many other directory projects name this one in their code: their repositories name its mainnet contracts or depend on its packages (repository scan 2026-11-21 and manifests). Named in code, not proved on chain; a contract or package several rows share is not counted. Undated.",
+		"How many other directory projects name this one in their code: their repositories name its mainnet contracts or depend on its packages (repository scan and manifests). Named in code, not proved on chain; a contract or package several rows share is not counted. Undated.",
 	usage:
 		"Distinct accounts outside the team that called the project's contracts or paid into its accounts, per tier of ids (strong: proved; labelled: a third party's attribution), in the 30 and 90 days to readAt, with the events its contracts emitted in 30, 60 and 90 days (every caller counted). The team excluded: deployers, addresses a contract's storage names as admin or operator, every address our map ties to the project, and addresses that only call admin or price-feed functions; 12 infrastructure addresses calling more than 8 projects are never users. lowerBound: a sample or a read cap, so the count is a floor. null: not measured.",
 	onchainIds:
 		"The ids our on-chain map ties to the project: its contracts (proved or labelled), deployer accounts to leave out of usage, its own accounts and its own assets. An empty list means none in our map, not none on chain.",
+	idTiers:
+		"How strongly an id is tied to its project. proved: the deployed code is defined in the project's own repository, or the ledger, a protocol registry, or the project's own record ties it. labelled: a third party's attribution (an address label, DefiLlama's contract list). weaker: named on the project's own pages, or deployed by the account that deployed one of its contracts, and nothing more. mentioned: a live mainnet contract the project's own repository names, not shown to be its own: it can be a contract the project calls. unattached: a verified mainnet contract in our contract list that belongs to no listed project; note says whose repository it is. Only proved and labelled ids feed contracts, launch dates, day 180 and usage.",
+	contractsMentioned:
+		"How many live mainnet contracts the project's own repositories name that are not shown to be its own (GET /api/cohort/contracts?tier=mentioned). A lead to check, never counted as the project's contracts.",
+	statusHistory:
+		"Every status change the directory's daily snapshots recorded since 2026-10-02, and earlier changes where a dated record proves one. dateMeans: recorded is the day we recorded the change; reported is the day a source gives for the change itself. [] means none recorded, not that the status never changed.",
+	shutdownAnnounced:
+		"The team's own notice that the product closed, with its date and page: the stop date. null means no notice was found. Without one, lastActivity is the last sign of life any source saw, and the project stopped some time after it.",
+	hackathons:
+		"Hackathon entries tied to the project by its repository, site or submission links, with the placement and prize the event's results give. [] means none tied, not none entered: an entry without a shared repository or site is not matched.",
+	sorobanEra:
+		"SDF's plan's recommended scope: projects whose launch is known and on or after 2024-02-20, the day Soroban went live on mainnet. dated: a launch with its own date, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). launchUnknown: no launch evidence at all; some of them launched in this period.",
 	evidenceNotes:
 		"Where our own data contradicts the recorded status or reading (for example a row recorded Inactive whose contracts outside callers still use), or a ledger-checked record adds context. Statuses are never moved here; the row keeps its recorded status.",
 	stoppedOn:
@@ -538,6 +634,17 @@ export function filterProjects(
 	);
 }
 
+export const filterIds = (
+	b: CohortBundle,
+	f: { slug?: string; kind?: string; tier?: string },
+): CohortId[] =>
+	b.ids.filter(
+		(x) =>
+			(!f.slug || x.slug === f.slug) &&
+			(!f.kind || x.kind === f.kind) &&
+			(!f.tier || x.tier === f.tier),
+	);
+
 export const categoriesOf = (b: CohortBundle) =>
 	[
 		...new Set(b.projects.map((p) => p.category).filter((c) => c !== null)),
@@ -618,6 +725,7 @@ function launchSplit(rows: CohortProject[]) {
 		projects: rows.length,
 		launchBasis: {
 			onChain: count(rows, (p) => p.launchEvidence === "on-chain"),
+			announced: count(rows, (p) => p.launchEvidence === "announced"),
 			product: count(rows, (p) => p.launchEvidence === "product"),
 			plannedOnly: count(
 				rows,
@@ -740,6 +848,29 @@ function callerBands(rows: CohortProject[]) {
 				(p) => callersOf(p) >= lo && callersOf(p) <= hi,
 			),
 		})),
+	};
+}
+
+/** SDF's plan's own scope: launches since Soroban's mainnet, and how many
+ * were active at day 180 by its definition. Only a dated launch can be placed
+ * at day 180; one known only from SCF's payment is counted apart. */
+function sorobanEra(group: string, rows: CohortProject[]) {
+	const era = rows.filter((p) => (p.launchKnownDate ?? "") >= SOROBAN_MAINNET);
+	const dated = era.filter((p) => p.launchKnownBasis === "dated");
+	const d = launchSplit(dated).day180TwoSignals;
+	return {
+		group,
+		launched: era.length,
+		dated: dated.length,
+		bySCFPaymentOnly: era.length - dated.length,
+		reachedDay180: dated.length - d.tooEarly,
+		withReading: d.active + d.oneSignalKind + d.noActivitySeen,
+		active: d.active,
+		oneSignalKind: d.oneSignalKind,
+		noActivitySeen: d.noActivitySeen,
+		couldNotCheck: d.couldNotCheck,
+		tooEarly: d.tooEarly,
+		launchUnknown: count(rows, (p) => !p.launchKnownDate),
 	};
 }
 
@@ -928,6 +1059,29 @@ export function cohortRetention(b: CohortBundle) {
 			},
 		},
 		notScf: launchSplit(notScf),
+		sorobanEra: {
+			since: SOROBAN_MAINNET,
+			groups: [
+				sorobanEra("SCF-funded", scf),
+				sorobanEra("Everyone else", notScf),
+			],
+		},
+		ids: {
+			byTier: Object.fromEntries(
+				ID_TIERS.map((t) => [
+					t,
+					count(b.ids, (x) => x.tier === t && x.kind === "contract"),
+				]),
+			) as Record<(typeof ID_TIERS)[number], number>,
+			projectsWithProvedOrLabelledContract: count(
+				b.projects,
+				(p) => (p.contracts ?? 0) > 0,
+			),
+			projectsWithMentionedOnly: count(
+				b.projects,
+				(p) => !p.contracts && p.contractsMentioned > 0,
+			),
+		},
 		funnel,
 		funnelPastDay180Evidence: tally(pastRead.map((p) => p.operatingNow)),
 		funnelNotRead: past.length - pastRead.length,
