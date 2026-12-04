@@ -20,6 +20,7 @@ import {
 	undeclaredInServed,
 } from "../../../scripts/contract/served-shape";
 import {
+	BANNED_IN_BUNDLE,
 	type CohortBundle,
 	type CohortProject,
 	cohortRetention,
@@ -153,6 +154,7 @@ const BUNDLE: CohortBundle = {
 					event: "Stellar Hacks: Agents",
 					endedAt: "2026-04-13",
 					name: "Alpha",
+					basis: "product",
 					placement: "1st",
 					prizeUsd: 2000,
 					url: "https://dorahacks.io/buidl/1",
@@ -286,6 +288,17 @@ beforeAll(() => {
 	process.env.COHORT_PARTNERS = "sdf";
 	process.env.COHORT_DATA_KEY = KEY;
 	fixture.buf = encryptBundle(BUNDLE, KEY);
+});
+
+describe("what may not be served", () => {
+	const banned = (t: string) => BANNED_IN_BUNDLE.some((x) => x.test(t));
+	it("catches home paths and internal job names, not web addresses", () => {
+		expect(banned('"see ~/rounds/x.csv"')).toBe(true);
+		expect(banned("/Users/someone/x")).toBe(true);
+		expect(banned("from d1202-scf-paid")).toBe(true);
+		expect(banned("from r1204-sdf-data")).toBe(true);
+		expect(banned("https://jsr.io/@a/b/doc/~/Contract")).toBe(false);
+	});
 });
 
 describe("cohort key gate", () => {

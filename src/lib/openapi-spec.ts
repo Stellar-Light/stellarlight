@@ -1912,6 +1912,12 @@ const COHORT_PROJECT = {
 					event: { type: "string" },
 					endedAt: cd("When the event ended."),
 					name: { type: "string", description: "The entry's own name." },
+					basis: {
+						type: "string",
+						enum: ["product", "team"],
+						description:
+							"product: the entry is this project. team: the project's own GitHub organisation entered another product.",
+					},
 					placement: cs("Placement the results give; null when none."),
 					prizeUsd: {
 						type: "number",

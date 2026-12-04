@@ -248,6 +248,9 @@ export interface HackathonEntry {
 	event: string;
 	endedAt: string | null;
 	name: string;
+	/** product: the entry is this project. team: another product, from the
+	 * project's own GitHub organisation. */
+	basis: "product" | "team";
 	placement: string | null;
 	prizeUsd: number | null;
 	url: string | null;
@@ -540,7 +543,7 @@ export const COHORT_DEFINITIONS = {
 	shutdownAnnounced:
 		"The team's own notice that the product closed, with its date and page: the stop date. null means no notice was found. Without one, lastActivity is the last sign of life any source saw, and the project stopped some time after it.",
 	hackathons:
-		"Hackathon entries tied to the project by its repository, site or submission links, with the placement and prize the event's results give. [] means none tied, not none entered: an entry without a shared repository or site is not matched.",
+		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own GitHub organisation entered another product. A shared personal account alone is not enough. [] means none tied, not none entered.",
 	sorobanEra:
 		"SDF's plan's recommended scope: projects whose launch is known and on or after 2024-02-20, the day Soroban went live on mainnet. dated: a launch with its own date, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). launchUnknown: no launch evidence at all; some of them launched in this period.",
 	evidenceNotes:
@@ -557,10 +560,11 @@ export const COHORT_DEFINITIONS = {
 
 /** Text that must never reach a partner: local paths and internal ids. */
 export const BANNED_IN_BUNDLE = [
-	/\/Users\/|\/home\/|~\//,
+	// a home path, not a web address holding "/~/" (jsr.io docs)
+	/\/Users\/|\/home\/|(?<![/\w])~\//,
 	/\bsls-\d+/i,
 	/\bRaven\b/,
-	/\br11\d\d-[a-z]/,
+	/\b[dr]1[12]\d\d-[a-z]/,
 	/\blane\/|\bspec 1\.\d+\.\d+/i,
 	/, developer |gh_contributors|ghContributors/,
 ];
