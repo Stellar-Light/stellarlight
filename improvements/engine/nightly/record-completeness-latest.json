@@ -1,5 +1,10 @@
 {
-	"generatedAt": "2026-12-02T00:29:23.017Z",
+	"generatedAt": "2026-12-04T06:26:41.110Z",
 	"detector": "record-completeness",
-	"failures": []
+	"failures": [
+		{
+			"probe": "deployment provenance: helix",
+			"note": "supportedNetworks does not list stellar. Record the evidence (scripts/data/backfill-deployment.ts) or retract the claim with a dated reason in DEPLOYMENT_VERIFIED (scripts/data/curation-maps.ts)"
+		}
+	]
 }

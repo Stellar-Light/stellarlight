@@ -1,12 +1,7 @@
 {
-	"generatedAt": "2026-12-03T05:46:45.139Z",
+	"generatedAt": "2026-12-04T06:32:15.840Z",
 	"detector": "battery-coverage",
 	"failures": [
-		{
-			"probe": "battery:q-sdf-2026-strategy-priorities",
-			"note": "top 0.45 < 0.6 via research/confidence for \"What are SDF's stated strategic priorities for 2026, and where are its strategy \" (history-org-tokenomics); best: https://stellar.org/blog/foundation-news/meridian-2026-institutional-briefing",
-			"surface": "corpus"
-		},
 		{
 			"probe": "battery:q-consumer-apps-spend-save-send",
 			"note": "top 0.50 < 0.6 via projects/confidence for \"Which consumer apps or cards let people spend, save, or send money on Stellar, a\" (retail-consumer); best: digitpay-finance",
