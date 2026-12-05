@@ -725,6 +725,16 @@ describe("day-180 breakdown table", () => {
 			slugs: ["alpha", "beta"],
 		});
 	});
+	it("gives a launch known only by an upper bound no half-year", () => {
+		expect(
+			retentionTable(BUNDLE)
+				.filter((r) => r.cut === "launch half-year")
+				.map((r) => [r.value, r.slugs]),
+		).toEqual([
+			["2025 H1", ["alpha"]],
+			["no launch day", ["beta"]],
+		]);
+	});
 	it("never counts a project we see through one kind as a plain miss", () => {
 		const seenOnce = (slug: string, over: Partial<CohortProject>) =>
 			proj({

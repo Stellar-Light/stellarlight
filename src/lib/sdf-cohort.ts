@@ -1233,8 +1233,11 @@ export function launchPeriodOf(
 	return w?.conclusion === "not-launched" ? "not-launched" : "unknown";
 }
 
+/** A launch known only by an upper bound has no half-year of its own. */
 const launchHalf = (p: CohortProject) =>
-	`${p.launchKnownDate?.slice(0, 4)} H${Number(p.launchKnownDate?.slice(5, 7)) > 6 ? 2 : 1}`;
+	p.launchKnownBasis === "dated"
+		? `${p.launchKnownDate?.slice(0, 4)} H${Number(p.launchKnownDate?.slice(5, 7)) > 6 ? 2 : 1}`
+		: "no launch day";
 const LAUNCH_WAITS = [
 	["launched before the award", Number.NEGATIVE_INFINITY, -1],
 	["0 to 90 days", 0, 90],
