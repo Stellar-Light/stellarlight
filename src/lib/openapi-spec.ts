@@ -1724,7 +1724,7 @@ const COHORT_PROJECT = {
 		firstPackage: cd("First package published."),
 		firstRelease: cd("First GitHub release."),
 		launchDate: cd(
-			"Dated launch: the earliest evidence of the strongest kind (meta.definitions.launchDate).",
+			"Dated launch: the earlier of on-chain and announced evidence, else the first product release (meta.definitions.launchDate).",
 		),
 		launchBasis: cs(
 			"What dates the launch, or planned date only (a plan, never a launch).",
