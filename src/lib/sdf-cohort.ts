@@ -602,8 +602,8 @@ export const COHORT_DEFINITIONS = {
 
 /** Text that must never reach a partner: local paths and internal ids. */
 export const BANNED_IN_BUNDLE = [
-	// a home path, not a web address holding "/~/" (jsr.io docs)
-	/\/Users\/|\/home\/|(?<![/\w])~\//,
+	// a home path, not a web address holding "/~/" or "/home/" (jsr.io, docs.ichi.org)
+	/(?<!\w)\/(?:Users|home)\/|(?<![/\w])~\//,
 	/\bsls-\d+/i,
 	/\bRaven\b/,
 	/\b[dr]1[12]\d\d-[a-z]/,

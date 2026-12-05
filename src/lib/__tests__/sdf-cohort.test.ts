@@ -347,7 +347,9 @@ describe("what may not be served", () => {
 		expect(banned("/Users/someone/x")).toBe(true);
 		expect(banned("from d1202-scf-paid")).toBe(true);
 		expect(banned("from r1204-sdf-data")).toBe(true);
+		expect(banned("file:///home/someone/x")).toBe(true);
 		expect(banned("https://jsr.io/@a/b/doc/~/Contract")).toBe(false);
+		expect(banned("https://docs.a.org/home/addresses")).toBe(false);
 	});
 });
 
