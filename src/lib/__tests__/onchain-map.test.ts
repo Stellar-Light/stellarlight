@@ -6,10 +6,12 @@ import {
 	resetContractsRegistryCache,
 } from "../contracts-registry";
 import {
+	accountOwners,
 	endedAtOf,
 	leaveOutOtherOperators,
 	ONCHAIN_MAP_EVIDENCE,
 	type OnchainMapLink,
+	orphanLosses,
 	selectLinks,
 	settledElsewhere,
 } from "../onchain-map";
@@ -443,6 +445,78 @@ describe("settledElsewhere: a row with no join key loses only what another row n
 		);
 		expect(keep).toHaveLength(2);
 		expect(gone).toEqual([]);
+	});
+});
+
+// The orphan pass removed a moved contract and nothing else, so an account
+// the map moved to another row stayed on a row left with no join key, served
+// by both.
+describe("orphanLosses: what a row with no join key gives up", () => {
+	const G2 = "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX";
+	const G3 = "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM";
+	const account = (slug: string, address: string, family?: string[]) => ({
+		slug,
+		address,
+		kind: "account" as const,
+		...(family ? { sharedWithinFamily: family } : {}),
+	});
+	const owners = accountOwners([
+		account("maker", G1),
+		account("product", G2),
+		// an issuer and its token share the issuer account: no single owner
+		account("issuer", G3, ["issuer", "token"]),
+		account("token", G3, ["issuer", "token"]),
+		{ slug: "product", address: C1, kind: "contract" },
+	]);
+
+	it("names one owner for an account one row holds, none for a family's shared account or a contract", () => {
+		expect([...owners]).toEqual([
+			[G1, "maker"],
+			[G2, "product"],
+		]);
+	});
+
+	it("an account the map gives to another row leaves; its own, a shared one and an unknown one stay", () => {
+		const { accounts, contracts, write } = orphanLosses(
+			"maker",
+			{
+				contracts: [],
+				accounts: [
+					{ address: G2, label: "the product's" },
+					{ address: G1 },
+					{ address: G3 },
+					{ address: "GUNKNOWN" },
+				],
+			},
+			new Map(),
+			owners,
+		);
+		expect(accounts.gone.map((g) => [g.contract.address, g.to])).toEqual([
+			[G2, "product"],
+		]);
+		expect(contracts.gone).toEqual([]);
+		// only the list that changed is written
+		expect(write).toEqual({
+			accounts: [{ address: G1 }, { address: G3 }, { address: "GUNKNOWN" }],
+		});
+	});
+
+	it("a moved contract still leaves, and a row that stored no account list is not handed an empty one", () => {
+		const { write } = orphanLosses(
+			"comet",
+			{ contracts: [{ address: CAS3FL6 }, { address: C2 }] },
+			new Map([[CAS3FL6, "blend"]]),
+			owners,
+		);
+		expect(write).toEqual({ contracts: [{ address: C2 }] });
+	});
+
+	it("plans no write when nothing leaves, or when the row holds no block", () => {
+		expect(
+			orphanLosses("maker", { accounts: [{ address: G1 }] }, new Map(), owners)
+				.write,
+		).toBeNull();
+		expect(orphanLosses("maker", null, new Map(), owners).write).toBeNull();
 	});
 });
 
