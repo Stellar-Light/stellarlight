@@ -4,6 +4,7 @@
  * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  *
  *   ?scfAwarded=true&firstAwardYear=2024&awardType=build&category=Tooling&status=Live&limit=100&offset=0
+ *   ?inCohort=true&launchPeriod=since-soroban&day180=active&fields=slug,launchDate,day180SignalKinds&format=csv
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { clampLimit, clampOffset, triStateBoolParam } from "@/lib/http-params";
@@ -17,12 +18,24 @@ import {
 	cohortCsv,
 	cohortMeta,
 	cohortRequest,
+	DAY180_TWO_SIGNAL_READINGS,
 	filterProjects,
+	LAUNCH_PERIODS,
+	listParam,
+	PLAN_TYPES,
+	unknownSlug,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
 
 const KNOWN = [
+	"slug",
+	"inCohort",
+	"planType",
+	"launchPeriod",
+	"launchedSince",
+	"day180",
+	"fields",
 	"scfAwarded",
 	"firstAwardYear",
 	"awardType",
@@ -47,6 +60,53 @@ export async function GET(req: NextRequest) {
 	if (scfAwarded === "invalid")
 		return cohortBadRequest(`Invalid scfAwarded '${sp.get("scfAwarded")}'.`, {
 			validValues: ["true", "false"],
+		});
+	const inCohort = triStateBoolParam(sp.get("inCohort"));
+	if (inCohort === "invalid")
+		return cohortBadRequest(`Invalid inCohort '${sp.get("inCohort")}'.`, {
+			validValues: ["true", "false"],
+		});
+	const slugs = listParam(sp.get("slug")?.toLowerCase() ?? null);
+	const missing = unknownSlug(bundle, slugs);
+	if (missing)
+		return NextResponse.json(
+			{
+				error: `Unknown project '${missing}'.`,
+				hint: "Pass project slugs as this endpoint lists them.",
+			},
+			{ status: 404, headers },
+		);
+	const planType = PLAN_TYPES.find((x) => x === sp.get("planType")?.trim());
+	if (sp.get("planType") && !planType)
+		return cohortBadRequest(`Invalid planType '${sp.get("planType")}'.`, {
+			validValues: PLAN_TYPES,
+		});
+	const launchPeriod = LAUNCH_PERIODS.find(
+		(x) => x === sp.get("launchPeriod")?.trim(),
+	);
+	if (sp.get("launchPeriod") && !launchPeriod)
+		return cohortBadRequest(
+			`Invalid launchPeriod '${sp.get("launchPeriod")}'.`,
+			{ validValues: LAUNCH_PERIODS },
+		);
+	const day180 = DAY180_TWO_SIGNAL_READINGS.find(
+		(x) => x === sp.get("day180")?.trim(),
+	);
+	if (sp.get("day180") && !day180)
+		return cohortBadRequest(`Invalid day180 '${sp.get("day180")}'.`, {
+			validValues: DAY180_TWO_SIGNAL_READINGS,
+		});
+	const launchedSince = sp.get("launchedSince")?.trim() || undefined;
+	if (launchedSince && !/^\d{4}-\d{2}-\d{2}$/.test(launchedSince))
+		return cohortBadRequest(`Invalid launchedSince '${launchedSince}'.`, {
+			hint: "A day, e.g. 2024-02-20.",
+		});
+	const columns = Object.keys(bundle.projects[0] ?? {});
+	const fields = listParam(sp.get("fields"));
+	const noField = fields?.find((f) => !columns.includes(f));
+	if (noField)
+		return cohortBadRequest(`Unknown field '${noField}'.`, {
+			validValues: columns,
 		});
 	const firstAwardYear = sp.get("firstAwardYear")?.trim() || undefined;
 	if (firstAwardYear && !/^\d{4}$/.test(firstAwardYear))
@@ -76,6 +136,12 @@ export async function GET(req: NextRequest) {
 	const limit = clampLimit(sp.get("limit"), 100, 1000);
 	const offset = clampOffset(sp.get("offset"));
 	const filters = {
+		slugs,
+		inCohort,
+		planType,
+		launchPeriod,
+		launchedSince,
+		day180,
 		scfAwarded,
 		firstAwardYear,
 		awardType: awardType as (typeof AWARD_TYPES)[number] | undefined,
@@ -88,15 +154,27 @@ export async function GET(req: NextRequest) {
 			validValues: ["json", "csv"],
 		});
 	const rows = filterProjects(bundle, filters);
-	if (format === "csv") return cohortCsv("projects", bundle, rows, headers);
-	const page = rows.slice(offset, offset + limit);
+	if (format === "csv")
+		return cohortCsv("projects", bundle, rows, headers, fields);
+	const page = rows
+		.slice(offset, offset + limit)
+		.map((p) =>
+			fields
+				? Object.fromEntries(
+						fields.map((f) => [
+							f,
+							(p as unknown as Record<string, unknown>)[f],
+						]),
+					)
+				: p,
+		);
 	return NextResponse.json(
 		{
 			meta: {
 				...cohortMeta(bundle, [
 					"gaps on each row names what is not known about that project; it is never filled in.",
 				]),
-				filters: { ...filters, limit, offset },
+				filters: { ...filters, fields, limit, offset },
 				counts: { returned: page.length, total: rows.length },
 				order: "Alphabetical by slug. Order is not a rank.",
 				definitions: COHORT_DEFINITIONS,

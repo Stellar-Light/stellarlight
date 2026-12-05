@@ -6,7 +6,8 @@
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
  *     --scf <dir with live_rows.json, scf_membership.json, scf_rounds.json and
  *            paid_split_differences.json> \
- *     --extras <dir with ids.json, status_history.json, hackathons.json and awards.json>
+ *     --extras <dir with ids.json, status_history.json, hackathons.json, awards.json,
+ *               months.json and day180_chain.json>
  *
  * Read only: nothing is fetched and no database is touched. Statuses come
  * from one read of the live directory (live_rows.json) and paid shares from
@@ -28,10 +29,15 @@ import {
 	type CohortId,
 	type CohortProject,
 	cohortRetention,
+	type Day180Chain,
 	decryptBundle,
 	encryptBundle,
 	type HackathonEntry,
 	type JourneyTuple,
+	kindsReadable,
+	launchPeriodOf,
+	MONTH_FIELDS,
+	type MonthTuple,
 	parseRegister,
 	planTypeOf,
 	type ScfPage,
@@ -184,6 +190,7 @@ type V2 = Pick<
 	| "mainnetNotYetPaidOn"
 	| "launchKnownDate"
 	| "launchKnownBasis"
+	| "launchWindow"
 	| "day180TwoSignals"
 	| "day180SignalKinds"
 	| "confidence"
@@ -217,6 +224,8 @@ const statusHistory = extra<
 >("status_history.json");
 const hackathons = extra<Record<string, HackathonEntry[]>>("hackathons.json");
 const awards = extra<CohortAward[]>("awards.json");
+const months = extra<MonthTuple[]>("months.json");
+const chain = extra<Record<string, Day180Chain>>("day180_chain.json");
 const mentioned = new Map<string, number>();
 for (const x of ids)
 	if (x.slug && x.tier === "mentioned")
@@ -297,10 +306,16 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			launchEvidenceUrl: launchUrls.get(`${f.slug} ${f.launch_date}`) ?? null,
 			launchKnownDate: x.launchKnownDate,
 			launchKnownBasis: x.launchKnownBasis,
+			launchWindow: x.launchWindow,
+			launchPeriod: cohort.has(f.slug) ? launchPeriodOf(x) : null,
 			day180Date: str(c.day180_date),
 			day180Reading: str(f.day180_reading),
 			day180Signals: list(c.day180_signals),
 			day180SignalsChecked: list(c.day180_signals_checked),
+			day180KindsReadable: c.day180_signals_checked
+				? kindsReadable(list(c.day180_signals_checked))
+				: null,
+			day180Chain: chain[f.slug] ?? null,
 			day180Code: str(c.day180_code),
 			day180Onchain: str(c.day180_onchain),
 			day180TwoSignals: x.day180TwoSignals,
@@ -348,6 +363,14 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			statusHistory: statusHistory[f.slug]?.changes ?? [],
 			shutdownAnnounced: statusHistory[f.slug]?.shutdown ?? null,
 			hackathons: hackathons[f.slug] ?? [],
+			builderSupport: [
+				...(x.scfAwarded ? (["SCF award"] as const) : []),
+				...(hackathons[f.slug]?.some(
+					(h) => h.basis === "product" && (h.prizeUsd || h.placement),
+				)
+					? (["hackathon prize"] as const)
+					: []),
+			],
 			contractsMentioned: mentioned.get(f.slug) ?? 0,
 			onchainIds: x.onchainIds,
 			usage: x.usage,
@@ -417,6 +440,11 @@ const bundle: CohortBundle = {
 			a.project.localeCompare(z.project) ||
 			a.roundName.localeCompare(z.roundName),
 	),
+	months: [...months].sort(
+		(a, z) =>
+			String(a[0]).localeCompare(String(z[0])) ||
+			String(a[1]).localeCompare(String(z[1])),
+	),
 };
 
 // Every extra row names a served project, and no id is both proved and not.
@@ -426,8 +454,12 @@ for (const slug of [
 	...Object.keys(statusHistory),
 	...Object.keys(hackathons),
 	...awards.map((x) => x.slug),
+	...Object.keys(chain),
+	...months.map((x) => x[0] as string),
 ])
 	if (slug && !served.has(slug)) throw new Error(`extras name '${slug}'`);
+if (months.some((x) => x.length !== MONTH_FIELDS.length))
+	throw new Error("months.json does not follow MONTH_FIELDS");
 const own = new Set(
 	ids
 		.filter((x) => x.tier === "proved" || x.tier === "labelled")

@@ -143,6 +143,16 @@ const ofCell = (n: number, d: number) => (
 	</>
 );
 
+const BREAKDOWN_HEAD = [
+	"",
+	"Launched",
+	"With a launch day",
+	"Reached day 180",
+	"Active (floor)",
+	"Active, where both kinds could be seen",
+	"1,000 events around day 180",
+];
+
 type Group = CohortRetention["operatingNow"]["byFirstAwardType"][number];
 const operatingRows = (groups: Group[], label = (g: string) => g) =>
 	groups.map((g) => [
@@ -177,6 +187,7 @@ export function SdfCohortDashboard() {
 	const [data, setData] = useState<Retention | null>(null);
 	const [projects, setProjects] = useState<CohortProject[]>([]);
 	const [q, setQ] = useState("");
+	const [cut, setCut] = useState("launch half-year");
 	const [journey, setJourney] = useState<Journey | null>(null);
 
 	const ask = async (path: string) => {
@@ -190,11 +201,16 @@ export function SdfCohortDashboard() {
 	const get = async <T,>(path: string): Promise<T> =>
 		(await ask(path)).json() as Promise<T>;
 
-	async function download(kind: "projects" | "contracts" | "awards") {
+	async function download(
+		kind: "projects" | "contracts" | "awards" | "monthly" | "retention",
+	) {
 		try {
-			const blob = await (await ask(`/api/cohort/${kind}?format=csv`)).blob();
+			const csv = await (await ask(`/api/cohort/${kind}?format=csv`)).text();
 			const a = document.createElement("a");
-			a.href = URL.createObjectURL(blob);
+			// Excel reads UTF-8 only with the mark in front.
+			a.href = URL.createObjectURL(
+				new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+			);
 			a.download = `cohort-${kind}-${data?.meta.asOf}.csv`;
 			a.click();
 			setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
@@ -260,6 +276,20 @@ export function SdfCohortDashboard() {
 				.slice(0, 40),
 		[projects],
 	);
+
+	type Row = CohortRetention["sorobanEra"]["table"][number];
+	const breakdown = (by: string, label: (r: Row) => string) =>
+		(data?.sorobanEra.table ?? [])
+			.filter((r) => r.cut === by)
+			.map((r) => [
+				label(r),
+				fmt(r.launched),
+				fmt(r.withLaunchDay),
+				fmt(r.reachedDay180),
+				ofCell(r.active, r.reachedDay180),
+				ofCell(r.activeOfBoth, r.bothReadable),
+				ofCell(r.eventsBarMet, r.eventsBarChecked),
+			]);
 
 	if (!data)
 		return (
@@ -344,6 +374,8 @@ export function SdfCohortDashboard() {
 							["projects", "Projects"],
 							["contracts", "Contracts and accounts"],
 							["awards", "SCF awards"],
+							["monthly", "Monthly activity"],
+							["retention", "Day-180 breakdown"],
 						] as const
 					).map(([kind, label]) => (
 						<button
@@ -368,33 +400,56 @@ export function SdfCohortDashboard() {
 				description={`The plan's recommended scope: launches on or after ${data.sorobanEra.since}. Active needs two independent kinds of signal around day 180. Only a launch with its own date can be placed there.`}
 				className="mb-6"
 			>
+				<Table head={BREAKDOWN_HEAD} rows={breakdown("all", (r) => r.group)} />
+				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+					Read the second to last column first: it counts only projects whose
+					code and on-chain activity could both be seen. The one before it is a
+					floor, because a project seen only through its code almost never shows
+					a second kind.
+				</p>
+				<label className="mt-6 mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+					Split by
+					<select
+						value={cut}
+						onChange={(e) => setCut(e.target.value)}
+						className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground"
+					>
+						{[...new Set(data.sorobanEra.table.map((r) => r.cut))]
+							.filter((c) => c !== "all")
+							.map((c) => (
+								<option key={c}>{c}</option>
+							))}
+					</select>
+				</label>
+				<Table
+					head={BREAKDOWN_HEAD}
+					rows={breakdown(cut, (r) => `${r.value}, ${r.group}`)}
+				/>
+			</Card>
+
+			<Card
+				title="Every project, by when it launched"
+				description={defs.launchPeriod}
+				className="mb-6"
+			>
 				<Table
 					head={[
 						"",
-						"Launched",
-						"With a launch date",
-						"Reached day 180",
-						"Could be read",
-						"Active at day 180",
-						"One signal only",
-						"Launch not known",
+						`Since ${data.sorobanEra.since}`,
+						"Before it",
+						"Launched, period not known",
+						"Not launched",
+						"Not known",
 					]}
 					rows={data.sorobanEra.groups.map((g) => [
 						g.group,
 						fmt(g.launched),
-						fmt(g.dated),
-						fmt(g.reachedDay180),
-						fmt(g.withReading),
-						ofCell(g.active, g.withReading),
-						fmt(g.oneSignalKind),
+						fmt(g.launchedBeforeSoroban),
+						fmt(g.launchedPeriodUnknown),
+						fmt(g.notLaunched),
 						fmt(g.launchUnknown),
 					])}
 				/>
-				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
-					Launch not known counts every project with no launch evidence, from
-					any period. Social posts and news are not among the signals read here,
-					so a project with one signal may pass once they are added.
-				</p>
 			</Card>
 
 			<Card

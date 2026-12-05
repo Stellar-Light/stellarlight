@@ -12,9 +12,12 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { GET as awardsGET } from "@/app/api/cohort/awards/route";
 import { GET as contractsGET } from "@/app/api/cohort/contracts/route";
 import { GET as journeyGET } from "@/app/api/cohort/journey/route";
+import { GET as monthlyGET } from "@/app/api/cohort/monthly/route";
+import { GET as specGET } from "@/app/api/cohort/openapi.json/route";
 import { GET as projectsGET } from "@/app/api/cohort/projects/route";
 import { GET as retentionGET } from "@/app/api/cohort/retention/route";
-import { partnerSpec, spec } from "@/lib/openapi-spec";
+import { GET as startGET } from "@/app/api/cohort/route";
+import { cohortSpec, partnerSpec, spec } from "@/lib/openapi-spec";
 import {
 	operationOf,
 	responseSchema,
@@ -22,12 +25,16 @@ import {
 } from "../../../scripts/contract/served-shape";
 import {
 	BANNED_IN_BUNDLE,
+	COHORT_ENDPOINTS,
 	type CohortBundle,
 	type CohortProject,
 	cohortCsv,
 	cohortRetention,
+	cohortStart,
 	encryptBundle,
 	journeyOf,
+	launchPeriodOf,
+	retentionTable,
 } from "../sdf-cohort";
 
 const fixture = vi.hoisted(() => ({ buf: null as Buffer | null }));
@@ -47,7 +54,7 @@ const KEY = Buffer.alloc(32, 7).toString("base64");
 
 /** The fields the gate, filters and aggregates read; the rest stay absent. */
 function proj(over: Partial<CohortProject>): CohortProject {
-	return {
+	const p = {
 		name: null,
 		inCohort: true,
 		category: null,
@@ -63,7 +70,20 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		launchBeforeFirstAward: null,
 		launchKnownDate: null,
 		launchKnownBasis: null,
+		launchWindow: null,
+		daysAwardToLaunch: null,
+		launchDate: null,
+		launchEvidenceUrl: null,
+		statusBasis: null,
+		stoppedOn: null,
+		lastActivity: null,
+		lastActivityEvent: null,
+		day180Date: null,
+		firstScfRound: null,
 		day180Reading: null,
+		day180KindsReadable: null,
+		day180Chain: null,
+		builderSupport: [],
 		day180TwoSignals: null,
 		day180SignalKinds: null,
 		confidence: null,
@@ -89,6 +109,7 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		contractsMentioned: 0,
 		...over,
 	} as CohortProject;
+	return { ...p, launchPeriod: p.inCohort ? launchPeriodOf(p) : null };
 }
 
 const BUNDLE: CohortBundle = {
@@ -115,6 +136,18 @@ const BUNDLE: CohortBundle = {
 			scfAwardCount: 1,
 			day180TwoSignals: "active",
 			day180SignalKinds: ["on-chain", "code"],
+			day180KindsReadable: ["on-chain", "code"],
+			day180Chain: {
+				contractsRead: 1,
+				events: 1200,
+				eventsIsFloor: true,
+				eventsOutsideTeam: 1100,
+				outsideIsFloor: true,
+				outsideCallers: 30,
+				callersIsFloor: false,
+				eventsBar: "met",
+				note: null,
+			},
 			confidence: "high",
 			confidenceScore: 3,
 			confidenceBasis: "day-180 signals seen: on-chain (2) + code (1) = 3",
@@ -309,6 +342,15 @@ const BUNDLE: CohortBundle = {
 			onchainMetric: null,
 		},
 	],
+	// MONTH_FIELDS order
+	months: [
+		// biome-ignore format: one row per month
+		["alpha", "2025-06", false, 12, 2, 1, 0, 400, 500, true, true, "ab12", null, null, null, 0, 0],
+		// biome-ignore format: one row per month
+		["alpha", "2025-07", false, 0, 0, 0, 0, 380, 0, false, null, null, null, null, null, 1, 0],
+		// biome-ignore format: one row per month
+		["beta", "2025-07", false, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0],
+	],
 	scfPages: [
 		{
 			scfSlug: "alpha-x",
@@ -360,6 +402,9 @@ describe("cohort key gate", () => {
 		["/api/cohort/retention", retentionGET],
 		["/api/cohort/contracts", contractsGET],
 		["/api/cohort/awards", awardsGET],
+		["/api/cohort", startGET],
+		["/api/cohort/monthly", monthlyGET],
+		["/api/cohort/openapi.json", specGET],
 	] as const;
 
 	it.each(routes)("%s: no key is a 401 and nothing else", async (path, get) => {
@@ -367,7 +412,7 @@ describe("cohort key gate", () => {
 		expect(res.status).toBe(401);
 		expect(await res.json()).toEqual({
 			error: "A cohort partner key is required.",
-			hint: "Send it as Authorization: Bearer <key> or x-api-key.",
+			hint: "Send it as Authorization: Bearer <key> or x-api-key, and start at GET /api/cohort.",
 		});
 		expect(res.headers.get("x-ratelimit-limit")).toBeNull();
 	});
@@ -398,6 +443,7 @@ describe("cohort key gate", () => {
 				expect(res.status).toBe(200);
 				expect(res.headers.get("cache-control")).toBe("private, no-store");
 				const body = await res.json();
+				if (path.endsWith("openapi.json")) continue;
 				expect(body.meta.asOf).toBe("2026-11-23");
 				expect(body.meta.cannotSee.length).toBeGreaterThan(0);
 			}
@@ -434,10 +480,52 @@ describe("cohort projects", () => {
 				).json()
 			).meta.counts.total,
 		).toBe(0);
-		for (const q of ["awardType=grant", "status=Dead", "category=Nope", "x=1"])
+		for (const q of [
+			"awardType=grant",
+			"status=Dead",
+			"category=Nope",
+			"x=1",
+			"inCohort=maybe",
+			"planType=toy",
+			"launchPeriod=2024",
+			"launchedSince=2024",
+			"day180=yes",
+			"fields=slug,nope",
+		])
 			expect(
 				(await projectsGET(req(`/api/cohort/projects?${q}`, ok))).status,
 			).toBe(400);
+		expect(
+			(await projectsGET(req("/api/cohort/projects?slug=alpha,nope", ok)))
+				.status,
+		).toBe(404);
+	});
+	it("answers the rows a total counts, with only the columns asked for", async () => {
+		const get = async (q: string) =>
+			(await projectsGET(req(`/api/cohort/projects?${q}`, ok))).json();
+		const era = await get(
+			"inCohort=true&scfAwarded=true&launchPeriod=since-soroban&fields=slug,launchKnownDate",
+		);
+		expect(era.meta.counts.total).toBe(
+			cohortRetention(BUNDLE).sorobanEra.groups[0].launched,
+		);
+		expect(era.projects).toEqual([
+			{ slug: "alpha", launchKnownDate: "2025-06-01" },
+			{ slug: "beta", launchKnownDate: "2026-10-25" },
+		]);
+		expect((await get("day180=active&slug=alpha,beta")).meta.counts.total).toBe(
+			1,
+		);
+		expect((await get("launchedSince=2026-01-01")).meta.counts.total).toBe(1);
+		const csv = await (
+			await projectsGET(
+				req("/api/cohort/projects?format=csv&fields=slug,status", ok),
+			)
+		).text();
+		expect(csv.split("\r\n").slice(0, 2)).toEqual([
+			"slug,status",
+			"alpha,Live",
+		]);
 	});
 });
 
@@ -562,6 +650,195 @@ describe("launches since Soroban's mainnet", () => {
 	});
 });
 
+describe("launch period", () => {
+	const period = (
+		conclusion: "between" | "by" | "before-soroban" | "not-launched",
+		notBefore: string | null,
+		notAfter: string | null,
+		launchKnownBasis: CohortProject["launchKnownBasis"] = notAfter
+			? "bounded"
+			: null,
+	) =>
+		launchPeriodOf({
+			launchKnownDate: notAfter,
+			launchKnownBasis,
+			launchWindow: {
+				conclusion,
+				notBefore,
+				notBeforeUrl: null,
+				notAfter,
+				notAfterUrl: null,
+				basis: "fixture",
+				confidence: "medium",
+			},
+		});
+	it("says since or before Soroban only when the bounds prove it", () => {
+		expect(period("between", "2024-06-01", "2025-01-01")).toBe("since-soroban");
+		expect(period("between", "2023-06-01", "2024-06-01")).toBe(
+			"launched-period-unknown",
+		);
+		expect(period("by", null, "2025-01-01")).toBe("launched-period-unknown");
+		expect(period("by", null, "2025-01-01", "scf-mainnet-paid-by")).toBe(
+			"since-soroban",
+		);
+		expect(period("before-soroban", null, "2022-01-01")).toBe("before-soroban");
+		expect(period("not-launched", "2025-01-01", null)).toBe("not-launched");
+	});
+	it("puts every cohort project in exactly one group", () => {
+		for (const [i, n] of [
+			[0, 3],
+			[1, 1],
+		]) {
+			const g = cohortRetention(BUNDLE).sorobanEra.groups[i];
+			expect(
+				g.launched +
+					g.launchedBeforeSoroban +
+					g.launchedPeriodUnknown +
+					g.notLaunched +
+					g.launchUnknown,
+			).toBe(n);
+		}
+	});
+});
+
+describe("day-180 breakdown table", () => {
+	it("adds up in every cut and names the projects behind each row", () => {
+		const t = retentionTable(BUNDLE);
+		const launched = (cut: string) =>
+			t
+				.filter((r) => r.group === "SCF-funded" && r.cut === cut)
+				.reduce((n, r) => n + r.launched, 0);
+		for (const cut of new Set(t.map((r) => r.cut)))
+			expect(launched(cut)).toBe(2);
+		expect(t[0]).toMatchObject({
+			cut: "all",
+			launched: 2,
+			withLaunchDay: 1,
+			reachedDay180: 1,
+			active: 1,
+			activeNotCountingScf: 1,
+			bothReadable: 1,
+			activeOfBoth: 1,
+			couldStillPass: 0,
+			eventsBarMet: 1,
+			eventsBarChecked: 1,
+			slugs: ["alpha", "beta"],
+		});
+	});
+	it("never counts a project we see through one kind as a plain miss", () => {
+		const seenOnce = (slug: string, over: Partial<CohortProject>) =>
+			proj({
+				slug,
+				launchKnownBasis: "dated",
+				launchKnownDate: "2025-01-01",
+				day180TwoSignals: "one signal kind",
+				day180SignalKinds: ["code"],
+				day180KindsReadable: ["code"],
+				...over,
+			});
+		const [all] = retentionTable({
+			...BUNDLE,
+			projects: [
+				seenOnce("code-only", {}),
+				seenOnce("both", { day180KindsReadable: ["on-chain", "code"] }),
+				seenOnce("scf-helped", {
+					day180TwoSignals: "active",
+					day180SignalKinds: ["code", "SCF"],
+				}),
+			],
+		});
+		expect(all).toMatchObject({
+			reachedDay180: 3,
+			active: 1,
+			activeNotCountingScf: 0,
+			bothReadable: 1,
+			activeOfBoth: 0,
+			couldStillPass: 1,
+		});
+	});
+	it("is the retention endpoint's CSV", async () => {
+		const res = await retentionGET(
+			req("/api/cohort/retention?format=csv", {
+				"x-api-key": "sk_cohort_ok",
+			}),
+		);
+		const lines = (await res.text()).trimEnd().split("\r\n");
+		expect(lines).toHaveLength(1 + retentionTable(BUNDLE).length);
+		expect(lines[1].endsWith(",alpha beta")).toBe(true);
+	});
+});
+
+describe("cohort months", () => {
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	it("filters by project and month, and keeps not seen apart from none", async () => {
+		const body = await (
+			await monthlyGET(
+				req("/api/cohort/monthly?slug=alpha,beta&from=2025-07", ok),
+			)
+		).json();
+		expect(body.meta.counts.total).toBe(2);
+		expect(body.months[0]).toMatchObject({ slug: "alpha", commits: 0 });
+		expect(body.months[1]).toMatchObject({ slug: "beta", commits: null });
+		expect(
+			(
+				await (
+					await monthlyGET(req("/api/cohort/monthly?format=csv", ok))
+				).text()
+			)
+				.split("\r\n")[0]
+				.startsWith("slug,month,partial,commits,"),
+		).toBe(true);
+	});
+	it("rejects values it does not know", async () => {
+		for (const [q, status] of [
+			["from=2025", 400],
+			["to=2025-13", 400],
+			["slug=nope", 404],
+		] as const)
+			expect(
+				(await monthlyGET(req(`/api/cohort/monthly?${q}`, ok))).status,
+			).toBe(status);
+	});
+});
+
+describe("where an agent starts", () => {
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	const GETS: Record<string, (r: NextRequest) => Promise<Response>> = {
+		"/api/cohort/retention": retentionGET,
+		"/api/cohort/projects": projectsGET,
+		"/api/cohort/contracts": contractsGET,
+		"/api/cohort/awards": awardsGET,
+		"/api/cohort/monthly": monthlyGET,
+		"/api/cohort/journey": journeyGET,
+	};
+	it("every call the start page suggests answers 200", async () => {
+		for (const { get } of cohortStart(BUNDLE).questions) {
+			const [path] = get.split("?");
+			const url = get.replace("slug=blend", "slug=alpha");
+			expect([get, (await GETS[path](req(url, ok))).status]).toEqual([
+				get,
+				200,
+			]);
+		}
+	});
+	it("the served description covers every endpoint and every reference", async () => {
+		expect((await specGET(req("/api/cohort/openapi.json"))).status).toBe(401);
+		const doc = await (
+			await specGET(req("/api/cohort/openapi.json", ok))
+		).json();
+		expect(Object.keys(doc.paths).sort()).toEqual(
+			Object.keys(COHORT_ENDPOINTS)
+				.filter((p) => p !== "/api/cohort/openapi.json")
+				.sort(),
+		);
+		for (const [, name] of JSON.stringify(doc).matchAll(
+			/"#\/components\/schemas\/([^"]+)"/g,
+		))
+			expect(Object.keys(doc.components.schemas)).toContain(name);
+		expect(cohortSpec.info.title).toContain("cohort");
+	});
+});
+
 describe("cohort journey", () => {
 	it("is oldest first and keeps every event's evidence, strength and basis", async () => {
 		const res = await journeyGET(
@@ -647,6 +924,8 @@ describe("cohort funnel", () => {
  * each body is held to the partner document here, on this file's synthetic
  * bundle. */
 const COHORT_SPEC_CHECKED = [
+	"/api/cohort",
+	"/api/cohort/monthly",
 	"/api/cohort/retention",
 	"/api/cohort/projects",
 	"/api/cohort/contracts",
@@ -663,12 +942,14 @@ const partnerOnlyOps = (s: { paths: Record<string, unknown> }) =>
 	);
 
 describe("partner-only operations stay out of the public spec", () => {
-	it("the partner document carries the five cohort operations", () => {
+	it("the partner document carries the seven cohort operations", () => {
 		expect(partnerOnlyOps(partnerSpec).sort()).toEqual([
 			"getCohortFigures",
 			"getCohortJourney",
+			"getCohortStart",
 			"listCohortAwards",
 			"listCohortIds",
+			"listCohortMonths",
 			"listCohortRows",
 		]);
 	});
@@ -680,6 +961,8 @@ describe("partner-only operations stay out of the public spec", () => {
 
 describe("cohort bodies against the partner document", () => {
 	const gets = {
+		"/api/cohort": startGET,
+		"/api/cohort/monthly": monthlyGET,
 		"/api/cohort/retention": retentionGET,
 		"/api/cohort/projects": projectsGET,
 		"/api/cohort/contracts": contractsGET,

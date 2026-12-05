@@ -100,15 +100,21 @@ import { PAID_SCHEDULES, PAID_SPLITS } from "./scf-paid";
 import { NOT_CARRIED_REASONS } from "./scf-round-counts";
 import {
 	AWARD_TYPES,
+	BUILDER_SUPPORT,
 	COHORT_DEFINITIONS,
+	COHORT_ENDPOINTS,
 	CONFIDENCE_LEVELS,
 	DAY180_TWO_SIGNAL_READINGS,
+	EVENTS_BAR,
 	ID_KINDS,
 	ID_TIERS,
 	LAUNCH_EVIDENCE,
 	LAUNCH_KNOWN_BASES,
+	LAUNCH_PERIODS,
+	type MONTH_FIELDS,
 	PLAN_TYPES,
 	SIGNAL_KINDS,
+	WINDOW_CONCLUSIONS,
 } from "./sdf-cohort";
 import {
 	DEPRECATED_BY,
@@ -1572,6 +1578,22 @@ const COHORT_FORMAT = {
 		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known.",
 	schema: { type: "string", enum: ["json", "csv"], default: "json" },
 };
+const COHORT_SLUGS = {
+	name: "slug",
+	in: "query",
+	description:
+		"One project slug or several with commas. An unknown one answers 404.",
+	schema: { type: "string" },
+};
+const COHORT_404 = {
+	description: "No project with that slug in the snapshot.",
+	...COHORT_ERROR,
+};
+const cb = (description: string) => ({
+	type: "boolean",
+	nullable: true,
+	description,
+});
 const COHORT_400 = {
 	description:
 		"An unknown query parameter or value; the body names the valid ones.",
@@ -1624,6 +1646,12 @@ const COHORT_PROJECT = {
 		},
 		statusBasis: cs("The directory's basis for the status."),
 		statusVerdictDate: cd("When the directory's status verdict was made."),
+		builderSupport: {
+			type: "array",
+			items: { type: "string", enum: [...BUILDER_SUPPORT] },
+			description:
+				"Builder support on our records (meta.definitions.builderSupport); [] means none we hold.",
+		},
 		scfAwarded: {
 			type: "boolean",
 			description:
@@ -1759,7 +1787,29 @@ const COHORT_PROJECT = {
 			nullable: true,
 			enum: [...LAUNCH_KNOWN_BASES],
 			description:
-				"dated: launchDate. scf-mainnet-paid-by: SCF paid the mainnet tranche, bounded by a capture. scf-mainnet-paid-undated: paid, no capture bounds it. null: launch not known.",
+				"dated: launchDate. scf-mainnet-paid-by: SCF paid the mainnet tranche, bounded by a capture. scf-mainnet-paid-undated: paid, no capture bounds it. bounded: only an upper bound is proved (launchWindow). null: launch not known.",
+		},
+		launchWindow: {
+			type: "object",
+			nullable: true,
+			description:
+				"What can be proved about a launch with no day of its own (meta.definitions.launchWindow). null when the launch is dated, and outside the cohort.",
+			properties: {
+				conclusion: { type: "string", enum: [...WINDOW_CONCLUSIONS] },
+				notBefore: cd("It had not launched by this day."),
+				notBeforeUrl: cs("The page or record behind notBefore."),
+				notAfter: cd("It had launched by this day."),
+				notAfterUrl: cs("The page or record behind notAfter."),
+				basis: cs("How it is known, in one sentence."),
+				confidence: { type: "string", enum: [...CONFIDENCE_LEVELS] },
+			},
+		},
+		launchPeriod: {
+			type: "string",
+			nullable: true,
+			enum: [...LAUNCH_PERIODS],
+			description:
+				"Launched before or since Soroban's mainnet (2024-02-20), not launched, or not known; every cohort project is in exactly one (meta.definitions.launchPeriod). null outside the cohort.",
 		},
 		day180Date: cd("Launch date plus 180 days."),
 		day180Reading: cs(
@@ -1776,6 +1826,44 @@ const COHORT_PROJECT = {
 			nullable: true,
 			items: { type: "string" },
 			description: "Signals that had data for that window.",
+		},
+		day180KindsReadable: {
+			type: "array",
+			nullable: true,
+			items: { type: "string", enum: ["on-chain", "code"] },
+			description:
+				"Which of on-chain activity and code had data for that window (meta.definitions.day180KindsReadable).",
+		},
+		day180Chain: {
+			type: "object",
+			nullable: true,
+			description:
+				"On-chain events counted in the 60 days around day 180, and SDF's plan's 1,000-event bar (meta.definitions.day180Chain).",
+			properties: {
+				contractsRead: {
+					type: "integer",
+					description: "Contracts and assets whose events were counted.",
+				},
+				events: ci("Events in the window, from any caller."),
+				eventsIsFloor: {
+					type: "boolean",
+					description: "Counted up to a cap: the real figure is higher.",
+				},
+				eventsOutsideTeam: ci(
+					"Events from transactions no known team account sent.",
+				),
+				outsideIsFloor: { type: "boolean" },
+				outsideCallers: ci(
+					"Distinct accounts outside the team that sent a transaction with an event.",
+				),
+				callersIsFloor: { type: "boolean" },
+				eventsBar: {
+					type: "string",
+					enum: [...EVENTS_BAR],
+					description: "At least 1,000 events, the team left out.",
+				},
+				note: cs("What the count leaves out, when it does."),
+			},
 		},
 		day180Code: cs("Day-180 window on code: active, not active, not covered."),
 		day180Onchain: cs(
@@ -16433,16 +16521,223 @@ export const partnerSpec: OpenAPISpec = {
 	],
 	paths: {
 		...spec.paths,
+		"/api/cohort": {
+			get: {
+				operationId: "getCohortStart",
+				tags: ["Partner-only"],
+				summary: "Start here: what the data is and which call answers what",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). How to read the data, the usual questions with the call that answers each, the headline counts, every definition and every limit. No parameters.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				responses: {
+					"200": {
+						description: "The guide, with the headline counts.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta", "what", "start", "questions", "headline"],
+									properties: {
+										meta: { $ref: "#/components/schemas/CohortMeta" },
+										what: { type: "string" },
+										start: { type: "array", items: { type: "string" } },
+										questions: {
+											type: "array",
+											items: {
+												type: "object",
+												properties: {
+													ask: { type: "string" },
+													get: {
+														type: "string",
+														description: "The call, ready to send.",
+													},
+													read: {
+														type: "string",
+														description: "Which fields hold the answer.",
+													},
+												},
+											},
+										},
+										headline: {
+											type: "object",
+											properties: {
+												cohort: { $ref: "#/components/schemas/CohortCounts" },
+												sinceSoroban: {
+													type: "array",
+													items: {
+														$ref: "#/components/schemas/CohortSorobanGroup",
+													},
+												},
+												note: { type: "string" },
+											},
+										},
+										definitions: {
+											$ref: "#/components/schemas/CohortDefinitions",
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"503": COHORT_503,
+				},
+			},
+		},
+		"/api/cohort/monthly": {
+			get: {
+				operationId: "listCohortMonths",
+				tags: ["Partner-only"],
+				summary: "One row per project and month",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). Commits, releases, package downloads, contract events, outside callers, account operations, TVL, SCF awards and hackathon entries by month. null: we could not see it. 0: read, and none.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				parameters: [
+					COHORT_SLUGS,
+					{
+						name: "from",
+						in: "query",
+						description: "First month, e.g. 2025-01.",
+						schema: { type: "string", pattern: "^\\d{4}-\\d{2}$" },
+					},
+					{
+						name: "to",
+						in: "query",
+						description: "Last month, e.g. 2025-12.",
+						schema: { type: "string", pattern: "^\\d{4}-\\d{2}$" },
+					},
+					{
+						name: "limit",
+						in: "query",
+						description: "Rows per page (default 1000, max 5000).",
+						schema: { type: "integer", default: 1000, maximum: 5000 },
+					},
+					{
+						name: "offset",
+						in: "query",
+						description: "Rows to skip.",
+						schema: { type: "integer", default: 0, minimum: 0 },
+					},
+					COHORT_FORMAT,
+				],
+				responses: {
+					"200": {
+						description: "Rows by slug, then month, with meta.counts.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta", "months"],
+									properties: {
+										meta: {
+											allOf: [
+												{ $ref: "#/components/schemas/CohortMeta" },
+												{
+													type: "object",
+													properties: {
+														filters: {
+															type: "object",
+															description:
+																"Echo of the request parameters; absent = not applied.",
+															properties: {
+																slug: {
+																	type: "array",
+																	items: { type: "string" },
+																},
+																from: { type: "string" },
+																to: { type: "string" },
+																limit: { type: "integer" },
+																offset: { type: "integer" },
+															},
+														},
+														counts: {
+															type: "object",
+															description:
+																"total = rows matching every filter before limit and offset; returned = rows in this page.",
+															properties: {
+																returned: { type: "integer" },
+																total: { type: "integer" },
+															},
+														},
+														order: { type: "string" },
+														definitions: {
+															type: "object",
+															properties: { months: { type: "string" } },
+														},
+													},
+												},
+											],
+										},
+										months: {
+											type: "array",
+											items: { $ref: "#/components/schemas/CohortMonth" },
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"404": COHORT_404,
+					"503": COHORT_503,
+				},
+			},
+		},
 		"/api/cohort/projects": {
 			get: {
 				operationId: "listCohortRows",
 				tags: ["Partner-only"],
-				summary: "Partner-only cohort rows",
+				summary: "One row per project",
 				description:
-					"Needs a key on the cohort allowlist (401 without one). Rows of a dated cohort snapshot, one per directory project: stage dates, launch date and basis, day-180 reading, operating-now evidence, SCF tranche payments and named gaps. Filter by scfAwarded, firstAwardYear, awardType, category, status.",
+					"Needs a key on the cohort allowlist (401 without one). Rows of a dated cohort snapshot, one per directory project: stage dates, launch date and basis, day-180 reading, operating-now evidence, SCF tranche payments and named gaps. A full row is about 3 KB: for many projects ask for fewer columns with fields, or for a file with format=csv.",
 				"x-partner-only": true,
 				security: COHORT_SECURITY,
 				parameters: [
+					COHORT_SLUGS,
+					{
+						name: "fields",
+						in: "query",
+						description:
+							"Only these columns, with commas, in this order (names as in CohortProject). An unknown one answers 400 with the valid names.",
+						schema: { type: "string" },
+					},
+					{
+						name: "inCohort",
+						in: "query",
+						description:
+							"true: Live or Inactive projects, the set every total counts. false: rows not launched yet.",
+						schema: { type: "boolean" },
+					},
+					{
+						name: "planType",
+						in: "query",
+						description: "SDF's plan's project type.",
+						schema: { type: "string", enum: [...PLAN_TYPES] },
+					},
+					{
+						name: "launchPeriod",
+						in: "query",
+						description:
+							"Launched before or since Soroban's mainnet (2024-02-20), not launched, or not known.",
+						schema: { type: "string", enum: [...LAUNCH_PERIODS] },
+					},
+					{
+						name: "launchedSince",
+						in: "query",
+						description:
+							"Known launch on or after this day (launchKnownDate, which is an upper bound unless launchKnownBasis is dated).",
+						schema: { type: "string", format: "date" },
+					},
+					{
+						name: "day180",
+						in: "query",
+						description: "Day 180 by SDF's plan definition (day180TwoSignals).",
+						schema: { type: "string", enum: [...DAY180_TWO_SIGNAL_READINGS] },
+					},
 					{
 						name: "scfAwarded",
 						in: "query",
@@ -16512,6 +16807,19 @@ export const partnerSpec: OpenAPISpec = {
 															description:
 																"Echo of the request parameters, not served facts; absent or null = not applied.",
 															properties: {
+																slugs: {
+																	type: "array",
+																	items: { type: "string" },
+																},
+																fields: {
+																	type: "array",
+																	items: { type: "string" },
+																},
+																inCohort: { type: "boolean" },
+																planType: { type: "string" },
+																launchPeriod: { type: "string" },
+																launchedSince: { type: "string" },
+																day180: { type: "string" },
 																scfAwarded: { type: "boolean", nullable: true },
 																firstAwardYear: {
 																	type: "string",
@@ -16565,7 +16873,7 @@ export const partnerSpec: OpenAPISpec = {
 			get: {
 				operationId: "listCohortIds",
 				tags: ["Partner-only"],
-				summary: "Partner-only cohort on-chain ids",
+				summary: "One row per contract, account, asset or deployer",
 				description:
 					"Needs a key on the cohort allowlist (401 without one). One row per mainnet contract, account, asset or deployer to leave out, with the project it belongs to, what ties it and how strongly; plus contracts a project's repositories only name, and verified contracts no listed project holds (slug null). Filter by slug, kind, tier.",
 				"x-partner-only": true,
@@ -16880,7 +17188,7 @@ export const partnerSpec: OpenAPISpec = {
 			get: {
 				operationId: "getCohortJourney",
 				tags: ["Partner-only"],
-				summary: "Partner-only cohort row events",
+				summary: "One project's dated events, with links",
 				description:
 					"Needs a key on the cohort allowlist (401 without one). One cohort row's dated events, oldest first, each with its date precision, stage, detail, evidence link, source, strength and basis.",
 				"x-partner-only": true,
@@ -16981,11 +17289,18 @@ export const partnerSpec: OpenAPISpec = {
 			get: {
 				operationId: "getCohortFigures",
 				tags: ["Partner-only"],
-				summary: "Partner-only cohort figures",
+				summary: "Every total, and the day-180 breakdown table",
 				description:
-					"Needs a key on the cohort allowlist (401 without one). The cohort snapshot's figures, each with its denominator: launch basis and coverage, day-180 readings, operating now, operating after an SCF-paid mainnet tranche, splits by SCF funding and by first award year, type and size, SCF delivery by round, and the facts register rows. No parameters.",
+					"Needs a key on the cohort allowlist (401 without one). The cohort snapshot's figures, each with its denominator: launch basis and coverage, day-180 readings, operating now, operating after an SCF-paid mainnet tranche, splits by SCF funding and by first award year, type and size, SCF delivery by round, the day-180 breakdown table (sorobanEra.table) and the facts register rows. format=csv answers the breakdown table alone.",
 				"x-partner-only": true,
 				security: COHORT_SECURITY,
+				parameters: [
+					{
+						...COHORT_FORMAT,
+						description:
+							"csv answers sorobanEra.table as a spreadsheet file, one line per group, cut and value (meta.definitions.retentionTable).",
+					},
+				],
 				responses: {
 					"200": {
 						description:
@@ -17019,21 +17334,7 @@ export const partnerSpec: OpenAPISpec = {
 												},
 											],
 										},
-										cohort: {
-											type: "object",
-											description:
-												"Projects in the cohort (Live or Inactive), split by SCF funding; SCF-funded rows outside the cohort by status (not launched); cohort rows with an evidence note.",
-											properties: {
-												projects: { type: "integer" },
-												scfFunded: { type: "integer" },
-												notScf: { type: "integer" },
-												scfFundedOutsideCohort: {
-													type: "object",
-													additionalProperties: { type: "integer" },
-												},
-												withEvidenceNotes: { type: "integer" },
-											},
-										},
+										cohort: { $ref: "#/components/schemas/CohortCounts" },
 										scf: {
 											allOf: [
 												{ $ref: "#/components/schemas/CohortLaunchSplit" },
@@ -17087,6 +17388,7 @@ export const partnerSpec: OpenAPISpec = {
 																of: { type: "integer" },
 																dated: { type: "integer" },
 																bySCFPaymentOnly: { type: "integer" },
+																byWindowOnly: { type: "integer" },
 															},
 														},
 														buildFunded: {
@@ -17117,21 +17419,13 @@ export const partnerSpec: OpenAPISpec = {
 												groups: {
 													type: "array",
 													items: {
-														type: "object",
-														properties: {
-															group: { type: "string" },
-															launched: { type: "integer" },
-															dated: { type: "integer" },
-															bySCFPaymentOnly: { type: "integer" },
-															reachedDay180: { type: "integer" },
-															withReading: { type: "integer" },
-															active: { type: "integer" },
-															oneSignalKind: { type: "integer" },
-															noActivitySeen: { type: "integer" },
-															couldNotCheck: { type: "integer" },
-															tooEarly: { type: "integer" },
-															launchUnknown: { type: "integer" },
-														},
+														$ref: "#/components/schemas/CohortSorobanGroup",
+													},
+												},
+												table: {
+													type: "array",
+													items: {
+														$ref: "#/components/schemas/CohortRetentionRow",
 													},
 												},
 											},
@@ -17380,6 +17674,151 @@ export const partnerSpec: OpenAPISpec = {
 		schemas: {
 			...(spec.components.schemas as Record<string, unknown>),
 			CohortProject: COHORT_PROJECT,
+			CohortCounts: {
+				type: "object",
+				description:
+					"Projects in the cohort (Live or Inactive), split by SCF funding; SCF-funded rows outside the cohort by status (not launched); cohort rows with an evidence note.",
+				properties: {
+					projects: { type: "integer" },
+					scfFunded: { type: "integer" },
+					notScf: { type: "integer" },
+					scfFundedOutsideCohort: {
+						type: "object",
+						additionalProperties: { type: "integer" },
+					},
+					withEvidenceNotes: { type: "integer" },
+				},
+			},
+			CohortSorobanGroup: {
+				type: "object",
+				description:
+					"Launches since Soroban's mainnet in one group, and how many were active at day 180 (meta.definitions.sorobanEra). launched plus the four counts after tooEarly add up to the group.",
+				properties: {
+					group: { type: "string" },
+					launched: { type: "integer" },
+					dated: { type: "integer" },
+					bySCFPaymentOnly: { type: "integer" },
+					byWindowOnly: { type: "integer" },
+					reachedDay180: { type: "integer" },
+					withReading: { type: "integer" },
+					active: { type: "integer" },
+					oneSignalKind: { type: "integer" },
+					noActivitySeen: { type: "integer" },
+					couldNotCheck: { type: "integer" },
+					tooEarly: { type: "integer" },
+					launchedBeforeSoroban: { type: "integer" },
+					launchedPeriodUnknown: { type: "integer" },
+					notLaunched: { type: "integer" },
+					launchUnknown: { type: "integer" },
+				},
+			},
+			CohortRetentionRow: {
+				type: "object",
+				description:
+					"One group, cut and value of the day-180 breakdown (meta.definitions.retentionTable).",
+				properties: {
+					group: {
+						type: "string",
+						description: "SCF-funded or Everyone else.",
+					},
+					cut: {
+						type: "string",
+						description:
+							"What the group is split by; all is the whole group. Never add rows of different cuts.",
+					},
+					value: { type: "string" },
+					launched: {
+						type: "integer",
+						description: "Launched on or after 2024-02-20.",
+					},
+					withLaunchDay: {
+						type: "integer",
+						description:
+							"Of those, launches with a day of their own: the only ones day 180 can be placed for.",
+					},
+					reachedDay180: {
+						type: "integer",
+						description: "Of those, day 210 has passed.",
+					},
+					active: {
+						type: "integer",
+						description: "Two or more independent signal kinds in the window.",
+					},
+					oneSignalKind: { type: "integer" },
+					noActivitySeen: { type: "integer" },
+					couldNotCheck: { type: "integer" },
+					activeNotCountingScf: {
+						type: "integer",
+						description:
+							"Active with SCF awards and tranches left out as a signal.",
+					},
+					bothReadable: {
+						type: "integer",
+						description:
+							"Reached day 180 with data for both code and on-chain activity.",
+					},
+					activeOfBoth: {
+						type: "integer",
+						description: "Of bothReadable, how many were active.",
+					},
+					couldStillPass: {
+						type: "integer",
+						description:
+							"Not shown active, and we could not see enough to say no.",
+					},
+					eventsBarMet: {
+						type: "integer",
+						description:
+							"At least 1,000 on-chain events in the window, the team left out.",
+					},
+					eventsBarChecked: {
+						type: "integer",
+						description: "How many that bar could be checked for.",
+					},
+					slugs: {
+						type: "array",
+						items: { type: "string" },
+						description: "The launched projects in this row.",
+					},
+				},
+			},
+			CohortMonth: {
+				type: "object",
+				description:
+					"One project's month (meta.definitions.months). null: we could not see it. 0: read, and none.",
+				properties: {
+					slug: { type: "string" },
+					month: { type: "string", description: "YYYY-MM." },
+					partial: {
+						type: "boolean",
+						description: "The month was not over at the read.",
+					},
+					commits: ci("Commits on its repositories' default branches."),
+					activeRepos: ci("Repositories with a commit."),
+					releases: ci("GitHub releases."),
+					packageVersions: ci("Versions published to npm, crates.io or PyPI."),
+					npmDownloads: ci(
+						"npm's own download counter, build servers included.",
+					),
+					contractEvents: ci(
+						"Events of its own contracts and asset, from any caller.",
+					),
+					contractEventsIsFloor: cb(
+						"The count stopped at a cap: the real figure is higher.",
+					),
+					outsideCaller: cb(
+						"An account outside the team sent a transaction that made an event; null when not checked.",
+					),
+					outsideCallerTx: cs("The transaction that shows it."),
+					accountOps: ci("Operations of its own accounts, from 2025-10 on."),
+					accountOpsIsFloor: cb(
+						"The count stopped at a cap: the real figure is higher.",
+					),
+					tvlUsd: ci("Month-end value locked on Stellar, DefiLlama."),
+					scfAwards: ci("SCF awards decided that month."),
+					hackathonEntries: ci("Hackathon entries, by the event's end."),
+				} satisfies Record<(typeof MONTH_FIELDS)[number], unknown>,
+			},
 			CohortBuildAward: {
 				type: "object",
 				properties: {
@@ -17580,5 +18019,30 @@ export const partnerSpec: OpenAPISpec = {
 				},
 			},
 		},
+	},
+};
+
+/** GET /api/cohort/openapi.json: the cohort operations alone, with the
+ * schemas they use, for a partner's agents and code generators. */
+export const cohortSpec: OpenAPISpec = {
+	...partnerSpec,
+	info: {
+		version: VERSION,
+		contact: partnerSpec.info.contact,
+		title: "Stellar Light cohort data",
+		description:
+			"Launch, retention, SCF and on-chain data on Stellar projects, for named partners. Start at GET /api/cohort.",
+	},
+	tags: partnerSpec.tags.filter((t) => t.name === "Partner-only"),
+	paths: Object.fromEntries(
+		Object.entries(partnerSpec.paths).filter(([p]) => p in COHORT_ENDPOINTS),
+	),
+	components: {
+		securitySchemes: partnerSpec.components.securitySchemes,
+		schemas: Object.fromEntries(
+			Object.entries(
+				partnerSpec.components.schemas as Record<string, unknown>,
+			).filter(([k]) => k.startsWith("Cohort") || k === "ErrorResponse"),
+		),
 	},
 };

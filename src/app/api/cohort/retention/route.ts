@@ -3,16 +3,19 @@
  * readings, operating now and SCF-confirmed launch retention, SCF against
  * the rest and by first award year, type and size, each with its
  * denominator; the facts register's own rows for these figures; SCF
- * delivery by round. Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
+ * delivery by round. ?format=csv answers the day-180 breakdown table alone.
+ * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
 	cohortBadRequest,
+	cohortCsv,
 	cohortMeta,
 	cohortRequest,
 	cohortRetention,
+	retentionTable,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +24,24 @@ export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/retention");
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
-	const unknown = [...req.nextUrl.searchParams.keys()][0];
+	const sp = req.nextUrl.searchParams;
+	const unknown = [...sp.keys()].find((k) => k !== "format");
 	if (unknown)
 		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: [],
+			validParams: ["format"],
 		});
+	const format = sp.get("format")?.trim().toLowerCase() || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: ["json", "csv"],
+		});
+	if (format === "csv")
+		return cohortCsv(
+			"retention",
+			bundle,
+			retentionTable(bundle).map((r) => ({ ...r, slugs: r.slugs.join(" ") })),
+			headers,
+		);
 	return NextResponse.json(
 		{
 			meta: {
