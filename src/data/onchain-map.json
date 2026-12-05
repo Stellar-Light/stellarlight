@@ -33,11 +33,11 @@
 		"labelled": "a public-directory label under the project's own domain (a third party's label, not a verification), or an address shared within an issuer-and-token family"
 	},
 	"counts": {
-		"links": 731,
+		"links": 729,
 		"byKindAndTier": {
 			"contract strong": 287,
 			"account strong": 101,
-			"account labelled": 273,
+			"account labelled": 271,
 			"contract labelled": 70
 		},
 		"left": {
@@ -3624,25 +3624,6 @@
 		},
 		{
 			"slug": "eurckobo",
-			"address": "GAHNDAOJ7IB6KKMGKBGI5JWJHCTFXOVGY4U2N57C2CUZPK3SPEPCLU76",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"own-account"
-			],
-			"label": null,
-			"note": null,
-			"sourceUrl": "https://mykobo.co/.well-known/stellar.toml",
-			"createdAt": "2022-05-04T06:37:44Z",
-			"createdLedger": 40737131,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"mykobo",
-				"eurckobo"
-			]
-		},
-		{
-			"slug": "eurckobo",
 			"address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
 			"kind": "account",
 			"tier": "labelled",
@@ -3656,25 +3637,6 @@
 			"createdAt": "2022-01-21T18:36:34Z",
 			"createdLedger": 39284599,
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"mykobo",
-				"eurckobo"
-			]
-		},
-		{
-			"slug": "eurckobo",
-			"address": "GCY37QZUH2P24CMCTGT2XNMRFSHVQF2DKL4N5VCY22TQ52DFUNEUTKBD",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "MYKOBO",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GCY37QZUH2P24CMCTGT2XNMRFSHVQF2DKL4N5VCY22TQ52DFUNEUTKBD.json",
-			"createdAt": null,
-			"createdLedger": null,
-			"dateBasis": null,
 			"sharedWithinFamily": [
 				"mykobo",
 				"eurckobo"
@@ -5499,11 +5461,7 @@
 			"sourceUrl": "https://mykobo.co/.well-known/stellar.toml",
 			"createdAt": "2022-05-04T06:37:44Z",
 			"createdLedger": 40737131,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"mykobo",
-				"eurckobo"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "mykobo",
@@ -5538,11 +5496,7 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GCY37QZUH2P24CMCTGT2XNMRFSHVQF2DKL4N5VCY22TQ52DFUNEUTKBD.json",
 			"createdAt": null,
 			"createdLedger": null,
-			"dateBasis": null,
-			"sharedWithinFamily": [
-				"mykobo",
-				"eurckobo"
-			]
+			"dateBasis": null
 		},
 		{
 			"slug": "nauta-land",
@@ -7655,21 +7609,6 @@
 			"createdAt": "2024-02-27T17:26:21Z",
 			"createdLedger": 50560429,
 			"dateBasis": "creation proved in the ledger"
-		},
-		{
-			"slug": "soroban-governor",
-			"address": "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "YieldBlox DAO",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX.json",
-			"createdAt": "2021-09-07T21:40:39Z",
-			"createdLedger": 37235461,
-			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "soropass",
@@ -11183,6 +11122,21 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GBCAS7XIGDRZY4BMABJMGGW7J3YTITRRV5BTEMFQE5ZZSSVWHHX2ZSS4.json",
 			"createdAt": "2024-04-22T12:13:18Z",
 			"createdLedger": 51350243,
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
+		},
+		{
+			"slug": "yieldblox",
+			"address": "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX",
+			"kind": "account",
+			"tier": "labelled",
+			"evidence": [
+				"public-directory-label"
+			],
+			"label": "YieldBlox DAO",
+			"note": null,
+			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX.json",
+			"createdAt": "2021-09-07T21:40:39Z",
+			"createdLedger": 37235461,
 			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{

@@ -203,6 +203,12 @@ describe("selectLinks: the on-chain map's rules", () => {
 			"USDC",
 			"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
 		],
+		// MYKOBO's EURC row held MYKOBO's two other accounts too.
+		[
+			"eurckobo",
+			"EURC",
+			"GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+		],
 	];
 
 	it("the shipped file: a token row holds the issuer of its own asset and no other account of the company", () => {
@@ -217,6 +223,7 @@ describe("selectLinks: the on-chain map's rules", () => {
 		expect(accounts("circle")).toHaveLength(4);
 		expect(accounts("anclap")).toHaveLength(3);
 		expect(accounts("fxdao")).toHaveLength(2);
+		expect(accounts("mykobo")).toHaveLength(3);
 		// an account one row holds names no family
 		const holders = new Map<string, number>();
 		for (const l of links)
@@ -224,6 +231,45 @@ describe("selectLinks: the on-chain map's rules", () => {
 		for (const l of links)
 			if (holders.get(l.address) === 1)
 				expect(l.sharedWithinFamily, `${l.slug} ${l.address}`).toBeUndefined();
+	});
+
+	// 2026-12-04: the account that issues YBX sat on soroban-governor. Its
+	// home domain is script3.io, the domain of the governor's site, and the
+	// public directory names it "YieldBlox DAO", the name it also gives a
+	// contract on yieldblox.finance:
+	// https://horizon.stellar.org/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX
+	// https://horizon.stellar.org/assets?asset_code=YBX&asset_issuer=GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX
+	// https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX.json
+	const YBX_ISSUER = "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX";
+
+	it("the shipped file: the YBX issuer, labelled YieldBlox DAO, is yieldblox's, and soroban-governor holds nothing", () => {
+		const links = map.links as OnchainMapLink[];
+		expect(
+			links
+				.filter((l) => l.address === YBX_ISSUER)
+				.map((l) => [l.slug, l.kind, l.tier, l.label, l.evidence]),
+		).toEqual([
+			[
+				"yieldblox",
+				"account",
+				"labelled",
+				"YieldBlox DAO",
+				["public-directory-label"],
+			],
+		]);
+		expect(links.filter((l) => l.slug === "soroban-governor")).toEqual([]);
+	});
+
+	it("the shipped file: soroban-governor, left with no join key, gives up its stored copy of the YBX issuer", () => {
+		const { accounts, write } = orphanLosses(
+			"soroban-governor",
+			{ accounts: [{ address: YBX_ISSUER, label: "YieldBlox DAO" }] },
+			new Map(),
+			accountOwners(selectLinks(map.links as OnchainMapLink[]).kept),
+		);
+		expect(accounts.gone.map((g) => g.to)).toEqual(["yieldblox"]);
+		// an empty list here is a claim: the row was checked and holds none
+		expect(write).toEqual({ accounts: [] });
 	});
 });
 
