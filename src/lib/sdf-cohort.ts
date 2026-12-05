@@ -315,6 +315,43 @@ export interface RegisterRow {
 	cannotSee: string;
 }
 
+/** One SCF award, as SCF's own pages list it. */
+export interface CohortAward {
+	/** The directory project; null when the directory does not list it. */
+	slug: string | null;
+	/** The project's name on SCF's page. */
+	project: string;
+	scfPage: string | null;
+	/** The winning submission's title and page; null where SCF shows none. */
+	submission: string | null;
+	submissionUrl: string | null;
+	/** "SCF #45", "SCF Public Goods - Q1 '26". */
+	roundName: string;
+	round: number | null;
+	/** SCF's own wording ("Legacy v5.0 Activation Award"). */
+	awardType: string | null;
+	kind: (typeof AWARD_TYPES)[number];
+	/** As SCF shows it: "Awarded", "Awarded (50%)". */
+	status: string;
+	/** The day the round was decided; null when no date is published. */
+	decided: string | null;
+	amountUsd: number | null;
+	/** Build awards only, from SCF's paid total (see scfPaidSplit). */
+	schedule: string | null;
+	paidShare: number | null;
+	/** How far SCF has paid, in the schedule's own words. */
+	paidThrough: string | null;
+	/** The read that first showed this share, and the last that did not. */
+	paidShareSeenBy: string | null;
+	paidShareNotSeenAt: string | null;
+	mainnetTranchePaid: boolean | null;
+	/** The team's own plan, from the submission's mainnet tranche. */
+	plannedMainnetBy: string | null;
+	plannedMainnetBasis: string | null;
+	/** The on-chain success metric the team wrote into its submission. */
+	onchainMetric: string | null;
+}
+
 export interface CohortBundle {
 	asOf: string;
 	/** The date launch ages are counted to (the register's retention as-of). */
@@ -328,6 +365,7 @@ export interface CohortBundle {
 	journey: Record<string, JourneyTuple[]>;
 	scfPages: ScfPage[];
 	ids: CohortId[];
+	awards: CohortAward[];
 }
 
 // ------------------------------------------------------------ the gate
@@ -419,6 +457,8 @@ export const COHORT_ENDPOINTS = {
 		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?scfAwarded= &status= &category= &awardType= &firstAwardYear= &limit= (max 1000) &offset=",
 	"/api/cohort/contracts":
 		"One row per contract, account, asset or deployer to leave out, with how strongly it is tied. ?slug= &kind= &tier= &limit= (max 5000) &offset=",
+	"/api/cohort/awards":
+		"One row per SCF award: round, amount, how far SCF has paid, the team's planned mainnet date and on-chain metric, with links. ?slug= &round= &kind= &mainnetPaid= &limit= (max 2000) &offset=",
 	"/api/cohort/journey": "One project's dated events with links. ?slug=",
 	"/api/cohort/retention": "Every total, with its denominator. No parameters.",
 } as const;
@@ -542,6 +582,8 @@ export const COHORT_DEFINITIONS = {
 		"Every status change the directory's daily snapshots recorded since 2026-10-02, and earlier changes where a dated record proves one. dateMeans: recorded is the day we recorded the change; reported is the day a source gives for the change itself. [] means none recorded, not that the status never changed.",
 	shutdownAnnounced:
 		"The team's own notice that the product closed, with its date and page: the stop date. null means no notice was found. Without one, lastActivity is the last sign of life any source saw, and the project stopped some time after it.",
+	awards:
+		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). decided is the day the round was decided, not the day money moved. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened. onchainMetric is the team's own text, which SCF asks for since round 41.",
 	hackathons:
 		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own GitHub organisation entered another product. A shared personal account alone is not enough. [] means none tied, not none entered.",
 	sorobanEra:
@@ -647,6 +689,18 @@ export const filterIds = (
 			(!f.slug || x.slug === f.slug) &&
 			(!f.kind || x.kind === f.kind) &&
 			(!f.tier || x.tier === f.tier),
+	);
+
+export const filterAwards = (
+	b: CohortBundle,
+	f: { slug?: string; round?: number; kind?: string; mainnetPaid?: boolean },
+): CohortAward[] =>
+	b.awards.filter(
+		(x) =>
+			(!f.slug || x.slug === f.slug) &&
+			(f.round === undefined || x.round === f.round) &&
+			(!f.kind || x.kind === f.kind) &&
+			(f.mainnetPaid === undefined || x.mainnetTranchePaid === f.mainnetPaid),
 	);
 
 export const categoriesOf = (b: CohortBundle) =>

@@ -16687,6 +16687,185 @@ export const partnerSpec: OpenAPISpec = {
 				},
 			},
 		},
+		"/api/cohort/awards": {
+			get: {
+				operationId: "listCohortAwards",
+				tags: ["Partner-only"],
+				summary: "Partner-only SCF awards",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). One row per award on SCF's own project pages: round, amount, how far SCF has paid a Build award and when that was first seen, the team's planned mainnet date and on-chain metric, with links. Filter by slug, round, kind, mainnetPaid.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				parameters: [
+					{
+						name: "slug",
+						in: "query",
+						description: "One directory project's awards.",
+						schema: { type: "string" },
+					},
+					{
+						name: "round",
+						in: "query",
+						description: "One SCF round number.",
+						schema: { type: "integer", minimum: 1, maximum: 999 },
+					},
+					{
+						name: "kind",
+						in: "query",
+						description: "One kind of award.",
+						schema: { type: "string", enum: [...AWARD_TYPES] },
+					},
+					{
+						name: "mainnetPaid",
+						in: "query",
+						description:
+							"true: SCF paid the mainnet tranche. false: it has not yet. Awards where that cannot be read are in neither.",
+						schema: { type: "boolean" },
+					},
+					{
+						name: "limit",
+						in: "query",
+						description: "Rows per page (default 1000, max 2000).",
+						schema: { type: "integer", default: 1000, maximum: 2000 },
+					},
+					{
+						name: "offset",
+						in: "query",
+						description: "Rows to skip.",
+						schema: { type: "integer", default: 0, minimum: 0 },
+					},
+				],
+				responses: {
+					"200": {
+						description:
+							"Awards, newest round first, then by project name (not a rank), with meta.counts.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta", "awards"],
+									properties: {
+										meta: {
+											allOf: [
+												{ $ref: "#/components/schemas/CohortMeta" },
+												{
+													type: "object",
+													properties: {
+														filters: {
+															type: "object",
+															description:
+																"Echo of the request parameters, not served facts; absent or null = not applied.",
+															properties: {
+																slug: { type: "string", nullable: true },
+																round: { type: "integer", nullable: true },
+																kind: { type: "string", nullable: true },
+																mainnetPaid: {
+																	type: "boolean",
+																	nullable: true,
+																},
+																limit: { type: "integer" },
+																offset: { type: "integer" },
+															},
+														},
+														counts: {
+															type: "object",
+															description:
+																"total = awards matching every filter before limit and offset; returned = awards in this page.",
+															properties: {
+																returned: { type: "integer" },
+																total: { type: "integer" },
+															},
+														},
+														order: { type: "string" },
+														definitions: {
+															type: "object",
+															properties: { awards: { type: "string" } },
+														},
+													},
+												},
+											],
+										},
+										awards: {
+											type: "array",
+											items: {
+												type: "object",
+												properties: {
+													slug: cs(
+														"The directory project; null when the directory does not list it.",
+													),
+													project: {
+														type: "string",
+														description: "Its name on SCF's page.",
+													},
+													scfPage: cs("SCF's project page."),
+													submission: cs("The winning submission's title."),
+													submissionUrl: cs("SCF's submission page."),
+													roundName: { type: "string" },
+													round: ci(
+														"SCF round number; null for awards outside a numbered round.",
+													),
+													awardType: cs(
+														"SCF's own wording; null when SCF records none.",
+													),
+													kind: { type: "string", enum: [...AWARD_TYPES] },
+													status: {
+														type: "string",
+														description: "As SCF shows it.",
+													},
+													decided: cd("Day the round was decided."),
+													amountUsd: {
+														type: "number",
+														nullable: true,
+														description:
+															"Award amount; null when SCF shows none.",
+													},
+													schedule: cs(
+														"Build awards: thirds (rounds 30 to 40) or four-tranche (rounds 41 on).",
+													),
+													paidShare: {
+														type: "number",
+														nullable: true,
+														description:
+															"Part of a Build award SCF has paid, 0 to 1; null when it cannot be read (meta.definitions.awards).",
+													},
+													paidThrough: cs(
+														"The last tranche paid, in the schedule's words.",
+													),
+													paidShareSeenBy: cd(
+														"The read that first showed this share.",
+													),
+													paidShareNotSeenAt: cd(
+														"The last read that did not show it.",
+													),
+													mainnetTranchePaid: {
+														type: "boolean",
+														nullable: true,
+														description:
+															"SCF has paid the mainnet tranche; null when it cannot be read or the award has none.",
+													},
+													plannedMainnetBy: cd(
+														"The team's own planned mainnet date.",
+													),
+													plannedMainnetBasis: cs(
+														"How that date is stated in the submission.",
+													),
+													onchainMetric: cs(
+														"The on-chain success metric in the submission, in the team's words.",
+													),
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"503": COHORT_503,
+				},
+			},
+		},
 		"/api/cohort/journey": {
 			get: {
 				operationId: "getCohortJourney",

@@ -1,0 +1,85 @@
+/**
+ * GET /api/cohort/awards: every SCF award on SCF's own project pages, one row
+ * per award, with how far SCF has paid it and the team's planned mainnet date
+ * and on-chain metric. Partner-only (COHORT_PARTNERS); see
+ * src/lib/sdf-cohort.ts.
+ *
+ *   ?slug=abroad&round=45&kind=build&mainnetPaid=true&limit=1000&offset=0
+ */
+import { type NextRequest, NextResponse } from "next/server";
+import { clampLimit, clampOffset } from "@/lib/http-params";
+import { methodNotAllowed } from "@/lib/method-not-allowed";
+import {
+	AWARD_TYPES,
+	COHORT_DEFINITIONS,
+	cohortBadRequest,
+	cohortMeta,
+	cohortRequest,
+	filterAwards,
+} from "@/lib/sdf-cohort";
+
+export const dynamic = "force-dynamic";
+
+const KNOWN = ["slug", "round", "kind", "mainnetPaid", "limit", "offset"];
+
+export async function GET(req: NextRequest) {
+	const gate = cohortRequest(req, "/api/cohort/awards");
+	if ("response" in gate) return gate.response;
+	const { bundle, headers } = gate;
+	const sp = req.nextUrl.searchParams;
+	const unknown = [...sp.keys()].find((k) => !KNOWN.includes(k));
+	if (unknown)
+		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
+			validParams: KNOWN,
+		});
+	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
+	const slug = read("slug");
+	if (slug && !bundle.projects.some((p) => p.slug === slug))
+		return NextResponse.json(
+			{
+				error: `Unknown project '${slug}'.`,
+				hint: "Pass a project slug from /api/cohort/projects.",
+			},
+			{ status: 404, headers },
+		);
+	const kind = read("kind");
+	if (kind && !(AWARD_TYPES as readonly string[]).includes(kind))
+		return cohortBadRequest(`Invalid kind '${kind}'.`, {
+			validValues: AWARD_TYPES,
+		});
+	const roundText = read("round");
+	if (roundText && !/^\d{1,3}$/.test(roundText))
+		return cohortBadRequest(`Invalid round '${roundText}'.`, {
+			hint: "A round number, such as 45.",
+		});
+	const round = roundText ? Number(roundText) : undefined;
+	const paidText = read("mainnetPaid");
+	if (paidText && paidText !== "true" && paidText !== "false")
+		return cohortBadRequest(`Invalid mainnetPaid '${paidText}'.`, {
+			validValues: ["true", "false"],
+		});
+	const mainnetPaid = paidText ? paidText === "true" : undefined;
+	const limit = clampLimit(sp.get("limit"), 1000, 2000);
+	const offset = clampOffset(sp.get("offset"));
+	const rows = filterAwards(bundle, { slug, round, kind, mainnetPaid });
+	const page = rows.slice(offset, offset + limit);
+	return NextResponse.json(
+		{
+			meta: {
+				...cohortMeta(bundle),
+				filters: { slug, round, kind, mainnetPaid, limit, offset },
+				counts: { returned: page.length, total: rows.length },
+				order:
+					"Newest round first, then by project name; awards with no round number last. Order is not a rank.",
+				definitions: { awards: COHORT_DEFINITIONS.awards },
+			},
+			awards: page,
+		},
+		{ headers },
+	);
+}
+
+export const POST = methodNotAllowed(["GET"]);
+export const PUT = methodNotAllowed(["GET"]);
+export const DELETE = methodNotAllowed(["GET"]);
+export const PATCH = methodNotAllowed(["GET"]);

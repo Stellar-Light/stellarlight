@@ -5,7 +5,7 @@
  *   COHORT_DATA_KEY=<base64 32 bytes> pnpm exec tsx scripts/build-sdf-cohort.ts \
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
  *     --scf <dir with live_rows.json, scf_membership.json and scf_rounds.json> \
- *     --extras <dir with ids.json, status_history.json and hackathons.json>
+ *     --extras <dir with ids.json, status_history.json, hackathons.json and awards.json>
  *
  * Read only: nothing is fetched and no database is touched. The SCF pages
  * and statuses come from one read of the live directory (live_rows.json),
@@ -21,6 +21,7 @@ import { join } from "node:path";
 import {
 	BANNED_IN_BUNDLE,
 	COHORT_FILE,
+	type CohortAward,
 	type CohortBundle,
 	type CohortId,
 	type CohortProject,
@@ -212,6 +213,7 @@ const statusHistory = extra<
 	>
 >("status_history.json");
 const hackathons = extra<Record<string, HackathonEntry[]>>("hackathons.json");
+const awards = extra<CohortAward[]>("awards.json");
 const mentioned = new Map<string, number>();
 for (const x of ids)
 	if (x.slug && x.tier === "mentioned")
@@ -405,6 +407,12 @@ const bundle: CohortBundle = {
 			.join(" ")
 			.localeCompare([z.slug ?? "~", z.kind, z.id].join(" ")),
 	),
+	awards: [...awards].sort(
+		(a, z) =>
+			(z.round ?? -1) - (a.round ?? -1) ||
+			a.project.localeCompare(z.project) ||
+			a.roundName.localeCompare(z.roundName),
+	),
 };
 
 // Every extra row names a served project, and no id is both proved and not.
@@ -413,6 +421,7 @@ for (const slug of [
 	...ids.map((x) => x.slug),
 	...Object.keys(statusHistory),
 	...Object.keys(hackathons),
+	...awards.map((x) => x.slug),
 ])
 	if (slug && !served.has(slug)) throw new Error(`extras name '${slug}'`);
 const own = new Set(

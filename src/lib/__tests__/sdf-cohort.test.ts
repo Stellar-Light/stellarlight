@@ -9,6 +9,7 @@
  */
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { GET as awardsGET } from "@/app/api/cohort/awards/route";
 import { GET as contractsGET } from "@/app/api/cohort/contracts/route";
 import { GET as journeyGET } from "@/app/api/cohort/journey/route";
 import { GET as projectsGET } from "@/app/api/cohort/projects/route";
@@ -259,6 +260,54 @@ const BUNDLE: CohortBundle = {
 			note: "a hackathon entry's repository",
 		},
 	],
+	awards: [
+		{
+			slug: "alpha",
+			project: "Alpha",
+			scfPage: "https://communityfund.stellar.org/project/alpha-x",
+			submission: "Alpha on Stellar",
+			submissionUrl: "https://communityfund.stellar.org/submissions/rec1",
+			roundName: "SCF #42",
+			round: 42,
+			awardType: "Build",
+			kind: "build",
+			status: "Awarded",
+			decided: "2026-04-02",
+			amountUsd: 90000,
+			schedule: "four-tranche",
+			paidShare: 1,
+			paidThrough: "mainnet",
+			paidShareSeenBy: "2026-11-24",
+			paidShareNotSeenAt: null,
+			mainnetTranchePaid: true,
+			plannedMainnetBy: "2026-09-30",
+			plannedMainnetBasis: "labelled completion date",
+			onchainMetric: "100 accounts",
+		},
+		{
+			slug: null,
+			project: "Unlisted",
+			scfPage: "https://communityfund.stellar.org/project/unlisted-y",
+			submission: null,
+			submissionUrl: null,
+			roundName: "SCF Public Goods - Q1 '26",
+			round: null,
+			awardType: "Public Goods Award",
+			kind: "public-goods",
+			status: "Awarded",
+			decided: null,
+			amountUsd: null,
+			schedule: null,
+			paidShare: null,
+			paidThrough: null,
+			paidShareSeenBy: null,
+			paidShareNotSeenAt: null,
+			mainnetTranchePaid: null,
+			plannedMainnetBy: null,
+			plannedMainnetBasis: null,
+			onchainMetric: null,
+		},
+	],
 	scfPages: [
 		{
 			scfSlug: "alpha-x",
@@ -307,6 +356,7 @@ describe("cohort key gate", () => {
 		["/api/cohort/journey?slug=alpha", journeyGET],
 		["/api/cohort/retention", retentionGET],
 		["/api/cohort/contracts", contractsGET],
+		["/api/cohort/awards", awardsGET],
 	] as const;
 
 	it.each(routes)("%s: no key is a 401 and nothing else", async (path, get) => {
@@ -419,6 +469,30 @@ describe("cohort contracts", () => {
 		});
 		expect(r.ids.projectsWithProvedOrLabelledContract).toBe(1);
 		expect(r.ids.projectsWithMentionedOnly).toBe(0);
+	});
+});
+
+describe("cohort awards", () => {
+	const get = async (q: string) =>
+		awardsGET(req(`/api/cohort/awards${q}`, { "x-api-key": "sk_cohort_ok" }));
+	const names = async (q: string) =>
+		(await (await get(q)).json()).awards.map(
+			(x: { project: string }) => x.project,
+		);
+
+	it("filters, and leaves awards it cannot read out of both paid answers", async () => {
+		expect(await names("")).toEqual(["Alpha", "Unlisted"]);
+		expect(await names("?round=42")).toEqual(["Alpha"]);
+		expect(await names("?kind=public-goods")).toEqual(["Unlisted"]);
+		expect(await names("?mainnetPaid=true")).toEqual(["Alpha"]);
+		expect(await names("?mainnetPaid=false")).toEqual([]);
+		expect(await names("?slug=alpha")).toEqual(["Alpha"]);
+	});
+
+	it("rejects values it does not know", async () => {
+		for (const q of ["?kind=grant", "?round=x", "?mainnetPaid=1", "?y=1"])
+			expect((await get(q)).status).toBe(400);
+		expect((await get("?slug=nope")).status).toBe(404);
 	});
 });
 
@@ -542,6 +616,7 @@ const COHORT_SPEC_CHECKED = [
 	"/api/cohort/retention",
 	"/api/cohort/projects",
 	"/api/cohort/contracts",
+	"/api/cohort/awards",
 	"/api/cohort/journey?slug=alpha",
 ] as const;
 
@@ -554,10 +629,11 @@ const partnerOnlyOps = (s: { paths: Record<string, unknown> }) =>
 	);
 
 describe("partner-only operations stay out of the public spec", () => {
-	it("the partner document carries the four cohort operations", () => {
+	it("the partner document carries the five cohort operations", () => {
 		expect(partnerOnlyOps(partnerSpec).sort()).toEqual([
 			"getCohortFigures",
 			"getCohortJourney",
+			"listCohortAwards",
 			"listCohortIds",
 			"listCohortRows",
 		]);
@@ -573,6 +649,7 @@ describe("cohort bodies against the partner document", () => {
 		"/api/cohort/retention": retentionGET,
 		"/api/cohort/projects": projectsGET,
 		"/api/cohort/contracts": contractsGET,
+		"/api/cohort/awards": awardsGET,
 		"/api/cohort/journey?slug=alpha": journeyGET,
 	};
 	it.each(COHORT_SPEC_CHECKED)(
