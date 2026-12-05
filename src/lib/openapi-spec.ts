@@ -17853,7 +17853,8 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					datePrecision: {
 						type: "string",
-						description: "day, month or window.",
+						description:
+							"day, month, window (between date and dateUpper) or by (no later than date).",
 					},
 					dateUpper: {
 						type: "string",
