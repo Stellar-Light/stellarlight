@@ -171,7 +171,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8305952548980713,
+      "topScore": 0.8310980796813965,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -387,7 +387,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8153647184371948,
+      "topScore": 0.815064549446106,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -765,7 +765,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.6710219979286194,
+      "topScore": 0.671566903591156,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -819,7 +819,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.86220782995224,
+      "topScore": 0.8620738983154297,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -947,7 +947,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.843495786190033,
+      "topScore": 0.8435437083244324,
       "urlOk": true,
       "scoreOk": true,
       "top1Ok": null,
@@ -958,5 +958,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-04T06:26:00Z"
+  "generatedAt": "2026-12-05T14:46:28Z"
 }

@@ -1,57 +1,57 @@
 {
-	"generatedAt": "2026-12-04T06:33:44.412Z",
-	"total": 1112,
-	"open": 45,
-	"refreshQueue": 164,
+	"generatedAt": "2026-12-05T14:53:30.284Z",
+	"total": 1113,
+	"open": 44,
+	"refreshQueue": 165,
 	"blockedUpstream": 17,
 	"lagPastGrace": {
 		"count": 11,
 		"graceDays": 20,
-		"oldestDays": 134,
+		"oldestDays": 136,
 		"probes": [
 			{
 				"id": "raven-routing:reflector-oracle-on-stellar",
-				"days": 134
+				"days": 136
 			},
 			{
 				"id": "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
-				"days": 134
+				"days": 136
 			},
 			{
 				"id": "raven-routing:how-does-the-blend-lending-pool-calculate-intere",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:who-gives-out-grants-for-building-on-stellar",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:show-me-some-example-stellar-projects-i-can-copy",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:which-stellar-wallets-support-soroban-contracts",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:which-stellar-projects-had-a-smart-contract-audi",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:how-does-blend-calculate-interest-accrual",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:which-anchors-actually-implement-sep-24",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:how-much-has-the-stellar-community-fund-awarded-",
-				"days": 90
+				"days": 91
 			},
 			{
 				"id": "raven-routing:which-verticals-on-stellar-have-the-least-compet",
-				"days": 90
+				"days": 91
 			}
 		]
 	},
@@ -59,11 +59,11 @@
 		"raven-scorer": 6,
 		"raven-catalog-lag": 11
 	},
-	"closed": 886,
+	"closed": 887,
 	"verified": 7,
-	"cleared": 879,
+	"cleared": 880,
 	"clearedByReprobe": 216,
-	"clearedOnSilence": 663,
+	"clearedOnSilence": 664,
 	"closingRate": 0.2,
 	"silenceShare": 0.6,
 	"recurrence": {
@@ -72,21 +72,21 @@
 		"regressedFromVerified": 0,
 		"recurredAfterSilence": {
 			"last30d": {
-				"newFindings": 209,
-				"recurred": 170,
-				"ratePct": 81.3
+				"newFindings": 197,
+				"recurred": 163,
+				"ratePct": 82.7
 			},
 			"lifetime": {
-				"newFindings": 1112,
-				"recurred": 520,
+				"newFindings": 1113,
+				"recurred": 521,
 				"ratePct": 46.8
 			}
 		}
 	},
-	"oldestOpenDays": 29,
+	"oldestOpenDays": 30,
 	"inWave": 0,
 	"highOpen": 41,
-	"staleHighOpen": 0,
+	"staleHighOpen": 1,
 	"bySurface": [
 		{
 			"surface": "code",
@@ -95,8 +95,8 @@
 		},
 		{
 			"surface": "directory",
-			"open": 6,
-			"total": 289
+			"open": 5,
+			"total": 290
 		},
 		{
 			"surface": "retrieval",
@@ -129,7 +129,7 @@
 		{
 			"source": "raven-routing",
 			"open": 17,
-			"days": 81
+			"days": 82
 		}
 	],
 	"topOpen": [
