@@ -158,6 +158,8 @@ export interface CohortProject {
 	scfPage: string | null;
 	scfTotalAwardedUsd: number | null;
 	scfTotalPaidUsd: number | null;
+	/** SCF's page shows at least the whole awarded total paid. */
+	scfPaidAtLeastAwarded: boolean | null;
 	scfPaidSplit: string | null;
 	buildAwards: BuildAward[] | null;
 	mainnetTranchePaid: boolean | null;
@@ -245,11 +247,32 @@ export interface CohortProject {
 	tomlDeclaredAccountCreated: string | null;
 	lastActivity: string | null;
 	lastActivityEvent: string | null;
-	stoppedOn: string | null;
+	/** The latest day by which SCF had made its last payment: a bound. */
+	lastPaymentBy: string | null;
+	/** Our own measured data contradicts the recorded status (evidenceNotes). */
+	statusDisputed: boolean;
+	/** The first day the directory recorded it Inactive: our record, not the
+	 * day it stopped. */
+	inactiveRecordedOn: string | null;
+	/** The project's own closing notice: when it was announced and what ended
+	 * when. The same day twice when one day is known. All null without one. */
+	shutdownAnnouncedFrom: string | null;
+	shutdownAnnouncedTo: string | null;
+	shutdownFrom: string | null;
+	shutdownTo: string | null;
+	shutdownWhat: string | null;
+	shutdownUrl: string | null;
+	/** A stop only press or partners report, in words. */
+	stopReportedByOthers: string | null;
+	/** Inactive projects: the newest day any source shows it working. It
+	 * stopped on that day or later. */
+	lastSignOfLife: string | null;
+	lastSignOfLifeWhat: string | null;
+	lastSignOfLifeUrl: string | null;
+	/** Why an Inactive row is not a plain stop, when it is not. */
+	inactiveNote: string | null;
 	/** Recorded status changes, oldest first; [] means none recorded. */
 	statusHistory: StatusChange[];
-	/** The team's own shutdown notice; null when none was found. */
-	shutdownAnnounced: { date: string; url: string } | null;
 	/** Hackathon entries tied to the project, oldest first. */
 	hackathons: HackathonEntry[];
 	/** Builder support we hold a record of; [] means none we hold. */
@@ -343,6 +366,8 @@ export interface HackathonEntry {
 /** One id to query in chain data, with what ties it to its project. */
 export interface CohortId {
 	slug: string | null;
+	/** The project's name; null when no listed project holds the id. */
+	project: string | null;
 	kind: (typeof ID_KINDS)[number];
 	id: string;
 	tier: (typeof ID_TIERS)[number];
@@ -429,9 +454,16 @@ export interface CohortAward {
 	paidShareSeenBy: string | null;
 	paidShareNotSeenAt: string | null;
 	mainnetTranchePaid: boolean | null;
+	/** Build awards with a read share: tranches paid, of how many. */
+	tranchesPaid: number | null;
+	tranchesTotal: number | null;
+	/** SCF's page shows at least the project's whole awarded total paid. */
+	pagePaidAtLeastAwarded: boolean | null;
 	/** The team's own plan, from the submission's mainnet tranche. */
 	plannedMainnetBy: string | null;
 	plannedMainnetBasis: string | null;
+	/** Days the planned date is past with the mainnet tranche not paid. */
+	plannedMainnetOverdueDays: number | null;
 	/** The on-chain success metric the team wrote into its submission. */
 	onchainMetric: string | null;
 }
@@ -544,17 +576,44 @@ export const COHORT_ENDPOINTS = {
 	"/api/cohort/openapi.json":
 		"The machine-readable description of every endpoint and field. No parameters.",
 	"/api/cohort/projects":
-		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180= &fields= (only these columns) &limit= (max 1000) &offset=",
+		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180= &statusDisputed= &fields= (only these columns) &limit= (max 1000) &offset=",
 	"/api/cohort/contracts":
-		"One row per contract, account, asset or deployer to leave out, with how strongly it is tied. ?slug= &kind= &tier= &limit= (max 5000) &offset=",
+		"One row per contract, account, asset or deployer to leave out, with its project and how strongly it is tied. ?id= (look up to 200 ids, with commas) &slug= &kind= &tier= &limit= (max 5000) &offset=",
 	"/api/cohort/awards":
-		"One row per SCF award: round, amount, how far SCF has paid, the team's planned mainnet date and on-chain metric, with links. ?slug= &round= &kind= &mainnetPaid= &limit= (max 2000) &offset=",
-	"/api/cohort/journey": "One project's dated events with links. ?slug=",
+		"One row per SCF award: round, amount, how far SCF has paid, the team's planned mainnet date and on-chain metric, with links. ?slug= &round= (one round, or a range such as 35-42) &kind= &mainnetPaid= &limit= (max 2000) &offset=",
+	"/api/cohort/journey":
+		"One project on one screen (summary), then its dated events with links. ?slug=",
 	"/api/cohort/monthly":
 		"One row per project and month: commits, releases, package downloads, contract events, outside callers, TVL. ?slug= (several with commas) &from=YYYY-MM &to=YYYY-MM &limit= (max 5000) &offset=",
 	"/api/cohort/retention":
 		"Every total, with its denominator, and the day-180 breakdown table (sorobanEra.table) with the projects behind each row. ?format=csv gives that table.",
 } as const;
+
+/** The columns of the plain spreadsheet the start page offers. */
+export const SIMPLE_FIELDS = [
+	"name",
+	"slug",
+	"status",
+	"statusDisputed",
+	"category",
+	"scfAwarded",
+	"scfAwardCount",
+	"scfTotalAwardedUsd",
+	"scfTotalPaidUsd",
+	"firstScfAward",
+	"mainnetTranchePaid",
+	"launchPeriod",
+	"launchKnownDate",
+	"launchKnownBasis",
+	"launchEvidenceUrl",
+	"day180TwoSignals",
+	"operatingNow",
+	"lastActivity",
+	"lastOnchainEvent",
+	"lastCommit",
+	"contracts",
+	"builderSupport",
+] as const satisfies readonly (keyof CohortProject)[];
 
 /** GET /api/cohort: what a person or an agent needs before the first call. */
 export function cohortStart(b: CohortBundle) {
@@ -591,6 +650,16 @@ export function cohortStart(b: CohortBundle) {
 				read: "tier on each id: proved and labelled are its own; weaker and mentioned are leads to check; deployer-to-exclude are accounts to leave out of usage.",
 			},
 			{
+				ask: "I have contract or account ids. Whose are they?",
+				get: "/api/cohort/contracts?id=CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+				read: "Up to 200 ids with commas. Each known id comes back with its project and how it is tied; meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist.",
+			},
+			{
+				ask: "A plain spreadsheet of every project",
+				get: `/api/cohort/projects?inCohort=true&format=csv&fields=${SIMPLE_FIELDS.join(",")}`,
+				read: "One line per project, the columns most people need, name first. An empty cell means not known.",
+			},
+			{
 				ask: "When did a project launch, and where is the proof?",
 				get: "/api/cohort/projects?slug=blend&fields=slug,launchDate,launchBasis,launchEvidenceUrl,launchKnownDate,launchKnownBasis,launchWindow",
 				read: "launchDate is a day with its page. Without one, launchWindow has the bounds we can prove.",
@@ -602,8 +671,8 @@ export function cohortStart(b: CohortBundle) {
 			},
 			{
 				ask: "Which projects stopped, and when?",
-				get: "/api/cohort/projects?status=Inactive&fields=slug,name,scfAwarded,statusBasis,statusHistory,shutdownAnnounced,stoppedOn,lastActivity,lastActivityEvent&format=csv",
-				read: "shutdownAnnounced is the team's own date. Without it the project stopped some time after lastActivity. stoppedOn is only the day we recorded it.",
+				get: "/api/cohort/projects?status=Inactive&fields=name,slug,scfAwarded,shutdownFrom,shutdownTo,shutdownWhat,shutdownUrl,stopReportedByOthers,lastSignOfLife,lastSignOfLifeWhat,lastSignOfLifeUrl,inactiveRecordedOn,inactiveNote,statusDisputed&format=csv",
+				read: "shutdownFrom and shutdownTo are the project's own stop date, with its notice in shutdownUrl. Without a notice the project stopped on lastSignOfLife or later. inactiveRecordedOn is only the day we recorded it. inactiveNote says when the row is not a plain stop.",
 			},
 			{
 				ask: "How active is a project month by month?",
@@ -745,11 +814,11 @@ export const COHORT_DEFINITIONS = {
 	contractsMentioned:
 		"How many live mainnet contracts the project's own repositories name that are not shown to be its own (GET /api/cohort/contracts?tier=mentioned). A lead to check, never counted as the project's contracts.",
 	statusHistory:
-		"Every status change the directory's daily snapshots recorded since 2026-10-02, and earlier changes where a dated record proves one. dateMeans: recorded is the day we recorded the change; reported is the day a source gives for the change itself. [] means none recorded, not that the status never changed.",
-	shutdownAnnounced:
-		"The team's own notice that the product closed, with its date and page: the stop date. null means no notice was found. Without one, lastActivity is the last sign of life any source saw, and the project stopped some time after it.",
+		"Every status change we can prove, back to 2026-06-14: from the directory's daily snapshots since 2026-10-02, and before that from the dated public record of our own decisions. Each date is the day we recorded the change (dateMeans recorded), which says when we looked and never when a project stopped; many were recorded in batches. reported would be a day a source gives for the change itself. Rows folded into another row as duplicates are left out. [] means none recorded, not that the status never changed.",
+	shutdown:
+		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which came a median of 477 days after the last sign of life (measured 2026-12-05), so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
 	awards:
-		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
+		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
 	hackathons:
 		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own GitHub organisation entered another product. A shared personal account alone is not enough. [] means none tied, not none entered.",
 	day180KindsReadable:
@@ -766,8 +835,16 @@ export const COHORT_DEFINITIONS = {
 		"SDF's plan's recommended scope: projects that launched on or after 2024-02-20, the day Soroban went live on mainnet (launchPeriod since-soroban). dated: a launch with its own day, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. byWindowOnly: proved to have launched between two dates after that day. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). The other four counts are the rest of the group by launchPeriod, so the five periods add up to it.",
 	evidenceNotes:
 		"Where our own data contradicts the recorded status or reading (for example a row recorded Inactive whose contracts outside callers still use), or a ledger-checked record adds context. Statuses are never moved here; the row keeps its recorded status.",
-	stoppedOn:
-		"The first day a daily directory snapshot recorded the project as Inactive (snapshots since 2026-10-02). It is the day we recorded the verdict, not the day the project stopped; statusVerdictDate is when the current status was set.",
+	inactiveRecordedOn:
+		"The first day the directory recorded the project as Inactive. Our own record, exact to the day where a log or a snapshot shows the write and otherwise the day the decision was committed. It is not the day the project stopped (see shutdown).",
+	statusDisputed:
+		"true when our own measured data contradicts the recorded status: an Inactive project whose contracts outside accounts still call, or whose team still ships; a Live one whose team announced a shutdown. The row keeps its recorded status, and evidenceNotes names the fact.",
+	lastActivity:
+		"The newest dated act any source shows: a commit, a release, a contract event, a store update, an award decision. Never a day we read a page, and never an upper bound: SCF's payments have no day of their own, so they are in lastPaymentBy (paid no later than) and do not move lastActivity.",
+	scfPaidAtLeastAwarded:
+		"SCF's own project page shows a paid total at least as large as the awarded total. Where the paid figure does not split into tranches (mainnetTranchePaid null), this still says the money was paid out; it does not say which deliverable it was paid for.",
+	journeySummary:
+		"summary on GET /api/cohort/journey: the project on one screen, the same fields as its row in /api/cohort/projects, before the full list of events.",
 	planReading:
 		"The team's own planned mainnet date (its SCF proposal's mainnet deliverable) set against what we can see, once that date is more than 90 days past: on-chain launch seen; a product release seen, nothing on chain; live on testnet, nothing on mainnet; or no launch evidence of any kind. A plan is never a launch.",
 	mainnetReading:
@@ -840,6 +917,7 @@ export interface ProjectFilters {
 	/** Known launch on or after this day. */
 	launchedSince?: string;
 	day180?: (typeof DAY180_TWO_SIGNAL_READINGS)[number];
+	statusDisputed?: boolean;
 	scfAwarded?: boolean;
 	firstAwardYear?: string;
 	awardType?: (typeof AWARD_TYPES)[number];
@@ -865,7 +943,8 @@ export function filterProjects(
 			(!f.planType || p.planType === f.planType) &&
 			(!f.launchPeriod || p.launchPeriod === f.launchPeriod) &&
 			(!f.launchedSince || (p.launchKnownDate ?? "") >= f.launchedSince) &&
-			(!f.day180 || p.day180TwoSignals === f.day180),
+			(!f.day180 || p.day180TwoSignals === f.day180) &&
+			(f.statusDisputed === undefined || p.statusDisputed === f.statusDisputed),
 	);
 }
 
@@ -901,10 +980,11 @@ export const filterMonths = (
 
 export const filterIds = (
 	b: CohortBundle,
-	f: { slug?: string; kind?: string; tier?: string },
+	f: { slug?: string; kind?: string; tier?: string; ids?: string[] },
 ): CohortId[] =>
 	b.ids.filter(
 		(x) =>
+			(!f.ids || f.ids.includes(x.id)) &&
 			(!f.slug || x.slug === f.slug) &&
 			(!f.kind || x.kind === f.kind) &&
 			(!f.tier || x.tier === f.tier),
@@ -912,12 +992,19 @@ export const filterIds = (
 
 export const filterAwards = (
 	b: CohortBundle,
-	f: { slug?: string; round?: number; kind?: string; mainnetPaid?: boolean },
+	f: {
+		slug?: string;
+		/** One round, or the first and last of a range. */
+		round?: [number, number];
+		kind?: string;
+		mainnetPaid?: boolean;
+	},
 ): CohortAward[] =>
 	b.awards.filter(
 		(x) =>
 			(!f.slug || x.slug === f.slug) &&
-			(f.round === undefined || x.round === f.round) &&
+			(!f.round ||
+				(x.round !== null && x.round >= f.round[0] && x.round <= f.round[1])) &&
 			(!f.kind || x.kind === f.kind) &&
 			(f.mainnetPaid === undefined || x.mainnetTranchePaid === f.mainnetPaid),
 	);
@@ -926,16 +1013,18 @@ const csvCell = (v: unknown): string => {
 	const t =
 		v === null || v === undefined
 			? ""
-			: typeof v === "object"
-				? JSON.stringify(v)
-				: String(v);
+			: Array.isArray(v) && v.every((x) => typeof x !== "object")
+				? v.join("; ")
+				: typeof v === "object"
+					? JSON.stringify(v)
+					: String(v);
 	// Text teams wrote must not run as a formula when a spreadsheet opens it.
 	const safe = typeof v === "string" && /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
 	return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 
 /** Every matching row as CSV (?format=csv). An empty cell is null: not known.
- * Lists and nested fields are JSON in their cell. */
+ * A list of words is joined with "; "; a nested field is JSON in its cell. */
 export function cohortCsv(
 	name: "projects" | "ids" | "awards" | "months" | "retention",
 	b: CohortBundle,

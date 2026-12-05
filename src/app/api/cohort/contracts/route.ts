@@ -5,6 +5,7 @@
  * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  *
  *   ?slug=blend&kind=contract&tier=proved&limit=1000&offset=0
+ *   ?id=CABC...,GDEF...   look ids up: meta.notInOurMap lists the unknown ones
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { clampLimit, clampOffset } from "@/lib/http-params";
@@ -19,11 +20,12 @@ import {
 	filterIds,
 	ID_KINDS,
 	ID_TIERS,
+	listParam,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
 
-const KNOWN = ["slug", "kind", "tier", "limit", "offset", "format"];
+const KNOWN = ["id", "slug", "kind", "tier", "limit", "offset", "format"];
 
 export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/contracts");
@@ -36,7 +38,13 @@ export async function GET(req: NextRequest) {
 			validParams: KNOWN,
 		});
 	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
+	const ids = listParam(sp.get("id")?.toUpperCase() ?? null);
+	if (ids && ids.length > 200)
+		return cohortBadRequest("At most 200 ids in one call.", {
+			hint: "For more, read the whole list with format=csv and join it yourself.",
+		});
 	const filters = {
+		ids,
 		slug: read("slug"),
 		kind: read("kind"),
 		tier: read("tier"),
@@ -73,6 +81,9 @@ export async function GET(req: NextRequest) {
 				...cohortMeta(bundle),
 				filters: { ...filters, limit, offset },
 				counts: { returned: page.length, total: rows.length },
+				...(ids && {
+					notInOurMap: ids.filter((id) => !rows.some((x) => x.id === id)),
+				}),
 				order: "By project slug, then kind, then id. Order is not a rank.",
 				definitions: {
 					tiers: COHORT_DEFINITIONS.idTiers,

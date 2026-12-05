@@ -10,6 +10,7 @@ import {
 	cohortMeta,
 	cohortRequest,
 	journeyOf,
+	SIMPLE_FIELDS,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
@@ -73,6 +74,20 @@ export async function GET(req: NextRequest) {
 				category: p?.category ?? null,
 				gaps: p?.gaps ?? [],
 			},
+			summary: Object.fromEntries(
+				[
+					...SIMPLE_FIELDS,
+					"launchWindow",
+					"day180Date",
+					"day180SignalKinds",
+					"day180Chain",
+					"shutdownFrom",
+					"shutdownTo",
+					"lastSignOfLife",
+					"inactiveNote",
+					"evidenceNotes",
+				].map((f) => [f, (p as unknown as Record<string, unknown>)?.[f]]),
+			),
 			events,
 		},
 		{ headers },

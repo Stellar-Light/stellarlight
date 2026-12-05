@@ -1699,6 +1699,9 @@ const COHORT_PROJECT = {
 			nullable: true,
 			description: "SCF's own paid figure on its project page.",
 		},
+		scfPaidAtLeastAwarded: cb(
+			"SCF's page shows at least the whole awarded total paid; null when the page gives no figures (meta.definitions.scfPaidAtLeastAwarded).",
+		),
 		scfPaidSplit: cs(
 			"exact when the paid figure split exactly into tranche shares, else why it did not (no-fit, budgets-differ, ambiguous).",
 		),
@@ -1967,8 +1970,39 @@ const COHORT_PROJECT = {
 		),
 		lastActivity: cd("Latest activity of any kind."),
 		lastActivityEvent: cs("The event behind lastActivity."),
-		stoppedOn: cd(
-			"The first day a daily snapshot recorded it Inactive: when we recorded the verdict, not when it stopped (meta.definitions.stoppedOn).",
+		lastPaymentBy: cd(
+			"SCF had made its last payment by this day: a bound, not the day it paid (meta.definitions.lastActivity).",
+		),
+		statusDisputed: {
+			type: "boolean",
+			description:
+				"Our own measured data contradicts the recorded status; evidenceNotes says how (meta.definitions.statusDisputed).",
+		},
+		inactiveRecordedOn: cd(
+			"The first day the directory recorded it Inactive: our record, not the day it stopped (meta.definitions.inactiveRecordedOn).",
+		),
+		shutdownAnnouncedFrom: cd(
+			"The project's own closing notice: the earliest day it was announced.",
+		),
+		shutdownAnnouncedTo: cd("The latest day that notice was announced."),
+		shutdownFrom: cd(
+			"The earliest day the project stopped, by its own statement (meta.definitions.shutdown).",
+		),
+		shutdownTo: cd(
+			"The latest day it stopped, by its own statement; equal to shutdownFrom when one day is known.",
+		),
+		shutdownWhat: cs("What exactly ended, in words."),
+		shutdownUrl: cs("The project's own statement."),
+		stopReportedByOthers: cs(
+			"A stop only press or partners report, in words; null when none.",
+		),
+		lastSignOfLife: cd(
+			"Inactive projects with no notice: the newest day a source shows it working. It stopped on that day or later.",
+		),
+		lastSignOfLifeWhat: cs("The source behind lastSignOfLife."),
+		lastSignOfLifeUrl: cs("Where that can be checked."),
+		inactiveNote: cs(
+			"Why an Inactive row is not a plain stop, when it is not.",
 		),
 		statusHistory: {
 			type: "array",
@@ -1989,16 +2023,6 @@ const COHORT_PROJECT = {
 					basis: cs("What the new status rested on."),
 					url: cs("The record behind it."),
 				},
-			},
-		},
-		shutdownAnnounced: {
-			type: "object",
-			nullable: true,
-			description:
-				"The team's own closing notice; null when none was found (meta.definitions.shutdownAnnounced).",
-			properties: {
-				date: { type: "string" },
-				url: { type: "string" },
 			},
 		},
 		hackathons: {
@@ -16730,6 +16754,13 @@ export const partnerSpec: OpenAPISpec = {
 						schema: { type: "string", enum: [...LAUNCH_PERIODS] },
 					},
 					{
+						name: "statusDisputed",
+						in: "query",
+						description:
+							"true: projects whose recorded status our own measured data contradicts.",
+						schema: { type: "boolean" },
+					},
+					{
 						name: "launchedSince",
 						in: "query",
 						description:
@@ -16822,6 +16853,7 @@ export const partnerSpec: OpenAPISpec = {
 																inCohort: { type: "boolean" },
 																planType: { type: "string" },
 																launchPeriod: { type: "string" },
+																statusDisputed: { type: "boolean" },
 																launchedSince: { type: "string" },
 																day180: { type: "string" },
 																scfAwarded: { type: "boolean", nullable: true },
@@ -16879,10 +16911,17 @@ export const partnerSpec: OpenAPISpec = {
 				tags: ["Partner-only"],
 				summary: "One row per contract, account, asset or deployer",
 				description:
-					"Needs a key on the cohort allowlist (401 without one). One row per mainnet contract, account, asset or deployer to leave out, with the project it belongs to, what ties it and how strongly; plus contracts a project's repositories only name, and verified contracts no listed project holds (slug null). Filter by slug, kind, tier.",
+					"Needs a key on the cohort allowlist (401 without one). One row per mainnet contract, account, asset or deployer to leave out, with the project it belongs to, what ties it and how strongly; plus contracts a project's repositories only name, and verified contracts no listed project holds (slug null). Filter by slug, kind, tier, or look ids up with id.",
 				"x-partner-only": true,
 				security: COHORT_SECURITY,
 				parameters: [
+					{
+						name: "id",
+						in: "query",
+						description:
+							"Look ids up: up to 200 contract or account addresses with commas. meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist.",
+						schema: { type: "string" },
+					},
 					{
 						name: "slug",
 						in: "query",
@@ -16936,6 +16975,11 @@ export const partnerSpec: OpenAPISpec = {
 															description:
 																"Echo of the request parameters, not served facts; absent or null = not applied.",
 															properties: {
+																ids: {
+																	type: "array",
+																	nullable: true,
+																	items: { type: "string" },
+																},
 																slug: { type: "string", nullable: true },
 																kind: { type: "string", nullable: true },
 																tier: { type: "string", nullable: true },
@@ -16951,6 +16995,12 @@ export const partnerSpec: OpenAPISpec = {
 																returned: { type: "integer" },
 																total: { type: "integer" },
 															},
+														},
+														notInOurMap: {
+															type: "array",
+															items: { type: "string" },
+															description:
+																"Only with id: the ids asked for that we do not hold. Not a statement that they do not exist.",
 														},
 														order: { type: "string" },
 														definitions: {
@@ -16972,6 +17022,7 @@ export const partnerSpec: OpenAPISpec = {
 													slug: cs(
 														"The project; null for a contract no listed project holds.",
 													),
+													project: cs("The project's name."),
 													kind: { type: "string", enum: [...ID_KINDS] },
 													id: {
 														type: "string",
@@ -17027,8 +17078,9 @@ export const partnerSpec: OpenAPISpec = {
 					{
 						name: "round",
 						in: "query",
-						description: "One SCF round number.",
-						schema: { type: "integer", minimum: 1, maximum: 999 },
+						description:
+							"One SCF round number, such as 45, or a range, such as 35-42.",
+						schema: { type: "string", pattern: "^\\d{1,3}(-\\d{1,3})?$" },
 					},
 					{
 						name: "kind",
@@ -17079,7 +17131,7 @@ export const partnerSpec: OpenAPISpec = {
 																"Echo of the request parameters, not served facts; absent or null = not applied.",
 															properties: {
 																slug: { type: "string", nullable: true },
-																round: { type: "integer", nullable: true },
+																round: { type: "string", nullable: true },
 																kind: { type: "string", nullable: true },
 																mainnetPaid: {
 																	type: "boolean",
@@ -17165,6 +17217,18 @@ export const partnerSpec: OpenAPISpec = {
 														description:
 															"SCF has paid the mainnet tranche; null when it cannot be read or the award has none.",
 													},
+													tranchesPaid: ci(
+														"Tranches the paid share covers; null when the share cannot be read.",
+													),
+													tranchesTotal: ci(
+														"Tranches in the award's schedule.",
+													),
+													pagePaidAtLeastAwarded: cb(
+														"SCF's page shows at least the project's whole awarded total paid.",
+													),
+													plannedMainnetOverdueDays: ci(
+														"Days the team's planned mainnet date is past with the mainnet tranche not paid; null when not past, paid, or no date.",
+													),
 													plannedMainnetBy: cd(
 														"The team's own planned mainnet date.",
 													),
@@ -17263,6 +17327,11 @@ export const partnerSpec: OpenAPISpec = {
 														"What is not known about the project, never filled in. [] when nothing is named.",
 												},
 											},
+										},
+										summary: {
+											allOf: [{ $ref: "#/components/schemas/CohortProject" }],
+											description:
+												"The project on one screen: a short set of the fields of its row in /api/cohort/projects (meta.definitions.journeySummary).",
 										},
 										events: {
 											type: "array",

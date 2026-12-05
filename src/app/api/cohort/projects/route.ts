@@ -36,6 +36,7 @@ const KNOWN = [
 	"launchPeriod",
 	"launchedSince",
 	"day180",
+	"statusDisputed",
 	"fields",
 	"scfAwarded",
 	"firstAwardYear",
@@ -67,6 +68,12 @@ export async function GET(req: NextRequest) {
 		return cohortBadRequest(`Invalid inCohort '${sp.get("inCohort")}'.`, {
 			validValues: ["true", "false"],
 		});
+	const statusDisputed = triStateBoolParam(sp.get("statusDisputed"));
+	if (statusDisputed === "invalid")
+		return cohortBadRequest(
+			`Invalid statusDisputed '${sp.get("statusDisputed")}'.`,
+			{ validValues: ["true", "false"] },
+		);
 	const slugs = listParam(sp.get("slug")?.toLowerCase() ?? null);
 	const missing = unknownSlug(bundle, slugs);
 	if (missing)
@@ -143,6 +150,7 @@ export async function GET(req: NextRequest) {
 		launchPeriod,
 		launchedSince,
 		day180,
+		statusDisputed,
 		scfAwarded,
 		firstAwardYear,
 		awardType: awardType as (typeof AWARD_TYPES)[number] | undefined,

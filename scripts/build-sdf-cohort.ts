@@ -191,6 +191,7 @@ type V2 = Pick<
 	| "launchKnownDate"
 	| "launchKnownBasis"
 	| "launchWindow"
+	| "statusDisputed"
 	| "day180TwoSignals"
 	| "day180SignalKinds"
 	| "confidence"
@@ -212,13 +213,28 @@ const AWARD_TYPE: Record<string, CohortProject["firstAwardType"]> = {
 	unknown: "unknown",
 };
 
-const ids = extra<CohortId[]>("ids.json");
+const idRows = extra<Omit<CohortId, "project">[]>("ids.json");
 const statusHistory = extra<
 	Record<
 		string,
 		{
 			changes: StatusChange[];
-			shutdown: { date: string; url: string } | null;
+			/** An Inactive project's stop record (extras/status_history.py). */
+			stop: Record<
+				| "inactiveRecordedOn"
+				| "announcedFrom"
+				| "announcedTo"
+				| "stoppedFrom"
+				| "stoppedTo"
+				| "what"
+				| "url"
+				| "reportedByOthers"
+				| "lastSign"
+				| "lastSignWhat"
+				| "lastSignUrl"
+				| "note",
+				string | null
+			> | null;
 		}
 	>
 >("status_history.json");
@@ -227,7 +243,7 @@ const awards = extra<CohortAward[]>("awards.json");
 const months = extra<MonthTuple[]>("months.json");
 const chain = extra<Record<string, Day180Chain>>("day180_chain.json");
 const mentioned = new Map<string, number>();
-for (const x of ids)
+for (const x of idRows)
 	if (x.slug && x.tier === "mentioned")
 		mentioned.set(x.slug, (mentioned.get(x.slug) ?? 0) + 1);
 
@@ -246,6 +262,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 		const o = operating.get(f.slug) ?? {};
 		const x = v2.rows[f.slug];
 		if (!x) throw new Error(`cohort_v2.json has no row '${f.slug}'`);
+		const stop = statusHistory[f.slug]?.stop;
 		const firstAwardType = o.first_award_type
 			? AWARD_TYPE[o.first_award_type]
 			: null;
@@ -274,6 +291,10 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			scfPage: x.scfAwarded ? x.scfPage : null,
 			scfTotalAwardedUsd: usd(x.scfTotalAwardedUsd),
 			scfTotalPaidUsd: usd(x.scfTotalPaidUsd),
+			scfPaidAtLeastAwarded:
+				x.scfTotalPaidUsd === null || !x.scfTotalAwardedUsd
+					? null
+					: x.scfTotalPaidUsd >= x.scfTotalAwardedUsd,
 			scfPaidSplit: x.scfPaidSplit,
 			buildAwards: x.buildAwards,
 			mainnetTranchePaid: x.mainnetTranchePaid,
@@ -359,9 +380,21 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			tomlDeclaredAccountCreated: str(c.toml_declared_account_created),
 			lastActivity: str(f.last_activity),
 			lastActivityEvent: str(f.last_activity_event),
-			stoppedOn: str(f.stopped_on),
+			lastPaymentBy: str(f.last_payment_by),
+			statusDisputed: x.statusDisputed,
+			inactiveRecordedOn: stop?.inactiveRecordedOn ?? str(f.stopped_on),
+			shutdownAnnouncedFrom: stop?.announcedFrom ?? null,
+			shutdownAnnouncedTo: stop?.announcedTo ?? null,
+			shutdownFrom: stop?.stoppedFrom ?? null,
+			shutdownTo: stop?.stoppedTo ?? null,
+			shutdownWhat: stop?.what ?? null,
+			shutdownUrl: stop?.url ?? null,
+			stopReportedByOthers: stop?.reportedByOthers ?? null,
+			lastSignOfLife: stop?.lastSign ?? null,
+			lastSignOfLifeWhat: stop?.lastSignWhat ?? null,
+			lastSignOfLifeUrl: stop?.lastSignUrl ?? null,
+			inactiveNote: stop?.note ?? null,
 			statusHistory: statusHistory[f.slug]?.changes ?? [],
-			shutdownAnnounced: statusHistory[f.slug]?.shutdown ?? null,
 			hackathons: hackathons[f.slug] ?? [],
 			builderSupport: [
 				...(x.scfAwarded ? (["SCF award"] as const) : []),
@@ -402,6 +435,13 @@ for (const e of journeyRows) {
 		e.basis,
 	]);
 }
+
+const nameOf = new Map(projects.map((p) => [p.slug, p.name]));
+const ids: CohortId[] = idRows.map((x) => ({
+	slug: x.slug,
+	project: (x.slug && nameOf.get(x.slug)) || null,
+	...x,
+}));
 
 const bundle: CohortBundle = {
 	asOf: ASOF,

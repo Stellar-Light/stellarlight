@@ -272,8 +272,7 @@ export function SdfCohortDashboard() {
 				.flatMap((p) =>
 					p.statusHistory.map((c) => ({ ...c, name: p.name ?? p.slug })),
 				)
-				.sort((a, z) => z.date.localeCompare(a.date))
-				.slice(0, 40),
+				.sort((a, z) => z.date.localeCompare(a.date)),
 		[projects],
 	);
 
@@ -787,19 +786,21 @@ export function SdfCohortDashboard() {
 			</Card>
 
 			<Card
-				title="Status changes on record"
-				description={defs.statusHistory}
+				title={`Status changes on record, the latest ${Math.min(40, changes.length)} of ${changes.length}`}
+				description={`${defs.statusHistory} Every change is on each project's row in /api/cohort/projects (statusHistory).`}
 				className="mb-6"
 			>
 				<Table
 					head={["Project", "Date", "The date is when", "From", "To"]}
-					rows={changes.map((c) => [
-						c.name,
-						c.date,
-						c.dateMeans === "recorded" ? "we recorded it" : "it was reported",
-						c.from ?? "not listed",
-						c.to,
-					])}
+					rows={changes
+						.slice(0, 40)
+						.map((c) => [
+							c.name,
+							c.date,
+							c.dateMeans === "recorded" ? "we recorded it" : "it was reported",
+							c.from ?? "not listed",
+							c.to,
+						])}
 				/>
 			</Card>
 

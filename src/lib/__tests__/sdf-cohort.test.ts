@@ -75,7 +75,26 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		launchDate: null,
 		launchEvidenceUrl: null,
 		statusBasis: null,
-		stoppedOn: null,
+		lastPaymentBy: null,
+		statusDisputed: false,
+		inactiveRecordedOn: null,
+		shutdownAnnouncedFrom: null,
+		shutdownAnnouncedTo: null,
+		shutdownFrom: null,
+		shutdownTo: null,
+		shutdownWhat: null,
+		shutdownUrl: null,
+		stopReportedByOthers: null,
+		lastSignOfLife: null,
+		lastSignOfLifeWhat: null,
+		lastSignOfLifeUrl: null,
+		inactiveNote: null,
+		scfPaidAtLeastAwarded: null,
+		scfTotalAwardedUsd: null,
+		scfTotalPaidUsd: null,
+		lastOnchainEvent: null,
+		lastCommit: null,
+		contracts: null,
 		lastActivity: null,
 		lastActivityEvent: null,
 		day180Date: null,
@@ -104,7 +123,6 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		evidenceNotes: [],
 		gaps: [],
 		statusHistory: [],
-		shutdownAnnounced: null,
 		hackathons: [],
 		contractsMentioned: 0,
 		...over,
@@ -217,7 +235,13 @@ const BUNDLE: CohortBundle = {
 			launchEvidence: "none",
 		}),
 		// not SCF
-		proj({ slug: "delta", status: "Live", scfAwarded: false }),
+		// recorded Live, and our own readings say otherwise
+		proj({
+			slug: "delta",
+			status: "Live",
+			scfAwarded: false,
+			statusDisputed: true,
+		}),
 	],
 	journey: {
 		alpha: [
@@ -262,6 +286,7 @@ const BUNDLE: CohortBundle = {
 	ids: [
 		{
 			slug: "alpha",
+			project: "Alpha",
 			kind: "contract",
 			id: "CABC",
 			tier: "proved",
@@ -273,6 +298,7 @@ const BUNDLE: CohortBundle = {
 		},
 		{
 			slug: "alpha",
+			project: "Alpha",
 			kind: "contract",
 			id: "CMEN",
 			tier: "mentioned",
@@ -284,6 +310,7 @@ const BUNDLE: CohortBundle = {
 		},
 		{
 			slug: null,
+			project: null,
 			kind: "contract",
 			id: "CUNA",
 			tier: "unattached",
@@ -314,6 +341,10 @@ const BUNDLE: CohortBundle = {
 			paidShareSeenBy: "2026-11-24",
 			paidShareNotSeenAt: null,
 			mainnetTranchePaid: true,
+			tranchesPaid: 4,
+			tranchesTotal: 4,
+			pagePaidAtLeastAwarded: true,
+			plannedMainnetOverdueDays: null,
 			plannedMainnetBy: "2026-09-30",
 			plannedMainnetBasis: "labelled completion date",
 			onchainMetric: "100 accounts",
@@ -337,6 +368,10 @@ const BUNDLE: CohortBundle = {
 			paidShareSeenBy: null,
 			paidShareNotSeenAt: null,
 			mainnetTranchePaid: null,
+			tranchesPaid: null,
+			tranchesTotal: null,
+			pagePaidAtLeastAwarded: null,
+			plannedMainnetOverdueDays: null,
 			plannedMainnetBy: null,
 			plannedMainnetBasis: null,
 			onchainMetric: null,
@@ -480,7 +515,16 @@ describe("cohort projects", () => {
 				).json()
 			).meta.counts.total,
 		).toBe(0);
+		const disputed = async (v: string) =>
+			(
+				await (
+					await projectsGET(req(`/api/cohort/projects?statusDisputed=${v}`, ok))
+				).json()
+			).projects.map((p: CohortProject) => p.slug);
+		expect(await disputed("true")).toEqual(["delta"]);
+		expect(await disputed("false")).not.toContain("delta");
 		for (const q of [
+			"statusDisputed=maybe",
 			"awardType=grant",
 			"status=Dead",
 			"category=Nope",
@@ -551,6 +595,16 @@ describe("cohort contracts", () => {
 		expect((await get("?slug=nope")).status).toBe(404);
 	});
 
+	it("looks ids up, and names the ones it does not hold", async () => {
+		const body = await (await get("?id=cabc,CZZZ")).json();
+		expect(body.ids.map((x: { id: string }) => x.id)).toEqual(["CABC"]);
+		expect(body.ids[0].project).toBe("Alpha");
+		expect(body.meta.notInOurMap).toEqual(["CZZZ"]);
+		expect((await (await get("")).json()).meta.notInOurMap).toBeUndefined();
+		const many = Array.from({ length: 201 }, (_, i) => `C${i}`).join(",");
+		expect((await get(`?id=${many}`)).status).toBe(400);
+	});
+
 	it("a mentioned contract never counts as the project's own", () => {
 		const r = cohortRetention(BUNDLE);
 		expect(r.ids.byTier).toMatchObject({
@@ -574,6 +628,8 @@ describe("cohort awards", () => {
 	it("filters, and leaves awards it cannot read out of both paid answers", async () => {
 		expect(await names("")).toEqual(["Alpha", "Unlisted"]);
 		expect(await names("?round=42")).toEqual(["Alpha"]);
+		expect(await names("?round=41-42")).toEqual(["Alpha"]);
+		expect(await names("?round=30-41")).toEqual([]);
 		expect(await names("?kind=public-goods")).toEqual(["Unlisted"]);
 		expect(await names("?mainnetPaid=true")).toEqual(["Alpha"]);
 		expect(await names("?mainnetPaid=false")).toEqual([]);
@@ -606,6 +662,20 @@ describe("cohort CSV", () => {
 		).text();
 		expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
 		expect(csv).toContain(",-1,");
+		// a list of words is one readable cell, not code
+		const words = await cohortCsv(
+			"projects",
+			BUNDLE,
+			[
+				{
+					...BUNDLE.projects[0],
+					builderSupport: ["SCF award", "hackathon prize"],
+				},
+			],
+			{},
+			["slug", "builderSupport"],
+		).text();
+		expect(words).toContain("alpha,SCF award; hackathon prize");
 	});
 	it("needs a key and a format it knows", async () => {
 		expect((await awardsGET(req("/api/cohort/awards?format=csv"))).status).toBe(
@@ -873,6 +943,12 @@ describe("cohort journey", () => {
 			basis: "SCF round decision date",
 		});
 		expect(body.meta.counts).toEqual({ events: 3, withEvidenceUrl: 2 });
+		expect(body.summary).toMatchObject({
+			name: "Alpha",
+			status: "Live",
+			statusDisputed: false,
+			launchKnownDate: "2025-06-01",
+		});
 		expect(journeyOf(BUNDLE, "delta")).toEqual([]);
 		expect(journeyOf(BUNDLE, "nope")).toBeNull();
 		expect(

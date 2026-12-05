@@ -58,11 +58,14 @@ export async function GET(req: NextRequest) {
 			validValues: AWARD_TYPES,
 		});
 	const roundText = read("round");
-	if (roundText && !/^\d{1,3}$/.test(roundText))
+	const span = roundText?.match(/^(\d{1,3})(?:-(\d{1,3}))?$/);
+	if (roundText && !span)
 		return cohortBadRequest(`Invalid round '${roundText}'.`, {
-			hint: "A round number, such as 45.",
+			hint: "A round number, such as 45, or a range, such as 35-42.",
 		});
-	const round = roundText ? Number(roundText) : undefined;
+	const round = span
+		? ([Number(span[1]), Number(span[2] ?? span[1])] as [number, number])
+		: undefined;
 	const paidText = read("mainnetPaid");
 	if (paidText && paidText !== "true" && paidText !== "false")
 		return cohortBadRequest(`Invalid mainnetPaid '${paidText}'.`, {
@@ -83,7 +86,7 @@ export async function GET(req: NextRequest) {
 		{
 			meta: {
 				...cohortMeta(bundle),
-				filters: { slug, round, kind, mainnetPaid, limit, offset },
+				filters: { slug, round: roundText, kind, mainnetPaid, limit, offset },
 				counts: { returned: page.length, total: rows.length },
 				order:
 					"Newest round first, then by project name; awards with no round number last. Order is not a rank.",
