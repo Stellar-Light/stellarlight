@@ -42,6 +42,7 @@ import {
 	type MonthTuple,
 	parseRegister,
 	planTypeOf,
+	SCF_PAGES_READ_SINCE,
 	type ScfPage,
 	type StatusChange,
 	servedText,
@@ -461,13 +462,18 @@ for (const e of journeyRows) {
 		e.event,
 		detail,
 		str(e.evidence_url),
-		e.source,
+		// which version of our files a row came from, and where to look in
+		// them, mean nothing to a reader who does not have them
+		e.source
+			.replace(/^v1: /, "")
+			.replace("; see scf_cohort.csv", ""),
 		e.strength,
-		e.basis,
+		e.basis.replace("; see scf_cohort.csv", ""),
 	]);
 }
 
 const nameOf = new Map(projects.map((p) => [p.slug, p.name]));
+const rowOf = new Map(projects.map((p) => [p.slug, p]));
 const ids: CohortId[] = idRows.map((x) => ({
 	slug: x.slug,
 	project: (x.slug && nameOf.get(x.slug)) || null,
@@ -510,10 +516,18 @@ const bundle: CohortBundle = {
 			(z.end ?? "").localeCompare(a.end ?? "") || a.name.localeCompare(z.name),
 	),
 	hackathonEntries: hackathonEntries
-		.map((e) => ({
-			...e,
-			project: (e.slug && nameOf.get(e.slug)) || null,
-		}))
+		.map(({ slug, project: _, ...e }) => {
+			// what the project became rides on the entry, so no join is needed
+			const p = slug ? rowOf.get(slug) : undefined;
+			return {
+				slug,
+				project: p?.name ?? null,
+				status: p?.status ?? null,
+				scfAwarded: p?.scfAwarded ?? null,
+				firstScfAward: p?.firstScfAward ?? null,
+				...e,
+			};
+		})
 		.sort(
 			(a, z) =>
 				(z.endedAt ?? "").localeCompare(a.endedAt ?? "") ||
@@ -560,6 +574,42 @@ for (const p of projects) {
 	for (const id of p.onchainIds.contracts)
 		if (!held.some((x) => x.id === id))
 			throw new Error(`${p.slug}: ${id} is in onchainIds and not in ids.json`);
+}
+
+// The totals and the rows must tell one story.
+// A launch with a day of its own, and only that, has a day-180 reading: the
+// totals count the first and the rows show the second.
+for (const p of projects) {
+	const read = !!p.day180TwoSignals && p.day180TwoSignals !== "no launch date";
+	if ((p.launchKnownBasis === "dated") !== read)
+		throw new Error(
+			`${p.slug}: launch basis ${p.launchKnownBasis} with day 180 '${p.day180TwoSignals}'`,
+		);
+}
+// Every hackathon entry tied to a project is on that project's journey.
+for (const [slug, list] of Object.entries(hackathons)) {
+	const onJourney = (journey[slug] ?? []).filter(
+		(e) => e[4] === "hackathon entry",
+	).length;
+	if (onJourney < list.length)
+		throw new Error(
+			`${slug}: ${list.length} hackathon entries tied, ${onJourney} on its journey`,
+		);
+}
+// No paid share is seen before the day the awards definition says we began.
+for (const x of awards)
+	for (const d of [x.paidShareSeenBy, x.paidShareNotSeenAt])
+		if (d && d < SCF_PAGES_READ_SINCE)
+			throw new Error(
+				`${x.scfPage}: a read on ${d}, before ${SCF_PAGES_READ_SINCE}`,
+			);
+// No month after the snapshot, and the snapshot's own month says it is not over.
+for (const m of months) {
+	const month = m[1] as string;
+	if (month > ASOF.slice(0, 7))
+		throw new Error(`${m[0]}: a month after the snapshot, ${month}`);
+	if (month === ASOF.slice(0, 7) && m[2] !== true)
+		throw new Error(`${m[0]}: ${month} is not over and not marked partial`);
 }
 
 // Nothing private may ride along: no local paths and no internal ids

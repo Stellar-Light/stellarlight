@@ -423,6 +423,9 @@ const BUNDLE: CohortBundle = {
 		{
 			slug: "alpha",
 			project: "Alpha",
+			status: "Live",
+			scfAwarded: true,
+			firstScfAward: "2025-01-01",
 			eventId: "stellar-hacks-agents",
 			event: "Stellar Hacks: Agents",
 			endedAt: "2026-04-13",
@@ -438,6 +441,9 @@ const BUNDLE: CohortBundle = {
 		{
 			slug: null,
 			project: null,
+			status: null,
+			scfAwarded: null,
+			firstScfAward: null,
 			eventId: "stellar-hacks-agents",
 			event: "Stellar Hacks: Agents",
 			endedAt: "2026-04-13",
@@ -453,6 +459,9 @@ const BUNDLE: CohortBundle = {
 		{
 			slug: null,
 			project: null,
+			status: null,
+			scfAwarded: null,
+			firstScfAward: null,
 			eventId: "campus-hack-2023",
 			event: "Campus Hack",
 			endedAt: "2023-10-01",
@@ -517,6 +526,13 @@ describe("what may not be served", () => {
 		expect(banned("https://jsr.io/@a/b/doc/~/Contract")).toBe(false);
 		expect(banned("https://docs.a.org/home/addresses")).toBe(false);
 	});
+	it("catches our own working words, not a team's file names", () => {
+		expect(banned("Held already, see lane H2.")).toBe(true);
+		expect(banned("$30,000 (our site)")).toBe(true);
+		expect(banned("launch date plus 180 days; see scf_cohort.csv")).toBe(true);
+		expect(banned("package.json; dependency present")).toBe(false);
+		expect(banned("a fast lane for payments")).toBe(false);
+	});
 });
 
 describe("cohort key gate", () => {
@@ -552,7 +568,10 @@ describe("cohort key gate", () => {
 			]) {
 				const res = await get(req(path, h));
 				expect(res.status).toBe(401);
-				expect(Object.keys(await res.json()).sort()).toEqual(["error", "hint"]);
+				const body = await res.json();
+				expect(Object.keys(body).sort()).toEqual(["error", "hint"]);
+				// a key that was sent is refused in words, not asked for again
+				expect(body.error).toBe("This key does not open the cohort data.");
 			}
 		},
 	);
@@ -630,16 +649,39 @@ describe("cohort projects", () => {
 			"planType=toy",
 			"launchPeriod=2024",
 			"launchedSince=2024",
-			"day180=yes",
+			"day180TwoSignals=yes",
+			// the filter is named after the field it reads; the old name is unknown
+			"day180=active",
 			"fields=slug,nope",
+			// paging that is not a whole number is refused, not replaced
+			"limit=-5",
+			"limit=abc",
+			"limit=0",
+			"offset=-1",
+			"offset=1.5",
 		])
 			expect(
 				(await projectsGET(req(`/api/cohort/projects?${q}`, ok))).status,
 			).toBe(400);
+	});
+	it("serves the slugs it holds and names the ones it does not", async () => {
+		const get = (q: string) =>
+			projectsGET(req(`/api/cohort/projects?${q}`, ok));
+		const some = await (await get("slug=alpha,nope,Nada")).json();
+		expect(some.projects.map((p: CohortProject) => p.slug)).toEqual(["alpha"]);
+		expect(some.meta.unknownSlugs).toEqual(["nope", "nada"]);
+		expect(some.meta.filters.slugs).toEqual(["alpha"]);
 		expect(
-			(await projectsGET(req("/api/cohort/projects?slug=alpha,nope", ok)))
-				.status,
-		).toBe(404);
+			(await (await get("slug=alpha")).json()).meta.unknownSlugs,
+		).toBeUndefined();
+		// none known: nothing to serve
+		const none = await get("slug=nope,nada");
+		expect(none.status).toBe(404);
+		expect((await none.json()).unknownSlugs).toEqual(["nope", "nada"]);
+		// a CSV has no place to name them, so it stops
+		const csv = await get("slug=alpha,nope&format=csv");
+		expect(csv.status).toBe(404);
+		expect((await csv.json()).unknownSlugs).toEqual(["nope"]);
 	});
 	it("answers the rows a total counts, with only the columns asked for", async () => {
 		const get = async (q: string) =>
@@ -654,9 +696,9 @@ describe("cohort projects", () => {
 			{ slug: "alpha", launchKnownDate: "2025-06-01" },
 			{ slug: "beta", launchKnownDate: "2026-10-25" },
 		]);
-		expect((await get("day180=active&slug=alpha,beta")).meta.counts.total).toBe(
-			1,
-		);
+		expect(
+			(await get("day180TwoSignals=active&slug=alpha,beta")).meta.counts.total,
+		).toBe(1);
 		expect((await get("launchedSince=2026-01-01")).meta.counts.total).toBe(1);
 		// a short question gets a short answer: its rows and what its columns
 		// mean, not every definition
@@ -698,12 +740,28 @@ describe("cohort contracts", () => {
 		expect((await get("?slug=nope")).status).toBe(404);
 	});
 
-	it("looks ids up, and names the ones it does not hold", async () => {
-		const body = await (await get("?id=cabc,CZZZ")).json();
+	it("looks ids up, and tells an id it does not hold from one that is not an id", async () => {
+		const contract = "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM";
+		const issuer = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+		const body = await (
+			await get(
+				`?id=cabc,CZZZ,${contract},usdc:${issuer},${contract.slice(0, 55)}A`,
+			)
+		).json();
 		expect(body.ids.map((x: { id: string }) => x.id)).toEqual(["CABC"]);
 		expect(body.ids[0].project).toBe("Alpha");
-		expect(body.meta.notInOurMap).toEqual(["CZZZ"]);
+		// well formed and not held: says nothing about whether they exist
+		expect(body.meta.notInOurMap).toEqual([contract, `USDC-${issuer}`]);
+		// a failed checksum or a made-up id is not an id at all
+		expect(body.meta.malformedIds).toEqual([
+			"CZZZ",
+			`${contract.slice(0, 55)}A`,
+		]);
+		const clean = await (await get(`?id=${contract}`)).json();
+		expect(clean.meta.malformedIds).toBeUndefined();
 		expect((await (await get("")).json()).meta.notInOurMap).toBeUndefined();
+		for (const q of ["?limit=x", "?offset=-2"])
+			expect((await get(q)).status).toBe(400);
 		const many = Array.from({ length: 201 }, (_, i) => `C${i}`).join(",");
 		expect((await get(`?id=${many}`)).status).toBe(400);
 	});
@@ -739,9 +797,35 @@ describe("cohort awards", () => {
 		expect(await names("?slug=alpha")).toEqual(["Alpha"]);
 	});
 
+	it("lists the awards it cannot read, and counts them when a filter leaves them out", async () => {
+		expect(await names("?mainnetPaid=unknown")).toEqual(["Unlisted"]);
+		const no = await (await get("?mainnetPaid=false")).json();
+		expect(no.meta.counts).toEqual({
+			returned: 0,
+			total: 0,
+			mainnetPaidUnknown: 1,
+		});
+		expect(no.meta.filters.mainnetPaid).toBe(false);
+		const unknown = await (await get("?mainnetPaid=unknown")).json();
+		expect(unknown.meta.filters.mainnetPaid).toBe("unknown");
+		expect(unknown.meta.counts.mainnetPaidUnknown).toBeUndefined();
+		expect(
+			(await (await get("")).json()).meta.counts.mainnetPaidUnknown,
+		).toBeUndefined();
+	});
+
 	it("rejects values it does not know", async () => {
-		for (const q of ["?kind=grant", "?round=x", "?mainnetPaid=1", "?y=1"])
+		for (const q of [
+			"?kind=grant",
+			"?round=x",
+			// a range that runs backwards would match nothing in silence
+			"?round=42-41",
+			"?mainnetPaid=1",
+			"?y=1",
+			"?limit=none",
+		])
 			expect((await get(q)).status).toBe(400);
+		expect((await (await get("?round=42-41")).json()).hint).toContain("41-42");
 		expect((await get("?slug=nope")).status).toBe(404);
 	});
 });
@@ -784,10 +868,32 @@ describe("cohort hackathons", () => {
 		]);
 		expect(await names("&winner=true")).toEqual(["Alpha"]);
 		expect(await names("&winner=false")).toEqual(["Nobody's bot"]);
+		// an event with no results is its own answer, and is counted when left out
+		expect(await names("&winner=unknown")).toEqual(["Ledger kiosk"]);
+		const won = await (await get("?table=entries&winner=true")).json();
+		expect(won.meta.counts).toEqual({
+			returned: 1,
+			total: 1,
+			winnerUnknown: 1,
+		});
+		// what the project became rides on the entry: no second call
+		expect(won.entries[0]).toMatchObject({
+			slug: "alpha",
+			status: "Live",
+			scfAwarded: true,
+			firstScfAward: "2025-01-01",
+		});
 		expect(await names("&event=campus-hack-2023")).toEqual(["Ledger kiosk"]);
 		expect(await names("&slug=alpha")).toEqual(["Alpha"]);
+		const some = await (await get("?table=entries&slug=alpha,nope")).json();
+		expect(some.meta.unknownSlugs).toEqual(["nope"]);
+		expect(some.entries).toHaveLength(1);
 		const csv = await (await get("?table=entries&format=csv")).text();
-		expect(csv.split("\r\n")[0].startsWith("slug,project,eventId,")).toBe(true);
+		expect(
+			csv
+				.split("\r\n")[0]
+				.startsWith("slug,project,status,scfAwarded,firstScfAward,eventId,"),
+		).toBe(true);
 		expect(csv.trimEnd().split("\r\n")).toHaveLength(4);
 	});
 
@@ -796,6 +902,7 @@ describe("cohort hackathons", () => {
 			"?table=prizes",
 			"?matched=true",
 			"?table=entries&winner=maybe",
+			"?table=entries&limit=-1",
 			"?x=1",
 			"?format=xlsx",
 		])
@@ -1021,6 +1128,13 @@ describe("cohort months", () => {
 		expect(body.meta.counts.total).toBe(2);
 		expect(body.months[0]).toMatchObject({ slug: "alpha", commits: 0 });
 		expect(body.months[1]).toMatchObject({ slug: "beta", commits: null });
+		const some = await (
+			await monthlyGET(req("/api/cohort/monthly?slug=alpha,nope", ok))
+		).json();
+		expect(some.meta.unknownSlugs).toEqual(["nope"]);
+		expect(some.months.every((m: { slug: string }) => m.slug === "alpha")).toBe(
+			true,
+		);
 		expect(
 			(
 				await (
@@ -1035,7 +1149,9 @@ describe("cohort months", () => {
 		for (const [q, status] of [
 			["from=2025", 400],
 			["to=2025-13", 400],
+			["limit=ten", 400],
 			["slug=nope", 404],
+			["slug=alpha,nope&format=csv", 404],
 		] as const)
 			expect(
 				(await monthlyGET(req(`/api/cohort/monthly?${q}`, ok))).status,
@@ -1079,6 +1195,19 @@ describe("where an agent starts", () => {
 		))
 			expect(Object.keys(doc.components.schemas)).toContain(name);
 		expect(cohortSpec.info.title).toContain("cohort");
+		// it uses nullable and nothing 3.1-only, and says which rules it follows
+		expect(doc.openapi).toBe("3.0.3");
+		expect(JSON.stringify(doc)).not.toMatch(/"(const|prefixItems|\$defs)":/);
+	});
+	it("points to the public calls the same key opens, and says which data wins", () => {
+		const also = cohortStart(BUNDLE).alsoWithThisKey;
+		expect(also.rule).toContain("quote this cohort data");
+		for (const c of also.calls) {
+			expect(c.get.startsWith("/api/")).toBe(true);
+			expect(c.get.startsWith("/api/cohort")).toBe(false);
+			// every one is an operation of the public document
+			expect(Object.keys(spec.paths)).toContain(c.get.split("?")[0]);
+		}
 	});
 });
 

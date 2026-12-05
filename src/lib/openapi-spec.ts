@@ -120,6 +120,7 @@ import {
 	PUBLISHED,
 	READABLE_KINDS,
 	SIGNAL_KINDS,
+	TRUE_FALSE_UNKNOWN,
 	WINDOW_CONCLUSIONS,
 } from "./sdf-cohort";
 import {
@@ -1588,8 +1589,14 @@ const COHORT_SLUGS = {
 	name: "slug",
 	in: "query",
 	description:
-		"One project slug or several with commas. An unknown one answers 404.",
+		"One project slug or several with commas. Slugs the snapshot does not hold are named in meta.unknownSlugs and the rest are served; 404 when none is known, or when the answer is CSV.",
 	schema: { type: "string" },
+};
+const COHORT_UNKNOWN_SLUGS = {
+	type: "array",
+	items: { type: "string" },
+	description:
+		"Only when some of the slugs asked for are not in the snapshot: those slugs. The rest are served.",
 };
 const COHORT_404 = {
 	description: "No project with that slug in the snapshot.",
@@ -16605,6 +16612,30 @@ export const partnerSpec: OpenAPISpec = {
 												note: { type: "string" },
 											},
 										},
+										alsoWithThisKey: {
+											type: "object",
+											description:
+												"Calls on the public Scout API, which the same key opens, for what this snapshot does not hold.",
+											properties: {
+												what: { type: "string" },
+												rule: {
+													type: "string",
+													description:
+														"Which of the two to quote when they differ.",
+												},
+												calls: {
+													type: "array",
+													items: {
+														type: "object",
+														properties: {
+															ask: { type: "string" },
+															get: { type: "string" },
+															read: { type: "string" },
+														},
+													},
+												},
+											},
+										},
 										definitions: {
 											$ref: "#/components/schemas/CohortDefinitions",
 										},
@@ -16686,6 +16717,7 @@ export const partnerSpec: OpenAPISpec = {
 																offset: { type: "integer" },
 															},
 														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
 														counts: {
 															type: "object",
 															description:
@@ -16773,9 +16805,10 @@ export const partnerSpec: OpenAPISpec = {
 						schema: { type: "string", format: "date" },
 					},
 					{
-						name: "day180",
+						name: "day180TwoSignals",
 						in: "query",
-						description: "Day 180 by SDF's plan definition (day180TwoSignals).",
+						description:
+							"Day 180 by SDF's plan definition: rows whose day180TwoSignals is this reading.",
 						schema: { type: "string", enum: [...DAY180_TWO_SIGNAL_READINGS] },
 					},
 					{
@@ -16861,7 +16894,7 @@ export const partnerSpec: OpenAPISpec = {
 																launchPeriod: { type: "string" },
 																statusDisputed: { type: "boolean" },
 																launchedSince: { type: "string" },
-																day180: { type: "string" },
+																day180TwoSignals: { type: "string" },
 																scfAwarded: { type: "boolean", nullable: true },
 																firstAwardYear: {
 																	type: "string",
@@ -16879,6 +16912,7 @@ export const partnerSpec: OpenAPISpec = {
 																offset: { type: "integer" },
 															},
 														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
 														counts: {
 															type: "object",
 															description:
@@ -16925,7 +16959,7 @@ export const partnerSpec: OpenAPISpec = {
 						name: "id",
 						in: "query",
 						description:
-							"Look ids up: up to 200 contract or account addresses with commas. meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist.",
+							"Look ids up: up to 200 with commas. A contract (C...), an account (G...) or an asset written CODE-ISSUER. meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist; meta.malformedIds lists the ones that are not a Stellar id at all (cut off or mistyped).",
 						schema: { type: "string" },
 					},
 					{
@@ -17006,7 +17040,13 @@ export const partnerSpec: OpenAPISpec = {
 															type: "array",
 															items: { type: "string" },
 															description:
-																"Only with id: the ids asked for that we do not hold. Not a statement that they do not exist.",
+																"Only with id: the well-formed ids asked for that we do not hold. Not a statement that they do not exist.",
+														},
+														malformedIds: {
+															type: "array",
+															items: { type: "string" },
+															description:
+																"Only when some ids asked for are not a Stellar id at all (a failed checksum, a cut-off or mistyped id): those ids.",
 														},
 														order: { type: "string" },
 														definitions: {
@@ -17098,8 +17138,8 @@ export const partnerSpec: OpenAPISpec = {
 						name: "mainnetPaid",
 						in: "query",
 						description:
-							"true: SCF paid the mainnet tranche. false: it has not yet. Awards where that cannot be read are in neither.",
-						schema: { type: "boolean" },
+							"true: SCF paid the mainnet tranche. false: it has not yet. unknown: it cannot be read, which includes every award that is not a Build award. With true or false, meta.counts.mainnetPaidUnknown says how many awards were left out.",
+						schema: { type: "string", enum: [...TRUE_FALSE_UNKNOWN] },
 					},
 					{
 						name: "limit",
@@ -17140,8 +17180,8 @@ export const partnerSpec: OpenAPISpec = {
 																round: { type: "string", nullable: true },
 																kind: { type: "string", nullable: true },
 																mainnetPaid: {
-																	type: "boolean",
-																	nullable: true,
+																	description:
+																		"true or false as asked, or the word unknown.",
 																},
 																limit: { type: "integer" },
 																offset: { type: "integer" },
@@ -17154,6 +17194,11 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																mainnetPaidUnknown: {
+																	type: "integer",
+																	description:
+																		"Only with mainnetPaid true or false: awards matching the other filters where it cannot be read, which the filter left out.",
+																},
 															},
 														},
 														order: { type: "string" },
@@ -17406,8 +17451,8 @@ export const partnerSpec: OpenAPISpec = {
 						name: "winner",
 						in: "query",
 						description:
-							"table=entries only. true: the results name it. false: results are published and do not. Entries at events with no published results are in neither.",
-						schema: { type: "boolean" },
+							"table=entries only. true: the results name it. false: results are published and do not. unknown: the event published no results. With true or false, meta.counts.winnerUnknown says how many entries were left out.",
+						schema: { type: "string", enum: [...TRUE_FALSE_UNKNOWN] },
 					},
 					{
 						name: "limit",
@@ -17451,11 +17496,15 @@ export const partnerSpec: OpenAPISpec = {
 																},
 																event: { type: "string" },
 																matched: { type: "boolean" },
-																winner: { type: "boolean" },
+																winner: {
+																	description:
+																		"true or false as asked, or the word unknown.",
+																},
 																limit: { type: "integer" },
 																offset: { type: "integer" },
 															},
 														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
 														counts: {
 															type: "object",
 															description:
@@ -17463,6 +17512,11 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																winnerUnknown: {
+																	type: "integer",
+																	description:
+																		"Only with winner true or false: entries matching the other filters at events with no published results, which the filter left out.",
+																},
 															},
 														},
 														coverage: {
@@ -18071,6 +18125,19 @@ export const partnerSpec: OpenAPISpec = {
 				properties: {
 					slug: cs("The listed project it is tied to; null when tied to none."),
 					project: cs("That project's name."),
+					status: {
+						type: "string",
+						nullable: true,
+						enum: [...PROJECT_STATUSES, null],
+						description:
+							"The tied project's status in this snapshot; null when tied to none.",
+					},
+					scfAwarded: cb(
+						"The tied project has an SCF award on record; null when tied to none.",
+					),
+					firstScfAward: cd(
+						"The tied project's first SCF award; null with no award or no project.",
+					),
 					eventId: { type: "string" },
 					event: { type: "string", description: "The event's name." },
 					endedAt: cd("When the event ended."),
@@ -18348,6 +18415,9 @@ export const partnerSpec: OpenAPISpec = {
  * schemas they use, for a partner's agents and code generators. */
 export const cohortSpec: OpenAPISpec = {
 	...partnerSpec,
+	// these operations use nullable and no 3.1-only keyword: say so, so a
+	// code generator reads them by the rules they were written to
+	openapi: "3.0.3",
 	info: {
 		version: VERSION,
 		contact: partnerSpec.info.contact,

@@ -7,8 +7,9 @@
  *   ?slug=blend&kind=contract&tier=proved&limit=1000&offset=0
  *   ?id=CABC...,GDEF...   look ids up: meta.notInOurMap lists the unknown ones
  */
+
+import { StrKey } from "@stellar/stellar-sdk";
 import { type NextRequest, NextResponse } from "next/server";
-import { clampLimit, clampOffset } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
@@ -16,6 +17,7 @@ import {
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
+	cohortPage,
 	cohortRequest,
 	filterIds,
 	ID_KINDS,
@@ -26,6 +28,17 @@ import {
 export const dynamic = "force-dynamic";
 
 const KNOWN = ["id", "slug", "kind", "tier", "limit", "offset", "format"];
+
+/** An account (G...), a contract (C...) or an asset written CODE-G..., with a
+ * checksum that holds: a mistyped id is told apart from one we do not hold. */
+const wellFormed = (id: string) => {
+	const dash = id.lastIndexOf("-");
+	const key = id.slice(dash + 1);
+	return (
+		StrKey.isValidEd25519PublicKey(key) ||
+		(dash < 0 && StrKey.isValidContract(key))
+	);
+};
 
 export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/contracts");
@@ -38,7 +51,10 @@ export async function GET(req: NextRequest) {
 			validParams: KNOWN,
 		});
 	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
-	const ids = listParam(sp.get("id")?.toUpperCase() ?? null);
+	// CODE:G... is the same asset as CODE-G...; ids match whatever their case
+	const ids = listParam(
+		sp.get("id")?.toUpperCase().replaceAll(":", "-") ?? null,
+	);
 	if (ids && ids.length > 200)
 		return cohortBadRequest("At most 200 ids in one call.", {
 			hint: "For more, read the whole list with format=csv and join it yourself.",
@@ -65,8 +81,9 @@ export async function GET(req: NextRequest) {
 		return cohortBadRequest(`Invalid tier '${filters.tier}'.`, {
 			validValues: ID_TIERS,
 		});
-	const limit = clampLimit(sp.get("limit"), 1000, 5000);
-	const offset = clampOffset(sp.get("offset"));
+	const paging = cohortPage(sp, 1000, 5000);
+	if ("response" in paging) return paging.response;
+	const { limit, offset } = paging;
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
@@ -75,6 +92,9 @@ export async function GET(req: NextRequest) {
 	const rows = filterIds(bundle, filters);
 	if (format === "csv") return cohortCsv("ids", bundle, rows, headers);
 	const page = rows.slice(offset, offset + limit);
+	const missing = (ids ?? []).filter(
+		(id) => !rows.some((x) => x.id.toUpperCase() === id),
+	);
 	return NextResponse.json(
 		{
 			meta: {
@@ -82,7 +102,11 @@ export async function GET(req: NextRequest) {
 				filters: { ...filters, limit, offset },
 				counts: { returned: page.length, total: rows.length },
 				...(ids && {
-					notInOurMap: ids.filter((id) => !rows.some((x) => x.id === id)),
+					notInOurMap: missing.filter(wellFormed),
+				}),
+				// absent when every id asked for is well formed
+				...(missing.some((id) => !wellFormed(id)) && {
+					malformedIds: missing.filter((id) => !wellFormed(id)),
 				}),
 				order: "By project slug, then kind, then id. Order is not a rank.",
 				definitions: {

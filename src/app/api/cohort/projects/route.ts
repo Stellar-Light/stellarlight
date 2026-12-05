@@ -4,10 +4,10 @@
  * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  *
  *   ?scfAwarded=true&firstAwardYear=2024&awardType=build&category=Tooling&status=Live&limit=100&offset=0
- *   ?inCohort=true&launchPeriod=since-soroban&day180=active&fields=slug,launchDate,day180SignalKinds&format=csv
+ *   ?inCohort=true&launchPeriod=since-soroban&day180TwoSignals=active&fields=slug,launchDate,day180SignalKinds&format=csv
  */
 import { type NextRequest, NextResponse } from "next/server";
-import { clampLimit, clampOffset, triStateBoolParam } from "@/lib/http-params";
+import { triStateBoolParam } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import { PROJECT_STATUSES } from "@/lib/project-status";
 import {
@@ -18,13 +18,14 @@ import {
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
+	cohortPage,
 	cohortRequest,
+	cohortSlugs,
 	DAY180_TWO_SIGNAL_READINGS,
 	filterProjects,
 	LAUNCH_PERIODS,
 	listParam,
 	PLAN_TYPES,
-	unknownSlug,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +36,7 @@ const KNOWN = [
 	"planType",
 	"launchPeriod",
 	"launchedSince",
-	"day180",
+	"day180TwoSignals",
 	"statusDisputed",
 	"fields",
 	"scfAwarded",
@@ -74,16 +75,14 @@ export async function GET(req: NextRequest) {
 			`Invalid statusDisputed '${sp.get("statusDisputed")}'.`,
 			{ validValues: ["true", "false"] },
 		);
-	const slugs = listParam(sp.get("slug")?.toLowerCase() ?? null);
-	const missing = unknownSlug(bundle, slugs);
-	if (missing)
-		return NextResponse.json(
-			{
-				error: `Unknown project '${missing}'.`,
-				hint: "Pass project slugs as this endpoint lists them.",
-			},
-			{ status: 404, headers },
-		);
+	const format = sp.get("format")?.trim().toLowerCase() || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: COHORT_FORMATS,
+		});
+	const asked = cohortSlugs(bundle, sp.get("slug"), format === "csv", headers);
+	if ("response" in asked) return asked.response;
+	const { slugs, unknownSlugs } = asked;
 	const planType = PLAN_TYPES.find((x) => x === sp.get("planType")?.trim());
 	if (sp.get("planType") && !planType)
 		return cohortBadRequest(`Invalid planType '${sp.get("planType")}'.`, {
@@ -97,13 +96,14 @@ export async function GET(req: NextRequest) {
 			`Invalid launchPeriod '${sp.get("launchPeriod")}'.`,
 			{ validValues: LAUNCH_PERIODS },
 		);
-	const day180 = DAY180_TWO_SIGNAL_READINGS.find(
-		(x) => x === sp.get("day180")?.trim(),
+	const day180TwoSignals = DAY180_TWO_SIGNAL_READINGS.find(
+		(x) => x === sp.get("day180TwoSignals")?.trim(),
 	);
-	if (sp.get("day180") && !day180)
-		return cohortBadRequest(`Invalid day180 '${sp.get("day180")}'.`, {
-			validValues: DAY180_TWO_SIGNAL_READINGS,
-		});
+	if (sp.get("day180TwoSignals") && !day180TwoSignals)
+		return cohortBadRequest(
+			`Invalid day180TwoSignals '${sp.get("day180TwoSignals")}'.`,
+			{ validValues: DAY180_TWO_SIGNAL_READINGS },
+		);
 	const launchedSince = sp.get("launchedSince")?.trim() || undefined;
 	if (launchedSince && !/^\d{4}-\d{2}-\d{2}$/.test(launchedSince))
 		return cohortBadRequest(`Invalid launchedSince '${launchedSince}'.`, {
@@ -142,15 +142,16 @@ export async function GET(req: NextRequest) {
 			validValues: PROJECT_STATUSES,
 		});
 	// 500 full rows stay well under the platform's response size limit
-	const limit = clampLimit(sp.get("limit"), 100, 500);
-	const offset = clampOffset(sp.get("offset"));
+	const paging = cohortPage(sp, 100, 500);
+	if ("response" in paging) return paging.response;
+	const { limit, offset } = paging;
 	const filters = {
 		slugs,
 		inCohort,
 		planType,
 		launchPeriod,
 		launchedSince,
-		day180,
+		day180TwoSignals,
 		statusDisputed,
 		scfAwarded,
 		firstAwardYear,
@@ -158,11 +159,6 @@ export async function GET(req: NextRequest) {
 		category,
 		status,
 	};
-	const format = sp.get("format")?.trim().toLowerCase() || "json";
-	if (format !== "json" && format !== "csv")
-		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: COHORT_FORMATS,
-		});
 	const rows = filterProjects(bundle, filters);
 	if (format === "csv")
 		return cohortCsv("projects", bundle, rows, headers, fields);
@@ -185,6 +181,7 @@ export async function GET(req: NextRequest) {
 					"gaps on each row names what is not known about that project; it is never filled in.",
 				]),
 				filters: { ...filters, fields, limit, offset },
+				...(unknownSlugs && { unknownSlugs }),
 				counts: { returned: page.length, total: rows.length },
 				order: "Alphabetical by slug. Order is not a rank.",
 				// only what the columns asked for mean; the rest is on the start page

@@ -7,7 +7,6 @@
  *   ?slug=abroad&round=45&kind=build&mainnetPaid=true&limit=1000&offset=0
  */
 import { type NextRequest, NextResponse } from "next/server";
-import { clampLimit, clampOffset } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	AWARD_TYPES,
@@ -16,8 +15,10 @@ import {
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
+	cohortPage,
 	cohortRequest,
 	filterAwards,
+	TRUE_FALSE_UNKNOWN,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
@@ -66,14 +67,21 @@ export async function GET(req: NextRequest) {
 	const round = span
 		? ([Number(span[1]), Number(span[2] ?? span[1])] as [number, number])
 		: undefined;
-	const paidText = read("mainnetPaid");
-	if (paidText && paidText !== "true" && paidText !== "false")
-		return cohortBadRequest(`Invalid mainnetPaid '${paidText}'.`, {
-			validValues: ["true", "false"],
+	if (round && round[0] > round[1])
+		return cohortBadRequest(`Invalid round '${roundText}'.`, {
+			hint: `A range runs from the lower round to the higher: ${round[1]}-${round[0]}.`,
 		});
-	const mainnetPaid = paidText ? paidText === "true" : undefined;
-	const limit = clampLimit(sp.get("limit"), 1000, 2000);
-	const offset = clampOffset(sp.get("offset"));
+	const paidText = read("mainnetPaid");
+	if (paidText && !(TRUE_FALSE_UNKNOWN as readonly string[]).includes(paidText))
+		return cohortBadRequest(`Invalid mainnetPaid '${paidText}'.`, {
+			validValues: TRUE_FALSE_UNKNOWN,
+		});
+	// null asks for the awards where it cannot be read
+	const mainnetPaid =
+		paidText === "unknown" ? null : paidText ? paidText === "true" : undefined;
+	const paging = cohortPage(sp, 1000, 2000);
+	if ("response" in paging) return paging.response;
+	const { limit, offset } = paging;
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
@@ -86,8 +94,27 @@ export async function GET(req: NextRequest) {
 		{
 			meta: {
 				...cohortMeta(bundle),
-				filters: { slug, round: roundText, kind, mainnetPaid, limit, offset },
-				counts: { returned: page.length, total: rows.length },
+				filters: {
+					slug,
+					round: roundText,
+					kind,
+					mainnetPaid: mainnetPaid === null ? "unknown" : mainnetPaid,
+					limit,
+					offset,
+				},
+				counts: {
+					returned: page.length,
+					total: rows.length,
+					// a yes-or-no filter leaves these out: say how many
+					...(typeof mainnetPaid === "boolean" && {
+						mainnetPaidUnknown: filterAwards(bundle, {
+							slug,
+							round,
+							kind,
+							mainnetPaid: null,
+						}).length,
+					}),
+				},
 				order:
 					"Newest round first, then by project name; awards with no round number last. Order is not a rank.",
 				definitions: { awards: COHORT_DEFINITIONS.awards },

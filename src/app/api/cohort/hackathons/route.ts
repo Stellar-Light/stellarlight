@@ -7,7 +7,7 @@
  *   ?table=entries&slug=blend&event=<id>&matched=true&winner=true&limit=1000&offset=0
  */
 import { type NextRequest, NextResponse } from "next/server";
-import { clampLimit, clampOffset, triStateBoolParam } from "@/lib/http-params";
+import { triStateBoolParam } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
@@ -15,12 +15,13 @@ import {
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
+	cohortPage,
 	cohortRequest,
+	cohortSlugs,
 	filterHackathonEntries,
 	HACKATHON_TABLES,
 	hackathonCoverage,
-	listParam,
-	unknownSlug,
+	TRUE_FALSE_UNKNOWN,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
@@ -53,40 +54,43 @@ export async function GET(req: NextRequest) {
 		return cohortBadRequest(`Invalid format '${format}'.`, {
 			validValues: COHORT_FORMATS,
 		});
-	const slugs = listParam(sp.get("slug")?.toLowerCase() ?? null);
-	const missing = unknownSlug(bundle, slugs);
+	const asked = cohortSlugs(bundle, sp.get("slug"), format === "csv", headers);
+	if ("response" in asked) return asked.response;
+	const { slugs, unknownSlugs } = asked;
 	const event = sp.get("event")?.trim().toLowerCase() || undefined;
-	if (missing || (event && !bundle.hackathonEvents.some((e) => e.id === event)))
+	if (event && !bundle.hackathonEvents.some((e) => e.id === event))
 		return NextResponse.json(
-			missing
-				? {
-						error: `Unknown project '${missing}'.`,
-						hint: "Pass project slugs from /api/cohort/projects.",
-					}
-				: {
-						error: `Unknown event '${event}'.`,
-						hint: "Pass an event id from /api/cohort/hackathons.",
-					},
+			{
+				error: `Unknown event '${event}'.`,
+				hint: "Pass an event id from /api/cohort/hackathons.",
+			},
 			{ status: 404, headers },
 		);
 	const matched = triStateBoolParam(sp.get("matched"));
-	const winner = triStateBoolParam(sp.get("winner"));
-	for (const [k, v] of [
-		["matched", matched],
-		["winner", winner],
-	] as const)
-		if (v === "invalid")
-			return cohortBadRequest(`Invalid ${k} '${sp.get(k)}'.`, {
-				validValues: ["true", "false"],
-			});
+	if (matched === "invalid")
+		return cohortBadRequest(`Invalid matched '${sp.get("matched")}'.`, {
+			validValues: ["true", "false"],
+		});
+	// null asks for the entries at events with no published results
+	const winner =
+		sp.get("winner")?.trim().toLowerCase() === "unknown"
+			? null
+			: triStateBoolParam(sp.get("winner"));
+	if (winner === "invalid")
+		return cohortBadRequest(`Invalid winner '${sp.get("winner")}'.`, {
+			validValues: TRUE_FALSE_UNKNOWN,
+		});
+	const paging = cohortPage(sp, 1000, 5000);
+	if ("response" in paging) return paging.response;
+	const { limit, offset } = paging;
 	const rows: object[] =
 		table === "events"
 			? bundle.hackathonEvents
 			: filterHackathonEntries(bundle, {
 					slugs,
 					event,
-					matched: matched as boolean | undefined,
-					winner: winner as boolean | undefined,
+					matched,
+					winner,
 				});
 	if (format === "csv")
 		return cohortCsv(
@@ -100,8 +104,6 @@ export async function GET(req: NextRequest) {
 					: bundle.hackathonEntries)[0] ?? {},
 			),
 		);
-	const limit = clampLimit(sp.get("limit"), 1000, 5000);
-	const offset = clampOffset(sp.get("offset"));
 	const page = rows.slice(offset, offset + limit);
 	return NextResponse.json(
 		{
@@ -109,8 +111,29 @@ export async function GET(req: NextRequest) {
 				...cohortMeta(bundle, [
 					"An event we did not find is not in the list, and entries the organiser never published cannot be named. Entries on platforms that need an account (Stellar Apex) or refuse automated reads are known only through what SDF's posts name.",
 				]),
-				filters: { table, slug: slugs, event, matched, winner, limit, offset },
-				counts: { returned: page.length, total: rows.length },
+				filters: {
+					table,
+					slug: slugs,
+					event,
+					matched,
+					winner: winner === null ? "unknown" : winner,
+					limit,
+					offset,
+				},
+				...(unknownSlugs && { unknownSlugs }),
+				counts: {
+					returned: page.length,
+					total: rows.length,
+					// a yes-or-no filter leaves these out: say how many
+					...(typeof winner === "boolean" && {
+						winnerUnknown: filterHackathonEntries(bundle, {
+							slugs,
+							event,
+							matched,
+							winner: null,
+						}).length,
+					}),
+				},
 				coverage: hackathonCoverage(bundle),
 				order:
 					"Events and entries newest first by the event's end, then by name. Order is not a rank.",

@@ -21,10 +21,13 @@ import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { type NextRequest, NextResponse } from "next/server";
 import { apiError, rateLimited } from "./api-error";
+import { clampLimit, clampOffset } from "./http-params";
 import type { ProjectStatus } from "./project-status";
 import { partnerOf, rateLimit, rateLimitHeaders } from "./rate-limit";
 
 export const COHORT_FILE = "data/cohort/cohort.json.gz.enc";
+/** The first day we read SCF's project pages: no paid share is seen earlier. */
+export const SCF_PAGES_READ_SINCE = "2026-11-23";
 
 // ---------------------------------------------------------------- types
 
@@ -123,6 +126,8 @@ export const READABLE_KINDS = ["on-chain", "code"] as const;
 /** Whether an organiser publishes something: no means looked, and none. */
 export const PUBLISHED = ["yes", "no", "could not check"] as const;
 export const HACKATHON_TABLES = ["events", "entries"] as const;
+/** A yes-or-no filter over a fact that can also be unreadable. */
+export const TRUE_FALSE_UNKNOWN = ["true", "false", "unknown"] as const;
 /** SDF's plan's on-chain events bar around day 180. */
 export const EVENTS_BAR = ["met", "not met", "could not check"] as const;
 
@@ -400,6 +405,10 @@ export interface CohortHackathonEntry {
 	/** The listed project it is tied to; null when it is tied to none. */
 	slug: string | null;
 	project: string | null;
+	/** The tied project's row, so entry to award needs no join; null with no slug. */
+	status: ProjectStatus | null;
+	scfAwarded: boolean | null;
+	firstScfAward: string | null;
 	eventId: string;
 	event: string;
 	endedAt: string | null;
@@ -561,9 +570,9 @@ export const COHORT_PRIVATE_HEADERS = {
 
 /**
  * Every cohort route starts here: the per-caller rate window, then the key
- * gate, then the bundle. A caller without an allowed key gets a 401 with one
- * line and nothing else, whatever the reason (no key, an unknown key, a
- * partner key not on COHORT_PARTNERS), so the answer says nothing about which.
+ * gate, then the bundle. A caller without an allowed key gets a 401 that tells
+ * a missing key from a refused one and nothing more: an unknown key and a
+ * partner key not on COHORT_PARTNERS read the same.
  */
 export function cohortRequest(
 	req: NextRequest,
@@ -574,13 +583,22 @@ export function cohortRequest(
 	const startedAt = Date.now();
 	const limit = rateLimit(req, { endpoint, limit: 60, windowMs: 60_000 });
 	if (!limit.allowed) return { response: rateLimited(limit, { startedAt }) };
-	if (!cohortPartner(req))
+	if (!cohortPartner(req)) {
+		const sent = !!(
+			req.headers.get("x-api-key")?.trim() ||
+			req.headers.get("authorization")?.trim()
+		);
 		return {
 			response: NextResponse.json(
-				{
-					error: "A cohort partner key is required.",
-					hint: "Send it as Authorization: Bearer <key> or x-api-key, and start at GET /api/cohort.",
-				},
+				sent
+					? {
+							error: "This key does not open the cohort data.",
+							hint: "Check that the whole key was sent, as Authorization: Bearer <key> or x-api-key. A key for the public Scout API opens this data only if it was issued for it.",
+						}
+					: {
+							error: "A cohort partner key is required.",
+							hint: "Send it as Authorization: Bearer <key> or x-api-key, and start at GET /api/cohort.",
+						},
 				{
 					status: 401,
 					headers: {
@@ -590,6 +608,7 @@ export function cohortRequest(
 				},
 			),
 		};
+	}
 	let bundle: CohortBundle | null = null;
 	try {
 		bundle = loadCohort();
@@ -630,17 +649,17 @@ export const COHORT_ENDPOINTS = {
 	"/api/cohort/openapi.json":
 		"The machine-readable description of every endpoint and field. No parameters.",
 	"/api/cohort/projects":
-		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180= &statusDisputed= &fields= (only these columns) &limit= (default 100, max 500) &offset= &format=csv (every matching row)",
+		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas; unknown ones are named in meta.unknownSlugs) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180TwoSignals= &statusDisputed= &fields= (only these columns) &limit= (default 100, max 500) &offset= &format=csv (every matching row)",
 	"/api/cohort/contracts":
-		"One row per contract, account, asset or deployer to leave out, with its project and how strongly it is tied. ?id= (look up to 200 ids, with commas) &slug= &kind= &tier= &limit= (max 5000) &offset=",
+		"One row per contract, account, asset or deployer to leave out, with its project and how strongly it is tied. ?id= (look up to 200 ids, with commas) &slug= &kind= &tier= &limit= (max 5000) &offset= &format=csv",
 	"/api/cohort/awards":
-		"One row per SCF award: round, amount, how far SCF has paid, the team's planned mainnet date and on-chain metric, with links. ?slug= &round= (one round, or a range such as 35-42) &kind= &mainnetPaid= &limit= (max 2000) &offset=",
+		"One row per SCF award: round, amount, how far SCF has paid, the team's planned mainnet date and on-chain metric, with links. ?slug= &round= (one round, or a range such as 35-42) &kind= &mainnetPaid= (true, false or unknown) &limit= (max 2000) &offset= &format=csv",
 	"/api/cohort/journey":
 		"One project on one screen (summary), then its dated events with links. ?slug=",
 	"/api/cohort/monthly":
-		"One row per project and month: commits, releases, package downloads, contract events, outside callers, TVL. ?slug= (several with commas) &from=YYYY-MM &to=YYYY-MM &limit= (max 5000) &offset=",
+		"One row per project and month: commits, releases, package downloads, contract events, outside callers, TVL. ?slug= (several with commas) &from=YYYY-MM &to=YYYY-MM &limit= (max 5000) &offset= &format=csv",
 	"/api/cohort/hackathons":
-		"Every Stellar hackathon, contest and reward programme we found, and whether its winners and entries are published (table=events, the default); or every entry we can name, with the project it became (table=entries). ?table= &slug= (several with commas) &event= &matched= &winner= &limit= (max 5000) &offset=",
+		"Every Stellar hackathon, contest and reward programme we found, and whether its winners and entries are published (table=events, the default); or every entry we can name, with the project it became (table=entries). ?table= &slug= (several with commas) &event= &matched= &winner= (true, false or unknown) &limit= (max 5000) &offset= &format=csv",
 	"/api/cohort/retention":
 		"Every total, with its denominator, and the day-180 breakdown table (sorobanEra.table) with the projects behind each row. ?format=csv gives that table.",
 } as const;
@@ -749,7 +768,48 @@ export function cohortStart(b: CohortBundle) {
 		headline: {
 			cohort: r.cohort,
 			sinceSoroban: [scf, rest],
-			note: "Every count here is computed from the rows of /api/cohort/projects.",
+			note: "Every count here is computed from the rows of /api/cohort/projects. cohort counts every project in the cohort, whenever it launched; sinceSoroban counts only launches on or after 2024-02-20 (launchPeriod since-soroban), SCF-funded first and everyone else second. dated in sinceSoroban means the launch has a day of its own (launchKnownBasis dated): only those have a day-180 reading.",
+		},
+		alsoWithThisKey: {
+			what: "The same key works on Stellar Light's public Scout API, at 1,200 calls a minute: the live directory, repositories, hackathon submissions, audits and research. GET /api/openapi.json describes every call, and the @stellar-light/scout-mcp MCP server gives an agent the same data as tools.",
+			rule: "For launch dates, day 180, SCF money and status, quote this cohort data and not the public directory: these rows were checked one by one for this purpose, and the public directory can lag them.",
+			calls: [
+				{
+					ask: "I have a name, not a slug",
+					get: "/api/projects/search?q=blend&limit=5",
+					read: "projects[].slug is the slug every cohort call takes.",
+				},
+				{
+					ask: "A project changed its name or merged",
+					get: "/api/projects/resolve?q=hermes",
+					read: "current is what it is now, with the evidence.",
+				},
+				{
+					ask: "What did a hackathon entry actually build?",
+					get: "/api/hackathons/builds?q=payments&limit=5",
+					read: "Submissions with their repository and how much of it is real code.",
+				},
+				{
+					ask: "Which repositories does a project have?",
+					get: "/api/repos/search?q=soroban%20lending&limit=5",
+					read: "Repositories with their project, language and last push.",
+				},
+				{
+					ask: "Was a project audited, and by whom?",
+					get: "/api/audits?project=blend",
+					read: "Audit reports with the auditor, the date and the report itself.",
+				},
+				{
+					ask: "What do Stellar's docs and research say about a topic?",
+					get: "/api/research?q=passkeys&limit=5",
+					read: "Passages with their source page.",
+				},
+				{
+					ask: "What changed in the public directory since a day?",
+					get: "/api/changes?since=2026-11-24",
+					read: "Rows added or changed since then; this snapshot does not move until it is rebuilt.",
+				},
+			],
 		},
 		definitions: COHORT_DEFINITIONS,
 	};
@@ -890,14 +950,13 @@ export const COHORT_DEFINITIONS = {
 		"Every status change we can prove, back to 2026-06-14: from the directory's daily snapshots since 2026-10-02, and before that from the dated public record of our own decisions. Each date is the day we recorded the change (dateMeans recorded), which says when we looked and never when a project stopped; many were recorded in batches. reported would be a day a source gives for the change itself. Rows folded into another row as duplicates are left out. [] means none recorded, not that the status never changed.",
 	shutdown:
 		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which came a median of 477 days after the last sign of life (measured 2026-12-05), so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
-	awards:
-		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). An award sits on the project whose site, code or account SCF's page names, which is not always the directory row of the same name. Two awards in SCF's round lists (rounds 15 and 18) have no project page and are not here. status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
+	awards: `One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). An award sits on the project whose site, code or account SCF's page names, which is not always the directory row of the same name. Two awards in SCF's round lists (rounds 15 and 18) have no project page and are not here. status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since ${SCF_PAGES_READ_SINCE}, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one. ?mainnetPaid=unknown lists the awards where that cannot be read, which includes every award that is not a Build award; with true or false, meta.counts.mainnetPaidUnknown says how many were left out.`,
 	hackathons:
 		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own organisation entered another product (its GitHub organisation, or the team's own statement). A shared personal account alone is not enough. [] means none tied, not none entered. The events behind it, and the ones with no public results, are in GET /api/cohort/hackathons.",
 	hackathonEvents:
-		"GET /api/cohort/hackathons: one row per hackathon, contest or reward programme with a Stellar prize or track that we found, from 2016 on: SDF's own, community and student events, and other chains' events for their Stellar track only. held: its entries are on the public hackathon API. winnersPublished and entryListPublished: yes, no (we looked and the organiser publishes none) or could not check (the page refused or is gone). entriesStated is the organiser's count and entriesNamed how many we can name, so the gap is entries that exist and are not public. An event missing from the list is one we did not find, not one that did not happen.",
+		"GET /api/cohort/hackathons: one row per hackathon, contest or reward programme with a Stellar prize or track that we found, from 2016 on: SDF's own, community and student events, and other chains' events for their Stellar track only. held: its entries are on the public hackathon API. winnersPublished and entryListPublished: yes, no (we looked and the organiser publishes none) or could not check (the page refused or is gone). entriesStated is the organiser's count and entriesNamed how many we can name, so the gap is entries that exist and are not public. prizeAsStated is the Stellar prize pool in the organiser's words; for a held event it is the pool the public hackathon API lists. An event missing from the list is one we did not find, not one that did not happen.",
 	hackathonEntries:
-		"GET /api/cohort/hackathons?table=entries: one row per entry we can name, at every event in the list. slug and project are set when the entry is tied to a listed project, with basis as in hackathons and the page that ties it in evidenceUrl; an entry tied to two projects has two rows. slug null: tied to no listed project, which is not proof that it never became one. winner: true when the results name it, false when results are published and do not, null when no results are published. placement and prizeAsStated are the organiser's words; prizeUsd is filled only where a dollar amount is written for that entry.",
+		"GET /api/cohort/hackathons?table=entries: one row per entry we can name, at every event in the list. slug and project are set when the entry is tied to a listed project, with basis as in hackathons and the page that ties it in evidenceUrl; an entry tied to two projects has two rows. slug null: tied to no listed project, which is not proof that it never became one. winner: true when the results name it, false when results are published and do not, null when no results are published. placement and prizeAsStated are the organiser's words; prizeUsd is filled only where a dollar amount is written for that entry. status, scfAwarded and firstScfAward are the tied project's own (null with no slug), so which entries went on to an SCF award needs no second call; count basis product rows for entries that became the project, and basis team rows only as the same team entering something else. ?winner=unknown lists the entries at events with no published results; with true or false, meta.counts.winnerUnknown says how many were left out.",
 	day180KindsReadable:
 		"Which of on-chain activity and code had data for the project's day-180 window. A project with one of the two can hardly show two independent kinds, so compare active only among projects with both, or read its misses as could not see.",
 	day180Chain:
@@ -905,7 +964,7 @@ export const COHORT_DEFINITIONS = {
 	builderSupport:
 		"Support our records show: SCF award, and hackathon prize (the project's own entry placed or won money at an event we hold results for). Not the whole of SDF's plan's builder-support funded origin (see cannotSee). [] means none we hold, not none received.",
 	months:
-		"One row per project and month since 2024-02, for projects at least one monthly source can see; a project with no rows cannot be followed by month, which is not the same as quiet. null: we could not see it. 0: read, and there was none. commits, activeRepos, releases and packageVersions are from the project's public repositories and packages. npmDownloads is npm's own counter for packages tied to the project: it counts build servers and mirrors, so read the trend and not the size. contractEvents counts events of the project's own contracts and asset, from any caller; contractEventsIsFloor means the count stopped at 500. outsideCaller: at least one transaction that month was sent by an account that is not the team's, as far as we can name it, with that transaction in outsideCallerTx. accountOps are operations of the project's own accounts, read from 2025-10 on. tvlUsd is the month-end value on Stellar from DefiLlama. scfAwards and hackathonEntries are dated to the round's decision and the event's end. partial: the month is not over.",
+		"One row per project and month since 2024-02, for projects at least one monthly source can see; a project with no rows cannot be followed by month, which is not the same as quiet. A project's rows start at the first month any source saw it, so an early month missing is before we could see it, not a quiet month. A month after a source's last read is null for that source, never 0. null: we could not see it. 0: read, and there was none. commits, activeRepos, releases and packageVersions are from the project's public repositories and packages. npmDownloads is npm's own counter for packages tied to the project: it counts build servers and mirrors, so read the trend and not the size. contractEvents counts events of the project's own contracts and asset, from any caller; contractEventsIsFloor means the count stopped at 500. outsideCaller: at least one transaction that month was sent by an account that is not the team's, as far as we can name it, with that transaction in outsideCallerTx. accountOps are operations of the project's own accounts, read from 2025-10 on. tvlUsd is the month-end value on Stellar from DefiLlama. scfAwards and hackathonEntries are dated to the round's decision and the event's end. partial: the month is not over.",
 	retentionTable:
 		"sorobanEra.table, and GET /api/cohort/retention?format=csv: launches since Soroban's mainnet cut by launch half-year, project type, launch timing, first award round, type and size, and days from award to launch, SCF-funded and everyone else. A project is in one row of each cut, and slugs names the projects in the row. bothReadable: past day 180 with data for both code and on-chain activity. activeOfBoth: how many of those were active. Read that share first. active over reachedDay180 is a floor, because a project we can see only through its code almost never shows a second kind; couldStillPass counts those that might (one kind seen with only one readable, or nothing readable), so the true share is between active and active plus couldStillPass, over reachedDay180. activeNotCountingScf leaves out SCF awards and tranches as a signal, which everyone else cannot have: use it to compare the two groups. eventsBarMet of eventsBarChecked is SDF's 1,000-event test. With fewer than about 20 projects in a row, use the counts and not a percentage.",
 	sorobanEra:
@@ -939,6 +998,9 @@ export const BANNED_IN_BUNDLE = [
 	/\b[dr]1[12]\d\d-[a-z]/,
 	/\blane\/|\bspec 1\.\d+\.\d+/i,
 	/, developer |gh_contributors|ghContributors/,
+	// our own working words: a work lane by its letter, a note about our site,
+	// a pointer to a file the reader does not have
+	/\blane [A-Z]\d?\b|\(our site\)|\bsee \w+\.(?:csv|md|json)\b/,
 ];
 
 /** The bundle's text as BANNED_IN_BUNDLE reads it: every field but project
@@ -993,7 +1055,7 @@ export interface ProjectFilters {
 	launchPeriod?: (typeof LAUNCH_PERIODS)[number];
 	/** Known launch on or after this day. */
 	launchedSince?: string;
-	day180?: (typeof DAY180_TWO_SIGNAL_READINGS)[number];
+	day180TwoSignals?: (typeof DAY180_TWO_SIGNAL_READINGS)[number];
 	statusDisputed?: boolean;
 	scfAwarded?: boolean;
 	firstAwardYear?: string;
@@ -1020,7 +1082,7 @@ export function filterProjects(
 			(!f.planType || p.planType === f.planType) &&
 			(!f.launchPeriod || p.launchPeriod === f.launchPeriod) &&
 			(!f.launchedSince || (p.launchKnownDate ?? "") >= f.launchedSince) &&
-			(!f.day180 || p.day180TwoSignals === f.day180) &&
+			(!f.day180TwoSignals || p.day180TwoSignals === f.day180TwoSignals) &&
 			(f.statusDisputed === undefined || p.statusDisputed === f.statusDisputed),
 	);
 }
@@ -1034,9 +1096,67 @@ export const listParam = (v: string | null) => {
 	return xs?.length ? [...new Set(xs)] : undefined;
 };
 
-/** The first slug the directory snapshot does not hold, or undefined. */
-export const unknownSlug = (b: CohortBundle, slugs: string[] | undefined) =>
-	slugs?.find((s) => !b.projects.some((p) => p.slug === s));
+/**
+ * A ?slug= list read against the snapshot. Slugs we do not hold are named in
+ * meta.unknownSlugs and the rest are served. When none is known, or the answer
+ * is CSV (which has no meta to name them in), the call fails with all of them.
+ */
+export function cohortSlugs(
+	b: CohortBundle,
+	raw: string | null,
+	csv: boolean,
+	headers: Record<string, string>,
+): { slugs?: string[]; unknownSlugs?: string[] } | { response: NextResponse } {
+	const asked = listParam(raw?.toLowerCase() ?? null);
+	if (!asked) return {};
+	const held = new Set(b.projects.map((p) => p.slug));
+	const unknown = asked.filter((s) => !held.has(s));
+	if (unknown.length && (csv || unknown.length === asked.length))
+		return {
+			response: NextResponse.json(
+				{
+					error: `Unknown project${unknown.length > 1 ? "s" : ""} '${unknown.join("', '")}'.`,
+					unknownSlugs: unknown,
+					hint:
+						unknown.length < asked.length
+							? "A CSV answer has no place to name unknown slugs, so the call stops. Remove them, or ask in JSON, which serves the rest and lists these in meta.unknownSlugs."
+							: "Pass project slugs from /api/cohort/projects. For a name instead of a slug, the public GET /api/projects/search?q= finds it.",
+				},
+				{ status: 404, headers },
+			),
+		};
+	return {
+		slugs: asked.filter((s) => held.has(s)),
+		...(unknown.length > 0 && { unknownSlugs: unknown }),
+	};
+}
+
+/**
+ * ?limit= and ?offset= as whole numbers, or the 400 naming the one that is
+ * not. A limit over the maximum is cut to it and echoed in meta.filters.
+ */
+export function cohortPage(
+	sp: URLSearchParams,
+	def: number,
+	max: number,
+): { limit: number; offset: number } | { response: NextResponse } {
+	for (const k of ["limit", "offset"] as const) {
+		const v = sp.get(k)?.trim();
+		if (v && (!/^\d+$/.test(v) || (k === "limit" && Number(v) < 1)))
+			return {
+				response: cohortBadRequest(`Invalid ${k} '${v}'.`, {
+					hint:
+						k === "limit"
+							? `A whole number from 1 to ${max}.`
+							: "A whole number, 0 or more.",
+				}),
+			};
+	}
+	return {
+		limit: clampLimit(sp.get("limit"), def, max),
+		offset: clampOffset(sp.get("offset")),
+	};
+}
 
 export const monthRow = (t: MonthTuple) =>
 	Object.fromEntries(MONTH_FIELDS.map((k, i) => [k, t[i]])) as Record<
@@ -1061,7 +1181,7 @@ export const filterIds = (
 ): CohortId[] =>
 	b.ids.filter(
 		(x) =>
-			(!f.ids || f.ids.includes(x.id)) &&
+			(!f.ids || f.ids.includes(x.id.toUpperCase())) &&
 			(!f.slug || x.slug === f.slug) &&
 			(!f.kind || x.kind === f.kind) &&
 			(!f.tier || x.tier === f.tier),
@@ -1074,7 +1194,8 @@ export const filterAwards = (
 		/** One round, or the first and last of a range. */
 		round?: [number, number];
 		kind?: string;
-		mainnetPaid?: boolean;
+		/** null: the awards where it cannot be read. */
+		mainnetPaid?: boolean | null;
 	},
 ): CohortAward[] =>
 	b.awards.filter(
@@ -1139,7 +1260,13 @@ export function cohortCsv(
 /** The entries table of GET /api/cohort/hackathons, filtered. */
 export function filterHackathonEntries(
 	b: CohortBundle,
-	f: { slugs?: string[]; event?: string; matched?: boolean; winner?: boolean },
+	f: {
+		slugs?: string[];
+		event?: string;
+		matched?: boolean;
+		/** null: entries at events with no published results. */
+		winner?: boolean | null;
+	},
 ): CohortHackathonEntry[] {
 	return b.hackathonEntries.filter(
 		(e) =>
