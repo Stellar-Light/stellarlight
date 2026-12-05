@@ -11,6 +11,7 @@ import { clampLimit, clampOffset } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
+	COHORT_FORMATS,
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: ["json", "csv"],
+			validValues: COHORT_FORMATS,
 		});
 	const rows = filterIds(bundle, filters);
 	if (format === "csv") return cohortCsv("ids", bundle, rows, headers);

@@ -103,7 +103,10 @@ import {
 	BUILDER_SUPPORT,
 	COHORT_DEFINITIONS,
 	COHORT_ENDPOINTS,
+	COHORT_ENTRY_BASES,
+	COHORT_FORMATS,
 	CONFIDENCE_LEVELS,
+	DATE_MEANS,
 	DAY180_TWO_SIGNAL_READINGS,
 	EVENTS_BAR,
 	ID_KINDS,
@@ -113,6 +116,7 @@ import {
 	LAUNCH_PERIODS,
 	type MONTH_FIELDS,
 	PLAN_TYPES,
+	READABLE_KINDS,
 	SIGNAL_KINDS,
 	WINDOW_CONCLUSIONS,
 } from "./sdf-cohort";
@@ -1576,7 +1580,7 @@ const COHORT_FORMAT = {
 	in: "query",
 	description:
 		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known.",
-	schema: { type: "string", enum: ["json", "csv"], default: "json" },
+	schema: { type: "string", enum: [...COHORT_FORMATS], default: "json" },
 };
 const COHORT_SLUGS = {
 	name: "slug",
@@ -1830,7 +1834,7 @@ const COHORT_PROJECT = {
 		day180KindsReadable: {
 			type: "array",
 			nullable: true,
-			items: { type: "string", enum: ["on-chain", "code"] },
+			items: { type: "string", enum: [...READABLE_KINDS] },
 			description:
 				"Which of on-chain activity and code had data for that window (meta.definitions.day180KindsReadable).",
 		},
@@ -1978,7 +1982,7 @@ const COHORT_PROJECT = {
 					to: { type: "string" },
 					dateMeans: {
 						type: "string",
-						enum: ["recorded", "reported"],
+						enum: [...DATE_MEANS],
 						description:
 							"recorded: the day the directory recorded it. reported: the day a source gives for the change itself.",
 					},
@@ -2009,7 +2013,7 @@ const COHORT_PROJECT = {
 					name: { type: "string", description: "The entry's own name." },
 					basis: {
 						type: "string",
-						enum: ["product", "team"],
+						enum: [...COHORT_ENTRY_BASES],
 						description:
 							"product: the entry is this project. team: the project's own GitHub organisation entered another product.",
 					},

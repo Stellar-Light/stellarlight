@@ -116,6 +116,10 @@ export const LAUNCH_PERIODS = [
 	"not-launched",
 	"unknown",
 ] as const;
+export const COHORT_FORMATS = ["json", "csv"] as const;
+export const DATE_MEANS = ["recorded", "reported"] as const;
+export const COHORT_ENTRY_BASES = ["product", "team"] as const;
+export const READABLE_KINDS = ["on-chain", "code"] as const;
 /** SDF's plan's on-chain events bar around day 180. */
 export const EVENTS_BAR = ["met", "not met", "could not check"] as const;
 
@@ -197,7 +201,7 @@ export interface CohortProject {
 	day180Signals: string[] | null;
 	day180SignalsChecked: string[] | null;
 	/** Which of code and on-chain activity had data for the window at all. */
-	day180KindsReadable: ("on-chain" | "code")[] | null;
+	day180KindsReadable: (typeof READABLE_KINDS)[number][] | null;
 	/** Events counted inside the window; null without a window or a contract. */
 	day180Chain: Day180Chain | null;
 	day180Code: string | null;
@@ -318,7 +322,7 @@ export interface StatusChange {
 	to: string;
 	/** recorded: the day the directory recorded it. reported: the day a source
 	 * (a notice, a verdict's own evidence) gives for the change itself. */
-	dateMeans: "recorded" | "reported";
+	dateMeans: (typeof DATE_MEANS)[number];
 	/** What the status rested on, as the row named it. */
 	basis: string | null;
 	url: string | null;
@@ -330,7 +334,7 @@ export interface HackathonEntry {
 	name: string;
 	/** product: the entry is this project. team: another product, from the
 	 * project's own GitHub organisation. */
-	basis: "product" | "team";
+	basis: (typeof COHORT_ENTRY_BASES)[number];
 	placement: string | null;
 	prizeUsd: number | null;
 	url: string | null;

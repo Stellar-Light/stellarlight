@@ -10,6 +10,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
+	COHORT_FORMATS,
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: ["json", "csv"],
+			validValues: COHORT_FORMATS,
 		});
 	if (format === "csv")
 		return cohortCsv(

@@ -13,6 +13,7 @@ import { PROJECT_STATUSES } from "@/lib/project-status";
 import {
 	AWARD_TYPES,
 	COHORT_DEFINITIONS,
+	COHORT_FORMATS,
 	categoriesOf,
 	cohortBadRequest,
 	cohortCsv,
@@ -151,7 +152,7 @@ export async function GET(req: NextRequest) {
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: ["json", "csv"],
+			validValues: COHORT_FORMATS,
 		});
 	const rows = filterProjects(bundle, filters);
 	if (format === "csv")
