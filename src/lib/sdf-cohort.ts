@@ -120,6 +120,9 @@ export const COHORT_FORMATS = ["json", "csv"] as const;
 export const DATE_MEANS = ["recorded", "reported"] as const;
 export const COHORT_ENTRY_BASES = ["product", "team"] as const;
 export const READABLE_KINDS = ["on-chain", "code"] as const;
+/** Whether an organiser publishes something: no means looked, and none. */
+export const PUBLISHED = ["yes", "no", "could not check"] as const;
+export const HACKATHON_TABLES = ["events", "entries"] as const;
 /** SDF's plan's on-chain events bar around day 180. */
 export const EVENTS_BAR = ["met", "not met", "could not check"] as const;
 
@@ -359,8 +362,57 @@ export interface HackathonEntry {
 	 * project's own GitHub organisation. */
 	basis: (typeof COHORT_ENTRY_BASES)[number];
 	placement: string | null;
+	/** The results name it; false when results are published and do not;
+	 * null when no results are published. */
+	winner: boolean | null;
 	prizeUsd: number | null;
 	url: string | null;
+}
+
+/** One hackathon, contest or reward programme with a Stellar prize or track. */
+export interface CohortHackathonEvent {
+	id: string;
+	name: string;
+	/** What kind of event, in words. */
+	kind: string;
+	organiser: string | null;
+	start: string | null;
+	end: string | null;
+	place: string | null;
+	prizeAsStated: string | null;
+	/** Its entries are on the public hackathon API (GET /api/hackathons). */
+	held: boolean;
+	winnersPublished: (typeof PUBLISHED)[number];
+	entryListPublished: (typeof PUBLISHED)[number];
+	/** The organiser's own count; null when it gives none. */
+	entriesStated: number | null;
+	/** Entries we can name: the rows of the entries table. */
+	entriesNamed: number;
+	winnersNamed: number;
+	/** Listed projects tied to an entry here. */
+	projectsMatched: number;
+	url: string | null;
+	note: string | null;
+}
+
+/** One entry at one event; two rows when it is tied to two projects. */
+export interface CohortHackathonEntry {
+	/** The listed project it is tied to; null when it is tied to none. */
+	slug: string | null;
+	project: string | null;
+	eventId: string;
+	event: string;
+	endedAt: string | null;
+	name: string;
+	basis: (typeof COHORT_ENTRY_BASES)[number] | null;
+	placement: string | null;
+	winner: boolean | null;
+	prizeUsd: number | null;
+	prizeAsStated: string | null;
+	/** The entry's own page. */
+	url: string | null;
+	/** What ties it to the project. */
+	evidenceUrl: string | null;
 }
 
 /** One id to query in chain data, with what ties it to its project. */
@@ -484,6 +536,8 @@ export interface CohortBundle {
 	awards: CohortAward[];
 	/** In MONTH_FIELDS order, by slug and month. */
 	months: MonthTuple[];
+	hackathonEvents: CohortHackathonEvent[];
+	hackathonEntries: CohortHackathonEntry[];
 }
 
 // ------------------------------------------------------------ the gate
@@ -585,6 +639,8 @@ export const COHORT_ENDPOINTS = {
 		"One project on one screen (summary), then its dated events with links. ?slug=",
 	"/api/cohort/monthly":
 		"One row per project and month: commits, releases, package downloads, contract events, outside callers, TVL. ?slug= (several with commas) &from=YYYY-MM &to=YYYY-MM &limit= (max 5000) &offset=",
+	"/api/cohort/hackathons":
+		"Every Stellar hackathon, contest and reward programme we found, and whether its winners and entries are published (table=events, the default); or every entry we can name, with the project it became (table=entries). ?table= &slug= (several with commas) &event= &matched= &winner= &limit= (max 5000) &offset=",
 	"/api/cohort/retention":
 		"Every total, with its denominator, and the day-180 breakdown table (sorobanEra.table) with the projects behind each row. ?format=csv gives that table.",
 } as const;
@@ -673,6 +729,11 @@ export function cohortStart(b: CohortBundle) {
 				ask: "Which projects stopped, and when?",
 				get: "/api/cohort/projects?status=Inactive&fields=name,slug,scfAwarded,shutdownFrom,shutdownTo,shutdownWhat,shutdownUrl,stopReportedByOthers,lastSignOfLife,lastSignOfLifeWhat,lastSignOfLifeUrl,inactiveRecordedOn,inactiveNote,statusDisputed&format=csv",
 				read: "shutdownFrom and shutdownTo are the project's own stop date, with its notice in shutdownUrl. Without a notice the project stopped on lastSignOfLife or later. inactiveRecordedOn is only the day we recorded it. inactiveNote says when the row is not a plain stop.",
+			},
+			{
+				ask: "Which hackathons do you cover, and which entries became projects?",
+				get: "/api/cohort/hackathons?table=entries&matched=true&format=csv",
+				read: "One line per entry tied to a listed project, with its placement and prize. Leave matched out for every entry we can name. /api/cohort/hackathons lists the events and says for each whether winners and entries are published; meta.coverage counts them.",
 			},
 			{
 				ask: "How active is a project month by month?",
@@ -820,7 +881,11 @@ export const COHORT_DEFINITIONS = {
 	awards:
 		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
 	hackathons:
-		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own GitHub organisation entered another product. A shared personal account alone is not enough. [] means none tied, not none entered.",
+		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own organisation entered another product (its GitHub organisation, or the team's own statement). A shared personal account alone is not enough. [] means none tied, not none entered. The events behind it, and the ones with no public results, are in GET /api/cohort/hackathons.",
+	hackathonEvents:
+		"GET /api/cohort/hackathons: one row per hackathon, contest or reward programme with a Stellar prize or track that we found, from 2016 on: SDF's own, community and student events, and other chains' events for their Stellar track only. held: its entries are on the public hackathon API. winnersPublished and entryListPublished: yes, no (we looked and the organiser publishes none) or could not check (the page refused or is gone). entriesStated is the organiser's count and entriesNamed how many we can name, so the gap is entries that exist and are not public. An event missing from the list is one we did not find, not one that did not happen.",
+	hackathonEntries:
+		"GET /api/cohort/hackathons?table=entries: one row per entry we can name, at every event in the list. slug and project are set when the entry is tied to a listed project, with basis as in hackathons and the page that ties it in evidenceUrl; an entry tied to two projects has two rows. slug null: tied to no listed project, which is not proof that it never became one. winner: true when the results name it, false when results are published and do not, null when no results are published. placement and prizeAsStated are the organiser's words; prizeUsd is filled only where a dollar amount is written for that entry.",
 	day180KindsReadable:
 		"Which of on-chain activity and code had data for the project's day-180 window. A project with one of the two can hardly show two independent kinds, so compare active only among projects with both, or read its misses as could not see.",
 	day180Chain:
@@ -1026,12 +1091,21 @@ const csvCell = (v: unknown): string => {
 /** Every matching row as CSV (?format=csv). An empty cell is null: not known.
  * A list of words is joined with "; "; a nested field is JSON in its cell. */
 export function cohortCsv(
-	name: "projects" | "ids" | "awards" | "months" | "retention",
+	name:
+		| "projects"
+		| "ids"
+		| "awards"
+		| "months"
+		| "retention"
+		| "hackathon-events"
+		| "hackathon-entries",
 	b: CohortBundle,
 	rows: object[],
 	headers: Record<string, string>,
 	cols: readonly string[] = Object.keys(
-		(name === "retention" || name === "months" ? rows : b[name])[0] ?? {},
+		(name === "projects" || name === "ids" || name === "awards"
+			? b[name]
+			: rows)[0] ?? {},
 	),
 ): NextResponse {
 	const lines = [
@@ -1048,6 +1122,40 @@ export function cohortCsv(
 			},
 		},
 	);
+}
+
+/** The entries table of GET /api/cohort/hackathons, filtered. */
+export function filterHackathonEntries(
+	b: CohortBundle,
+	f: { slugs?: string[]; event?: string; matched?: boolean; winner?: boolean },
+): CohortHackathonEntry[] {
+	return b.hackathonEntries.filter(
+		(e) =>
+			(!f.slugs || (e.slug !== null && f.slugs.includes(e.slug))) &&
+			(!f.event || e.eventId === f.event) &&
+			(f.matched === undefined || (e.slug !== null) === f.matched) &&
+			(f.winner === undefined || e.winner === f.winner),
+	);
+}
+
+/** What the hackathon tables cover, over the whole snapshot. */
+export function hackathonCoverage(b: CohortBundle) {
+	const ev = b.hackathonEvents;
+	const tied = b.hackathonEntries.filter((e) => e.slug !== null);
+	return {
+		events: ev.length,
+		eventsHeld: ev.filter((e) => e.held).length,
+		eventsWithWinnersPublished: ev.filter((e) => e.winnersPublished === "yes")
+			.length,
+		eventsWithEntryListPublished: ev.filter(
+			(e) => e.entryListPublished === "yes",
+		).length,
+		entries: new Set(b.hackathonEntries.map((e) => `${e.eventId} ${e.name}`))
+			.size,
+		entriesTiedToAProject: new Set(tied.map((e) => `${e.eventId} ${e.name}`))
+			.size,
+		projectsWithAnEntry: new Set(tied.map((e) => e.slug)).size,
+	};
 }
 
 export const categoriesOf = (b: CohortBundle) =>

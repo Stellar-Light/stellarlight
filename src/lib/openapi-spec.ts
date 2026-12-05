@@ -109,6 +109,7 @@ import {
 	DATE_MEANS,
 	DAY180_TWO_SIGNAL_READINGS,
 	EVENTS_BAR,
+	HACKATHON_TABLES,
 	ID_KINDS,
 	ID_TIERS,
 	LAUNCH_EVIDENCE,
@@ -116,6 +117,7 @@ import {
 	LAUNCH_PERIODS,
 	type MONTH_FIELDS,
 	PLAN_TYPES,
+	PUBLISHED,
 	READABLE_KINDS,
 	SIGNAL_KINDS,
 	WINDOW_CONCLUSIONS,
@@ -2042,6 +2044,9 @@ const COHORT_PROJECT = {
 							"product: the entry is this project. team: the project's own GitHub organisation entered another product.",
 					},
 					placement: cs("Placement the results give; null when none."),
+					winner: cb(
+						"The results name it; false when results are published and do not; null when no results are published.",
+					),
 					prizeUsd: {
 						type: "number",
 						nullable: true,
@@ -17358,6 +17363,165 @@ export const partnerSpec: OpenAPISpec = {
 				},
 			},
 		},
+		"/api/cohort/hackathons": {
+			get: {
+				operationId: "listCohortHackathons",
+				tags: ["Partner-only"],
+				summary: "Stellar hackathons we found, and the entries we can name",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). table=events (the default): one row per hackathon, contest or reward programme with a Stellar prize or track, with whether its winners and entries are published. table=entries: one row per entry we can name, with the listed project it is tied to (slug null when none). meta.coverage counts both.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				parameters: [
+					{
+						name: "table",
+						in: "query",
+						description: "Which rows to return.",
+						schema: {
+							type: "string",
+							enum: [...HACKATHON_TABLES],
+							default: "events",
+						},
+					},
+					{
+						...COHORT_SLUGS,
+						description:
+							"table=entries only: entries tied to these projects, slugs with commas.",
+					},
+					{
+						name: "event",
+						in: "query",
+						description: "table=entries only: one event, by its id.",
+						schema: { type: "string" },
+					},
+					{
+						name: "matched",
+						in: "query",
+						description:
+							"table=entries only. true: entries tied to a listed project. false: the rest.",
+						schema: { type: "boolean" },
+					},
+					{
+						name: "winner",
+						in: "query",
+						description:
+							"table=entries only. true: the results name it. false: results are published and do not. Entries at events with no published results are in neither.",
+						schema: { type: "boolean" },
+					},
+					{
+						name: "limit",
+						in: "query",
+						description: "Rows per page (default 1000, max 5000).",
+						schema: { type: "integer", default: 1000, maximum: 5000 },
+					},
+					{
+						name: "offset",
+						in: "query",
+						description: "Rows to skip.",
+						schema: { type: "integer", default: 0, minimum: 0 },
+					},
+					COHORT_FORMAT,
+				],
+				responses: {
+					"200": {
+						description:
+							"events or entries, newest event first (not a rank), with meta.counts and meta.coverage.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta"],
+									properties: {
+										meta: {
+											allOf: [
+												{ $ref: "#/components/schemas/CohortMeta" },
+												{
+													type: "object",
+													properties: {
+														filters: {
+															type: "object",
+															description:
+																"Echo of the request parameters; absent = not applied.",
+															properties: {
+																table: { type: "string" },
+																slug: {
+																	type: "array",
+																	items: { type: "string" },
+																},
+																event: { type: "string" },
+																matched: { type: "boolean" },
+																winner: { type: "boolean" },
+																limit: { type: "integer" },
+																offset: { type: "integer" },
+															},
+														},
+														counts: {
+															type: "object",
+															description:
+																"total = rows matching every filter before limit and offset; returned = rows in this page.",
+															properties: {
+																returned: { type: "integer" },
+																total: { type: "integer" },
+															},
+														},
+														coverage: {
+															type: "object",
+															description:
+																"What the two tables cover, over the whole snapshot and whatever the filters. An entry tied to two projects counts once.",
+															properties: {
+																events: { type: "integer" },
+																eventsHeld: { type: "integer" },
+																eventsWithWinnersPublished: { type: "integer" },
+																eventsWithEntryListPublished: {
+																	type: "integer",
+																},
+																entries: { type: "integer" },
+																entriesTiedToAProject: { type: "integer" },
+																projectsWithAnEntry: { type: "integer" },
+															},
+														},
+														order: { type: "string" },
+														definitions: {
+															type: "object",
+															properties: {
+																hackathonEvents: { type: "string" },
+																hackathonEntries: { type: "string" },
+															},
+														},
+													},
+												},
+											],
+										},
+										events: {
+											type: "array",
+											description: "Present with table=events.",
+											items: {
+												$ref: "#/components/schemas/CohortHackathonEvent",
+											},
+										},
+										entries: {
+											type: "array",
+											description: "Present with table=entries.",
+											items: {
+												$ref: "#/components/schemas/CohortHackathonEntry",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"404": {
+						...COHORT_404,
+						description:
+							"No project with that slug, or no event with that id, in the snapshot.",
+					},
+					"503": COHORT_503,
+				},
+			},
+		},
 		"/api/cohort/retention": {
 			get: {
 				operationId: "getCohortFigures",
@@ -17853,6 +18017,83 @@ export const partnerSpec: OpenAPISpec = {
 						items: { type: "string" },
 						description: "The launched projects in this row.",
 					},
+				},
+			},
+			CohortHackathonEvent: {
+				type: "object",
+				description:
+					"One hackathon, contest or reward programme with a Stellar prize or track (meta.definitions.hackathonEvents).",
+				properties: {
+					id: { type: "string", description: "Use it as ?event=." },
+					name: { type: "string" },
+					kind: {
+						type: "string",
+						description: "What kind of event, in words.",
+					},
+					organiser: cs("Who ran it."),
+					start: cd("First day."),
+					end: cd("Last day, or the day results went out."),
+					place: cs("Where; null for online or not stated."),
+					prizeAsStated: cs("The Stellar prize, in the organiser's words."),
+					held: {
+						type: "boolean",
+						description:
+							"Its entries are on the public hackathon API (GET /api/hackathons).",
+					},
+					winnersPublished: {
+						type: "string",
+						enum: [...PUBLISHED],
+						description:
+							"no: we looked and the organiser publishes none. could not check: the page refused or is gone.",
+					},
+					entryListPublished: { type: "string", enum: [...PUBLISHED] },
+					entriesStated: ci(
+						"The organiser's own count; null when it gives none.",
+					),
+					entriesNamed: {
+						type: "integer",
+						description: "Entries we can name: its rows in table=entries.",
+					},
+					winnersNamed: { type: "integer" },
+					projectsMatched: {
+						type: "integer",
+						description: "Listed projects tied to an entry here.",
+					},
+					url: cs("The organiser's, platform's or SDF's page."),
+					note: cs("What is partial or could not be read."),
+				},
+			},
+			CohortHackathonEntry: {
+				type: "object",
+				description:
+					"One entry at one event; two rows when it is tied to two projects (meta.definitions.hackathonEntries).",
+				properties: {
+					slug: cs("The listed project it is tied to; null when tied to none."),
+					project: cs("That project's name."),
+					eventId: { type: "string" },
+					event: { type: "string", description: "The event's name." },
+					endedAt: cd("When the event ended."),
+					name: { type: "string", description: "The entry's own name." },
+					basis: {
+						type: "string",
+						nullable: true,
+						enum: [...COHORT_ENTRY_BASES, null],
+						description:
+							"product: the entry is this project. team: the project's own organisation entered another product. null: tied to no project.",
+					},
+					placement: cs("Placement, in the organiser's words."),
+					winner: cb(
+						"The results name it; false when results are published and do not; null when no results are published.",
+					),
+					prizeUsd: {
+						type: "number",
+						nullable: true,
+						description:
+							"Only where a dollar amount is written for this entry.",
+					},
+					prizeAsStated: cs("The prize, in the organiser's words."),
+					url: cs("The entry's own page."),
+					evidenceUrl: cs("What ties it to the project."),
 				},
 			},
 			CohortMonth: {

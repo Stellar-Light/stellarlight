@@ -6,7 +6,7 @@
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
  *     --scf <dir with live_rows.json, scf_membership.json, scf_rounds.json and
  *            paid_split_differences.json> \
- *     --extras <dir with ids.json, status_history.json, hackathons.json, awards.json,
+ *     --extras <dir with ids.json, status_history.json, hackathon_events.json, hackathon_entries.json, awards.json,
  *               months.json and day180_chain.json>
  *
  * Read only: nothing is fetched and no database is touched. Statuses come
@@ -26,6 +26,8 @@ import {
 	COHORT_FILE,
 	type CohortAward,
 	type CohortBundle,
+	type CohortHackathonEntry,
+	type CohortHackathonEvent,
 	type CohortId,
 	type CohortProject,
 	cohortRetention,
@@ -238,7 +240,36 @@ const statusHistory = extra<
 		}
 	>
 >("status_history.json");
-const hackathons = extra<Record<string, HackathonEntry[]>>("hackathons.json");
+const hackathonEvents = extra<CohortHackathonEvent[]>("hackathon_events.json");
+const hackathonEntries = extra<CohortHackathonEntry[]>(
+	"hackathon_entries.json",
+);
+// A project's own list is the entries table read by project: one writer.
+const hackathons: Record<string, HackathonEntry[]> = {};
+for (const e of hackathonEntries) {
+	if (!hackathonEvents.some((x) => x.id === e.eventId))
+		throw new Error(`entry '${e.name}' names no listed event (${e.eventId})`);
+	if ((e.slug === null) !== (e.basis === null))
+		throw new Error(`entry '${e.name}': slug and basis must go together`);
+	if (!e.slug || !e.basis) continue;
+	hackathons[e.slug] ??= [];
+	hackathons[e.slug].push({
+		event: e.event,
+		endedAt: e.endedAt,
+		name: e.name,
+		basis: e.basis,
+		placement: e.placement,
+		winner: e.winner,
+		prizeUsd: e.prizeUsd,
+		url: e.url,
+	});
+}
+for (const list of Object.values(hackathons))
+	list.sort(
+		(a, z) =>
+			(a.endedAt ?? "").localeCompare(z.endedAt ?? "") ||
+			a.name.localeCompare(z.name),
+	);
 const awards = extra<CohortAward[]>("awards.json");
 const months = extra<MonthTuple[]>("months.json");
 const chain = extra<Record<string, Day180Chain>>("day180_chain.json");
@@ -399,7 +430,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			builderSupport: [
 				...(x.scfAwarded ? (["SCF award"] as const) : []),
 				...(hackathons[f.slug]?.some(
-					(h) => h.basis === "product" && (h.prizeUsd || h.placement),
+					(h) => h.basis === "product" && (h.prizeUsd || h.winner),
 				)
 					? (["hackathon prize"] as const)
 					: []),
@@ -474,6 +505,22 @@ const bundle: CohortBundle = {
 			.join(" ")
 			.localeCompare([z.slug ?? "~", z.kind, z.id].join(" ")),
 	),
+	hackathonEvents: [...hackathonEvents].sort(
+		(a, z) =>
+			(z.end ?? "").localeCompare(a.end ?? "") || a.name.localeCompare(z.name),
+	),
+	hackathonEntries: hackathonEntries
+		.map((e) => ({
+			...e,
+			project: (e.slug && nameOf.get(e.slug)) || null,
+		}))
+		.sort(
+			(a, z) =>
+				(z.endedAt ?? "").localeCompare(a.endedAt ?? "") ||
+				a.event.localeCompare(z.event) ||
+				a.name.localeCompare(z.name) ||
+				(a.slug ?? "").localeCompare(z.slug ?? ""),
+		),
 	awards: [...awards].sort(
 		(a, z) =>
 			(z.round ?? -1) - (a.round ?? -1) ||

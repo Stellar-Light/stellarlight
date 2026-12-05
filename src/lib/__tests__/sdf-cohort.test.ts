@@ -11,6 +11,7 @@ import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { GET as awardsGET } from "@/app/api/cohort/awards/route";
 import { GET as contractsGET } from "@/app/api/cohort/contracts/route";
+import { GET as hackathonsGET } from "@/app/api/cohort/hackathons/route";
 import { GET as journeyGET } from "@/app/api/cohort/journey/route";
 import { GET as monthlyGET } from "@/app/api/cohort/monthly/route";
 import { GET as specGET } from "@/app/api/cohort/openapi.json/route";
@@ -209,6 +210,7 @@ const BUNDLE: CohortBundle = {
 					name: "Alpha",
 					basis: "product",
 					placement: "1st",
+					winner: true,
 					prizeUsd: 2000,
 					url: "https://dorahacks.io/buidl/1",
 				},
@@ -377,6 +379,93 @@ const BUNDLE: CohortBundle = {
 			onchainMetric: null,
 		},
 	],
+	hackathonEvents: [
+		{
+			id: "stellar-hacks-agents",
+			name: "Stellar Hacks: Agents",
+			kind: "hackathon",
+			organiser: "Stellar Development Foundation",
+			start: "2026-03-30",
+			end: "2026-04-13",
+			place: null,
+			prizeAsStated: "$10,000",
+			held: true,
+			winnersPublished: "yes",
+			entryListPublished: "yes",
+			entriesStated: 3,
+			entriesNamed: 2,
+			winnersNamed: 1,
+			projectsMatched: 1,
+			url: "https://dorahacks.io/hackathon/stellar-agents",
+			note: null,
+		},
+		{
+			id: "campus-hack-2023",
+			name: "Campus Hack",
+			kind: "student hackathon with a Stellar prize",
+			organiser: null,
+			start: null,
+			end: "2023-10-01",
+			place: "Toronto",
+			prizeAsStated: null,
+			held: false,
+			winnersPublished: "no",
+			entryListPublished: "could not check",
+			entriesStated: null,
+			entriesNamed: 1,
+			winnersNamed: 0,
+			projectsMatched: 0,
+			url: null,
+			note: "the gallery is hidden",
+		},
+	],
+	hackathonEntries: [
+		{
+			slug: "alpha",
+			project: "Alpha",
+			eventId: "stellar-hacks-agents",
+			event: "Stellar Hacks: Agents",
+			endedAt: "2026-04-13",
+			name: "Alpha",
+			basis: "product",
+			placement: "1st",
+			winner: true,
+			prizeUsd: 2000,
+			prizeAsStated: "$2,000",
+			url: "https://dorahacks.io/buidl/1",
+			evidenceUrl: "https://github.com/alpha/alpha",
+		},
+		{
+			slug: null,
+			project: null,
+			eventId: "stellar-hacks-agents",
+			event: "Stellar Hacks: Agents",
+			endedAt: "2026-04-13",
+			name: "Nobody's bot",
+			basis: null,
+			placement: null,
+			winner: false,
+			prizeUsd: null,
+			prizeAsStated: null,
+			url: "https://dorahacks.io/buidl/2",
+			evidenceUrl: null,
+		},
+		{
+			slug: null,
+			project: null,
+			eventId: "campus-hack-2023",
+			event: "Campus Hack",
+			endedAt: "2023-10-01",
+			name: "Ledger kiosk",
+			basis: null,
+			placement: null,
+			winner: null,
+			prizeUsd: null,
+			prizeAsStated: null,
+			url: null,
+			evidenceUrl: null,
+		},
+	],
 	// MONTH_FIELDS order
 	months: [
 		// biome-ignore format: one row per month
@@ -439,6 +528,7 @@ describe("cohort key gate", () => {
 		["/api/cohort/awards", awardsGET],
 		["/api/cohort", startGET],
 		["/api/cohort/monthly", monthlyGET],
+		["/api/cohort/hackathons", hackathonsGET],
 		["/api/cohort/openapi.json", specGET],
 	] as const;
 
@@ -640,6 +730,65 @@ describe("cohort awards", () => {
 		for (const q of ["?kind=grant", "?round=x", "?mainnetPaid=1", "?y=1"])
 			expect((await get(q)).status).toBe(400);
 		expect((await get("?slug=nope")).status).toBe(404);
+	});
+});
+
+describe("cohort hackathons", () => {
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	const get = async (q: string) =>
+		hackathonsGET(req(`/api/cohort/hackathons${q}`, ok));
+	const names = async (q: string) =>
+		(await (await get(`?table=entries${q}`)).json()).entries.map(
+			(x: { name: string }) => x.name,
+		);
+
+	it("lists every event, held or not, and says what is published", async () => {
+		const body = await (await get("")).json();
+		expect(body.entries).toBeUndefined();
+		expect(
+			body.events.map((e: { id: string; held: boolean }) => [e.id, e.held]),
+		).toEqual([
+			["stellar-hacks-agents", true],
+			["campus-hack-2023", false],
+		]);
+		expect(body.meta.coverage).toEqual({
+			events: 2,
+			eventsHeld: 1,
+			eventsWithWinnersPublished: 1,
+			eventsWithEntryListPublished: 1,
+			entries: 3,
+			entriesTiedToAProject: 1,
+			projectsWithAnEntry: 1,
+		});
+	});
+
+	it("keeps a loss apart from an event with no results", async () => {
+		expect(await names("")).toEqual(["Alpha", "Nobody's bot", "Ledger kiosk"]);
+		expect(await names("&matched=true")).toEqual(["Alpha"]);
+		expect(await names("&matched=false")).toEqual([
+			"Nobody's bot",
+			"Ledger kiosk",
+		]);
+		expect(await names("&winner=true")).toEqual(["Alpha"]);
+		expect(await names("&winner=false")).toEqual(["Nobody's bot"]);
+		expect(await names("&event=campus-hack-2023")).toEqual(["Ledger kiosk"]);
+		expect(await names("&slug=alpha")).toEqual(["Alpha"]);
+		const csv = await (await get("?table=entries&format=csv")).text();
+		expect(csv.split("\r\n")[0].startsWith("slug,project,eventId,")).toBe(true);
+		expect(csv.trimEnd().split("\r\n")).toHaveLength(4);
+	});
+
+	it("rejects values it does not know, and filters that do not apply", async () => {
+		for (const q of [
+			"?table=prizes",
+			"?matched=true",
+			"?table=entries&winner=maybe",
+			"?x=1",
+			"?format=xlsx",
+		])
+			expect((await get(q)).status).toBe(400);
+		expect((await get("?table=entries&event=nope")).status).toBe(404);
+		expect((await get("?table=entries&slug=nope")).status).toBe(404);
 	});
 });
 
@@ -889,6 +1038,7 @@ describe("where an agent starts", () => {
 		"/api/cohort/contracts": contractsGET,
 		"/api/cohort/awards": awardsGET,
 		"/api/cohort/monthly": monthlyGET,
+		"/api/cohort/hackathons": hackathonsGET,
 		"/api/cohort/journey": journeyGET,
 	};
 	it("every call the start page suggests answers 200", async () => {
@@ -1016,6 +1166,8 @@ const COHORT_SPEC_CHECKED = [
 	"/api/cohort/projects",
 	"/api/cohort/contracts",
 	"/api/cohort/awards",
+	"/api/cohort/hackathons",
+	"/api/cohort/hackathons?table=entries",
 	"/api/cohort/journey?slug=alpha",
 ] as const;
 
@@ -1028,12 +1180,13 @@ const partnerOnlyOps = (s: { paths: Record<string, unknown> }) =>
 	);
 
 describe("partner-only operations stay out of the public spec", () => {
-	it("the partner document carries the seven cohort operations", () => {
+	it("the partner document carries the eight cohort operations", () => {
 		expect(partnerOnlyOps(partnerSpec).sort()).toEqual([
 			"getCohortFigures",
 			"getCohortJourney",
 			"getCohortStart",
 			"listCohortAwards",
+			"listCohortHackathons",
 			"listCohortIds",
 			"listCohortMonths",
 			"listCohortRows",
@@ -1053,6 +1206,8 @@ describe("cohort bodies against the partner document", () => {
 		"/api/cohort/projects": projectsGET,
 		"/api/cohort/contracts": contractsGET,
 		"/api/cohort/awards": awardsGET,
+		"/api/cohort/hackathons": hackathonsGET,
+		"/api/cohort/hackathons?table=entries": hackathonsGET,
 		"/api/cohort/journey?slug=alpha": journeyGET,
 	};
 	it.each(COHORT_SPEC_CHECKED)(
