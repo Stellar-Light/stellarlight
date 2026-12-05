@@ -261,7 +261,8 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			firstAwardType,
 			firstAwardUsd: num(o.first_award_usd),
 			firstAwardSize: str(o.first_award_size),
-			scfPage: x.scfPage,
+			// A few directory rows without an award hold another project's page.
+			scfPage: x.scfAwarded ? x.scfPage : null,
 			scfTotalAwardedUsd: usd(x.scfTotalAwardedUsd),
 			scfTotalPaidUsd: usd(x.scfTotalPaidUsd),
 			scfPaidSplit: x.scfPaidSplit,
