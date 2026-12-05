@@ -107,6 +107,51 @@ describe("selectLinks: the on-chain map's rules", () => {
 					[...(bySlug.get(l.address) ?? [])].sort(),
 				);
 	});
+
+	// 2026-12-04: the transfer protocol row held Circle's four accounts, tied
+	// by the site domain it shares with circle. Circle's own account file
+	// names them as Circle's, two of them the USDC and EURC issuers
+	// (https://www.circle.com/.well-known/stellar.toml); its page of the
+	// protocol's Stellar contracts names contracts and no account
+	// (https://developers.circle.com/cctp/references/stellar-contracts).
+	const CCTP = "circle-cctp-cross-chain-transfer-protocol";
+
+	it("a product of the issuer is not one of its tokens: an account it is said to share with the family is linked to none", () => {
+		const { kept, left } = selectLinks([
+			row("circle", G1, "labelled"),
+			row("usdc", G1, "labelled"),
+			row(CCTP, G1, "labelled"),
+		]);
+		expect(kept).toEqual([]);
+		expect(left.map((l) => l.reason)).toEqual(
+			Array(3).fill("linked to 3 projects outside any issuer-and-token family"),
+		);
+	});
+
+	it("the shipped file: the transfer protocol row holds its three contracts and no account, and Circle's four accounts stay with circle and usdc", () => {
+		const links = map.links as OnchainMapLink[];
+		const of = (slug: string, kind: string) =>
+			links
+				.filter((l) => l.slug === slug && l.kind === kind)
+				.map((l) => l.address);
+		expect(of(CCTP, "account")).toEqual([]);
+		expect(of(CCTP, "contract")).toEqual([
+			"CACMENFFJPJMSDAJQLX4R7K3SFZIW2LJSE3R2UMLGSWHFHS353FVXAZV",
+			"CAE2G5Z77UP7GYPYGFOWFGW7C7J6I4YP2AFGSADRKQY62SYUFLPNFTXL",
+			"CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T",
+		]);
+		for (const slug of ["circle", "usdc"])
+			expect(of(slug, "account")).toEqual([
+				"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+				"GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
+				"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+				"GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
+			]);
+		for (const l of links)
+			if (l.slug === "circle" || l.slug === "usdc")
+				expect(l.sharedWithinFamily).toEqual(["circle", "usdc"]);
+		expect(links.some((l) => l.sharedWithinFamily?.includes(CCTP))).toBe(false);
+	});
 });
 
 // The comet case, 2026-11-24, from the ledger: Stellar Index's comet

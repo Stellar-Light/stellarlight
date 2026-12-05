@@ -33,11 +33,11 @@
 		"labelled": "a public-directory label under the project's own domain (a third party's label, not a verification), or an address shared within an issuer-and-token family"
 	},
 	"counts": {
-		"links": 745,
+		"links": 741,
 		"byKindAndTier": {
 			"contract strong": 287,
 			"account strong": 101,
-			"account labelled": 287,
+			"account labelled": 283,
 			"contract labelled": 70
 		},
 		"left": {
@@ -2193,8 +2193,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -2213,8 +2212,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -2234,8 +2232,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -2254,89 +2251,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
-			]
-		},
-		{
-			"slug": "circle-cctp-cross-chain-transfer-protocol",
-			"address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"own-account"
-			],
-			"label": null,
-			"note": null,
-			"sourceUrl": "https://www.circle.com/.well-known/stellar.toml",
-			"createdAt": "2021-01-19T20:45:38Z",
-			"createdLedger": 33614488,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
-			]
-		},
-		{
-			"slug": "circle-cctp-cross-chain-transfer-protocol",
-			"address": "GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Circle / Centre",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W.json",
-			"createdAt": "2021-01-21T15:49:36Z",
-			"createdLedger": 33641568,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
-			]
-		},
-		{
-			"slug": "circle-cctp-cross-chain-transfer-protocol",
-			"address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"own-account",
-				"public-directory-label"
-			],
-			"label": null,
-			"note": null,
-			"sourceUrl": "https://www.circle.com/.well-known/stellar.toml",
-			"createdAt": "2023-08-31T03:23:50Z",
-			"createdLedger": 47894036,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
-			]
-		},
-		{
-			"slug": "circle-cctp-cross-chain-transfer-protocol",
-			"address": "GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Circle / Centre",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K.json",
-			"createdAt": "2023-03-22T21:52:42Z",
-			"createdLedger": 45489920,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -10509,8 +10424,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -10529,8 +10443,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -10550,8 +10463,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{
@@ -10570,8 +10482,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"circle",
-				"usdc",
-				"circle-cctp-cross-chain-transfer-protocol"
+				"usdc"
 			]
 		},
 		{

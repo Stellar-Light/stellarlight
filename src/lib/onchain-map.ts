@@ -72,10 +72,18 @@ export interface OnchainMapLink {
  * has no builtBy link between issuer and token rows (null for all of them,
  * read 2026-11-23), so the families are curated. The first slug is the
  * issuer; a contract the family shares is served under it on /api/contracts.
+ *
+ * A family is the issuer and its tokens, not every product on the issuer's
+ * site. Circle's transfer protocol was a member until 2026-12-04 and held
+ * Circle's four accounts by the shared domain alone: Circle's account file
+ * names them as Circle's, two of them the USDC and EURC issuers
+ * (https://www.circle.com/.well-known/stellar.toml), and its page of the
+ * protocol's Stellar contracts names contracts and no account
+ * (https://developers.circle.com/cctp/references/stellar-contracts).
  */
 export const ISSUER_TOKEN_FAMILIES: readonly (readonly string[])[] = [
 	["fxdao", "usdx", "eurx", "gbpx"],
-	["circle", "usdc", "circle-cctp-cross-chain-transfer-protocol"],
+	["circle", "usdc"],
 	["anclap", "ars", "pen"],
 	["mykobo", "eurckobo"],
 	["brale", "mxne"],
