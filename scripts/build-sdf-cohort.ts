@@ -4,13 +4,15 @@
  *
  *   COHORT_DATA_KEY=<base64 32 bytes> pnpm exec tsx scripts/build-sdf-cohort.ts \
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
- *     --scf <dir with live_rows.json, scf_membership.json and scf_rounds.json> \
+ *     --scf <dir with live_rows.json, scf_membership.json, scf_rounds.json and
+ *            paid_split_differences.json> \
  *     --extras <dir with ids.json, status_history.json, hackathons.json and awards.json>
  *
- * Read only: nothing is fetched and no database is touched. The SCF pages
- * and statuses come from one read of the live directory (live_rows.json),
- * and the build stops when its delivery-by-round totals differ from the
- * public /api/projects/scf-rounds totals read with it. The bundle is
+ * Read only: nothing is fetched and no database is touched. Statuses come
+ * from one read of the live directory (live_rows.json) and paid shares from
+ * SCF's own pages. The build stops when its delivery-by-round totals differ
+ * from the public /api/projects/scf-rounds totals by anything but the rows
+ * listed in paid_split_differences.json. The bundle is
  * encrypted because this repository is public and the cohort is served to
  * named partners only (src/lib/sdf-cohort.ts). Store data about people
  * (contributor counts, app developer names) is left out, and so is every
@@ -130,11 +132,12 @@ type Membership = {
 const live = json<{ rows: Record<string, { status: string | null }> }>(
 	"live_rows.json",
 ).rows;
-const membership = json<{ rows: Record<string, Membership> }>(
-	"scf_membership.json",
-).rows;
+const { rows: membership, readAt: scfPagesReadAt } = json<{
+	rows: Record<string, Membership>;
+	readAt: string;
+}>("scf_membership.json");
 const scfRounds = json<{
-	meta: { scfReadAt: string; scfPaidReadAt: string };
+	meta: { scfReadAt: string };
 	totals: { buildSharesRead: number; buildFinalTranchePaid: number };
 }>("scf_rounds.json");
 
@@ -382,11 +385,11 @@ const bundle: CohortBundle = {
 	asOfDates: {
 		...v2.asOfDates,
 		scfAwards: scfRounds.meta.scfReadAt.slice(0, 10),
-		scfPaid: scfRounds.meta.scfPaidReadAt.slice(0, 10),
+		scfPaid: scfPagesReadAt.slice(0, 10),
 	},
 	builtAt: new Date().toISOString(),
 	sources: [
-		`SCF's own award records and paid totals (totalAwarded and totalPaid on every SCF project page) as the live directory serves them, read by SCF ${scfRounds.meta.scfPaidReadAt.slice(0, 10)}; tranche shares by the SCF Handbook's schedule for rounds 41 on, inferred from paid shares for rounds 30 to 40.`,
+		`SCF's own award records as the live directory serves them, and its paid totals (totalAwarded and totalPaid on every SCF project page) read from those pages on ${scfPagesReadAt.slice(0, 10)}; tranche shares by the SCF Handbook's schedule for rounds 41 on, inferred from paid shares for rounds 30 to 40.`,
 		"The Stellar Light directory (every page of every status, statuses read live) and its daily status snapshots since 2026-10-02.",
 		"Ledger facts: contract creation and upgrades proved in ledger metadata, close times from SDF's history archive; contract events, protocol registry and asset trustline history from Stellar Index (stellarindex.io); issued assets and accounts from Horizon.",
 		"Address labels from stellar-expert/public-directory (MIT).",
@@ -445,14 +448,38 @@ const text = servedText(bundle);
 for (const bad of BANNED_IN_BUNDLE)
 	if (bad.test(text)) throw new Error(`bundle matches ${bad}`);
 
-// The SCF figures must be the public API's, read together with the rows.
+// The SCF figures must be the public API's. Until the live directory re-reads
+// SCF's pages with the corrected split, the rows listed in
+// paid_split_differences.json are behind; nothing else may differ.
+type SplitRead = { shares: string | null } | null;
+const behind = json<{
+	rows: { status: string; served: SplitRead; today: SplitRead }[];
+}>("paid_split_differences.json").rows.filter((x) => x.status !== "Draft");
+const late = (is: (share: string) => boolean) => {
+	const n = (r: SplitRead) =>
+		[...(r?.shares ?? "").matchAll(/:(\S+)/g)].filter((m) => is(m[1])).length;
+	return behind.reduce((sum, x) => sum + n(x.today) - n(x.served), 0);
+};
 const check = cohortRetention(bundle).deliveryByRound;
+const expected = {
+	read: scfRounds.totals.buildSharesRead + late((s) => s !== "unread"),
+	paid: scfRounds.totals.buildFinalTranchePaid + late((s) => s === "1"),
+};
 if (
-	check.awardsRead !== scfRounds.totals.buildSharesRead ||
-	check.mainnetTranchePaid !== scfRounds.totals.buildFinalTranchePaid
+	check.awardsRead !== expected.read ||
+	check.mainnetTranchePaid !== expected.paid
 )
 	throw new Error(
-		`delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead} differs from scf-rounds ${scfRounds.totals.buildFinalTranchePaid} of ${scfRounds.totals.buildSharesRead}`,
+		`delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead} differs from scf-rounds plus the listed differences, ${expected.paid} of ${expected.read}`,
+	);
+// The awards list counts the same shares, over every row it names.
+const listed = awards.filter((x) => x.paidShare !== null);
+if (
+	listed.length !== check.awardsRead ||
+	listed.filter((x) => x.mainnetTranchePaid).length !== check.mainnetTranchePaid
+)
+	throw new Error(
+		`the awards list reads ${listed.filter((x) => x.mainnetTranchePaid).length} of ${listed.length}, delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead}`,
 	);
 
 const out = encryptBundle(bundle, KEY);
