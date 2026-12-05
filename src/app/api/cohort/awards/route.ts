@@ -13,6 +13,7 @@ import {
 	AWARD_TYPES,
 	COHORT_DEFINITIONS,
 	cohortBadRequest,
+	cohortCsv,
 	cohortMeta,
 	cohortRequest,
 	filterAwards,
@@ -20,7 +21,15 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const KNOWN = ["slug", "round", "kind", "mainnetPaid", "limit", "offset"];
+const KNOWN = [
+	"slug",
+	"round",
+	"kind",
+	"mainnetPaid",
+	"limit",
+	"offset",
+	"format",
+];
 
 export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/awards");
@@ -61,7 +70,13 @@ export async function GET(req: NextRequest) {
 	const mainnetPaid = paidText ? paidText === "true" : undefined;
 	const limit = clampLimit(sp.get("limit"), 1000, 2000);
 	const offset = clampOffset(sp.get("offset"));
+	const format = sp.get("format")?.trim().toLowerCase() || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: ["json", "csv"],
+		});
 	const rows = filterAwards(bundle, { slug, round, kind, mainnetPaid });
+	if (format === "csv") return cohortCsv("awards", bundle, rows, headers);
 	const page = rows.slice(offset, offset + limit);
 	return NextResponse.json(
 		{

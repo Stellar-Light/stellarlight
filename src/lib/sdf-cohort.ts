@@ -703,6 +703,43 @@ export const filterAwards = (
 			(f.mainnetPaid === undefined || x.mainnetTranchePaid === f.mainnetPaid),
 	);
 
+const csvCell = (v: unknown): string => {
+	const t =
+		v === null || v === undefined
+			? ""
+			: typeof v === "object"
+				? JSON.stringify(v)
+				: String(v);
+	// Text teams wrote must not run as a formula when a spreadsheet opens it.
+	const safe = typeof v === "string" && /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
+	return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+};
+
+/** Every matching row as CSV (?format=csv). An empty cell is null: not known.
+ * Lists and nested fields are JSON in their cell. */
+export function cohortCsv(
+	name: "projects" | "ids" | "awards",
+	b: CohortBundle,
+	rows: object[],
+	headers: Record<string, string>,
+): NextResponse {
+	const cols = Object.keys(b[name][0] ?? {});
+	const lines = [
+		cols,
+		...rows.map((r) => cols.map((c) => (r as Record<string, unknown>)[c])),
+	];
+	return new NextResponse(
+		`${lines.map((l) => l.map(csvCell).join(",")).join("\r\n")}\r\n`,
+		{
+			headers: {
+				...headers,
+				"Content-Type": "text/csv; charset=utf-8",
+				"Content-Disposition": `attachment; filename="cohort-${name}-${b.asOf}.csv"`,
+			},
+		},
+	);
+}
+
 export const categoriesOf = (b: CohortBundle) =>
 	[
 		...new Set(b.projects.map((p) => p.category).filter((c) => c !== null)),

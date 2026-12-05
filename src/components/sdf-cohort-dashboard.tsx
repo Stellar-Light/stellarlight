@@ -179,14 +179,29 @@ export function SdfCohortDashboard() {
 	const [q, setQ] = useState("");
 	const [journey, setJourney] = useState<Journey | null>(null);
 
-	const get = async <T,>(path: string): Promise<T> => {
+	const ask = async (path: string) => {
 		const r = await fetch(path, {
 			headers: { Authorization: `Bearer ${key.trim()}` },
 		});
 		if (r.status === 401) throw new Error("That key cannot read the cohort.");
 		if (!r.ok) throw new Error(`The cohort did not answer (${r.status}).`);
-		return r.json() as Promise<T>;
+		return r;
 	};
+	const get = async <T,>(path: string): Promise<T> =>
+		(await ask(path)).json() as Promise<T>;
+
+	async function download(kind: "projects" | "contracts" | "awards") {
+		try {
+			const blob = await (await ask(`/api/cohort/${kind}?format=csv`)).blob();
+			const a = document.createElement("a");
+			a.href = URL.createObjectURL(blob);
+			a.download = `cohort-${kind}-${data?.meta.asOf}.csv`;
+			a.click();
+			setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+		} catch (err) {
+			setError(err instanceof Error ? err.message : String(err));
+		}
+	}
 
 	async function unlock(e: React.FormEvent) {
 		e.preventDefault();
@@ -323,6 +338,29 @@ export function SdfCohortDashboard() {
 						</div>
 					))}
 				</dl>
+				<div className="mt-6 flex flex-wrap gap-2">
+					{(
+						[
+							["projects", "Projects"],
+							["contracts", "Contracts and accounts"],
+							["awards", "SCF awards"],
+						] as const
+					).map(([kind, label]) => (
+						<button
+							key={kind}
+							type="button"
+							onClick={() => download(kind)}
+							className="h-9 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:border-white/30 transition-colors"
+						>
+							{label} (CSV)
+						</button>
+					))}
+				</div>
+				{error && (
+					<p role="alert" className="mt-3 text-xs text-red-400">
+						{error}
+					</p>
+				)}
 			</header>
 
 			<Card

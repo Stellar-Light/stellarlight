@@ -1565,6 +1565,13 @@ const COHORT_ERROR = {
 		},
 	},
 };
+const COHORT_FORMAT = {
+	name: "format",
+	in: "query",
+	description:
+		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known.",
+	schema: { type: "string", enum: ["json", "csv"], default: "json" },
+};
 const COHORT_400 = {
 	description:
 		"An unknown query parameter or value; the body names the valid ones.",
@@ -16482,6 +16489,7 @@ export const partnerSpec: OpenAPISpec = {
 						description: "Rows to skip.",
 						schema: { type: "integer", default: 0, minimum: 0 },
 					},
+					COHORT_FORMAT,
 				],
 				responses: {
 					"200": {
@@ -16593,6 +16601,7 @@ export const partnerSpec: OpenAPISpec = {
 						description: "Rows to skip.",
 						schema: { type: "integer", default: 0, minimum: 0 },
 					},
+					COHORT_FORMAT,
 				],
 				responses: {
 					"200": {
@@ -16734,6 +16743,7 @@ export const partnerSpec: OpenAPISpec = {
 						description: "Rows to skip.",
 						schema: { type: "integer", default: 0, minimum: 0 },
 					},
+					COHORT_FORMAT,
 				],
 				responses: {
 					"200": {

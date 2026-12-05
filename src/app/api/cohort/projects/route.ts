@@ -14,6 +14,7 @@ import {
 	COHORT_DEFINITIONS,
 	categoriesOf,
 	cohortBadRequest,
+	cohortCsv,
 	cohortMeta,
 	cohortRequest,
 	filterProjects,
@@ -29,6 +30,7 @@ const KNOWN = [
 	"status",
 	"limit",
 	"offset",
+	"format",
 ];
 
 export async function GET(req: NextRequest) {
@@ -80,7 +82,13 @@ export async function GET(req: NextRequest) {
 		category,
 		status,
 	};
+	const format = sp.get("format")?.trim().toLowerCase() || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: ["json", "csv"],
+		});
 	const rows = filterProjects(bundle, filters);
+	if (format === "csv") return cohortCsv("projects", bundle, rows, headers);
 	const page = rows.slice(offset, offset + limit);
 	return NextResponse.json(
 		{

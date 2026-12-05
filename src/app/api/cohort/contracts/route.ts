@@ -12,6 +12,7 @@ import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
 	cohortBadRequest,
+	cohortCsv,
 	cohortMeta,
 	cohortRequest,
 	filterIds,
@@ -21,7 +22,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const KNOWN = ["slug", "kind", "tier", "limit", "offset"];
+const KNOWN = ["slug", "kind", "tier", "limit", "offset", "format"];
 
 export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/contracts");
@@ -57,7 +58,13 @@ export async function GET(req: NextRequest) {
 		});
 	const limit = clampLimit(sp.get("limit"), 1000, 5000);
 	const offset = clampOffset(sp.get("offset"));
+	const format = sp.get("format")?.trim().toLowerCase() || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: ["json", "csv"],
+		});
 	const rows = filterIds(bundle, filters);
+	if (format === "csv") return cohortCsv("ids", bundle, rows, headers);
 	const page = rows.slice(offset, offset + limit);
 	return NextResponse.json(
 		{

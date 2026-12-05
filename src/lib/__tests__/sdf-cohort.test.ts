@@ -24,6 +24,7 @@ import {
 	BANNED_IN_BUNDLE,
 	type CohortBundle,
 	type CohortProject,
+	cohortCsv,
 	cohortRetention,
 	encryptBundle,
 	journeyOf,
@@ -493,6 +494,37 @@ describe("cohort awards", () => {
 		for (const q of ["?kind=grant", "?round=x", "?mainnetPaid=1", "?y=1"])
 			expect((await get(q)).status).toBe(400);
 		expect((await get("?slug=nope")).status).toBe(404);
+	});
+});
+
+describe("cohort CSV", () => {
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	it("answers every matching row, and text cannot run as a formula", async () => {
+		const res = await awardsGET(
+			req("/api/cohort/awards?format=csv&limit=1", ok),
+		);
+		expect(res.headers.get("content-type")).toContain("text/csv");
+		expect(res.headers.get("cache-control")).toContain("no-store");
+		const lines = (await res.text()).trimEnd().split("\r\n");
+		expect(lines).toHaveLength(1 + BUNDLE.awards.length);
+		expect(lines[0].startsWith("slug,project,scfPage,")).toBe(true);
+		const csv = await cohortCsv(
+			"awards",
+			BUNDLE,
+			[{ ...BUNDLE.awards[0], onchainMetric: '=HYPERLINK("x")', round: -1 }],
+			{},
+		).text();
+		expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
+		expect(csv).toContain(",-1,");
+	});
+	it("needs a key and a format it knows", async () => {
+		expect((await awardsGET(req("/api/cohort/awards?format=csv"))).status).toBe(
+			401,
+		);
+		for (const get of [projectsGET, contractsGET, awardsGET])
+			expect((await get(req("/api/cohort/x?format=xlsx", ok))).status).toBe(
+				400,
+			);
 	});
 });
 
