@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import {
 	type JoinRow,
 	joinOffListing,
+	matchListingRow,
 	SCF_PAGES_BEYOND_CAP,
 	SCF_SLUG_OVERRIDES,
 	sharedLink,
@@ -409,5 +410,88 @@ describe("the round-count ratchet judges awards outside the listing by their own
 			verdict: "agrees",
 			uncited: [],
 		});
+	});
+});
+
+describe("two awards credited to the wrong row (2026-12-04)", () => {
+	it("Boundless's page joins the bounty platform whose links it gives, and the namesake loses the copy", () => {
+		const rows = [
+			// boundless.network: another company, with the page's exact name
+			{
+				slug: "boundless",
+				name: "Boundless",
+				links: {
+					website: "https://boundless.network/",
+					github: "https://github.com/boundless-xyz",
+				},
+				scf: {
+					awarded: true,
+					slug: "boundless-xqk",
+					basis: "official-record",
+					awardedRounds: [40],
+				},
+			},
+			{
+				slug: "boundless-bounties",
+				name: "Boundless (Bounties)",
+				links: {
+					website: "https://www.boundlessfi.xyz/",
+					github: "https://github.com/boundlessfi",
+				},
+				scf: { awarded: false },
+			},
+		];
+		const index = indexOf(rows);
+		const joined = matchListingRow(
+			{ slug: "boundless-xqk", title: "Boundless" },
+			index,
+		);
+		expect(joined?.slug).toBe("boundless-bounties");
+		// the page's own site and GitHub owner are that row's
+		expect(
+			sharedLink(
+				{
+					website: "https://boundlessfi.xyz",
+					github: "https://github.com/boundlessfi",
+				},
+				rows[1],
+			),
+		).toBe("site boundlessfi.xyz");
+		expect(
+			sharedLink(
+				{
+					website: "https://boundlessfi.xyz",
+					github: "https://github.com/boundlessfi",
+				},
+				rows[0],
+			),
+		).toBeNull();
+		// one page, one row: the sync then removes the namesake's copy
+		expect(
+			strandedAwards(
+				rows,
+				new Map([["boundless-xqk", joined?.slug]]),
+				new Set([joined?.slug]),
+				index.identityOf,
+			).map((s) => [s.row.slug, s.page, s.owner]),
+		).toEqual([["boundless", "boundless-xqk", "boundless-bounties"]]);
+	});
+
+	it("Free Voting Platform's round 5 award joins Blue Orion, whose proposal it was", () => {
+		const rows: JoinRow[] = [
+			{
+				slug: "blue-orion",
+				name: "Blue Orion",
+				links: { website: "https://blueorion.cc/" },
+			},
+			// a hidden row of the page's title, with no link to confirm the name
+			{ slug: "free-voting-platform", name: "Free Voting Platform", links: {} },
+		];
+		expect(
+			joinOffListing(
+				{ slug: "free-voting-platform-0pp", title: "Free Voting Platform" },
+				indexOf(rows),
+			),
+		).toMatchObject({ row: { slug: "blue-orion" }, how: "reviewed entry" });
 	});
 });

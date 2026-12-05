@@ -228,6 +228,75 @@ describe("leaveOutOtherOperators: code alone does not say who runs a contract", 
 		])
 			expect(blend.has(a), a).toBe(true);
 	});
+
+	// 2026-12-04: /api/contracts listed two of these three under their repos
+	// (source-matched) with no project, since neither row lists a repo. Each
+	// is named in the "mainnet" table of the project's own README (the
+	// pinned line), every function the deployed code exports is defined in
+	// that repo at that commit, and its creator made no other project's
+	// contracts.
+	it("the shipped file gives chimpdao and the-signal their own mainnet contracts, each a code proof with its creation ledger", () => {
+		const of = (slug: string) =>
+			map.links
+				.filter((l) => l.slug === slug)
+				.map((l) => [
+					l.address,
+					`${l.kind} ${l.tier}`,
+					l.evidence[0],
+					l.createdAt,
+					l.createdLedger,
+					l.sourceUrl,
+				]);
+		const chimp =
+			"https://github.com/consulting-manao/chimpdao-contracts/blob/b2e0c3c38f24b1cc65c29c26246f19fc8aaad6db/README.md";
+		expect(of("chimpdao")).toEqual([
+			[
+				"CCTPN4LRCNJBLC3VVEYET7MRLQHSAAXTQG4YBG7W3HORHZFHJIIQ7BLO",
+				"contract strong",
+				"own-repo-interface",
+				"2026-02-27T12:40:23Z",
+				61422614,
+				`${chimp}#L88`,
+			],
+			[
+				"CCWQBP7UOTSHMNEVE2P2DCLNI37CFA4WNPMUBNES5BH7QEEEUBXL7Y5Z",
+				"contract strong",
+				"own-repo-interface",
+				"2026-02-27T12:16:05Z",
+				61422364,
+				`${chimp}#L87`,
+			],
+		]);
+		expect(of("the-signal")).toEqual([
+			[
+				"CDZSYODEHRJPMN63RDARHEH5NUOXWC76MFM67MEAZYOWY2YJC34OS2Z4",
+				"contract strong",
+				"own-repo-interface",
+				"2026-07-24T23:08:56Z",
+				63632741,
+				"https://github.com/thesignalhub/escrow-stellar/blob/3ef3aedacfea6b26d26732aeb18fe420ac6829c3/README.md#L11",
+			],
+		]);
+		// links added by hand keep the file's own counts and order true
+		const tally: Record<string, number> = {};
+		for (const l of map.links)
+			tally[`${l.kind} ${l.tier}`] = (tally[`${l.kind} ${l.tier}`] ?? 0) + 1;
+		expect(map.counts.links).toBe(map.links.length);
+		expect(map.counts.byKindAndTier).toEqual(tally);
+		const key = (l: (typeof map.links)[number]) =>
+			[l.slug, l.kind, l.address] as const;
+		const sorted = [...map.links].sort((a, b) => {
+			const [x, y] = [key(a), key(b)];
+			return (
+				x[0].localeCompare(y[0]) ||
+				x[1].localeCompare(y[1]) ||
+				x[2].localeCompare(y[2])
+			);
+		});
+		expect(map.links.map((l) => l.address)).toEqual(
+			sorted.map((l) => l.address),
+		);
+	});
 });
 
 describe("settledElsewhere: a row with no join key loses only what another row now holds", () => {

@@ -653,3 +653,101 @@ describe("claims on taken-over GitHub paths are removed (2026-11-12)", () => {
 		expect(isDenied("tolgayayci/sora")).toBe(false);
 	});
 });
+
+describe("rows that stored another project's SCF page lose it (2026-12-04)", () => {
+	const PAGE = "https://communityfund.stellar.org/project/";
+	/** [row, the other project's page it stored, with no award]. */
+	const NO_AWARD: Array<[string, string]> = [
+		["rails", "agtrail-stellar-food-traceability-rpw"],
+		["trace", "agtrail-stellar-food-traceability-rpw"],
+		["mesh", "bpv-stellarmesh-anchor-afq"],
+		["dd", "choppaddi-vmf"],
+		["merkl", "merkle-science-plattform-for-soroban-lhx"],
+		[
+			"brl",
+			"regulated-brl-settlement-for-fx-and-institutional-payments-on-stellar-2vu",
+		],
+		["ars", "stellar-surge-1gh"],
+		["lemon", "unstoppable-money-eii"],
+		["usdc", "vank-anchor-usdc-cop-onoff-ramp-for-the-stellar-ecosystem-xeq"],
+		["velo", "wirex-vottun-stellar-sdk-a-scalable-development-framework-icl"],
+		["arf", "stellar-flutter-sdk-mw3"],
+	];
+	/** [row, page, round, amount]: the row served the page's award as its own. */
+	const AWARDED: Array<[string, string, number, number]> = [
+		["bridge", "bridgeanchor-xofusdc-for-lomi-xpb", 45, 95000],
+		["blink", "blink-4xa", 44, 75000],
+	];
+	const stored = () => [
+		...NO_AWARD.map(([slug, page]) =>
+			row(slug, {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: page,
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [],
+				},
+			}),
+		),
+		...AWARDED.map(([slug, page, round, amountUSD]) =>
+			row(slug, {
+				scf: {
+					...scf(page, [round], amountUSD),
+					lastAwardedRound: round,
+					roundAwards: [
+						{ round, amountUSD, awardType: "Build", sourceUrl: PAGE + page },
+					],
+					paid: { totalAwarded: amountUSD, totalPaid: 1, builds: [] },
+				},
+			}),
+		),
+	];
+	const all = [...NO_AWARD, ...AWARDED].map(([slug, page]) => [slug, page]);
+
+	it("the dry run names the page each row loses", async () => {
+		const lines = await curate(stored(), false);
+		for (const [slug, page] of NO_AWARD)
+			expect(lines).toContain(
+				`  ${slug}: scf awarded=false→false total=null→null rounds=[]→[] page=${page}→null`,
+			);
+		for (const [slug, page, round, amount] of AWARDED)
+			expect(lines).toContain(
+				`  ${slug}: scf awarded=true→false total=${amount}→null rounds=[${round}]→[] page=${page}→null`,
+			);
+		expect(state.updates).toEqual([]);
+	});
+
+	it("an execute leaves no page, award, round award or payment record", async () => {
+		await curate(stored(), true);
+		for (const [slug] of all) {
+			const written = state.updates.find((u) => u.id === `id-${slug}`)?.data
+				.scf;
+			expect(written, slug).toMatchObject({
+				awarded: false,
+				totalAwarded: null,
+				awardedRounds: [],
+				roundAwards: [],
+				slug: null,
+				sourceUrl: null,
+				lastAwardedRound: null,
+				paid: null,
+				// curate's record: the SCF sync holds it and writes nothing back
+				basis: "human-verified",
+			});
+		}
+	});
+
+	it("a second run plans nothing", async () => {
+		await curate(stored(), true);
+		const after = stored().map((r) => ({
+			...r,
+			scf: state.updates.find((u) => u.id === r.id)?.data.scf,
+		}));
+		const lines = await curate(after, true);
+		for (const [slug] of all)
+			expect(lines).toContain(`  ${slug}: scf already in sync, skip`);
+		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
+	});
+});
