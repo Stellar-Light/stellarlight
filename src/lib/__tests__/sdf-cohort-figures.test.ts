@@ -93,7 +93,7 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 		],
 		["Day-180 reading, SCF, ours", (r) => Object.values(r.scf.day180)],
 		[
-			"Launched on or after the first award",
+			"Dated launch on or after the first award",
 			(r) => {
 				const a = r.scf.launchedOnOrAfterFirstAward;
 				return [
@@ -138,6 +138,8 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 		[
 			"Projects with a mainnet contract",
 			(r) => [
+				r.ids.inCohort.provedOrLabelled,
+				r.ids.inCohort.mentionedOnly,
 				r.ids.projectsWithProvedOrLabelledContract,
 				r.ids.projectsWithMentionedOnly,
 			],

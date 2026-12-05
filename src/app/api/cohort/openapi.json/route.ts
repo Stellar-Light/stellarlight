@@ -6,13 +6,15 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import { cohortSpec } from "@/lib/openapi-spec";
-import { cohortRequest } from "@/lib/sdf-cohort";
+import { cohortParamFault, cohortRequest } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort/openapi.json");
 	if ("response" in gate) return gate.response;
+	const fault = cohortParamFault(req.nextUrl.searchParams, []);
+	if (fault) return fault;
 	return NextResponse.json(cohortSpec, { headers: gate.headers });
 }
 

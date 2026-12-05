@@ -107,11 +107,13 @@ import {
 	COHORT_FORMATS,
 	CONFIDENCE_LEVELS,
 	DATE_MEANS,
+	DATE_PRECISION,
 	DAY180_TWO_SIGNAL_READINGS,
 	EVENTS_BAR,
 	HACKATHON_TABLES,
 	ID_KINDS,
 	ID_TIERS,
+	JOURNEY_STAGES,
 	LAUNCH_EVIDENCE,
 	LAUNCH_KNOWN_BASES,
 	LAUNCH_PERIODS,
@@ -1574,7 +1576,7 @@ const COHORT_SECURITY = [{ cohortPartnerKey: [] }, { cohortPartnerApiKey: [] }];
 const COHORT_ERROR = {
 	content: {
 		"application/json": {
-			schema: { $ref: "#/components/schemas/ErrorResponse" },
+			schema: { $ref: "#/components/schemas/CohortError" },
 		},
 	},
 };
@@ -1582,7 +1584,7 @@ const COHORT_FORMAT = {
 	name: "format",
 	in: "query",
 	description:
-		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known.",
+		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known. A list we checked and found empty is written [].",
 	schema: { type: "string", enum: [...COHORT_FORMATS], default: "json" },
 };
 const COHORT_SLUGS = {
@@ -1599,7 +1601,8 @@ const COHORT_UNKNOWN_SLUGS = {
 		"Only when some of the slugs asked for are not in the snapshot: those slugs. The rest are served.",
 };
 const COHORT_404 = {
-	description: "No project with that slug in the snapshot.",
+	description:
+		"None of the slugs asked for is in the snapshot, or the answer is CSV and some are not; the body lists them in unknownSlugs.",
 	...COHORT_ERROR,
 };
 const cb = (description: string) => ({
@@ -1609,12 +1612,17 @@ const cb = (description: string) => ({
 });
 const COHORT_400 = {
 	description:
-		"An unknown query parameter or value; the body names the valid ones.",
+		"An unknown query parameter or value, a parameter given more than once, or one given with no value. The body names the valid ones (validParams, validValues) or says how to put it right (hint).",
 	...COHORT_ERROR,
 };
 const COHORT_401 = {
 	description:
 		"No key, or a key not on the cohort allowlist. The body is one line (`error`, `hint`) and nothing else is served.",
+	...COHORT_ERROR,
+};
+const COHORT_429 = {
+	description:
+		"This key's rate window on this endpoint is spent. Retry-After says how many seconds to wait. It says nothing about the data or the request.",
 	...COHORT_ERROR,
 };
 const COHORT_503 = {
@@ -1653,9 +1661,9 @@ const COHORT_PROJECT = {
 		status: {
 			type: "string",
 			nullable: true,
-			enum: [...PROJECT_STATUSES],
+			enum: [...RESOLVABLE_PROJECT_STATUSES],
 			description:
-				"Directory status on the live read, as recorded (never moved by this snapshot; see evidenceNotes); dated by statusVerdictDate.",
+				"Directory status on the live read, as recorded (never moved by this snapshot; see evidenceNotes); dated by statusVerdictDate. Drafts are not served.",
 		},
 		statusBasis: cs("The directory's basis for the status."),
 		statusVerdictDate: cd("When the directory's status verdict was made."),
@@ -1695,18 +1703,24 @@ const COHORT_PROJECT = {
 			nullable: true,
 			enum: [...AWARD_TYPES],
 			description:
-				"Type of the first award; known when it is at least 180 days old (legacy = v1 to v5; unknown = SCF records no type). Type tracks era.",
+				"Type of the first award (legacy = v1 to v5; unknown = SCF records no type). Type tracks era.",
 		},
 		firstAwardUsd: { type: "number", nullable: true },
 		firstAwardSize: cs(
 			"Band of the first award: under $50K, $50K to $100K, $100K to $150K, $150K and over, undisclosed.",
 		),
 		scfPage: cs("The SCF project page the payment figures were read from."),
-		scfTotalAwardedUsd: { type: "number", nullable: true },
+		scfTotalAwardedUsd: {
+			type: "number",
+			nullable: true,
+			description:
+				"SCF's awarded total on the project's page. null where the page shows none. Some awards of such a project still carry an amount in the awards list (GET /api/cohort/awards), and that list also holds awards of projects the directory does not list, so its amounts add up to more than this column does.",
+		},
 		scfTotalPaidUsd: {
 			type: "number",
 			nullable: true,
-			description: "SCF's own paid figure on its project page.",
+			description:
+				"SCF's own paid figure on its project page. Some pages show more paid than awarded, as much as double; both figures are served as SCF shows them.",
 		},
 		scfPaidAtLeastAwarded: cb(
 			"SCF's page shows at least the whole awarded total paid; null when the page gives no figures (meta.definitions.scfPaidAtLeastAwarded).",
@@ -1732,7 +1746,9 @@ const COHORT_PROJECT = {
 		mainnetNotYetPaidOn: cd(
 			"The last capture showing the payment not yet made: a lower bound.",
 		),
-		scfBuildStageNow: cs("The Build award's latest paid tranche, in words."),
+		scfBuildStageNow: cs(
+			"The Build award's latest paid tranche, in words. A four-tranche award numbers its tranches 0 to 3 (0 on acceptance, 2 testnet, 3 mainnet launch), so tranche 3 is the fourth of four, the one the awards list counts as tranchesPaid 4.",
+		),
 		scfTestnetTrancheBy: cd("The testnet tranche was paid by this date."),
 		scfMainnetTrancheWindow: cs(
 			"The window the mainnet tranche was paid in (from to).",
@@ -1858,7 +1874,8 @@ const COHORT_PROJECT = {
 			properties: {
 				contractsRead: {
 					type: "integer",
-					description: "Contracts and assets whose events were counted.",
+					description:
+						"Contracts and assets whose events were read whole. 0: none was read whole, and note says what was read.",
 				},
 				events: ci("Events in the window, from any caller."),
 				eventsIsFloor: {
@@ -1953,6 +1970,12 @@ const COHORT_PROJECT = {
 		},
 		lastOnchainEvent: cd("Latest on-chain event."),
 		lastCommit: cd("Latest commit."),
+		firstOutsideCallerMonth: cs(
+			"YYYY-MM: the first month an outside account called its contracts (meta.definitions.firstOutsideCallerMonth).",
+		),
+		sameTeamAs: cs(
+			"Another cohort row whose team or issuer made this one, or sdf (meta.definitions.sameTeamAs).",
+		),
 		appLastUpdated: cd("Latest store update."),
 		mainnetReading: cs(
 			"What its repos' contract ids say about mainnet (meta.definitions.mainnetReading).",
@@ -1979,6 +2002,25 @@ const COHORT_PROJECT = {
 		),
 		lastActivity: cd("Latest activity of any kind."),
 		lastActivityEvent: cs("The event behind lastActivity."),
+		lastActivityPrecision: {
+			type: "string",
+			nullable: true,
+			enum: [...DATE_PRECISION],
+			description:
+				"day, or month where only the month is known and lastActivity is its first day.",
+		},
+		lastCommitPrecision: {
+			type: "string",
+			nullable: true,
+			enum: [...DATE_PRECISION],
+			description: "As lastActivityPrecision, for lastCommit.",
+		},
+		lastOnchainEventPrecision: {
+			type: "string",
+			nullable: true,
+			enum: [...DATE_PRECISION],
+			description: "As lastActivityPrecision, for lastOnchainEvent.",
+		},
 		lastPaymentBy: cd(
 			"SCF had made its last payment by this day: a bound, not the day it paid (meta.definitions.lastActivity).",
 		),
@@ -16567,7 +16609,7 @@ export const partnerSpec: OpenAPISpec = {
 				tags: ["Partner-only"],
 				summary: "Start here: what the data is and which call answers what",
 				description:
-					"Needs a key on the cohort allowlist (401 without one). How to read the data, the usual questions with the call that answers each, the headline counts, every definition and every limit. No parameters.",
+					"Needs a key on the cohort allowlist (401 without one). How to read the data, the usual questions with the call that answers each, the headline counts, every definition and every limit. No parameters: any parameter answers 400. A path under /api/cohort that is no endpoint answers 404 with the list of endpoints.",
 				"x-partner-only": true,
 				security: COHORT_SECURITY,
 				responses: {
@@ -16646,6 +16688,7 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
 					"503": COHORT_503,
 				},
 			},
@@ -16670,7 +16713,8 @@ export const partnerSpec: OpenAPISpec = {
 					{
 						name: "to",
 						in: "query",
-						description: "Last month, e.g. 2025-12.",
+						description:
+							"Last month, e.g. 2025-12. A month before from answers 400 with the range the right way round.",
 						schema: { type: "string", pattern: "^\\d{4}-\\d{2}$" },
 					},
 					{
@@ -16718,6 +16762,12 @@ export const partnerSpec: OpenAPISpec = {
 															},
 														},
 														unknownSlugs: COHORT_UNKNOWN_SLUGS,
+														slugsWithNoMonths: {
+															type: "array",
+															items: { type: "string" },
+															description:
+																"Only when some of the slugs asked for have no rows in the table at all: no monthly source can see them, which is not the same as quiet.",
+														},
 														counts: {
 															type: "object",
 															description:
@@ -16725,6 +16775,12 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
 															},
 														},
 														order: { type: "string" },
@@ -16747,6 +16803,7 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
 					"404": COHORT_404,
 					"503": COHORT_503,
 				},
@@ -16784,6 +16841,13 @@ export const partnerSpec: OpenAPISpec = {
 						schema: { type: "string", enum: [...PLAN_TYPES] },
 					},
 					{
+						name: "confidence",
+						in: "query",
+						description:
+							"Confidence of the record's reading (meta.definitions.confidence). low gives the records to review.",
+						schema: { type: "string", enum: [...CONFIDENCE_LEVELS] },
+					},
+					{
 						name: "launchPeriod",
 						in: "query",
 						description:
@@ -16801,7 +16865,7 @@ export const partnerSpec: OpenAPISpec = {
 						name: "launchedSince",
 						in: "query",
 						description:
-							"Known launch on or after this day (launchKnownDate, which is an upper bound unless launchKnownBasis is dated).",
+							"Launched on or after this day, counted only for a launch with a day of its own (launchKnownBasis dated). A launch known only by an upper bound is left out, since the bound says nothing about the earliest day. A day that does not exist answers 400.",
 						schema: { type: "string", format: "date" },
 					},
 					{
@@ -16828,7 +16892,14 @@ export const partnerSpec: OpenAPISpec = {
 						name: "awardType",
 						in: "query",
 						description:
-							"Type of the first SCF award (known when that award is at least 180 days old): build, legacy (v1 to v5), public-goods, liquidity or unknown.",
+							"Type of the project's FIRST SCF award: build, legacy (v1 to v5), public-goods, liquidity or unknown. A project whose Build award came later is not matched: use awardKind for that.",
+						schema: { type: "string", enum: [...AWARD_TYPES] },
+					},
+					{
+						name: "awardKind",
+						in: "query",
+						description:
+							"Projects that hold at least one SCF award of this kind, first or later (scfAwardKinds). awardKind=build is every project with a Build award.",
 						schema: { type: "string", enum: [...AWARD_TYPES] },
 					},
 					{
@@ -16842,8 +16913,8 @@ export const partnerSpec: OpenAPISpec = {
 						name: "status",
 						in: "query",
 						description:
-							"Directory status on the live read; the cohort is Live and Inactive.",
-						schema: { type: "string", enum: [...PROJECT_STATUSES] },
+							"Directory status on the live read; the cohort is Live and Inactive. Drafts are not served.",
+						schema: { type: "string", enum: [...RESOLVABLE_PROJECT_STATUSES] },
 					},
 					{
 						name: "limit",
@@ -16881,7 +16952,7 @@ export const partnerSpec: OpenAPISpec = {
 															description:
 																"Echo of the request parameters, not served facts; absent or null = not applied.",
 															properties: {
-																slugs: {
+																slug: {
 																	type: "array",
 																	items: { type: "string" },
 																},
@@ -16891,6 +16962,7 @@ export const partnerSpec: OpenAPISpec = {
 																},
 																inCohort: { type: "boolean" },
 																planType: { type: "string" },
+																confidence: { type: "string" },
 																launchPeriod: { type: "string" },
 																statusDisputed: { type: "boolean" },
 																launchedSince: { type: "string" },
@@ -16901,6 +16973,7 @@ export const partnerSpec: OpenAPISpec = {
 																	nullable: true,
 																},
 																awardType: { type: "string", nullable: true },
+																awardKind: { type: "string", nullable: true },
 																category: { type: "string", nullable: true },
 																status: {
 																	type: "string",
@@ -16913,6 +16986,11 @@ export const partnerSpec: OpenAPISpec = {
 															},
 														},
 														unknownSlugs: COHORT_UNKNOWN_SLUGS,
+														hint: {
+															type: "string",
+															description:
+																"Only on an answer of several whole rows: how to ask for a shorter one.",
+														},
 														counts: {
 															type: "object",
 															description:
@@ -16920,6 +16998,12 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
 															},
 														},
 														order: { type: "string" },
@@ -16941,6 +17025,8 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
+					"404": COHORT_404,
 					"503": COHORT_503,
 				},
 			},
@@ -16963,10 +17049,9 @@ export const partnerSpec: OpenAPISpec = {
 						schema: { type: "string" },
 					},
 					{
-						name: "slug",
-						in: "query",
-						description: "One project's ids.",
-						schema: { type: "string" },
+						...COHORT_SLUGS,
+						description:
+							"The ids of one project, or of several with commas. Slugs the snapshot does not hold are named in meta.unknownSlugs and the rest are served; 404 when none is known, or when the answer is CSV.",
 					},
 					{
 						name: "kind",
@@ -16977,7 +17062,7 @@ export const partnerSpec: OpenAPISpec = {
 					{
 						name: "tier",
 						in: "query",
-						description: "One strength of tie (meta.definitions.tiers).",
+						description: "One strength of tie (meta.definitions.idTiers).",
 						schema: { type: "string", enum: [...ID_TIERS] },
 					},
 					{
@@ -17020,7 +17105,10 @@ export const partnerSpec: OpenAPISpec = {
 																	nullable: true,
 																	items: { type: "string" },
 																},
-																slug: { type: "string", nullable: true },
+																slug: {
+																	type: "array",
+																	items: { type: "string" },
+																},
 																kind: { type: "string", nullable: true },
 																tier: { type: "string", nullable: true },
 																limit: { type: "integer" },
@@ -17034,19 +17122,26 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
 															},
 														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
 														notInOurMap: {
 															type: "array",
 															items: { type: "string" },
 															description:
-																"Only with id: the well-formed ids asked for that we do not hold. Not a statement that they do not exist.",
+																"Only with id: the well-formed ids asked for that we do not hold, in their plain form. Not a statement that they do not exist.",
 														},
 														malformedIds: {
 															type: "array",
 															items: { type: "string" },
 															description:
-																"Only when some ids asked for are not a Stellar id at all (a failed checksum, a cut-off or mistyped id): those ids.",
+																"Only when some ids asked for are not a Stellar id at all (a failed checksum, a cut-off or mistyped id): those ids, as they were sent.",
 														},
 														order: { type: "string" },
 														definitions: {
@@ -17079,7 +17174,7 @@ export const partnerSpec: OpenAPISpec = {
 														type: "string",
 														enum: [...ID_TIERS],
 														description:
-															"How strongly it is tied (meta.definitions.tiers).",
+															"How strongly it is tied (meta.definitions.idTiers).",
 													},
 													evidence: {
 														type: "string",
@@ -17101,6 +17196,12 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
+					"404": {
+						...COHORT_404,
+						description:
+							"None of the slugs asked for is in the snapshot; or the answer is CSV and some slugs or ids cannot be answered. The body lists them in unknownSlugs, notInOurMap and malformedIds.",
+					},
 					"503": COHORT_503,
 				},
 			},
@@ -17116,10 +17217,9 @@ export const partnerSpec: OpenAPISpec = {
 				security: COHORT_SECURITY,
 				parameters: [
 					{
-						name: "slug",
-						in: "query",
-						description: "One directory project's awards.",
-						schema: { type: "string" },
+						...COHORT_SLUGS,
+						description:
+							"The awards of one directory project, or of several with commas. Slugs the snapshot does not hold are named in meta.unknownSlugs and the rest are served; 404 when none is known, or when the answer is CSV.",
 					},
 					{
 						name: "round",
@@ -17176,7 +17276,10 @@ export const partnerSpec: OpenAPISpec = {
 															description:
 																"Echo of the request parameters, not served facts; absent or null = not applied.",
 															properties: {
-																slug: { type: "string", nullable: true },
+																slug: {
+																	type: "array",
+																	items: { type: "string" },
+																},
 																round: { type: "string", nullable: true },
 																kind: { type: "string", nullable: true },
 																mainnetPaid: {
@@ -17187,6 +17290,7 @@ export const partnerSpec: OpenAPISpec = {
 																offset: { type: "integer" },
 															},
 														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
 														counts: {
 															type: "object",
 															description:
@@ -17194,6 +17298,12 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
 																mainnetPaidUnknown: {
 																	type: "integer",
 																	description:
@@ -17299,6 +17409,8 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
+					"404": COHORT_404,
 					"503": COHORT_503,
 				},
 			},
@@ -17318,7 +17430,7 @@ export const partnerSpec: OpenAPISpec = {
 						in: "query",
 						required: true,
 						description:
-							"A project slug from listCohortRows. Missing answers 400; unknown answers 404.",
+							"A project slug from listCohortRows, one project per call. Missing, or several with commas, answers 400; unknown answers 404.",
 						schema: { type: "string" },
 					},
 				],
@@ -17354,6 +17466,17 @@ export const partnerSpec: OpenAPISpec = {
 																weaker: { type: "string" },
 																derived: { type: "string" },
 															},
+														},
+														stages: {
+															type: "object",
+															description:
+																"What each stage value means. Several events can share a stage, so a stage is never a date of its own.",
+															properties: Object.fromEntries(
+																Object.keys(JOURNEY_STAGES).map((k) => [
+																	k,
+																	{ type: "string" },
+																]),
+															),
 														},
 													},
 												},
@@ -17397,13 +17520,10 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
 					"404": {
+						...COHORT_404,
 						description: "No project with that slug in the snapshot.",
-						content: {
-							"application/json": {
-								schema: { $ref: "#/components/schemas/ErrorResponse" },
-							},
-						},
 					},
 					"503": COHORT_503,
 				},
@@ -17448,10 +17568,17 @@ export const partnerSpec: OpenAPISpec = {
 						schema: { type: "boolean" },
 					},
 					{
+						name: "basis",
+						in: "query",
+						description:
+							"table=entries only. product: entries that became the listed project. team: another entry by the same team, which is not this project's.",
+						schema: { type: "string", enum: [...COHORT_ENTRY_BASES] },
+					},
+					{
 						name: "winner",
 						in: "query",
 						description:
-							"table=entries only. true: the results name it. false: results are published and do not. unknown: the event published no results. With true or false, meta.counts.winnerUnknown says how many entries were left out.",
+							"table=entries only. true: the results, or at an event with none another named source, say it won. false: results are published and do not name it. unknown: no results and no source. With true or false, meta.counts.winnerUnknown says how many entries were left out.",
 						schema: { type: "string", enum: [...TRUE_FALSE_UNKNOWN] },
 					},
 					{
@@ -17512,6 +17639,12 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
 																winnerUnknown: {
 																	type: "integer",
 																	description:
@@ -17525,14 +17658,37 @@ export const partnerSpec: OpenAPISpec = {
 																"What the two tables cover, over the whole snapshot and whatever the filters. An entry tied to two projects counts once.",
 															properties: {
 																events: { type: "integer" },
-																eventsHeld: { type: "integer" },
+																eventsOnPublicApi: {
+																	type: "integer",
+																	description:
+																		"Events whose entries the public hackathon API also serves. It says nothing about whether an event took place.",
+																},
 																eventsWithWinnersPublished: { type: "integer" },
 																eventsWithEntryListPublished: {
 																	type: "integer",
 																},
-																entries: { type: "integer" },
+																entries: {
+																	type: "integer",
+																	description:
+																		"Distinct entries by event, name and page, as each event's entriesNamed counts them: one tied to two projects counts once.",
+																},
+																entryRows: {
+																	type: "integer",
+																	description:
+																		"Rows in the entries table and its CSV: an entry tied to two projects is two rows.",
+																},
 																entriesTiedToAProject: { type: "integer" },
 																projectsWithAnEntry: { type: "integer" },
+																projectsFundedAfterAnEntry: {
+																	type: "integer",
+																	description:
+																		"Projects whose first SCF award came after an event they entered with the entry that became the project (basis product).",
+																},
+																projectsFundedAfterATeamEntryOnly: {
+																	type: "integer",
+																	description:
+																		"Projects that get there only through a basis team row: the same team's earlier entry, not this project's. Not in projectsFundedAfterAnEntry.",
+																},
 															},
 														},
 														order: { type: "string" },
@@ -17568,6 +17724,7 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
 					"404": {
 						...COHORT_404,
 						description:
@@ -17590,7 +17747,14 @@ export const partnerSpec: OpenAPISpec = {
 					{
 						...COHORT_FORMAT,
 						description:
-							"csv answers sorobanEra.table as a spreadsheet file, one line per group, cut and value (meta.definitions.retentionTable).",
+							"csv answers sorobanEra.table as a spreadsheet file, one line per group, cut and value (meta.definitions.retentionTable). The two project lists are joined with spaces.",
+					},
+					{
+						name: "slugs",
+						in: "query",
+						description:
+							"false leaves the project lists (slugs, activeSlugs) out of sorobanEra.table, for a short answer.",
+						schema: { type: "boolean", default: true },
 					},
 				],
 				responses: {
@@ -17620,7 +17784,13 @@ export const partnerSpec: OpenAPISpec = {
 													type: "object",
 													properties: {
 														definitions: {
-															$ref: "#/components/schemas/CohortDefinitions",
+															allOf: [
+																{
+																	$ref: "#/components/schemas/CohortDefinitions",
+																},
+															],
+															description:
+																"Only the terms these figures use; GET /api/cohort has every term.",
 														},
 													},
 												},
@@ -17725,10 +17895,12 @@ export const partnerSpec: OpenAPISpec = {
 										ids: {
 											type: "object",
 											description:
-												"Contracts in GET /api/cohort/contracts by strength of tie, and how many projects hold a proved or labelled one, or only mentioned ones.",
+												"Contracts in GET /api/cohort/contracts by strength of tie, and how many projects hold a proved or labelled one, or only mentioned ones. Counted over every served project, in the cohort or not, as the contract list is.",
 											properties: {
 												byTier: {
 													type: "object",
+													description:
+														"Ids of kind contract only. Assets, accounts, asset token contracts and deployers left out are not counted here: /api/cohort/contracts?kind= lists them.",
 													properties: {
 														proved: { type: "integer" },
 														labelled: { type: "integer" },
@@ -17739,8 +17911,23 @@ export const partnerSpec: OpenAPISpec = {
 												},
 												projectsWithProvedOrLabelledContract: {
 													type: "integer",
+													description:
+														"Every directory row, in the cohort or not.",
 												},
-												projectsWithMentionedOnly: { type: "integer" },
+												projectsWithMentionedOnly: {
+													type: "integer",
+													description:
+														"Every directory row: a contract only mentioned, none proved or labelled.",
+												},
+												inCohort: {
+													type: "object",
+													description:
+														"The same two counts, for cohort rows only.",
+													properties: {
+														provedOrLabelled: { type: "integer" },
+														mentionedOnly: { type: "integer" },
+													},
+												},
 											},
 										},
 										funnel: {
@@ -17857,7 +18044,7 @@ export const partnerSpec: OpenAPISpec = {
 										usage: {
 											type: "object",
 											description:
-												"Distinct non-team callers in 90 days (the larger tier per project), every row and SCF-funded rows in the cohort; projects with 1,000 or more events in the latest 60 days (every caller counted).",
+												"Distinct non-team callers in 90 days (the larger tier per project), over the cohort (all) and its SCF-funded rows (scf); cohort projects with 1,000 or more events in the latest 60 days (every caller counted).",
 											properties: {
 												all: { $ref: "#/components/schemas/CohortCallerBands" },
 												scf: { $ref: "#/components/schemas/CohortCallerBands" },
@@ -17942,6 +18129,7 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					"400": COHORT_400,
 					"401": COHORT_401,
+					"429": COHORT_429,
 					"503": COHORT_503,
 				},
 			},
@@ -17979,6 +18167,18 @@ export const partnerSpec: OpenAPISpec = {
 						additionalProperties: { type: "integer" },
 					},
 					withEvidenceNotes: { type: "integer" },
+					onchainOutsideCohort: {
+						type: "array",
+						items: { type: "string" },
+						description:
+							"Slugs of projects with an on-chain event on record (lastOnchainEvent) while the directory still lists them as Development or Pre-Release: outside the cohort, so in no launch or retention figure.",
+					},
+					mainnetPaidOutsideCohort: {
+						type: "array",
+						items: { type: "string" },
+						description:
+							"Slugs of projects SCF paid the mainnet tranche to while the directory still lists them as Development or Pre-Release: outside the cohort, so in no launch or retention figure. SCF's record and the directory disagree on these.",
+					},
 				},
 			},
 			CohortSorobanGroup: {
@@ -18002,6 +18202,11 @@ export const partnerSpec: OpenAPISpec = {
 					launchedPeriodUnknown: { type: "integer" },
 					notLaunched: { type: "integer" },
 					launchUnknown: { type: "integer" },
+					launchedSameTeamAsAnother: {
+						type: "integer",
+						description:
+							"Of launched, rows another cohort row's team or issuer made (sameTeamAs): count teams by leaving them out.",
+					},
 				},
 			},
 			CohortRetentionRow: {
@@ -18011,7 +18216,8 @@ export const partnerSpec: OpenAPISpec = {
 				properties: {
 					group: {
 						type: "string",
-						description: "SCF-funded or Everyone else.",
+						description:
+							"SCF-funded, Everyone else, or All projects (the two together).",
 					},
 					cut: {
 						type: "string",
@@ -18053,6 +18259,24 @@ export const partnerSpec: OpenAPISpec = {
 						type: "integer",
 						description: "Of bothReadable, how many were active.",
 					},
+					activeShareOfBoth: {
+						type: "number",
+						nullable: true,
+						description:
+							"activeOfBoth over bothReadable, a fraction of 1 to three places: the share among projects we could read on both code and chain. Its denominator is that smaller group, so it can sit outside activeShareFloor to activeShareCeiling; quote it as that group's rate. null when bothReadable is 0.",
+					},
+					activeShareFloor: {
+						type: "number",
+						nullable: true,
+						description:
+							"active over reachedDay180: the share if every project we could not read was inactive. null when reachedDay180 is 0.",
+					},
+					activeShareCeiling: {
+						type: "number",
+						nullable: true,
+						description:
+							"active plus couldStillPass, over reachedDay180: the share if every project we could not rule out was active. The true share lies between floor and ceiling.",
+					},
 					couldStillPass: {
 						type: "integer",
 						description:
@@ -18067,10 +18291,17 @@ export const partnerSpec: OpenAPISpec = {
 						type: "integer",
 						description: "How many that bar could be checked for.",
 					},
+					activeSlugs: {
+						type: "array",
+						items: { type: "string" },
+						description:
+							"The projects counted in active. Absent with slugs=false.",
+					},
 					slugs: {
 						type: "array",
 						items: { type: "string" },
-						description: "The launched projects in this row.",
+						description:
+							"The launched projects in this row. Absent with slugs=false.",
 					},
 				},
 			},
@@ -18090,10 +18321,10 @@ export const partnerSpec: OpenAPISpec = {
 					end: cd("Last day, or the day results went out."),
 					place: cs("Where; null for online or not stated."),
 					prizeAsStated: cs("The Stellar prize, in the organiser's words."),
-					held: {
+					onPublicApi: {
 						type: "boolean",
 						description:
-							"Its entries are on the public hackathon API (GET /api/hackathons).",
+							"Its entries are also on the public hackathon API (GET /api/hackathons). false says only that; the event still took place.",
 					},
 					winnersPublished: {
 						type: "string",
@@ -18128,7 +18359,7 @@ export const partnerSpec: OpenAPISpec = {
 					status: {
 						type: "string",
 						nullable: true,
-						enum: [...PROJECT_STATUSES, null],
+						enum: [...RESOLVABLE_PROJECT_STATUSES, null],
 						description:
 							"The tied project's status in this snapshot; null when tied to none.",
 					},
@@ -18137,6 +18368,9 @@ export const partnerSpec: OpenAPISpec = {
 					),
 					firstScfAward: cd(
 						"The tied project's first SCF award; null with no award or no project.",
+					),
+					scfAwardAfterEntry: cb(
+						"true: the tied project's first SCF award came after this event ended. false: it has no award, or one on or before that day. null: tied to no project, or the event has no end day.",
 					),
 					eventId: { type: "string" },
 					event: { type: "string", description: "The event's name." },
@@ -18192,7 +18426,9 @@ export const partnerSpec: OpenAPISpec = {
 						"An account outside the team sent a transaction that made an event; null when not checked.",
 					),
 					outsideCallerTx: cs("The transaction that shows it."),
-					accountOps: ci("Operations of its own accounts, from 2025-10 on."),
+					accountOps: ci(
+						"Operations of its own accounts, from 2025-10 on. A payment from outside the team worth under one US cent is not counted in the months after the account's newest other operation; earlier months may include such payments.",
+					),
 					accountOpsIsFloor: cb(
 						"The count stopped at a cap: the real figure is higher.",
 					),
@@ -18239,7 +18475,10 @@ export const partnerSpec: OpenAPISpec = {
 						nullable: true,
 						description: "For a window: the latest the event can be.",
 					},
-					stage: { type: "string" },
+					stage: {
+						type: "string",
+						description: `One of ${Object.keys(JOURNEY_STAGES).join(", ")} (meta.stages). A launched event is not by itself the launch we count: that is summary.launchDate.`,
+					},
 					event: { type: "string" },
 					detail: { type: "string", nullable: true },
 					evidenceUrl: {
@@ -18360,6 +18599,48 @@ export const partnerSpec: OpenAPISpec = {
 					},
 				},
 			},
+			CohortError: {
+				type: "object",
+				description:
+					"Every cohort error: one line saying what is wrong, and where it helps, what to send instead.",
+				required: ["error"],
+				properties: {
+					error: { type: "string" },
+					hint: { type: "string", description: "How to put it right." },
+					validParams: {
+						type: "array",
+						items: { type: "string" },
+						description: "On an unknown parameter: the ones this call takes.",
+					},
+					validValues: {
+						type: "array",
+						items: { type: "string" },
+						description: "On an unknown value: the ones the parameter takes.",
+					},
+					unknownSlugs: {
+						type: "array",
+						items: { type: "string" },
+						description: "On a 404: the slugs the snapshot does not hold.",
+					},
+					notInOurMap: {
+						type: "array",
+						items: { type: "string" },
+						description:
+							"On a CSV id lookup: well-formed ids we do not hold. Not a statement that they do not exist.",
+					},
+					malformedIds: {
+						type: "array",
+						items: { type: "string" },
+						description:
+							"On a CSV id lookup: ids that are not a Stellar id at all, as they were sent.",
+					},
+					endpoints: {
+						type: "array",
+						items: { type: "string" },
+						description: "On an unknown path: the cohort endpoints.",
+					},
+				},
+			},
 			CohortDefinitions: {
 				type: "object",
 				description: "What each term means.",
@@ -18413,6 +18694,38 @@ export const partnerSpec: OpenAPISpec = {
 
 /** GET /api/cohort/openapi.json: the cohort operations alone, with the
  * schemas they use, for a partner's agents and code generators. */
+// An operation that takes format=csv also answers text/csv: say so.
+function withCsv(item: unknown): unknown {
+	const get = (item as { get?: Record<string, unknown> }).get;
+	const params = (get?.parameters ?? []) as { name?: string }[];
+	if (!get || !params.some((x) => x.name === "format")) return item;
+	const responses = get.responses as Record<
+		string,
+		{ content?: Record<string, unknown> }
+	>;
+	return {
+		...(item as object),
+		get: {
+			...get,
+			responses: {
+				...responses,
+				"200": {
+					...responses["200"],
+					content: {
+						...responses["200"].content,
+						"text/csv": {
+							schema: {
+								type: "string",
+								description:
+									"With format=csv: one header line, then one line per row.",
+							},
+						},
+					},
+				},
+			},
+		},
+	};
+}
 export const cohortSpec: OpenAPISpec = {
 	...partnerSpec,
 	// these operations use nullable and no 3.1-only keyword: say so, so a
@@ -18423,11 +18736,13 @@ export const cohortSpec: OpenAPISpec = {
 		contact: partnerSpec.info.contact,
 		title: "Stellar Light cohort data",
 		description:
-			"Launch, retention, SCF and on-chain data on Stellar projects, for named partners. Start at GET /api/cohort.",
+			"Launch, retention, SCF and on-chain data on Stellar projects, for named partners. Start at GET /api/cohort. A field marked nullable that lists its values can also be null: the list names the values it takes when it is known.",
 	},
 	tags: partnerSpec.tags.filter((t) => t.name === "Partner-only"),
 	paths: Object.fromEntries(
-		Object.entries(partnerSpec.paths).filter(([p]) => p in COHORT_ENDPOINTS),
+		Object.entries(partnerSpec.paths)
+			.filter(([p]) => p in COHORT_ENDPOINTS)
+			.map(([p, item]) => [p, withCsv(item)]),
 	),
 	components: {
 		securitySchemes: partnerSpec.components.securitySchemes,

@@ -7,6 +7,7 @@
  * Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  */
 import { type NextRequest, NextResponse } from "next/server";
+import { triStateBoolParam } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
@@ -14,8 +15,10 @@ import {
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
+	cohortParamFault,
 	cohortRequest,
 	cohortRetention,
+	RETENTION_DEFINITIONS,
 	retentionTable,
 } from "@/lib/sdf-cohort";
 
@@ -26,11 +29,20 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const unknown = [...sp.keys()].find((k) => k !== "format");
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: ["format"],
+	const fault = cohortParamFault(sp, ["format", "slugs"]);
+	if (fault) return fault;
+	const withSlugs = triStateBoolParam(sp.get("slugs"));
+	if (withSlugs === "invalid")
+		return cohortBadRequest(`Invalid slugs '${sp.get("slugs")}'.`, {
+			validValues: ["true", "false"],
 		});
+	// the project lists are most of the answer: an agent that only needs the
+	// counts can leave them out
+	const table = retentionTable(bundle).map((r) =>
+		withSlugs === false
+			? { ...r, activeSlugs: undefined, slugs: undefined }
+			: r,
+	);
 	const format = sp.get("format")?.trim().toLowerCase() || "json";
 	if (format !== "json" && format !== "csv")
 		return cohortBadRequest(`Invalid format '${format}'.`, {
@@ -40,16 +52,29 @@ export async function GET(req: NextRequest) {
 		return cohortCsv(
 			"retention",
 			bundle,
-			retentionTable(bundle).map((r) => ({ ...r, slugs: r.slugs.join(" ") })),
+			table.map((r) => ({
+				...r,
+				// an empty list is [] in a cell: looked, none (a blank is not known)
+				activeSlugs: r.activeSlugs && (r.activeSlugs.join(" ") || "[]"),
+				slugs: r.slugs && (r.slugs.join(" ") || "[]"),
+			})),
 			headers,
+			Object.keys(table[0] ?? {}).filter(
+				(k) => withSlugs !== false || !k.toLowerCase().endsWith("slugs"),
+			),
 		);
+	const totals = cohortRetention(bundle);
 	return NextResponse.json(
 		{
 			meta: {
 				...cohortMeta(bundle, [], true),
-				definitions: COHORT_DEFINITIONS,
+				// the fields of this answer; every other definition is on the start page
+				definitions: Object.fromEntries(
+					RETENTION_DEFINITIONS.map((k) => [k, COHORT_DEFINITIONS[k]]),
+				),
 			},
-			...cohortRetention(bundle),
+			...totals,
+			sorobanEra: { ...totals.sorobanEra, table },
 			register: bundle.register,
 		},
 		{ headers },

@@ -18,7 +18,9 @@ import {
 	cohortCsv,
 	cohortMeta,
 	cohortPage,
+	cohortParamFault,
 	cohortRequest,
+	cohortSlugs,
 	filterIds,
 	ID_KINDS,
 	ID_TIERS,
@@ -34,10 +36,10 @@ const KNOWN = ["id", "slug", "kind", "tier", "limit", "offset", "format"];
 const wellFormed = (id: string) => {
 	const dash = id.lastIndexOf("-");
 	const key = id.slice(dash + 1);
-	return (
-		StrKey.isValidEd25519PublicKey(key) ||
-		(dash < 0 && StrKey.isValidContract(key))
-	);
+	return dash < 0
+		? StrKey.isValidEd25519PublicKey(key) || StrKey.isValidContract(key)
+		: /^[A-Za-z0-9]{1,12}$/.test(id.slice(0, dash)) &&
+				StrKey.isValidEd25519PublicKey(key);
 };
 
 export async function GET(req: NextRequest) {
@@ -45,34 +47,31 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const unknown = [...sp.keys()].find((k) => !KNOWN.includes(k));
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: KNOWN,
-		});
+	const fault = cohortParamFault(sp, KNOWN);
+	if (fault) return fault;
 	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
-	// CODE:G... is the same asset as CODE-G...; ids match whatever their case
-	const ids = listParam(
-		sp.get("id")?.toUpperCase().replaceAll(":", "-") ?? null,
-	);
+	// CODE:G... is the same asset as CODE-G.... A key matches whatever its
+	// case; an asset code only as written (USDC and usdc are two assets).
+	const norm = (id: string) => {
+		const s = id.replaceAll(":", "-");
+		const dash = s.lastIndexOf("-");
+		return s.slice(0, dash + 1) + s.slice(dash + 1).toUpperCase();
+	};
+	const askedIds = listParam(sp.get("id"));
+	const ids = askedIds && [...new Set(askedIds.map(norm))];
 	if (ids && ids.length > 200)
 		return cohortBadRequest("At most 200 ids in one call.", {
 			hint: "For more, read the whole list with format=csv and join it yourself.",
 		});
-	const filters = {
-		ids,
-		slug: read("slug"),
-		kind: read("kind"),
-		tier: read("tier"),
-	};
-	if (filters.slug && !bundle.projects.some((p) => p.slug === filters.slug))
-		return NextResponse.json(
-			{
-				error: `Unknown project '${filters.slug}'.`,
-				hint: "Pass a project slug from /api/cohort/projects.",
-			},
-			{ status: 404, headers },
-		);
+	const format = read("format") || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: COHORT_FORMATS,
+		});
+	const asked = cohortSlugs(bundle, sp.get("slug"), format === "csv", headers);
+	if ("response" in asked) return asked.response;
+	const { slugs, unknownSlugs } = asked;
+	const filters = { ids, slugs, kind: read("kind"), tier: read("tier") };
 	if (filters.kind && !(ID_KINDS as readonly string[]).includes(filters.kind))
 		return cohortBadRequest(`Invalid kind '${filters.kind}'.`, {
 			validValues: ID_KINDS,
@@ -84,30 +83,49 @@ export async function GET(req: NextRequest) {
 	const paging = cohortPage(sp, 1000, 5000);
 	if ("response" in paging) return paging.response;
 	const { limit, offset } = paging;
-	const format = sp.get("format")?.trim().toLowerCase() || "json";
-	if (format !== "json" && format !== "csv")
-		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: COHORT_FORMATS,
-		});
 	const rows = filterIds(bundle, filters);
-	if (format === "csv") return cohortCsv("ids", bundle, rows, headers);
+	// an id is missing when the snapshot holds it nowhere, whatever the filters
+	const held = new Set(bundle.ids.map((x) => x.id));
+	const missing = (askedIds ?? []).filter((id) => !held.has(norm(id)));
+	// a mistyped id is echoed as it was sent; a well-formed one in its plain form
+	const notInOurMap = missing.filter((id) => wellFormed(norm(id))).map(norm);
+	const malformedIds = missing.filter((id) => !wellFormed(norm(id)));
+	if (format === "csv") {
+		if (missing.length)
+			return NextResponse.json(
+				{
+					error: `${missing.length} of the ${askedIds?.length} ids asked for cannot be answered.`,
+					notInOurMap,
+					malformedIds,
+					hint: "A CSV answer has no place to name them, so the call stops. Remove them, or ask in JSON, which serves the rest and lists these in meta.notInOurMap and meta.malformedIds.",
+				},
+				{ status: 404, headers },
+			);
+		return cohortCsv("ids", bundle, rows, headers);
+	}
 	const page = rows.slice(offset, offset + limit);
-	const missing = (ids ?? []).filter(
-		(id) => !rows.some((x) => x.id.toUpperCase() === id),
-	);
 	return NextResponse.json(
 		{
 			meta: {
 				...cohortMeta(bundle),
-				filters: { ...filters, limit, offset },
-				counts: { returned: page.length, total: rows.length },
-				...(ids && {
-					notInOurMap: missing.filter(wellFormed),
-				}),
+				filters: {
+					ids,
+					slug: slugs,
+					kind: filters.kind,
+					tier: filters.tier,
+					limit,
+					offset,
+				},
+				...(unknownSlugs && { unknownSlugs }),
+				counts: {
+					returned: page.length,
+					total: rows.length,
+					nextOffset:
+						offset + page.length < rows.length ? offset + page.length : null,
+				},
+				...(ids && { notInOurMap }),
 				// absent when every id asked for is well formed
-				...(missing.some((id) => !wellFormed(id)) && {
-					malformedIds: missing.filter((id) => !wellFormed(id)),
-				}),
+				...(malformedIds.length > 0 && { malformedIds }),
 				order: "By project slug, then kind, then id. Order is not a rank.",
 				definitions: {
 					tiers: COHORT_DEFINITIONS.idTiers,

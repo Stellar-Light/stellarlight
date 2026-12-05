@@ -279,7 +279,7 @@ export function SdfCohortDashboard() {
 	type Row = CohortRetention["sorobanEra"]["table"][number];
 	const breakdown = (by: string, label: (r: Row) => string) =>
 		(data?.sorobanEra.table ?? [])
-			.filter((r) => r.cut === by)
+			.filter((r) => r.cut === by && r.group !== "All projects")
 			.map((r) => [
 				label(r),
 				fmt(r.launched),

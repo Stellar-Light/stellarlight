@@ -16,7 +16,9 @@ import {
 	cohortCsv,
 	cohortMeta,
 	cohortPage,
+	cohortParamFault,
 	cohortRequest,
+	cohortSlugs,
 	filterAwards,
 	TRUE_FALSE_UNKNOWN,
 } from "@/lib/sdf-cohort";
@@ -38,21 +40,17 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const unknown = [...sp.keys()].find((k) => !KNOWN.includes(k));
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: KNOWN,
-		});
+	const fault = cohortParamFault(sp, KNOWN);
+	if (fault) return fault;
 	const read = (k: string) => sp.get(k)?.trim().toLowerCase() || undefined;
-	const slug = read("slug");
-	if (slug && !bundle.projects.some((p) => p.slug === slug))
-		return NextResponse.json(
-			{
-				error: `Unknown project '${slug}'.`,
-				hint: "Pass a project slug from /api/cohort/projects.",
-			},
-			{ status: 404, headers },
-		);
+	const format = read("format") || "json";
+	if (format !== "json" && format !== "csv")
+		return cohortBadRequest(`Invalid format '${format}'.`, {
+			validValues: COHORT_FORMATS,
+		});
+	const asked = cohortSlugs(bundle, sp.get("slug"), format === "csv", headers);
+	if ("response" in asked) return asked.response;
+	const { slugs, unknownSlugs } = asked;
 	const kind = read("kind");
 	if (kind && !(AWARD_TYPES as readonly string[]).includes(kind))
 		return cohortBadRequest(`Invalid kind '${kind}'.`, {
@@ -82,12 +80,14 @@ export async function GET(req: NextRequest) {
 	const paging = cohortPage(sp, 1000, 2000);
 	if ("response" in paging) return paging.response;
 	const { limit, offset } = paging;
-	const format = sp.get("format")?.trim().toLowerCase() || "json";
-	if (format !== "json" && format !== "csv")
-		return cohortBadRequest(`Invalid format '${format}'.`, {
-			validValues: COHORT_FORMATS,
-		});
-	const rows = filterAwards(bundle, { slug, round, kind, mainnetPaid });
+	const rows = filterAwards(bundle, { slugs, round, kind, mainnetPaid });
+	// a round outside the ones held answers empty: say so, never let it read
+	// as a round with no awards
+	const held = bundle.awards
+		.map((a) => a.round)
+		.filter((r): r is number => r !== null);
+	const [lo, hi] = [Math.min(...held), Math.max(...held)];
+	const outside = round && (round[1] < lo || round[0] > hi);
 	if (format === "csv") return cohortCsv("awards", bundle, rows, headers);
 	const page = rows.slice(offset, offset + limit);
 	return NextResponse.json(
@@ -95,26 +95,32 @@ export async function GET(req: NextRequest) {
 			meta: {
 				...cohortMeta(bundle),
 				filters: {
-					slug,
+					slug: slugs,
 					round: roundText,
 					kind,
 					mainnetPaid: mainnetPaid === null ? "unknown" : mainnetPaid,
 					limit,
 					offset,
 				},
+				...(unknownSlugs && { unknownSlugs }),
 				counts: {
 					returned: page.length,
 					total: rows.length,
+					nextOffset:
+						offset + page.length < rows.length ? offset + page.length : null,
 					// a yes-or-no filter leaves these out: say how many
 					...(typeof mainnetPaid === "boolean" && {
 						mainnetPaidUnknown: filterAwards(bundle, {
-							slug,
+							slugs,
 							round,
 							kind,
 							mainnetPaid: null,
 						}).length,
 					}),
 				},
+				...(outside && {
+					hint: `Round ${roundText} is outside the rounds held, ${lo} to ${hi}.`,
+				}),
 				order:
 					"Newest round first, then by project name; awards with no round number last. Order is not a rank.",
 				definitions: { awards: COHORT_DEFINITIONS.awards },

@@ -4,18 +4,20 @@
  * (table=events), or every entry we can name with the project it became
  * (table=entries). Partner-only (COHORT_PARTNERS); see src/lib/sdf-cohort.ts.
  *
- *   ?table=entries&slug=blend&event=<id>&matched=true&winner=true&limit=1000&offset=0
+ *   ?table=entries&slug=blend&event=<id>&matched=true&basis=product&winner=true&limit=1000&offset=0
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { triStateBoolParam } from "@/lib/http-params";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	COHORT_DEFINITIONS,
+	COHORT_ENTRY_BASES,
 	COHORT_FORMATS,
 	cohortBadRequest,
 	cohortCsv,
 	cohortMeta,
 	cohortPage,
+	cohortParamFault,
 	cohortRequest,
 	cohortSlugs,
 	filterHackathonEntries,
@@ -26,7 +28,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const ENTRY_ONLY = ["slug", "event", "matched", "winner"];
+const ENTRY_ONLY = ["slug", "event", "matched", "basis", "winner"];
 const KNOWN = ["table", ...ENTRY_ONLY, "limit", "offset", "format"];
 
 export async function GET(req: NextRequest) {
@@ -34,11 +36,8 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const unknown = [...sp.keys()].find((k) => !KNOWN.includes(k));
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: KNOWN,
-		});
+	const fault = cohortParamFault(sp, KNOWN);
+	if (fault) return fault;
 	const table = sp.get("table")?.trim().toLowerCase() || "events";
 	if (!(HACKATHON_TABLES as readonly string[]).includes(table))
 		return cohortBadRequest(`Invalid table '${table}'.`, {
@@ -71,6 +70,17 @@ export async function GET(req: NextRequest) {
 		return cohortBadRequest(`Invalid matched '${sp.get("matched")}'.`, {
 			validValues: ["true", "false"],
 		});
+	const basis = sp.get("basis")?.trim().toLowerCase() || undefined;
+	if (basis && !(COHORT_ENTRY_BASES as readonly string[]).includes(basis))
+		return cohortBadRequest(`Invalid basis '${basis}'.`, {
+			validValues: COHORT_ENTRY_BASES,
+		});
+	const filters = {
+		slugs,
+		event,
+		matched,
+		basis: basis as (typeof COHORT_ENTRY_BASES)[number] | undefined,
+	};
 	// null asks for the entries at events with no published results
 	const winner =
 		sp.get("winner")?.trim().toLowerCase() === "unknown"
@@ -86,12 +96,7 @@ export async function GET(req: NextRequest) {
 	const rows: object[] =
 		table === "events"
 			? bundle.hackathonEvents
-			: filterHackathonEntries(bundle, {
-					slugs,
-					event,
-					matched,
-					winner,
-				});
+			: filterHackathonEntries(bundle, { ...filters, winner });
 	if (format === "csv")
 		return cohortCsv(
 			table === "events" ? "hackathon-events" : "hackathon-entries",
@@ -116,6 +121,7 @@ export async function GET(req: NextRequest) {
 					slug: slugs,
 					event,
 					matched,
+					basis,
 					winner: winner === null ? "unknown" : winner,
 					limit,
 					offset,
@@ -124,12 +130,12 @@ export async function GET(req: NextRequest) {
 				counts: {
 					returned: page.length,
 					total: rows.length,
+					nextOffset:
+						offset + page.length < rows.length ? offset + page.length : null,
 					// a yes-or-no filter leaves these out: say how many
 					...(typeof winner === "boolean" && {
 						winnerUnknown: filterHackathonEntries(bundle, {
-							slugs,
-							event,
-							matched,
+							...filters,
 							winner: null,
 						}).length,
 					}),

@@ -7,8 +7,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
-	cohortBadRequest,
 	cohortMeta,
+	cohortParamFault,
 	cohortRequest,
 	cohortStart,
 } from "@/lib/sdf-cohort";
@@ -19,11 +19,8 @@ export async function GET(req: NextRequest) {
 	const gate = cohortRequest(req, "/api/cohort");
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
-	const unknown = [...req.nextUrl.searchParams.keys()][0];
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: [],
-		});
+	const fault = cohortParamFault(req.nextUrl.searchParams, []);
+	if (fault) return fault;
 	return NextResponse.json(
 		{ meta: cohortMeta(bundle, [], true), ...cohortStart(bundle) },
 		{ headers },
