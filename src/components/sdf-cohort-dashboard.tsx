@@ -226,11 +226,11 @@ export function SdfCohortDashboard() {
 		try {
 			const retention = await get<Retention>("/api/cohort/retention");
 			const rows: CohortProject[] = [];
-			for (let offset = 0; ; offset += 1000) {
+			for (let offset = 0; ; offset = rows.length) {
 				const page = await get<{
 					projects: CohortProject[];
 					meta: { counts: { total: number } };
-				}>(`/api/cohort/projects?limit=1000&offset=${offset}`);
+				}>(`/api/cohort/projects?limit=500&offset=${offset}`);
 				rows.push(...page.projects);
 				if (rows.length >= page.meta.counts.total || !page.projects.length)
 					break;

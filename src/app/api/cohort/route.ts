@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
 			validParams: [],
 		});
 	return NextResponse.json(
-		{ meta: cohortMeta(bundle), ...cohortStart(bundle) },
+		{ meta: cohortMeta(bundle, [], true), ...cohortStart(bundle) },
 		{ headers },
 	);
 }

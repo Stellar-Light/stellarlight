@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
 	return NextResponse.json(
 		{
 			meta: {
-				...cohortMeta(bundle),
+				...cohortMeta(bundle, [], true),
 				definitions: COHORT_DEFINITIONS,
 			},
 			...cohortRetention(bundle),

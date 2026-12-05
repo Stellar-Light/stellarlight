@@ -570,7 +570,14 @@ describe("cohort key gate", () => {
 				const body = await res.json();
 				if (path.endsWith("openapi.json")) continue;
 				expect(body.meta.asOf).toBe("2026-11-23");
-				expect(body.meta.cannotSee.length).toBeGreaterThan(0);
+				expect(body.meta.start).toContain("GET /api/cohort");
+				// the whole manual is on the start page and the totals only
+				const full = ["/api/cohort", "/api/cohort/retention"].includes(path);
+				if (full) expect(body.meta.cannotSee.length).toBeGreaterThan(5);
+				// absent when a route has no limit of its own, never an empty list
+				expect(body.meta.cannotSee).not.toEqual([]);
+				expect("endpoints" in body.meta).toBe(full);
+				expect("sources" in body.meta).toBe(full);
 			}
 		},
 	);
@@ -651,6 +658,12 @@ describe("cohort projects", () => {
 			1,
 		);
 		expect((await get("launchedSince=2026-01-01")).meta.counts.total).toBe(1);
+		// a short question gets a short answer: its rows and what its columns
+		// mean, not every definition
+		expect(Object.keys(era.meta.definitions)).toEqual(["launchKnown"]);
+		expect(JSON.stringify(era).length).toBeLessThan(6000);
+		expect((await get("slug=alpha")).meta.definitions).toBeUndefined();
+		expect((await get("limit=9999")).meta.filters.limit).toBe(500);
 		const csv = await (
 			await projectsGET(
 				req("/api/cohort/projects?format=csv&fields=slug,status", ok),

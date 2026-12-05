@@ -141,7 +141,8 @@ export async function GET(req: NextRequest) {
 		return cohortBadRequest(`Invalid status '${sp.get("status")}'.`, {
 			validValues: PROJECT_STATUSES,
 		});
-	const limit = clampLimit(sp.get("limit"), 100, 1000);
+	// 500 full rows stay well under the platform's response size limit
+	const limit = clampLimit(sp.get("limit"), 100, 500);
 	const offset = clampOffset(sp.get("offset"));
 	const filters = {
 		slugs,
@@ -186,7 +187,14 @@ export async function GET(req: NextRequest) {
 				filters: { ...filters, fields, limit, offset },
 				counts: { returned: page.length, total: rows.length },
 				order: "Alphabetical by slug. Order is not a rank.",
-				definitions: COHORT_DEFINITIONS,
+				// only what the columns asked for mean; the rest is on the start page
+				...(fields && {
+					definitions: Object.fromEntries(
+						Object.entries(COHORT_DEFINITIONS).filter(([k]) =>
+							fields.some((f) => f.startsWith(k)),
+						),
+					),
+				}),
 			},
 			projects: page,
 		},

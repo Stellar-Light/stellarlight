@@ -16815,8 +16815,9 @@ export const partnerSpec: OpenAPISpec = {
 					{
 						name: "limit",
 						in: "query",
-						description: "Rows per page (default 100, max 1000).",
-						schema: { type: "integer", default: 100, maximum: 1000 },
+						description:
+							"Rows per page (default 100, max 500). format=csv returns every matching row.",
+						schema: { type: "integer", default: 100, maximum: 500 },
 					},
 					{
 						name: "offset",
@@ -18301,8 +18302,14 @@ export const partnerSpec: OpenAPISpec = {
 			},
 			CohortMeta: {
 				type: "object",
+				description:
+					"What an answer says about itself. endpoints, sources and the whole cannotSee list are served by GET /api/cohort and GET /api/cohort/retention only; other answers carry the limits of their own rows, if any, and point to the start page.",
 				properties: {
 					partnerOnly: { type: "boolean" },
+					start: {
+						type: "string",
+						description: "Where every field, limit and source is explained.",
+					},
 					endpoints: {
 						type: "object",
 						description:

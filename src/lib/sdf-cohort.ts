@@ -630,7 +630,7 @@ export const COHORT_ENDPOINTS = {
 	"/api/cohort/openapi.json":
 		"The machine-readable description of every endpoint and field. No parameters.",
 	"/api/cohort/projects":
-		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180= &statusDisputed= &fields= (only these columns) &limit= (max 1000) &offset=",
+		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas) &inCohort= &scfAwarded= &status= &category= &planType= &awardType= &firstAwardYear= &launchPeriod= &launchedSince= &day180= &statusDisputed= &fields= (only these columns) &limit= (default 100, max 500) &offset= &format=csv (every matching row)",
 	"/api/cohort/contracts":
 		"One row per contract, account, asset or deployer to leave out, with its project and how strongly it is tied. ?id= (look up to 200 ids, with commas) &slug= &kind= &tier= &limit= (max 5000) &offset=",
 	"/api/cohort/awards":
@@ -756,16 +756,28 @@ export function cohortStart(b: CohortBundle) {
 }
 
 /** meta every cohort response carries. */
-export function cohortMeta(b: CohortBundle, cannotSee: string[] = []) {
+/** What every answer says about itself. A data answer stays short, so an
+ * agent's context holds rows and not the manual: the endpoints, the sources
+ * and the whole list of limits are on the start page and the totals (full). */
+export function cohortMeta(
+	b: CohortBundle,
+	cannotSee: string[] = [],
+	full = false,
+) {
 	return {
 		partnerOnly: true,
-		endpoints: COHORT_ENDPOINTS,
+		start:
+			"GET /api/cohort explains every field, what the data cannot see, its sources and which call answers which question.",
+		...(full && { endpoints: COHORT_ENDPOINTS }),
 		asOf: b.asOf,
 		launchAgesCountedTo: b.retentionAsOf,
 		asOfDates: b.asOfDates,
 		builtAt: b.builtAt,
-		sources: b.sources,
-		cannotSee: [...COHORT_CANNOT_SEE, ...cannotSee],
+		...(full && { sources: b.sources }),
+		// absent, not empty: an empty list would say there is nothing unseen
+		...((full || cannotSee.length > 0) && {
+			cannotSee: [...(full ? COHORT_CANNOT_SEE : []), ...cannotSee],
+		}),
 	};
 }
 
@@ -828,7 +840,7 @@ export const COHORT_CANNOT_SEE = [
 	"Builder support beyond SCF awards and the hackathon prizes we hold (builderSupport): Instawards, other grants and RFP awards are not in our records, so SDF's plan's wider builder-support funded origin is only partly filled. SCF-funded here means SCF's own award records only. Everyone else includes established companies that added Stellar to an existing product (statusBasis product-integration marks some of them), which are no fair comparison for a young project.",
 	"Whether a fully paid Build award's final deliverable was a mainnet launch or an allowed equivalent. Legacy, Public Goods and Liquidity awards were paid in full on award, so their payment says nothing about launch.",
 	"Security incidents: one is recorded from the ledger (Comet's BLND:USDC pool, drained 2026-08-25; on the comet and blend journeys). Others are not read.",
-	"Directory status history before 2026-10-02. Social posts and news are not read; composability is read from code (usedByProjects), not dated.",
+	"Directory status history before 2026-06-14. Social posts and news are not read; composability is read from code (usedByProjects), not dated.",
 ];
 
 export const COHORT_DEFINITIONS = {
@@ -879,7 +891,7 @@ export const COHORT_DEFINITIONS = {
 	shutdown:
 		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which came a median of 477 days after the last sign of life (measured 2026-12-05), so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
 	awards:
-		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
+		"One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). An award sits on the project whose site, code or account SCF's page names, which is not always the directory row of the same name. Two awards in SCF's round lists (rounds 15 and 18) have no project page and are not here. status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). amountUsd is the figure on the submission; on about 27 of 744 pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since 2026-11-24, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: SCF's page shows at least the project's whole awarded total paid, which matters where the share itself could not be read. onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one.",
 	hackathons:
 		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own organisation entered another product (its GitHub organisation, or the team's own statement). A shared personal account alone is not enough. [] means none tied, not none entered. The events behind it, and the ones with no public results, are in GET /api/cohort/hackathons.",
 	hackathonEvents:
