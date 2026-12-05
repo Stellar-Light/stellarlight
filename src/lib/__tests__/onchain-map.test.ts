@@ -128,7 +128,7 @@ describe("selectLinks: the on-chain map's rules", () => {
 		);
 	});
 
-	it("the shipped file: the transfer protocol row holds its three contracts and no account, and Circle's four accounts stay with circle and usdc", () => {
+	it("the shipped file: the transfer protocol row holds its three contracts and no account, and Circle's four accounts stay with circle", () => {
 		const links = map.links as OnchainMapLink[];
 		const of = (slug: string, kind: string) =>
 			links
@@ -140,17 +140,88 @@ describe("selectLinks: the on-chain map's rules", () => {
 			"CAE2G5Z77UP7GYPYGFOWFGW7C7J6I4YP2AFGSADRKQY62SYUFLPNFTXL",
 			"CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T",
 		]);
-		for (const slug of ["circle", "usdc"])
-			expect(of(slug, "account")).toEqual([
-				"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
-				"GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
-				"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
-				"GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
-			]);
+		expect(of("circle", "account")).toEqual([
+			"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+			"GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
+			"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+			"GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
+		]);
+		// the one account circle and usdc share is the USDC issuer (the token
+		// rows below), and no family names the protocol
 		for (const l of links)
-			if (l.slug === "circle" || l.slug === "usdc")
+			if (l.address.startsWith("GA5ZSEJY"))
 				expect(l.sharedWithinFamily).toEqual(["circle", "usdc"]);
 		expect(links.some((l) => l.sharedWithinFamily?.includes(CCTP))).toBe(false);
+	});
+
+	// 2026-12-04: a token row is one asset. It held every account of the
+	// company that issues it, so usdc carried the EURC issuer and ars the PEN
+	// issuer. Each keeps the account that issues its own asset, which the
+	// ledger names: https://horizon.stellar.org/assets?asset_code=<code>&asset_issuer=<issuer>
+	// lists the asset under that issuer, with the issuer's home domain.
+	/** Token row, its asset code, the account that issues it. */
+	const TOKEN_ISSUER: Array<[string, string, string]> = [
+		["ars", "ARS", "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS"],
+		["pen", "PEN", "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN"],
+		[
+			"usdx",
+			"USDx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		[
+			"eurx",
+			"EURx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		[
+			"gbpx",
+			"GBPx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		["kes", "KES", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		["rwf", "RWF", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		["tzs", "TZS", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		[
+			"mxne",
+			"MXNe",
+			"GCQCNWT22JDLENQAVIE6DRJGHWAQ6EX2H5ABGPV55EJUPPZM5UA7KHZR",
+		],
+		[
+			"gyen",
+			"GYEN",
+			"GDF6VOEGRWLOZ64PQQGKD2IYWA22RLT37GJKS2EJXZHT2VLAGWLC5TOB",
+		],
+		[
+			"zusd",
+			"ZUSD",
+			"GDF6VOEGRWLOZ64PQQGKD2IYWA22RLT37GJKS2EJXZHT2VLAGWLC5TOB",
+		],
+		[
+			"usdc",
+			"USDC",
+			"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+		],
+	];
+
+	it("the shipped file: a token row holds the issuer of its own asset and no other account of the company", () => {
+		const links = map.links as OnchainMapLink[];
+		const accounts = (slug: string) =>
+			links
+				.filter((l) => l.slug === slug && l.kind === "account")
+				.map((l) => l.address);
+		for (const [slug, , issuer] of TOKEN_ISSUER)
+			expect(accounts(slug), slug).toEqual([issuer]);
+		// the company keeps every account, its tokens' issuers among them
+		expect(accounts("circle")).toHaveLength(4);
+		expect(accounts("anclap")).toHaveLength(3);
+		expect(accounts("fxdao")).toHaveLength(2);
+		// an account one row holds names no family
+		const holders = new Map<string, number>();
+		for (const l of links)
+			holders.set(l.address, (holders.get(l.address) ?? 0) + 1);
+		for (const l of links)
+			if (holders.get(l.address) === 1)
+				expect(l.sharedWithinFamily, `${l.slug} ${l.address}`).toBeUndefined();
 	});
 });
 

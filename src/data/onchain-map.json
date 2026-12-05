@@ -33,11 +33,11 @@
 		"labelled": "a public-directory label under the project's own domain (a third party's label, not a verification), or an address shared within an issuer-and-token family"
 	},
 	"counts": {
-		"links": 741,
+		"links": 731,
 		"byKindAndTier": {
 			"contract strong": 287,
 			"account strong": 101,
-			"account labelled": 283,
+			"account labelled": 273,
 			"contract labelled": 70
 		},
 		"left": {
@@ -171,7 +171,6 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"anclap",
-				"ars",
 				"pen"
 			]
 		},
@@ -188,12 +187,7 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GARDJZ33FTTLVKGABXDS22SYNTP4VCLYARIEWKMZKYHX3RRLPMNR3HOT.json",
 			"createdAt": "2020-01-29T15:04:37Z",
 			"createdLedger": 27981578,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"anclap",
-				"ars",
-				"pen"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "anclap",
@@ -211,8 +205,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"anclap",
-				"ars",
-				"pen"
+				"ars"
 			]
 		},
 		{
@@ -955,46 +948,6 @@
 		},
 		{
 			"slug": "ars",
-			"address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Anclap",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN.json",
-			"createdAt": "2021-05-06T16:31:19Z",
-			"createdLedger": 35278321,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"anclap",
-				"ars",
-				"pen"
-			]
-		},
-		{
-			"slug": "ars",
-			"address": "GARDJZ33FTTLVKGABXDS22SYNTP4VCLYARIEWKMZKYHX3RRLPMNR3HOT",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Anclap",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GARDJZ33FTTLVKGABXDS22SYNTP4VCLYARIEWKMZKYHX3RRLPMNR3HOT.json",
-			"createdAt": "2020-01-29T15:04:37Z",
-			"createdLedger": 27981578,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"anclap",
-				"ars",
-				"pen"
-			]
-		},
-		{
-			"slug": "ars",
 			"address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
 			"kind": "account",
 			"tier": "labelled",
@@ -1009,8 +962,7 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"anclap",
-				"ars",
-				"pen"
+				"ars"
 			]
 		},
 		{
@@ -2209,11 +2161,7 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W.json",
 			"createdAt": "2021-01-21T15:49:36Z",
 			"createdLedger": 33641568,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "circle",
@@ -2229,11 +2177,7 @@
 			"sourceUrl": "https://www.circle.com/.well-known/stellar.toml",
 			"createdAt": "2023-08-31T03:23:50Z",
 			"createdLedger": 47894036,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "circle",
@@ -2248,11 +2192,7 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K.json",
 			"createdAt": "2023-03-22T21:52:42Z",
 			"createdLedger": 45489920,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "circle-cctp-cross-chain-transfer-protocol",
@@ -3793,27 +3733,6 @@
 		},
 		{
 			"slug": "eurx",
-			"address": "GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "FxDAO",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV.json",
-			"createdAt": "2024-05-26T04:18:10Z",
-			"createdLedger": 51835719,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"fxdao",
-				"usdx",
-				"eurx",
-				"gbpx"
-			]
-		},
-		{
-			"slug": "eurx",
 			"address": "CB5OTV4GV24T5USEZHFVYGC3F4A4MPUQ3LN56E76UK2IT7MJ6QXW4TFS",
 			"kind": "contract",
 			"tier": "labelled",
@@ -4059,13 +3978,7 @@
 			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV.json",
 			"createdAt": "2024-05-26T04:18:10Z",
 			"createdLedger": 51835719,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"fxdao",
-				"usdx",
-				"eurx",
-				"gbpx"
-			]
+			"dateBasis": "account opening proved in the ledger (not a launch date)"
 		},
 		{
 			"slug": "fxdao",
@@ -4158,27 +4071,6 @@
 			"sourceUrl": "https://fxdao.io/docs/addresses/",
 			"createdAt": "2024-05-25T23:24:06Z",
 			"createdLedger": 51832758,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"fxdao",
-				"usdx",
-				"eurx",
-				"gbpx"
-			]
-		},
-		{
-			"slug": "gbpx",
-			"address": "GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "FxDAO",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV.json",
-			"createdAt": "2024-05-26T04:18:10Z",
-			"createdLedger": 51835719,
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"fxdao",
@@ -6008,47 +5900,6 @@
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"anclap",
-				"ars",
-				"pen"
-			]
-		},
-		{
-			"slug": "pen",
-			"address": "GARDJZ33FTTLVKGABXDS22SYNTP4VCLYARIEWKMZKYHX3RRLPMNR3HOT",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Anclap",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GARDJZ33FTTLVKGABXDS22SYNTP4VCLYARIEWKMZKYHX3RRLPMNR3HOT.json",
-			"createdAt": "2020-01-29T15:04:37Z",
-			"createdLedger": 27981578,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"anclap",
-				"ars",
-				"pen"
-			]
-		},
-		{
-			"slug": "pen",
-			"address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Anclap",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS.json",
-			"createdAt": "2020-01-29T14:53:13Z",
-			"createdLedger": 27981463,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"anclap",
-				"ars",
 				"pen"
 			]
 		},
@@ -10428,64 +10279,6 @@
 			]
 		},
 		{
-			"slug": "usdc",
-			"address": "GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Circle / Centre",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W.json",
-			"createdAt": "2021-01-21T15:49:36Z",
-			"createdLedger": 33641568,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
-		},
-		{
-			"slug": "usdc",
-			"address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"own-account",
-				"public-directory-label"
-			],
-			"label": null,
-			"note": null,
-			"sourceUrl": "https://www.circle.com/.well-known/stellar.toml",
-			"createdAt": "2023-08-31T03:23:50Z",
-			"createdLedger": 47894036,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
-		},
-		{
-			"slug": "usdc",
-			"address": "GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "Circle / Centre",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K.json",
-			"createdAt": "2023-03-22T21:52:42Z",
-			"createdLedger": 45489920,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"circle",
-				"usdc"
-			]
-		},
-		{
 			"slug": "usdc-swap",
 			"address": "GBQ56ZEDES5T4BP6N2L3MDEJ7X7S7I7DC4HMYGYGEW2TMDIYRCISM5AI",
 			"kind": "account",
@@ -10573,27 +10366,6 @@
 			"sourceUrl": "https://fxdao.io/docs/addresses/",
 			"createdAt": "2024-05-25T23:24:06Z",
 			"createdLedger": 51832758,
-			"dateBasis": "account opening proved in the ledger (not a launch date)",
-			"sharedWithinFamily": [
-				"fxdao",
-				"usdx",
-				"eurx",
-				"gbpx"
-			]
-		},
-		{
-			"slug": "usdx",
-			"address": "GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV",
-			"kind": "account",
-			"tier": "labelled",
-			"evidence": [
-				"public-directory-label"
-			],
-			"label": "FxDAO",
-			"note": null,
-			"sourceUrl": "https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GB4KOTOYRZA32BRBJUOYDCAUJNPG6RPNOZ7QYDC2WLPNM4KML4475CIV.json",
-			"createdAt": "2024-05-26T04:18:10Z",
-			"createdLedger": 51835719,
 			"dateBasis": "account opening proved in the ledger (not a launch date)",
 			"sharedWithinFamily": [
 				"fxdao",

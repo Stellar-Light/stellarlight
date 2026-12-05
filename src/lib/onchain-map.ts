@@ -80,6 +80,11 @@ export interface OnchainMapLink {
  * (https://www.circle.com/.well-known/stellar.toml), and its page of the
  * protocol's Stellar contracts names contracts and no account
  * (https://developers.circle.com/cctp/references/stellar-contracts).
+ *
+ * A token member shares one account with its issuer: the account that
+ * issues its own asset. The map's source lists a token row with that
+ * account only (2026-12-04; before, usdc also held the EURC issuer and ars
+ * the PEN issuer), and the issuer's row keeps every account.
  */
 export const ISSUER_TOKEN_FAMILIES: readonly (readonly string[])[] = [
 	["fxdao", "usdx", "eurx", "gbpx"],
