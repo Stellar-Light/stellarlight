@@ -37,19 +37,25 @@ const obs = (
 		pct(r.observable.operating, r.observable.projects),
 	];
 };
-/** "130 launched, 90 dated, 40 by SCF payment only; of 70 past the day 180
- * window, 60 with a reading: 15 active, 30 one signal kind, 15 no activity" */
+/** "130 launched: 90 dated, 30 by SCF payment only, 10 by a proved window; of
+ * 70 past the day 180 window, 60 with a reading: 15 active, 30 one signal
+ * kind, 15 no activity. The rest: 100 launched before, 20 launched in a period
+ * not known, 50 not launched, 300 not known" */
 const era = (r: CohortRetention, i: number) => {
 	const g = r.sorobanEra.groups[i];
 	return [
 		g.launched,
 		g.dated,
 		g.bySCFPaymentOnly,
+		g.byWindowOnly,
 		g.reachedDay180,
 		g.withReading,
 		g.active,
 		g.oneSignalKind,
 		g.noActivitySeen,
+		g.launchedBeforeSoroban,
+		g.launchedPeriodUnknown,
+		g.notLaunched,
 		g.launchUnknown,
 	];
 };
