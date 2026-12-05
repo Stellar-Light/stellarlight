@@ -6914,8 +6914,8 @@
 			"evidence": [
 				"directory"
 			],
-			"label": "price oracle",
-			"note": "price oracle",
+			"label": "XRF token (SAC)",
+			"note": "XRF token (SAC)",
 			"sourceUrl": "https://www.stellarlight.xyz/project/reflector",
 			"createdAt": "2024-08-02T18:53:35Z",
 			"createdLedger": 52852753,
