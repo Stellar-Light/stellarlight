@@ -655,7 +655,6 @@ describe("claims on taken-over GitHub paths are removed (2026-11-12)", () => {
 });
 
 describe("rows that stored another project's SCF page lose it (2026-12-04)", () => {
-	const PAGE = "https://communityfund.stellar.org/project/";
 	/** [row, the other project's page it stored, with no award]. */
 	const NO_AWARD: Array<[string, string]> = [
 		["rails", "agtrail-stellar-food-traceability-rpw"],
@@ -673,13 +672,8 @@ describe("rows that stored another project's SCF page lose it (2026-12-04)", () 
 		["velo", "wirex-vottun-stellar-sdk-a-scalable-development-framework-icl"],
 		["arf", "stellar-flutter-sdk-mw3"],
 	];
-	/** [row, page, round, amount]: the row served the page's award as its own. */
-	const AWARDED: Array<[string, string, number, number]> = [
-		["bridge", "bridgeanchor-xofusdc-for-lomi-xpb", 45, 95000],
-		["blink", "blink-4xa", 44, 75000],
-	];
-	const stored = () => [
-		...NO_AWARD.map(([slug, page]) =>
+	const stored = () =>
+		NO_AWARD.map(([slug, page]) =>
 			row(slug, {
 				scf: {
 					awarded: false,
@@ -688,33 +682,18 @@ describe("rows that stored another project's SCF page lose it (2026-12-04)", () 
 					totalAwarded: null,
 					awardedRounds: [],
 					roundAwards: [],
+					// a payment record read off the page goes with the page
+					paid: { totalAwarded: 0, totalPaid: 1, builds: [] },
 				},
 			}),
-		),
-		...AWARDED.map(([slug, page, round, amountUSD]) =>
-			row(slug, {
-				scf: {
-					...scf(page, [round], amountUSD),
-					lastAwardedRound: round,
-					roundAwards: [
-						{ round, amountUSD, awardType: "Build", sourceUrl: PAGE + page },
-					],
-					paid: { totalAwarded: amountUSD, totalPaid: 1, builds: [] },
-				},
-			}),
-		),
-	];
-	const all = [...NO_AWARD, ...AWARDED].map(([slug, page]) => [slug, page]);
+		);
+	const all = NO_AWARD;
 
 	it("the dry run names the page each row loses", async () => {
 		const lines = await curate(stored(), false);
 		for (const [slug, page] of NO_AWARD)
 			expect(lines).toContain(
 				`  ${slug}: scf awarded=false→false total=null→null rounds=[]→[] page=${page}→null`,
-			);
-		for (const [slug, page, round, amount] of AWARDED)
-			expect(lines).toContain(
-				`  ${slug}: scf awarded=true→false total=${amount}→null rounds=[${round}]→[] page=${page}→null`,
 			);
 		expect(state.updates).toEqual([]);
 	});
@@ -748,6 +727,23 @@ describe("rows that stored another project's SCF page lose it (2026-12-04)", () 
 		const lines = await curate(after, true);
 		for (const [slug] of all)
 			expect(lines).toContain(`  ${slug}: scf already in sync, skip`);
+		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
+	});
+
+	// bridge and blink served lomi.'s SCF #45 and Blink Wallet's SCF #44.
+	// Both recipients are seeded and the SCF sync moves the awards, so no
+	// hand record is left to hold either row against it.
+	it("bridge and blink are left to the SCF sync: curate plans nothing for their awards", async () => {
+		const rows = [
+			row("bridge", {
+				scf: scf("bridgeanchor-xofusdc-for-lomi-xpb", [45], 95000),
+			}),
+			row("blink", { scf: scf("blink-4xa", [44], 75000) }),
+		];
+		const lines = await curate(rows, true);
+		expect(lines.filter((l) => /^ {2}(bridge|blink): scf /.test(l))).toEqual(
+			[],
+		);
 		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
 	});
 });

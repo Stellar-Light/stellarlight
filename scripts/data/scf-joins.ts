@@ -66,6 +66,18 @@ export const SCF_SLUG_OVERRIDES: Record<string, string> = {
 	// boundless-bounties and removes the copy on boundless (strandedAwards).
 	// https://communityfund.stellar.org/project/boundless-xqk
 	"boundless-xqk": "boundless-bounties",
+	// 2026-12-04, with the two owner-approved seeds (SEEDS): the recipients
+	// of two awards the name matcher gave to another company's row, the page
+	// "Bridge+Anchor XOF/USDC for lomi." to `bridge` and the page "Blink" to
+	// `blink`. Each page gives the seed's own site (lomi.africa,
+	// useblinkapp.com) and none of the old row's links. Bound here, the sync
+	// writes the award and its payment record on the seed and removes the
+	// copy on the old row (strandedAwards). Until curate has created the
+	// seed, the page still joins the old row by name, as before.
+	// https://communityfund.stellar.org/project/bridgeanchor-xofusdc-for-lomi-xpb
+	"bridgeanchor-xofusdc-for-lomi-xpb": "lomi", // #45 $95,000
+	// https://communityfund.stellar.org/project/blink-4xa
+	"blink-4xa": "blink-wallet", // #44 $75,000
 	"bondhiveonchain-fixed-deposit-pbl": "bondhive",
 	"coinsph-stellar-remittances-qwo": "coins-ph",
 	"identity-operating-system-idos-nqg": "idos",

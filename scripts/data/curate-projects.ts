@@ -471,7 +471,7 @@ const SCF_FIX: Record<
 		awardedRounds: [],
 		unlink: true,
 	},
-	// 2026-12-04: thirteen more rows that stored another project's SCF page,
+	// 2026-12-04: eleven more rows that stored another project's SCF page,
 	// found by comparing each row's site, GitHub owner and X account with
 	// the page's own (the hermes class above). Each page was read on that
 	// date and names a different company from the row; where that company
@@ -508,20 +508,10 @@ const SCF_FIX: Record<
 	// An empty SCF entry: no links, no submissions, no award.
 	// https://communityfund.stellar.org/project/stellar-flutter-sdk-mw3
 	arf: SCF_UNLINK, // arf.one
-	// The two below also served the page's award and SCF's payment record
-	// for it as their own. Both go with the page: roundAwards [] drops the
-	// copied round, and the unlink clears scf.paid.
-	// lomi. (lomi.africa), SCF #45 $95,000. The page names bridge.xyz only
-	// as a provider lomi. uses; no row carries lomi. yet.
-	// https://communityfund.stellar.org/project/bridgeanchor-xofusdc-for-lomi-xpb
-	bridge: { ...SCF_UNLINK, roundAwards: [] }, // bridge.xyz
-	// Blink, a Bluetooth payments app (useblinkapp.com), SCF #44 $75,000.
-	// This row is the Blink that Bingtellar builds, funded on Bingtellar's
-	// own page (SCF #42, on `bingtellar`). The two pages share no site, no
-	// GitHub account and no team link; no row carries useblinkapp.com yet.
-	// https://communityfund.stellar.org/project/blink-4xa
-	// https://communityfund.stellar.org/project/bingtellar-mkr
-	blink: { ...SCF_UNLINK, roundAwards: [] }, // ourblink.cash
+	// bridge and blink are not here. Each served another company's award
+	// (lomi.'s SCF #45, Blink Wallet's SCF #44). Both recipients are seeded
+	// now (SEEDS) and their pages bound to them (SCF_SLUG_OVERRIDES), so the
+	// SCF sync moves each award and clears the old row itself.
 	// sls-026: live said $391K + rounds [17,23,27,30]; official = $291K PAID,
 	// round 30 marked Ineligible. Paid awards only.
 	aquarius: {
