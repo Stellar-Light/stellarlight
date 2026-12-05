@@ -440,7 +440,8 @@ const SCF_FIX: Record<
 		/** true = the stored join is a fossil of the pre-2026-08-12 substring
 		 * matcher (another project's page written onto this row): drop the page
 		 * linkage (slug / sourceUrl / lastAwardedRound) too, not just the facts,
-		 * and SCF's payment record for that page (paid). */
+		 * SCF's payment record for that page (paid), and every stored round
+		 * award (roundAwards is written empty unless the entry states its own). */
 		unlink?: boolean;
 		/** sls-116: the SCF page slug the values were read from, written as
 		 * scf.slug and scf.sourceUrl, so a human-verified award cites a source
@@ -2801,8 +2802,11 @@ async function main() {
 			: fix.page
 				? SCF_PAGE + fix.page
 				: (cur.sourceUrl ?? null);
+		// An unlink keeps no stored round award: the list was read off the
+		// other project's page. hermes served ZENEX's SCF #32 award this way
+		// until 2026-12-04. An empty list is the claim: checked, none.
 		const wantRA = (
-			(fix.roundAwards ?? cur.roundAwards ?? []) as Array<{
+			(fix.roundAwards ?? (fix.unlink ? [] : cur.roundAwards) ?? []) as Array<{
 				round?: number | null;
 				awardName?: string | null;
 				amountUSD?: number | null;
@@ -2851,7 +2855,7 @@ async function main() {
 			continue;
 		}
 		console.log(
-			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}${fix.unlink ? ` page=${cur.slug ?? null}→null` : ""}`,
+			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}${fix.unlink ? ` page=${cur.slug ?? null}→null` : ""}${raInSync ? "" : ` roundAwards=${(cur.roundAwards ?? []).length}→${wantRA.length}`}`,
 		);
 		const { unlink, page, ...scfFix } = fix;
 		writes.push({

@@ -730,6 +730,61 @@ describe("rows that stored another project's SCF page lose it (2026-12-04)", () 
 		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
 	});
 
+	// An unlink kept whatever round awards the row stored. hermes, unlinked on
+	// 2026-09-06, still served ZENEX's SCF #32 Build award of $150,000 as a
+	// round award on 2026-12-04, with no page to cite:
+	// https://stellarlight.xyz/api/projects?where[slug][equals]=hermes
+	it("a round award read off the other project's page goes with the page", async () => {
+		const copied = (round: number, amountUSD: number) => ({
+			round,
+			awardName: null,
+			amountUSD,
+			awardType: "Build",
+			sourceUrl: null,
+		});
+		const rows = () => [
+			// the state hermes served: unlinked and stamped, the list left behind
+			row("hermes", {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: null,
+					sourceUrl: null,
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [copied(32, 150000)],
+					paid: null,
+					basis: "human-verified",
+				},
+			}),
+			// one of the eleven, had the SCF sync written the page's award first
+			row("rails", {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: "agtrail-stellar-food-traceability-rpw",
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [copied(30, 50000)],
+					paid: null,
+				},
+			}),
+		];
+		const lines = await curate(rows(), false);
+		expect(lines).toContain(
+			"  hermes: scf awarded=false→false total=null→null rounds=[]→[] page=null→null roundAwards=1→0",
+		);
+		expect(lines).toContain(
+			"  rails: scf awarded=false→false total=null→null rounds=[]→[] page=agtrail-stellar-food-traceability-rpw→null roundAwards=1→0",
+		);
+		await curate(rows(), true);
+		for (const slug of ["hermes", "rails"])
+			expect(
+				state.updates.find((u) => u.id === `id-${slug}`)?.data.scf.roundAwards,
+				slug,
+			).toEqual([]);
+	});
+
 	// bridge and blink served lomi.'s SCF #45 and Blink Wallet's SCF #44.
 	// Both recipients are seeded and the SCF sync moves the awards, so no
 	// hand record is left to hold either row against it.
