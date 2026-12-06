@@ -6,10 +6,12 @@ import {
 	resetContractsRegistryCache,
 } from "../contracts-registry";
 import {
+	accountOwners,
 	endedAtOf,
 	leaveOutOtherOperators,
 	ONCHAIN_MAP_EVIDENCE,
 	type OnchainMapLink,
+	orphanLosses,
 	selectLinks,
 	settledElsewhere,
 } from "../onchain-map";
@@ -106,6 +108,168 @@ describe("selectLinks: the on-chain map's rules", () => {
 				expect(l.sharedWithinFamily?.slice().sort()).toEqual(
 					[...(bySlug.get(l.address) ?? [])].sort(),
 				);
+	});
+
+	// 2026-12-04: the transfer protocol row held Circle's four accounts, tied
+	// by the site domain it shares with circle. Circle's own account file
+	// names them as Circle's, two of them the USDC and EURC issuers
+	// (https://www.circle.com/.well-known/stellar.toml); its page of the
+	// protocol's Stellar contracts names contracts and no account
+	// (https://developers.circle.com/cctp/references/stellar-contracts).
+	const CCTP = "circle-cctp-cross-chain-transfer-protocol";
+
+	it("a product of the issuer is not one of its tokens: an account it is said to share with the family is linked to none", () => {
+		const { kept, left } = selectLinks([
+			row("circle", G1, "labelled"),
+			row("usdc", G1, "labelled"),
+			row(CCTP, G1, "labelled"),
+		]);
+		expect(kept).toEqual([]);
+		expect(left.map((l) => l.reason)).toEqual(
+			Array(3).fill("linked to 3 projects outside any issuer-and-token family"),
+		);
+	});
+
+	it("the shipped file: the transfer protocol row holds its three contracts and no account, and Circle's four accounts stay with circle", () => {
+		const links = map.links as OnchainMapLink[];
+		const of = (slug: string, kind: string) =>
+			links
+				.filter((l) => l.slug === slug && l.kind === kind)
+				.map((l) => l.address);
+		expect(of(CCTP, "account")).toEqual([]);
+		expect(of(CCTP, "contract")).toEqual([
+			"CACMENFFJPJMSDAJQLX4R7K3SFZIW2LJSE3R2UMLGSWHFHS353FVXAZV",
+			"CAE2G5Z77UP7GYPYGFOWFGW7C7J6I4YP2AFGSADRKQY62SYUFLPNFTXL",
+			"CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T",
+		]);
+		expect(of("circle", "account")).toEqual([
+			"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+			"GDEWOLMOPAVRTGNJVWOE6U6LHZVAWIJZVWM6PDLCFTUTJJEKSU32TO5W",
+			"GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+			"GDJTEHOH3ORSNXAJCDLARTL6JQJHMBAL3EUUWZ5FDNBDF5HHUJOH5E7K",
+		]);
+		// the one account circle and usdc share is the USDC issuer (the token
+		// rows below), and no family names the protocol
+		for (const l of links)
+			if (l.address.startsWith("GA5ZSEJY"))
+				expect(l.sharedWithinFamily).toEqual(["circle", "usdc"]);
+		expect(links.some((l) => l.sharedWithinFamily?.includes(CCTP))).toBe(false);
+	});
+
+	// 2026-12-04: a token row is one asset. It held every account of the
+	// company that issues it, so usdc carried the EURC issuer and ars the PEN
+	// issuer. Each keeps the account that issues its own asset, which the
+	// ledger names: https://horizon.stellar.org/assets?asset_code=<code>&asset_issuer=<issuer>
+	// lists the asset under that issuer, with the issuer's home domain.
+	/** Token row, its asset code, the account that issues it. */
+	const TOKEN_ISSUER: Array<[string, string, string]> = [
+		["ars", "ARS", "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS"],
+		["pen", "PEN", "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN"],
+		[
+			"usdx",
+			"USDx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		[
+			"eurx",
+			"EURx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		[
+			"gbpx",
+			"GBPx",
+			"GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN",
+		],
+		["kes", "KES", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		["rwf", "RWF", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		["tzs", "TZS", "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO"],
+		[
+			"mxne",
+			"MXNe",
+			"GCQCNWT22JDLENQAVIE6DRJGHWAQ6EX2H5ABGPV55EJUPPZM5UA7KHZR",
+		],
+		[
+			"gyen",
+			"GYEN",
+			"GDF6VOEGRWLOZ64PQQGKD2IYWA22RLT37GJKS2EJXZHT2VLAGWLC5TOB",
+		],
+		[
+			"zusd",
+			"ZUSD",
+			"GDF6VOEGRWLOZ64PQQGKD2IYWA22RLT37GJKS2EJXZHT2VLAGWLC5TOB",
+		],
+		[
+			"usdc",
+			"USDC",
+			"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+		],
+		// MYKOBO's EURC row held MYKOBO's two other accounts too.
+		[
+			"eurckobo",
+			"EURC",
+			"GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+		],
+	];
+
+	it("the shipped file: a token row holds the issuer of its own asset and no other account of the company", () => {
+		const links = map.links as OnchainMapLink[];
+		const accounts = (slug: string) =>
+			links
+				.filter((l) => l.slug === slug && l.kind === "account")
+				.map((l) => l.address);
+		for (const [slug, , issuer] of TOKEN_ISSUER)
+			expect(accounts(slug), slug).toEqual([issuer]);
+		// the company keeps every account, its tokens' issuers among them
+		expect(accounts("circle")).toHaveLength(4);
+		expect(accounts("anclap")).toHaveLength(3);
+		expect(accounts("fxdao")).toHaveLength(2);
+		expect(accounts("mykobo")).toHaveLength(3);
+		// an account one row holds names no family
+		const holders = new Map<string, number>();
+		for (const l of links)
+			holders.set(l.address, (holders.get(l.address) ?? 0) + 1);
+		for (const l of links)
+			if (holders.get(l.address) === 1)
+				expect(l.sharedWithinFamily, `${l.slug} ${l.address}`).toBeUndefined();
+	});
+
+	// 2026-12-04: the account that issues YBX sat on soroban-governor. Its
+	// home domain is script3.io, the domain of the governor's site, and the
+	// public directory names it "YieldBlox DAO", the name it also gives a
+	// contract on yieldblox.finance:
+	// https://horizon.stellar.org/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX
+	// https://horizon.stellar.org/assets?asset_code=YBX&asset_issuer=GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX
+	// https://github.com/stellar-expert/public-directory/blob/HEAD/accounts/GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX.json
+	const YBX_ISSUER = "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX";
+
+	it("the shipped file: the YBX issuer, labelled YieldBlox DAO, is yieldblox's, and soroban-governor holds nothing", () => {
+		const links = map.links as OnchainMapLink[];
+		expect(
+			links
+				.filter((l) => l.address === YBX_ISSUER)
+				.map((l) => [l.slug, l.kind, l.tier, l.label, l.evidence]),
+		).toEqual([
+			[
+				"yieldblox",
+				"account",
+				"labelled",
+				"YieldBlox DAO",
+				["public-directory-label"],
+			],
+		]);
+		expect(links.filter((l) => l.slug === "soroban-governor")).toEqual([]);
+	});
+
+	it("the shipped file: soroban-governor, left with no join key, gives up its stored copy of the YBX issuer", () => {
+		const { accounts, write } = orphanLosses(
+			"soroban-governor",
+			{ accounts: [{ address: YBX_ISSUER, label: "YieldBlox DAO" }] },
+			new Map(),
+			accountOwners(selectLinks(map.links as OnchainMapLink[]).kept),
+		);
+		expect(accounts.gone.map((g) => g.to)).toEqual(["yieldblox"]);
+		// an empty list here is a claim: the row was checked and holds none
+		expect(write).toEqual({ accounts: [] });
 	});
 });
 
@@ -228,6 +392,75 @@ describe("leaveOutOtherOperators: code alone does not say who runs a contract", 
 		])
 			expect(blend.has(a), a).toBe(true);
 	});
+
+	// 2026-12-04: /api/contracts listed two of these three under their repos
+	// (source-matched) with no project, since neither row lists a repo. Each
+	// is named in the "mainnet" table of the project's own README (the
+	// pinned line), every function the deployed code exports is defined in
+	// that repo at that commit, and its creator made no other project's
+	// contracts.
+	it("the shipped file gives chimpdao and the-signal their own mainnet contracts, each a code proof with its creation ledger", () => {
+		const of = (slug: string) =>
+			map.links
+				.filter((l) => l.slug === slug)
+				.map((l) => [
+					l.address,
+					`${l.kind} ${l.tier}`,
+					l.evidence[0],
+					l.createdAt,
+					l.createdLedger,
+					l.sourceUrl,
+				]);
+		const chimp =
+			"https://github.com/consulting-manao/chimpdao-contracts/blob/b2e0c3c38f24b1cc65c29c26246f19fc8aaad6db/README.md";
+		expect(of("chimpdao")).toEqual([
+			[
+				"CCTPN4LRCNJBLC3VVEYET7MRLQHSAAXTQG4YBG7W3HORHZFHJIIQ7BLO",
+				"contract strong",
+				"own-repo-interface",
+				"2026-02-27T12:40:23Z",
+				61422614,
+				`${chimp}#L88`,
+			],
+			[
+				"CCWQBP7UOTSHMNEVE2P2DCLNI37CFA4WNPMUBNES5BH7QEEEUBXL7Y5Z",
+				"contract strong",
+				"own-repo-interface",
+				"2026-02-27T12:16:05Z",
+				61422364,
+				`${chimp}#L87`,
+			],
+		]);
+		expect(of("the-signal")).toEqual([
+			[
+				"CDZSYODEHRJPMN63RDARHEH5NUOXWC76MFM67MEAZYOWY2YJC34OS2Z4",
+				"contract strong",
+				"own-repo-interface",
+				"2026-07-24T23:08:56Z",
+				63632741,
+				"https://github.com/thesignalhub/escrow-stellar/blob/3ef3aedacfea6b26d26732aeb18fe420ac6829c3/README.md#L11",
+			],
+		]);
+		// links added by hand keep the file's own counts and order true
+		const tally: Record<string, number> = {};
+		for (const l of map.links)
+			tally[`${l.kind} ${l.tier}`] = (tally[`${l.kind} ${l.tier}`] ?? 0) + 1;
+		expect(map.counts.links).toBe(map.links.length);
+		expect(map.counts.byKindAndTier).toEqual(tally);
+		const key = (l: (typeof map.links)[number]) =>
+			[l.slug, l.kind, l.address] as const;
+		const sorted = [...map.links].sort((a, b) => {
+			const [x, y] = [key(a), key(b)];
+			return (
+				x[0].localeCompare(y[0]) ||
+				x[1].localeCompare(y[1]) ||
+				x[2].localeCompare(y[2])
+			);
+		});
+		expect(map.links.map((l) => l.address)).toEqual(
+			sorted.map((l) => l.address),
+		);
+	});
 });
 
 describe("settledElsewhere: a row with no join key loses only what another row now holds", () => {
@@ -258,6 +491,78 @@ describe("settledElsewhere: a row with no join key loses only what another row n
 		);
 		expect(keep).toHaveLength(2);
 		expect(gone).toEqual([]);
+	});
+});
+
+// The orphan pass removed a moved contract and nothing else, so an account
+// the map moved to another row stayed on a row left with no join key, served
+// by both.
+describe("orphanLosses: what a row with no join key gives up", () => {
+	const G2 = "GBUYYBXWCLT2MOSSHRFCKMEDFOVSCAXNIEW424GLN666OEXHAAWBDYMX";
+	const G3 = "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM";
+	const account = (slug: string, address: string, family?: string[]) => ({
+		slug,
+		address,
+		kind: "account" as const,
+		...(family ? { sharedWithinFamily: family } : {}),
+	});
+	const owners = accountOwners([
+		account("maker", G1),
+		account("product", G2),
+		// an issuer and its token share the issuer account: no single owner
+		account("issuer", G3, ["issuer", "token"]),
+		account("token", G3, ["issuer", "token"]),
+		{ slug: "product", address: C1, kind: "contract" },
+	]);
+
+	it("names one owner for an account one row holds, none for a family's shared account or a contract", () => {
+		expect([...owners]).toEqual([
+			[G1, "maker"],
+			[G2, "product"],
+		]);
+	});
+
+	it("an account the map gives to another row leaves; its own, a shared one and an unknown one stay", () => {
+		const { accounts, contracts, write } = orphanLosses(
+			"maker",
+			{
+				contracts: [],
+				accounts: [
+					{ address: G2, label: "the product's" },
+					{ address: G1 },
+					{ address: G3 },
+					{ address: "GUNKNOWN" },
+				],
+			},
+			new Map(),
+			owners,
+		);
+		expect(accounts.gone.map((g) => [g.contract.address, g.to])).toEqual([
+			[G2, "product"],
+		]);
+		expect(contracts.gone).toEqual([]);
+		// only the list that changed is written
+		expect(write).toEqual({
+			accounts: [{ address: G1 }, { address: G3 }, { address: "GUNKNOWN" }],
+		});
+	});
+
+	it("a moved contract still leaves, and a row that stored no account list is not handed an empty one", () => {
+		const { write } = orphanLosses(
+			"comet",
+			{ contracts: [{ address: CAS3FL6 }, { address: C2 }] },
+			new Map([[CAS3FL6, "blend"]]),
+			owners,
+		);
+		expect(write).toEqual({ contracts: [{ address: C2 }] });
+	});
+
+	it("plans no write when nothing leaves, or when the row holds no block", () => {
+		expect(
+			orphanLosses("maker", { accounts: [{ address: G1 }] }, new Map(), owners)
+				.write,
+		).toBeNull();
+		expect(orphanLosses("maker", null, new Map(), owners).write).toBeNull();
 	});
 });
 

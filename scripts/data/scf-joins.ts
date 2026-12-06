@@ -58,6 +58,26 @@ export const SCF_SLUG_OVERRIDES: Record<string, string> = {
 	// award; that row is unlinked in SCF_FIX. Two live products share a name,
 	// so only the link intersection decides.
 	"hermes-isy": "zenex", // #32 $150,000 · github: github.com/zenith-protocols
+	// 2026-12-04: the same class. SCF's Boundless page gives boundlessfi.xyz,
+	// github.com/boundlessfi and x.com/boundless_fi, all three the links of
+	// our `boundless-bounties` row. The name matcher gave the page, with its
+	// #40 $110,000, to `boundless`, a different company (boundless.network,
+	// github.com/boundless-xyz). Bound here, the sync writes the award on
+	// boundless-bounties and removes the copy on boundless (strandedAwards).
+	// https://communityfund.stellar.org/project/boundless-xqk
+	"boundless-xqk": "boundless-bounties",
+	// 2026-12-04, with the two owner-approved seeds (SEEDS): the recipients
+	// of two awards the name matcher gave to another company's row, the page
+	// "Bridge+Anchor XOF/USDC for lomi." to `bridge` and the page "Blink" to
+	// `blink`. Each page gives the seed's own site (lomi.africa,
+	// useblinkapp.com) and none of the old row's links. Bound here, the sync
+	// writes the award and its payment record on the seed and removes the
+	// copy on the old row (strandedAwards). Until curate has created the
+	// seed, the page still joins the old row by name, as before.
+	// https://communityfund.stellar.org/project/bridgeanchor-xofusdc-for-lomi-xpb
+	"bridgeanchor-xofusdc-for-lomi-xpb": "lomi", // #45 $95,000
+	// https://communityfund.stellar.org/project/blink-4xa
+	"blink-4xa": "blink-wallet", // #44 $75,000
 	"bondhiveonchain-fixed-deposit-pbl": "bondhive",
 	"coinsph-stellar-remittances-qwo": "coins-ph",
 	"identity-operating-system-idos-nqg": "idos",
@@ -240,6 +260,11 @@ export const SCF_SLUG_OVERRIDES: Record<string, string> = {
 	"centaurus-i4z": "centaurus", // a second-layer payment network
 	"stellar-battle-hha": "stellar-battle", // community-funded prizes
 	"blue-orion-wpj": "blue-orion", // Stellar workshops
+	// 2026-12-04: SCF #5 $38,388.31, on a page with no links. The round 5
+	// proposal of the same title is Blue Orion's: it links blueorion.cc, the
+	// row's site (https://galactictalk.org/d/2420-free-voting-platform). The
+	// hidden row free-voting-platform shares the title and nothing else.
+	"free-voting-platform-0pp": "blue-orion", // folds with blue-orion-wpj (#3)
 	"lumens-for-charity-rui": "lumens-for-charity", // XLM donations to charities
 	"lumenaut-pool-0nd": "lumenaut", // the inflation pool
 	"getblockcardcom-afx": "getblockcard", // the title is the row's site

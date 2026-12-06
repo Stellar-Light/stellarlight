@@ -37,6 +37,28 @@ const obs = (
 		pct(r.observable.operating, r.observable.projects),
 	];
 };
+/** "130 launched: 90 dated, 30 by SCF payment only, 10 by a proved window; of
+ * 70 past the day 180 window, 60 with a reading: 15 active, 30 one signal
+ * kind, 15 no activity. The rest: 100 launched before, 20 launched in a period
+ * not known, 50 not launched, 300 not known" */
+const era = (r: CohortRetention, i: number) => {
+	const g = r.sorobanEra.groups[i];
+	return [
+		g.launched,
+		g.dated,
+		g.bySCFPaymentOnly,
+		g.byWindowOnly,
+		g.reachedDay180,
+		g.withReading,
+		g.active,
+		g.oneSignalKind,
+		g.noActivitySeen,
+		g.launchedBeforeSoroban,
+		g.launchedPeriodUnknown,
+		g.notLaunched,
+		g.launchUnknown,
+	];
+};
 /** "60 with 0, 51 with 1 to 9, ..., 23 with 100 or more" */
 const bands = (b: CohortRetention["usage"]["all"]["bands"]) =>
 	b.flatMap(({ band, projects }) => [
@@ -71,7 +93,7 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 		],
 		["Day-180 reading, SCF, ours", (r) => Object.values(r.scf.day180)],
 		[
-			"Launched on or after the first award",
+			"Dated launch on or after the first award",
 			(r) => {
 				const a = r.scf.launchedOnOrAfterFirstAward;
 				return [
@@ -90,6 +112,7 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 			(r) => [
 				r.notScf.projects,
 				r.notScf.launchBasis.onChain,
+				r.notScf.launchBasis.announced,
 				r.notScf.launchBasis.product,
 				r.notScf.launchBasis.plannedOnly + r.notScf.launchBasis.none,
 				r.notScf.day180TwoSignals.active,
@@ -104,6 +127,21 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 			(r) => [
 				...Object.values(r.scf.confidence),
 				...Object.values(r.notScf.confidence),
+			],
+		],
+		["Launched since Soroban mainnet, SCF-funded", (r) => era(r, 0)],
+		["Launched since Soroban mainnet, everyone else", (r) => era(r, 1)],
+		[
+			"Mainnet contracts by how strongly they are tied",
+			(r) => Object.values(r.ids.byTier),
+		],
+		[
+			"Projects with a mainnet contract",
+			(r) => [
+				r.ids.inCohort.provedOrLabelled,
+				r.ids.inCohort.mentionedOnly,
+				r.ids.projectsWithProvedOrLabelledContract,
+				r.ids.projectsWithMentionedOnly,
 			],
 		],
 		["Eligible SCF projects", (r) => [r.operatingNow.eligible]],

@@ -4049,6 +4049,9 @@ export const ALIAS_ADD: Record<string, string[]> = {
 	// africa") and a category question ("best rwa vault") are not promoted.
 	strata: ["Open RWA Vault Infrastructure", "Open RWA Vault"], // open-rwa-vault-infrastructure-nis; the short form is how the intake list and Raven cite it
 	slimepay: ["The Merchant Settlement Rail for Africa"], // the-merchant-settlement-rail-for-africa-bzf
+	// 2026-12-04: resolve answered found false for this title and no served
+	// row carries it; the title begins with another row's name (bridge).
+	lomi: ["Bridge+Anchor XOF/USDC for lomi."], // bridgeanchor-xofusdc-for-lomi-xpb
 	zenex: ["Hermes"],
 	// ── 2026-08-31 SCF absence review (docs/SCF-SEED-REVIEW-2026-08-31.md):
 	// product names their SCF submissions use, verified by website-domain
@@ -6554,6 +6557,83 @@ export const SEEDS: Array<{
 		statusAsOf: "2026-11-24",
 		statusSourceUrl: "https://stellarindex.io/protocols/blnt/",
 		statusBasis: "onchain-activity",
+	},
+
+	// Two SCF awards that sat on another company's row (owner-approved
+	// 2026-12-04: "add the two rows for lomi and blink"). The name matcher
+	// gave SCF's page "Bridge+Anchor XOF/USDC for lomi." (#45 Build, $95,000)
+	// to `bridge`, a provider lomi.'s page names as a building block, and
+	// SCF's page "Blink" (#44 Build, $75,000) to `blink`, the escrow protocol
+	// Bingtellar builds (Bingtellar's own awards are on its own SCF page).
+	// Neither recipient had a row. Checked absent on 2026-12-04 among the
+	// rows the public API serves: GET /api/projects?where[slug][equals]=<slug>
+	// answered totalDocs 0 for both slugs, GET /api/projects/resolve answered
+	// found false for each name and each site's domain, and none of the 1,164
+	// served rows lists either site. A hidden row is not ruled out by a public
+	// read; curate's create-if-missing reads the store and skips one.
+	// enrich-scf joins each row to its page through SCF_SLUG_OVERRIDES
+	// (scripts/data/scf-joins.ts), writes the SCF fields and the payment
+	// record there, and removes the copy on bridge and on blink; this block
+	// writes none of them (one field, one writer).
+	//
+	// Every field was read on 2026-12-04 from the project's own site and its
+	// SCF page. No person is named and no person's GitHub account is linked.
+	// status is Development for both, the 2026-09-15 rule: a product people
+	// can use is not a product verified on Stellar mainnet, and no mainnet
+	// account or contract was found for either. The basis is the team's own
+	// SCF page (operator-announcement); the status itself is the owner's to
+	// change. supportedNetworks stays empty, as for every SCF seed above.
+	{
+		// bridgeanchor-xofusdc-for-lomi-xpb: #45 Build, $95,000, of which SCF
+		// shows $28,500 paid. The page says the Stellar USDC rail is a public
+		// testnet lab and that its anchor is not live yet;
+		// lomi.africa/.well-known/stellar.toml names the test network; the
+		// GitHub organization lomiafrica (site lomi.africa) describes its repo
+		// stellar as a "Stellar testnet sandbox for USDC settlement
+		// experiments". lomi.africa never names Stellar. The site calls the
+		// product payment infrastructure; SCF's own category for the page is
+		// End-User Application.
+		slug: "lomi",
+		name: "lomi.",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"lomi. is a suite of APIs powering online payment processing and e-commerce in Africa: hosted checkout, Mobile Money, cards, payouts and subscriptions across UEMOA. Its SCF #45 award funds a Stellar USDC settlement rail under the same product, with an XOF anchor; that work is a public testnet lab today.",
+		links: {
+			website: "https://lomi.africa/",
+			github: "https://github.com/lomiafrica/stellar",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-04",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/bridgeanchor-xofusdc-for-lomi-xpb",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// blink-4xa: #44 Build, $75,000, which SCF shows paid in full. The
+		// site and the SCF page call the product Blink; its Google Play
+		// listing (com.fortichain.blink, updated 2026-11-02) and its LinkedIn
+		// page call it Blink Wallet, the name that tells it from `blink`. iOS
+		// is offered through TestFlight. The site names USDC on Stellar,
+		// Solana and Base and USDT on Tron; it serves no stellar.toml, and no
+		// Stellar account, contract or repository of the product was found.
+		// The page's only GitHub links are people's accounts, so none is
+		// linked.
+		slug: "blink-wallet",
+		name: "Blink Wallet",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Blink is a mobile app that lets businesses receive crypto payments over Bluetooth and settle instantly in local currency, and lets users spend stablecoins like cash, with USDC on Stellar, Solana and Base and USDT on Tron.",
+		links: { website: "https://useblinkapp.com/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-04",
+		statusSourceUrl: "https://communityfund.stellar.org/project/blink-4xa",
+		statusBasis: "operator-announcement",
 	},
 ];
 

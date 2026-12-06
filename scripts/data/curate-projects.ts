@@ -414,6 +414,13 @@ const PG_AWARDS: Record<string, { rounds: string[]; evidence: string }> = {
  * sls-030, dual-lane verified by our consumer 2026-07-10). Overwrites the scf
  * group for listed slugs — the official page is the source of truth. */
 const SCF_PAGE = "https://communityfund.stellar.org/project/";
+/** A row that stored another project's SCF page: no award is its own. */
+const SCF_UNLINK = {
+	awarded: false,
+	totalAwarded: null,
+	awardedRounds: [],
+	unlink: true,
+};
 const SCF_FIX: Record<
 	string,
 	{
@@ -432,7 +439,9 @@ const SCF_FIX: Record<
 		}>;
 		/** true = the stored join is a fossil of the pre-2026-08-12 substring
 		 * matcher (another project's page written onto this row): drop the page
-		 * linkage (slug / sourceUrl / lastAwardedRound) too, not just the facts. */
+		 * linkage (slug / sourceUrl / lastAwardedRound) too, not just the facts,
+		 * SCF's payment record for that page (paid), and every stored round
+		 * award (roundAwards is written empty unless the entry states its own). */
 		unlink?: boolean;
 		/** sls-116: the SCF page slug the values were read from, written as
 		 * scf.slug and scf.sourceUrl, so a human-verified award cites a source
@@ -463,6 +472,47 @@ const SCF_FIX: Record<
 		awardedRounds: [],
 		unlink: true,
 	},
+	// 2026-12-04: eleven more rows that stored another project's SCF page,
+	// found by comparing each row's site, GitHub owner and X account with
+	// the page's own (the hermes class above). Each page was read on that
+	// date and names a different company from the row; where that company
+	// has a row, it already carries the page and the award.
+	// AgTrail (agtrail.agrolinking.com), on `agtrail`:
+	// https://communityfund.stellar.org/project/agtrail-stellar-food-traceability-rpw
+	rails: SCF_UNLINK, // rails.xyz
+	trace: SCF_UNLINK, // tracefinance.com
+	// BP Ventures (bpventures.us, github.com/bp-ventures), on `bp-ventures`:
+	// https://communityfund.stellar.org/project/bpv-stellarmesh-anchor-afq
+	mesh: SCF_UNLINK, // meshpay.com
+	// Choppaddi (choppaddi.com, github.com/fastbuka), on `fastbuka`:
+	// https://communityfund.stellar.org/project/choppaddi-vmf
+	dd: SCF_UNLINK, // dapp.webacy.com; Webacy's own award is on `webacy-inc`
+	// Merkle Science (merklescience.com), on `merkle-science`:
+	// https://communityfund.stellar.org/project/merkle-science-plattform-for-soroban-lhx
+	merkl: SCF_UNLINK, // merkl.xyz
+	// PagCrypto (pagcrypto.finance, which redirects to pag.finance), on
+	// `pagcrypto`:
+	// https://communityfund.stellar.org/project/regulated-brl-settlement-for-fx-and-institutional-payments-on-stellar-2vu
+	brl: SCF_UNLINK, // ntokens.com
+	// Stellar Surge (dfslab.net, which redirects to dfs.vc), on `dfs-labs`:
+	// https://communityfund.stellar.org/project/stellar-surge-1gh
+	ars: SCF_UNLINK, // anclap.com; Anclap's own awards are on `anclap`
+	// Unstoppable Money (unstoppable.money), on `unstoppable-wallet`:
+	// https://communityfund.stellar.org/project/unstoppable-money-eii
+	lemon: SCF_UNLINK, // lemon.me
+	// VANK (thisisvank.com), on `vank`:
+	// https://communityfund.stellar.org/project/vank-anchor-usdc-cop-onoff-ramp-for-the-stellar-ecosystem-xeq
+	usdc: SCF_UNLINK, // circle.com
+	// The Wirex and Vottun SDK (wirexapp.com), on `wirex-pay`:
+	// https://communityfund.stellar.org/project/wirex-vottun-stellar-sdk-a-scalable-development-framework-icl
+	velo: SCF_UNLINK, // velo.org
+	// An empty SCF entry: no links, no submissions, no award.
+	// https://communityfund.stellar.org/project/stellar-flutter-sdk-mw3
+	arf: SCF_UNLINK, // arf.one
+	// bridge and blink are not here. Each served another company's award
+	// (lomi.'s SCF #45, Blink Wallet's SCF #44). Both recipients are seeded
+	// now (SEEDS) and their pages bound to them (SCF_SLUG_OVERRIDES), so the
+	// SCF sync moves each award and clears the old row itself.
 	// sls-026: live said $391K + rounds [17,23,27,30]; official = $291K PAID,
 	// round 30 marked Ineligible. Paid awards only.
 	aquarius: {
@@ -2752,8 +2802,11 @@ async function main() {
 			: fix.page
 				? SCF_PAGE + fix.page
 				: (cur.sourceUrl ?? null);
+		// An unlink keeps no stored round award: the list was read off the
+		// other project's page. hermes served ZENEX's SCF #32 award this way
+		// until 2026-12-04. An empty list is the claim: checked, none.
 		const wantRA = (
-			(fix.roundAwards ?? cur.roundAwards ?? []) as Array<{
+			(fix.roundAwards ?? (fix.unlink ? [] : cur.roundAwards) ?? []) as Array<{
 				round?: number | null;
 				awardName?: string | null;
 				amountUSD?: number | null;
@@ -2790,7 +2843,7 @@ async function main() {
 			cur.totalAwarded === fix.totalAwarded &&
 			(cur.awardedRounds ?? []).join(",") === fix.awardedRounds.join(",") &&
 			raInSync &&
-			(!fix.unlink || cur.slug == null) &&
+			(!fix.unlink || (cur.slug == null && cur.paid == null)) &&
 			(!fix.page ||
 				(cur.slug === fix.page && cur.sourceUrl === SCF_PAGE + fix.page)) &&
 			// provenance first-stamp (same gap enrich had, #828): a curated row
@@ -2802,7 +2855,7 @@ async function main() {
 			continue;
 		}
 		console.log(
-			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}`,
+			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}${fix.unlink ? ` page=${cur.slug ?? null}→null` : ""}${raInSync ? "" : ` roundAwards=${(cur.roundAwards ?? []).length}→${wantRA.length}`}`,
 		);
 		const { unlink, page, ...scfFix } = fix;
 		writes.push({
@@ -2813,8 +2866,15 @@ async function main() {
 					...cur,
 					...scfFix,
 					roundAwards: wantRA,
+					// the page's payment record goes with the page (the SCF sync
+					// writes paid: null with a stranded award for the same reason)
 					...(unlink
-						? { slug: null, sourceUrl: null, lastAwardedRound: null }
+						? {
+								slug: null,
+								sourceUrl: null,
+								lastAwardedRound: null,
+								paid: null,
+							}
 						: {}),
 					...(page ? { slug: page, sourceUrl: SCF_PAGE + page } : {}),
 					// curated corrections are page-verified by a human where the

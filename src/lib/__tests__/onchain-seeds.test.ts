@@ -3,6 +3,7 @@ import {
 	ONCHAIN_NOT_THIS_ROW,
 	ONCHAIN_SEEDS,
 } from "../../data/onchain-contracts";
+import map from "../../data/onchain-map.json";
 
 // The seed map is a hand-verified join table — malformed entries would
 // silently misattribute on-chain activity, so shape is CI-enforced.
@@ -63,6 +64,37 @@ describe("onchain seed map", () => {
 			"CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
 		]);
 		for (const c of sourced) expect(c.source).toMatch(/^https:\/\//);
+	});
+	// 2026-12-04: the on-chain map named Reflector's XRF token contract "price
+	// oracle". It is the built-in token contract of XRF: Horizon gives this id
+	// as the asset's contract, and a getLedgerEntries read of the instance on
+	// a public mainnet RPC shows the stellar asset executable.
+	// https://horizon.stellar.org/assets?asset_code=XRF&asset_issuer=GCHI6I3X62ND5XUMWINNNKXS2HPYZWKFQBZZYBSMHJ4MIP2XJXSZTXRF
+	// The row serves the seed's label, so the map's was served nowhere; the
+	// map file is public all the same, and it must not say otherwise.
+	it("the on-chain map never names a seeded contract differently from its seed", () => {
+		const seeded = new Map(
+			ONCHAIN_SEEDS.flatMap((s) =>
+				(s.contracts ?? []).map((c) => [c.address, c.label] as const),
+			),
+		);
+		const named = (
+			map.links as Array<{ address: string; label: string | null }>
+		).filter((l) => l.label !== null && seeded.has(l.address));
+		// not a vacuous check: the map labels dozens of seeded contracts
+		expect(named.length).toBeGreaterThan(50);
+		expect(
+			named
+				.filter((l) => l.label !== seeded.get(l.address))
+				.map((l) => [l.address, l.label, seeded.get(l.address)]),
+		).toEqual([]);
+		expect(
+			named.find(
+				(l) =>
+					l.address ===
+					"CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
+			)?.label,
+		).toBe("XRF token (SAC)");
 	});
 	// 2026-11-24: Comet-code pools go to the project whose deployer created
 	// them, Blend v2.1 to blend (Blend's docs list it), and BLNT gets its

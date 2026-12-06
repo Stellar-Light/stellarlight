@@ -4,12 +4,16 @@
  *
  *   COHORT_DATA_KEY=<base64 32 bytes> pnpm exec tsx scripts/build-sdf-cohort.ts \
  *     --cohort <dir with the cohort CSVs, cohort_v2.json and facts-register.md> \
- *     --scf <dir with live_rows.json, scf_membership.json and scf_rounds.json>
+ *     --scf <dir with live_rows.json, scf_membership.json, scf_rounds.json and
+ *            paid_split_differences.json> \
+ *     --extras <dir with ids.json, status_history.json, hackathon_events.json, hackathon_entries.json, awards.json,
+ *               months.json and day180_chain.json>
  *
- * Read only: nothing is fetched and no database is touched. The SCF pages
- * and statuses come from one read of the live directory (live_rows.json),
- * and the build stops when its delivery-by-round totals differ from the
- * public /api/projects/scf-rounds totals read with it. The bundle is
+ * Read only: nothing is fetched and no database is touched. Statuses come
+ * from one read of the live directory (live_rows.json) and paid shares from
+ * SCF's own pages. The build stops when its delivery-by-round totals differ
+ * from the public /api/projects/scf-rounds totals by anything but the rows
+ * listed in paid_split_differences.json. The bundle is
  * encrypted because this repository is public and the cohort is served to
  * named partners only (src/lib/sdf-cohort.ts). Store data about people
  * (contributor counts, app developer names) is left out, and so is every
@@ -18,17 +22,31 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+	AWARD_TYPES,
 	BANNED_IN_BUNDLE,
 	COHORT_FILE,
+	type CohortAward,
 	type CohortBundle,
+	type CohortHackathonEntry,
+	type CohortHackathonEvent,
+	type CohortId,
 	type CohortProject,
 	cohortRetention,
+	type Day180Chain,
 	decryptBundle,
 	encryptBundle,
+	type HackathonEntry,
+	JOURNEY_STAGES,
 	type JourneyTuple,
+	kindsReadable,
+	launchPeriodOf,
+	MONTH_FIELDS,
+	type MonthTuple,
 	parseRegister,
 	planTypeOf,
+	SCF_PAGES_READ_SINCE,
 	type ScfPage,
+	type StatusChange,
 	servedText,
 } from "../src/lib/sdf-cohort";
 
@@ -38,10 +56,11 @@ const arg = (name: string) => {
 };
 const COHORT = arg("--cohort");
 const SCF = arg("--scf");
+const EXTRAS = arg("--extras");
 const KEY = process.env.COHORT_DATA_KEY?.trim();
-if (!COHORT || !SCF || !KEY) {
+if (!COHORT || !SCF || !EXTRAS || !KEY) {
 	console.error(
-		"usage: COHORT_DATA_KEY=... tsx scripts/build-sdf-cohort.ts --cohort <dir> --scf <dir>",
+		"usage: COHORT_DATA_KEY=... tsx scripts/build-sdf-cohort.ts --cohort <dir> --scf <dir> --extras <dir>",
 	);
 	process.exit(2);
 }
@@ -85,10 +104,59 @@ const csv = (file: string) =>
 const json = <T>(file: string) =>
 	JSON.parse(readFileSync(join(SCF, file), "utf8")) as T;
 
+const extra = <T>(file: string) =>
+	JSON.parse(readFileSync(join(EXTRAS, file), "utf8")) as T;
+
 const str = (v: string | undefined) => (v ? v : null);
 const int = (v: string | undefined) => (v ? Number.parseInt(v, 10) : null);
 const num = (v: string | undefined) => (v ? Number(v) : null);
-const bool = (v: string | undefined) => (v ? v === "True" : null);
+/** The launch is more than 30 days older than the first SCF award: true
+ * from a dated launch or a window's upper bound, false when the launch or
+ * the window's lower bound is later than that, null when no award or the
+ * launch is not known well enough to say. */
+const beforeAward = (
+	x: Pick<
+		CohortProject,
+		"firstScfAward" | "launchKnownBasis" | "launchKnownDate" | "launchWindow"
+	>,
+) => {
+	if (!x.firstScfAward) return null;
+	// a launch known only from SCF's payment, or not known, cannot say
+	if (x.launchKnownBasis !== "dated" && x.launchKnownBasis !== "bounded")
+		return null;
+	const t = new Date(`${x.firstScfAward}T00:00:00Z`);
+	t.setUTCDate(t.getUTCDate() - 30);
+	const cut = t.toISOString().slice(0, 10);
+	const w = x.launchWindow;
+	if (x.launchKnownBasis === "dated" && x.launchKnownDate)
+		return x.launchKnownDate < cut;
+	if (w?.notAfter && w.notAfter < cut) return true;
+	if (w?.notBefore && w.notBefore >= cut) return false;
+	return null;
+};
+/** How exact a last date is: day or month, from the sources' own column. */
+const precision = (
+	c: Record<string, string>,
+	f: Record<string, string>,
+	col: string,
+) => {
+	const v = str(c[`${col}_precision`]) ?? str(f[`${col}_precision`]);
+	if (v !== null && v !== "day" && v !== "month")
+		throw new Error(`${f.slug}: ${col}_precision '${v}'`);
+	return v as "day" | "month" | null;
+};
+const bool = (v: string | undefined) => {
+	if (!v) return null;
+	if (/^true$/i.test(v)) return true;
+	if (/^false$/i.test(v)) return false;
+	throw new Error(`a yes or no cell holds '${v}'`);
+};
+// A count cell holds a whole number: an empty one is not 0.
+const whole = (v: string | undefined, what: string) => {
+	if (!v || !/^\d+$/.test(v))
+		throw new Error(`${what}: '${v ?? ""}' is not a count`);
+	return Number(v);
+};
 const list = (v: string | undefined) => (v ? v.split("; ") : null);
 const usd = (v: number | null | undefined) =>
 	typeof v === "number" ? Math.round(v * 100) / 100 : null;
@@ -121,11 +189,12 @@ type Membership = {
 const live = json<{ rows: Record<string, { status: string | null }> }>(
 	"live_rows.json",
 ).rows;
-const membership = json<{ rows: Record<string, Membership> }>(
-	"scf_membership.json",
-).rows;
+const { rows: membership, readAt: scfPagesReadAt } = json<{
+	rows: Record<string, Membership>;
+	readAt: string;
+}>("scf_membership.json");
 const scfRounds = json<{
-	meta: { scfReadAt: string; scfPaidReadAt: string };
+	meta: { scfReadAt: string };
 	totals: { buildSharesRead: number; buildFinalTranchePaid: number };
 }>("scf_rounds.json");
 
@@ -172,6 +241,10 @@ type V2 = Pick<
 	| "mainnetNotYetPaidOn"
 	| "launchKnownDate"
 	| "launchKnownBasis"
+	| "launchWindow"
+	| "statusDisputed"
+	| "lastOnchainEvent"
+	| "lastCommit"
 	| "day180TwoSignals"
 	| "day180SignalKinds"
 	| "confidence"
@@ -183,7 +256,7 @@ type V2 = Pick<
 >;
 const v2 = JSON.parse(readFileSync(join(COHORT, "cohort_v2.json"), "utf8")) as {
 	asOfDates: Record<string, string>;
-	rows: Record<string, V2>;
+	rows: Record<string, V2 & { name?: string; category?: string }>;
 };
 const AWARD_TYPE: Record<string, CohortProject["firstAwardType"]> = {
 	Build: "build",
@@ -193,56 +266,254 @@ const AWARD_TYPE: Record<string, CohortProject["firstAwardType"]> = {
 	unknown: "unknown",
 };
 
+const idRows = extra<Omit<CohortId, "project">[]>("ids.json");
+const statusHistory = extra<
+	Record<
+		string,
+		{
+			changes: StatusChange[];
+			/** An Inactive project's stop record (extras/status_history.py). */
+			stop: Record<
+				| "inactiveRecordedOn"
+				| "announcedFrom"
+				| "announcedTo"
+				| "stoppedFrom"
+				| "stoppedTo"
+				| "what"
+				| "url"
+				| "reportedByOthers"
+				| "lastSign"
+				| "lastSignWhat"
+				| "lastSignUrl"
+				| "note",
+				string | null
+			> | null;
+		}
+	>
+>("status_history.json");
+// every change starts from the state the one before it left
+for (const [slug, h] of Object.entries(statusHistory))
+	h.changes.forEach((c, i) => {
+		const prev = h.changes[i - 1];
+		if (prev && c.from !== null && c.from !== prev.to)
+			throw new Error(
+				`${slug}: the status change of ${c.date} starts from '${c.from}', the one before ended at '${prev.to}'`,
+			);
+	});
+const hackathonEvents = extra<CohortHackathonEvent[]>("hackathon_events.json");
+const hackathonEntries = extra<CohortHackathonEntry[]>(
+	"hackathon_entries.json",
+);
+// A project's own list is the entries table read by project: one writer.
+const hackathons: Record<string, HackathonEntry[]> = {};
+for (const e of hackathonEntries) {
+	if (!hackathonEvents.some((x) => x.id === e.eventId))
+		throw new Error(`entry '${e.name}' names no listed event (${e.eventId})`);
+	if ((e.slug === null) !== (e.basis === null))
+		throw new Error(`entry '${e.name}': slug and basis must go together`);
+	if (!e.slug || !e.basis) continue;
+	hackathons[e.slug] ??= [];
+	hackathons[e.slug].push({
+		event: e.event,
+		endedAt: e.endedAt,
+		name: e.name,
+		basis: e.basis,
+		placement: e.placement,
+		winner: e.winner,
+		prizeUsd: e.prizeUsd,
+		url: e.url,
+	});
+}
+for (const list of Object.values(hackathons))
+	list.sort(
+		(a, z) =>
+			(a.endedAt ?? "").localeCompare(z.endedAt ?? "") ||
+			a.name.localeCompare(z.name),
+	);
+const awards = extra<CohortAward[]>("awards.json");
+const months = extra<MonthTuple[]>("months.json");
+const chain =
+	extra<Record<string, Day180Chain & { launchDate: string }>>(
+		"day180_chain.json",
+	);
+// The window was read for one launch day: a row whose day moved since has no
+// reading for its new window, and the build stops rather than serve the old one.
+const chainOf = (slug: string, launch: string | null): Day180Chain | null => {
+	const c = chain[slug];
+	if (!c) return null;
+	const { launchDate, ...rest } = c;
+	if (launchDate !== launch)
+		throw new Error(
+			`${slug}: its on-chain window was read for a launch on ${launchDate}, the row says ${launch}`,
+		);
+	return rest;
+};
+// What a project holds on chain is read off the ids list, so the row and
+// GET /api/cohort/contracts cannot differ. An asset's built-in token contract
+// (kind asset-contract) is in neither count.
+const ownIds = (slug: string, kind: CohortId["kind"]) =>
+	idRows
+		.filter(
+			(x) =>
+				x.slug === slug &&
+				x.kind === kind &&
+				(x.tier === "proved" || x.tier === "labelled"),
+		)
+		.map((x) => x.id)
+		.sort();
+// The awards list is the one record of SCF awards; a row's first award is
+// read off it wherever its first round holds a single award.
+const awardsOf = new Map<string, CohortAward[]>();
+for (const a of awards)
+	if (a.slug) awardsOf.set(a.slug, [...(awardsOf.get(a.slug) ?? []), a]);
+// A Build award on an SCF page that no row of ours holds is still SCF's award:
+// its page is counted by round too, with no slug.
+for (const a of awards)
+	if (!a.slug && a.kind === "build" && a.round !== null && a.scfPage)
+		scfPages.push({
+			scfSlug: a.scfPage.slice(a.scfPage.lastIndexOf("/") + 1),
+			slug: null,
+			split: a.paidShare === null ? null : "exact",
+			buildAwards: [
+				{
+					round: a.round,
+					budgetUsd: a.amountUsd ?? 0,
+					schedule: a.schedule,
+					paidShare: a.paidShare,
+					mainnetTranchePaid: a.mainnetTranchePaid,
+				},
+			],
+		});
+const sizeOf = (usd: number | null) =>
+	usd === null
+		? "undisclosed"
+		: usd < 50_000
+			? "under $50K"
+			: usd < 100_000
+				? "$50K to $100K"
+				: usd < 150_000
+					? "$100K to $150K"
+					: "$150K and over";
+const mentioned = new Map<string, number>();
+for (const x of idRows)
+	if (x.slug && x.tier === "mentioned")
+		mentioned.set(x.slug, (mentioned.get(x.slug) ?? 0) + 1);
+
+// The page a launch date can be checked on: its own journey event's.
+const launchUrls = new Map<string, string>();
+const journeyRows = parseCsv(
+	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
+);
+for (const e of journeyRows)
+	if (e.stage === "launched" && e.evidence_url)
+		launchUrls.set(`${e.slug} ${e.date}`, e.evidence_url);
+
 const projects: CohortProject[] = [...fingerprint.values()]
 	.map((f): CohortProject => {
 		const c = cohort.get(f.slug) ?? {};
 		const o = operating.get(f.slug) ?? {};
 		const x = v2.rows[f.slug];
 		if (!x) throw new Error(`cohort_v2.json has no row '${f.slug}'`);
-		const firstAwardType = o.first_award_type
-			? AWARD_TYPE[o.first_award_type]
-			: null;
-		if (firstAwardType === undefined)
+		const stop = statusHistory[f.slug]?.stop;
+		const filed = o.first_award_type ? AWARD_TYPE[o.first_award_type] : null;
+		if (filed === undefined)
 			throw new Error(`unknown award type '${o.first_award_type}'`);
-		const category = str(f.category) ?? str(c.category);
+		const mine = awardsOf.get(f.slug) ?? [];
+		const firstRows = mine.filter((a) => a.round === x.firstScfRound);
+		const [first] = firstRows.length === 1 ? firstRows : [];
+		const firstAwardType = x.scfAwarded ? (first?.kind ?? filed) : null;
+		// Paid when any Build award is paid in full; unknown when none is and
+		// one could not be read; false only when every one was read.
+		const builds = mine.filter((a) => a.kind === "build");
+		const mainnetTranchePaid = !builds.length
+			? null
+			: builds.some((a) => a.mainnetTranchePaid === true)
+				? true
+				: builds.some((a) => a.mainnetTranchePaid === null)
+					? null
+					: false;
+		// Paid in full, to the cent, by the totals here and by SCF's own page
+		// totals (every page the awards sit on); null when the two disagree.
+		const cents = (v: number) => Math.round(v * 100);
+		const own =
+			x.scfTotalPaidUsd === null || !x.scfTotalAwardedUsd
+				? null
+				: cents(x.scfTotalPaidUsd) >= cents(x.scfTotalAwardedUsd) - 100; // to within $1: SCF's pages round
+		const pageFlags = [
+			...new Map(
+				mine.map((a) => [a.scfPage, a.pagePaidAtLeastAwarded]),
+			).values(),
+		];
+		const pages =
+			!pageFlags.length || pageFlags.includes(null)
+				? null
+				: pageFlags.every(Boolean);
+		const paidInFull =
+			own === null ? pages : pages === null || pages === own ? own : null;
+		const held = {
+			contracts: ownIds(f.slug, "contract"),
+			deployersToExclude: ownIds(f.slug, "deployer-to-exclude"),
+			accounts: ownIds(f.slug, "account"),
+			assets: ownIds(f.slug, "asset"),
+		};
+		// the earliest entry that became this project. Another entry by the same
+		// team (basis team) is not this project's first hackathon.
+		const firstHackathon =
+			(hackathons[f.slug] ?? [])
+				.filter((h) => h.basis === "product" && h.endedAt)
+				.map((h) => h.endedAt as string)
+				.sort()[0] ?? null;
+		// a row outside the cohort has no cohort line: its name and category
+		// come from the directory read, carried on its cohort_v2 row
+		const category = str(f.category) ?? str(c.category) ?? x.category ?? null;
+		const name = str(c.name) ?? x.name ?? null;
+		if (!name) throw new Error(`${f.slug}: a served row with no name`);
 		return {
 			slug: f.slug,
-			name: str(c.name),
+			name,
 			inCohort: cohort.has(f.slug),
 			category,
 			status: x.status,
 			statusBasis: x.statusBasis,
 			statusVerdictDate: x.statusVerdictDate,
 			scfAwarded: x.scfAwarded,
-			scfAwardKinds: x.scfAwardKinds,
+			// the kinds the awards list gives it, in the vocabulary's order
+			scfAwardKinds: mine.length
+				? AWARD_TYPES.filter((k) => mine.some((a) => a.kind === k))
+				: x.scfAwardKinds,
 			scfAwardCount: x.scfAwardCount,
 			firstScfRound: x.firstScfRound,
 			firstScfSubmission: str(f.first_scf_submission),
 			firstScfAward: x.firstScfAward,
 			firstScfAwardDateBasis: x.firstScfAwardDateBasis,
 			firstAwardType,
-			firstAwardUsd: num(o.first_award_usd),
-			firstAwardSize: str(o.first_award_size),
-			scfPage: x.scfPage,
+			firstAwardUsd: first ? first.amountUsd : num(o.first_award_usd),
+			firstAwardSize: first ? sizeOf(first.amountUsd) : str(o.first_award_size),
+			// A few directory rows without an award hold another project's page.
+			scfPage: x.scfAwarded ? x.scfPage : null,
 			scfTotalAwardedUsd: usd(x.scfTotalAwardedUsd),
 			scfTotalPaidUsd: usd(x.scfTotalPaidUsd),
+			scfPaidAtLeastAwarded: paidInFull,
 			scfPaidSplit: x.scfPaidSplit,
 			buildAwards: x.buildAwards,
-			mainnetTranchePaid: x.mainnetTranchePaid,
+			mainnetTranchePaid,
 			mainnetPaidBy: x.mainnetPaidBy,
 			mainnetNotYetPaidOn: x.mainnetNotYetPaidOn,
 			scfBuildStageNow: str(f.scf_build_stage_now),
 			scfTestnetTrancheBy: str(f.scf_testnet_tranche_by),
 			scfMainnetTrancheWindow: str(f.scf_mainnet_tranche_window),
-			events: Number(f.events),
-			sourcesSeeingIt: Number(f.sources_seeing_it),
+			events: whole(f.events, `${f.slug} events`),
+			sourcesSeeingIt: whole(
+				f.sources_seeing_it,
+				`${f.slug} sources_seeing_it`,
+			),
 			firstSignal: str(f.first_signal),
 			firstSignalEvent: str(f.first_signal_event),
 			domainRegistered: str(f.domain_registered),
 			siteFirstSeen: str(c.site_first_seen),
 			firstRepo: str(f.first_repo),
 			startedBuildingOnStellar: str(f.started_building_on_stellar),
-			firstHackathon: str(f.first_hackathon),
+			firstHackathon,
 			mainnetContractCreated: str(f.mainnet_contract_created),
 			firstContractEventInclSetup: str(f.first_contract_event_incl_setup),
 			appReleased: str(f.app_released),
@@ -251,16 +522,29 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			launchDate: str(f.launch_date),
 			launchBasis: str(f.launch_basis),
 			launchEvidence: str(c.launch_evidence) as CohortProject["launchEvidence"],
-			launchBeforeFirstAward: bool(c.launch_before_first_award),
+			launchBeforeFirstAward: beforeAward(x),
 			daysAwardToLaunch: int(f.days_award_to_launch),
 			plannedMainnetBy: str(c.planned_mainnet_by),
 			planReading: str(c.plan_reading),
+			launchEvidenceUrl: launchUrls.get(`${f.slug} ${f.launch_date}`) ?? null,
 			launchKnownDate: x.launchKnownDate,
 			launchKnownBasis: x.launchKnownBasis,
+			launchWindow: x.launchWindow,
+			launchPeriod: cohort.has(f.slug) ? launchPeriodOf(x) : null,
 			day180Date: str(c.day180_date),
 			day180Reading: str(f.day180_reading),
 			day180Signals: list(c.day180_signals),
 			day180SignalsChecked: list(c.day180_signals_checked),
+			// The same reads day180Code and day180Onchain report: a kind was
+			// readable when it reads active or not active, never 'not covered'.
+			day180KindsReadable:
+				str(c.day180_code) || str(c.day180_onchain)
+					? kindsReadable(str(c.day180_code), str(c.day180_onchain))
+					: null,
+			day180Chain:
+				!str(c.day180_date) || /^too early/i.test(str(f.day180_reading) ?? "")
+					? null
+					: chainOf(f.slug, str(f.launch_date)),
 			day180Code: str(c.day180_code),
 			day180Onchain: str(c.day180_onchain),
 			day180TwoSignals: x.day180TwoSignals,
@@ -274,18 +558,24 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			observable: bool(o.strong_channel),
 			productProbe: str(o.product_probe),
 			productProbeDetail: str(o.product_probe_detail),
-			contracts: int(c.contracts),
-			deployersToExclude: int(c.deployers_to_exclude),
-			accounts: int(c.accounts),
-			assets: int(c.assets),
+			contracts: held.contracts.length,
+			deployersToExclude: held.deployersToExclude.length,
+			accounts: held.accounts.length,
+			assets: held.assets.length,
 			usedByProjects: int(c.used_by_projects),
-			contractUpgrades: Number(f.contract_upgrades),
+			contractUpgrades: whole(
+				f.contract_upgrades,
+				`${f.slug} contract_upgrades`,
+			),
 			lastUpgrade: str(f.last_upgrade),
 			tvlPeak: str(f.tvl_peak),
-			audits: Number(f.audits),
+			audits: whole(f.audits, `${f.slug} audits`),
 			tools: list(f.tools),
-			lastOnchainEvent: str(c.last_onchain_event),
-			lastCommit: str(c.last_commit),
+			// rows outside the cohort table carry these on the row itself
+			lastOnchainEvent: str(c.last_onchain_event) ?? x.lastOnchainEvent ?? null,
+			lastCommit: str(c.last_commit) ?? x.lastCommit ?? null,
+			firstOutsideCallerMonth: null as string | null, // from the months, below
+			sameTeamAs: str(c.same_team_as),
 			appLastUpdated: str(c.app_last_updated),
 			mainnetReading: str(c.mainnet_reading),
 			reposScanned: int(c.repos_scanned),
@@ -304,8 +594,35 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			tomlDeclaredAccountCreated: str(c.toml_declared_account_created),
 			lastActivity: str(f.last_activity),
 			lastActivityEvent: str(f.last_activity_event),
-			stoppedOn: str(f.stopped_on),
-			onchainIds: x.onchainIds,
+			lastActivityPrecision: precision(c, f, "last_activity"),
+			lastCommitPrecision: precision(c, f, "last_commit"),
+			lastOnchainEventPrecision: precision(c, f, "last_onchain_event"),
+			lastPaymentBy: str(f.last_payment_by),
+			statusDisputed: x.statusDisputed,
+			inactiveRecordedOn: stop?.inactiveRecordedOn ?? str(f.stopped_on),
+			shutdownAnnouncedFrom: stop?.announcedFrom ?? null,
+			shutdownAnnouncedTo: stop?.announcedTo ?? null,
+			shutdownFrom: stop?.stoppedFrom ?? null,
+			shutdownTo: stop?.stoppedTo ?? null,
+			shutdownWhat: stop?.what ?? null,
+			shutdownUrl: stop?.url ?? null,
+			stopReportedByOthers: stop?.reportedByOthers ?? null,
+			lastSignOfLife: stop?.lastSign ?? null,
+			lastSignOfLifeWhat: stop?.lastSignWhat ?? null,
+			lastSignOfLifeUrl: stop?.lastSignUrl ?? null,
+			inactiveNote: stop?.note ?? null,
+			statusHistory: statusHistory[f.slug]?.changes ?? [],
+			hackathons: hackathons[f.slug] ?? [],
+			builderSupport: [
+				...(x.scfAwarded ? (["SCF award"] as const) : []),
+				...(hackathons[f.slug]?.some(
+					(h) => h.basis === "product" && (h.prizeUsd || h.winner),
+				)
+					? (["hackathon prize"] as const)
+					: []),
+			],
+			contractsMentioned: mentioned.get(f.slug) ?? 0,
+			onchainIds: held,
 			usage: x.usage,
 			evidenceNotes: x.evidenceNotes,
 			gaps: list(f.gaps) ?? [],
@@ -317,9 +634,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 
 const journey: Record<string, JourneyTuple[]> = {};
 let events = 0;
-for (const e of parseCsv(
-	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
-)) {
+for (const e of journeyRows) {
 	events++;
 	// A store listing's developer can be a person: their name is left out.
 	const detail = e.detail.replace(/, developer [^;]*/, "") || null;
@@ -332,36 +647,647 @@ for (const e of parseCsv(
 		e.event,
 		detail,
 		str(e.evidence_url),
-		e.source,
+		// which version of our files a row came from, and where to look in
+		// them, mean nothing to a reader who does not have them
+		e.source
+			.replace(/^v1: /, "")
+			.replace("; see scf_cohort.csv", ""),
 		e.strength,
-		e.basis,
+		e.basis.replace("; see scf_cohort.csv", ""),
 	]);
 }
+
+const nameOf = new Map(projects.map((p) => [p.slug, p.name]));
+const rowOf = new Map(projects.map((p) => [p.slug, p]));
+const ids: CohortId[] = idRows.map(({ slug, ...x }) => ({
+	slug,
+	project: (slug && nameOf.get(slug)) || null,
+	...x,
+}));
 
 const bundle: CohortBundle = {
 	asOf: ASOF,
 	retentionAsOf: RETENTION_ASOF,
 	asOfDates: {
 		...v2.asOfDates,
+		// one writer: the day launch ages are counted to is the register's
+		launchAgesCountedTo: RETENTION_ASOF,
 		scfAwards: scfRounds.meta.scfReadAt.slice(0, 10),
-		scfPaid: scfRounds.meta.scfPaidReadAt.slice(0, 10),
+		scfPaid: scfPagesReadAt.slice(0, 10),
 	},
 	builtAt: new Date().toISOString(),
 	sources: [
-		`SCF's own award records and paid totals (totalAwarded and totalPaid on every SCF project page) as the live directory serves them, read by SCF ${scfRounds.meta.scfPaidReadAt.slice(0, 10)}; tranche shares by the SCF Handbook's schedule for rounds 41 on, inferred from paid shares for rounds 30 to 40.`,
+		`SCF's own award records as the live directory serves them, and its paid totals (totalAwarded and totalPaid on every SCF project page) read from those pages on ${scfPagesReadAt.slice(0, 10)}; tranche shares by the SCF Handbook's schedule for rounds 41 on, inferred from paid shares for rounds 30 to 40.`,
 		"The Stellar Light directory (every page of every status, statuses read live) and its daily status snapshots since 2026-10-02.",
-		"Ledger facts: contract creation and upgrades proved in ledger metadata, close times from SDF's history archive; contract events, protocol registry and asset trustline history from Stellar Index (stellarindex.io); issued assets and accounts from Horizon.",
+		"Ledger facts: contract creation and upgrades proved in ledger metadata, close times from SDF's history archive; what each contract runs (its own code, or the built-in token contract of an asset) from a public Soroban RPC; contract events from SDF's public ledger files (AWS public blockchain data) for the day-180 windows read whole, otherwise, with the protocol registry and asset trustline history, from Stellar Index (stellarindex.io); issued assets and accounts from Horizon. Which contracts are a project's is read from its public code and these ledger records, not from Stellar Index.",
 		"Address labels from stellar-expert/public-directory (MIT).",
 		"Repositories, releases, manifests and commit counts from GitHub; packages from npm, crates.io and PyPI; app dates from the App Store and Google Play; domains from RDAP; captures from the Internet Archive; TVL from DefiLlama.",
-		"Product checks: the directory's own product probe (no AI), run 2026-11-23; each operating project's own stellar.toml network, read 2026-11-24.",
-		"Contract callers: Stellar Index events and Horizon transactions, read 2026-11-24.",
+		"Product checks: the directory's own product probe (no AI) and each operating project's own stellar.toml network.",
+		"Contract callers: Stellar Index events and Horizon transactions.",
+		"Launch announcements: the team's own pages, SDF's and SCF's, each with its link.",
+		"Contract ids named in public repositories: our own scan, and the MIT index of github.com/devodii/stellar-expert-xray.",
+		"Hackathon entries and results: DoraHacks event pages and organisers' own records.",
 		"One incident record checked on the ledger (Comet's BLND:USDC pool, 2026-08-25): Horizon, archive ledger metadata and Soroban RPC.",
 	],
 	register,
 	projects,
 	journey,
 	scfPages,
+	ids: [...ids].sort((a, z) =>
+		[a.slug ?? "~", a.kind, a.id]
+			.join(" ")
+			.localeCompare([z.slug ?? "~", z.kind, z.id].join(" ")),
+	),
+	hackathonEvents: [...hackathonEvents].sort(
+		(a, z) =>
+			(z.end ?? "").localeCompare(a.end ?? "") || a.name.localeCompare(z.name),
+	),
+	hackathonEntries: hackathonEntries
+		// what the entries file says of the project is dropped: the row says it
+		.map(
+			({
+				slug,
+				project: _p,
+				status: _s,
+				scfAwarded: _a,
+				firstScfAward: _f,
+				scfAwardAfterEntry: _after,
+				...e
+			}) => {
+				// what the project became rides on the entry, so no join is needed
+				const p = slug ? rowOf.get(slug) : undefined;
+				return {
+					slug,
+					project: p?.name ?? null,
+					status: p?.status ?? null,
+					scfAwarded: p?.scfAwarded ?? null,
+					firstScfAward: p?.firstScfAward ?? null,
+					scfAwardAfterEntry:
+						p && e.endedAt
+							? !!p.firstScfAward && p.firstScfAward > e.endedAt
+							: null,
+					...e,
+				};
+			},
+		)
+		.sort(
+			(a, z) =>
+				(z.endedAt ?? "").localeCompare(a.endedAt ?? "") ||
+				a.event.localeCompare(z.event) ||
+				a.name.localeCompare(z.name) ||
+				(a.slug ?? "").localeCompare(z.slug ?? ""),
+		),
+	awards: [...awards].sort(
+		(a, z) =>
+			(z.round ?? -1) - (a.round ?? -1) ||
+			a.project.localeCompare(z.project) ||
+			a.roundName.localeCompare(z.roundName),
+	),
+	months: [...months].sort(
+		(a, z) =>
+			String(a[0]).localeCompare(String(z[0])) ||
+			String(a[1]).localeCompare(String(z[1])),
+	),
 };
+
+// Every extra row names a served project, and no id is both proved and not.
+const served = new Set(projects.map((p) => p.slug));
+for (const slug of [
+	...ids.map((x) => x.slug),
+	...Object.keys(statusHistory),
+	...Object.keys(hackathons),
+	...awards.map((x) => x.slug),
+	...Object.keys(chain),
+	...months.map((x) => x[0] as string),
+])
+	if (slug && !served.has(slug)) throw new Error(`extras name '${slug}'`);
+if (months.some((x) => x.length !== MONTH_FIELDS.length))
+	throw new Error("months.json does not follow MONTH_FIELDS");
+const own = new Set(
+	ids
+		.filter((x) => x.tier === "proved" || x.tier === "labelled")
+		.map((x) => x.id),
+);
+for (const x of ids)
+	if ((x.tier === "mentioned" || x.tier === "unattached") && own.has(x.id))
+		throw new Error(`${x.id} is ${x.tier} and somebody's own`);
+
+// The totals and the rows must tell one story.
+// A launch with a day of its own, and only that, has a day-180 reading: the
+// totals count the first and the rows show the second.
+for (const p of projects) {
+	const read = !!p.day180TwoSignals && p.day180TwoSignals !== "no launch date";
+	if ((p.launchKnownBasis === "dated") !== read)
+		throw new Error(
+			`${p.slug}: launch basis ${p.launchKnownBasis} with day 180 '${p.day180TwoSignals}'`,
+		);
+}
+// The project row and the awards list tell one story about SCF: who is
+// funded, how many awards, each Build award's paid share, the mainnet tranche.
+for (const p of projects) {
+	const mine = awardsOf.get(p.slug) ?? [];
+	const shares = (xs: { round: number | null; paidShare: number | null }[]) =>
+		xs
+			.map((a) => `${a.round}:${a.paidShare}`)
+			.sort()
+			.join(" ");
+	const row = shares(p.buildAwards ?? []);
+	const list = shares(mine.filter((a) => a.kind === "build"));
+	if (p.scfAwarded !== mine.length > 0 || p.scfAwardCount !== mine.length)
+		throw new Error(
+			`${p.slug}: the row says ${p.scfAwardCount} SCF awards (funded ${p.scfAwarded}), the awards list has ${mine.length}`,
+		);
+	if (row !== list)
+		throw new Error(
+			`${p.slug}: Build awards on the row '${row}', in the awards list '${list}'`,
+		);
+	if (
+		(v2.rows[p.slug]?.mainnetTranchePaid === true) !==
+		mine.some((a) => a.mainnetTranchePaid === true)
+	)
+		throw new Error(
+			`${p.slug}: the sources file says mainnet tranche paid ${v2.rows[p.slug]?.mainnetTranchePaid} and the awards list says otherwise`,
+		);
+}
+// Last activity is a dated act: never an SCF payment, which has no day of its
+// own, and never older than the last on-chain event we hold.
+for (const p of projects) {
+	if (/tranche paid/i.test(p.lastActivityEvent ?? ""))
+		throw new Error(
+			`${p.slug}: last activity is '${p.lastActivityEvent}', a payment`,
+		);
+	const chainDay = p.lastOnchainEvent?.slice(0, 10);
+	if (chainDay && (p.lastActivity ?? "").slice(0, 10) < chainDay)
+		throw new Error(
+			`${p.slug}: last activity ${p.lastActivity} is before its last on-chain event ${chainDay}`,
+		);
+}
+// What a row says about day 180 and its last dates follows from what is served
+// beside it: the monthly table, the chain block and its own hackathon entries.
+const MF = Object.fromEntries(MONTH_FIELDS.map((f, i) => [f, i])) as Record<
+	(typeof MONTH_FIELDS)[number],
+	number
+>;
+const monthNum = (m: MonthTuple, f: (typeof MONTH_FIELDS)[number]) =>
+	typeof m[MF[f]] === "number" ? (m[MF[f]] as number) : 0;
+const monthsOf = new Map<string, MonthTuple[]>();
+for (const m of months) {
+	const slug = m[MF.slug] as string;
+	monthsOf.set(slug, [...(monthsOf.get(slug) ?? []), m]);
+}
+const plusDays = (iso: string, days: number) =>
+	new Date(Date.parse(iso.slice(0, 10)) + days * 86_400_000)
+		.toISOString()
+		.slice(0, 10);
+const lastDayOf = (month: string) =>
+	new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0))
+		.toISOString()
+		.slice(0, 10);
+// The first month an outside account called the project: SDF's plan dates an
+// infrastructure launch by the mainnet traffic it serves.
+for (const p of projects)
+	p.firstOutsideCallerMonth =
+		(monthsOf.get(p.slug) ?? [])
+			.filter((m) => m[MF.outsideCaller] === true)
+			.map((m) => m[MF.month] as string)
+			.sort()[0] ?? null;
+for (const p of projects) {
+	const mine = monthsOf.get(p.slug) ?? [];
+	const newest = (seen: (m: MonthTuple) => boolean) =>
+		mine
+			.filter(seen)
+			.map((m) => m[MF.month] as string)
+			.sort()
+			.at(-1);
+	const chainMonth = newest(
+		(m) => monthNum(m, "contractEvents") > 0 || monthNum(m, "accountOps") > 0,
+	);
+	if (chainMonth && (p.lastOnchainEvent ?? "").slice(0, 7) < chainMonth)
+		throw new Error(
+			`${p.slug}: last on-chain event ${p.lastOnchainEvent}, its months show events in ${chainMonth}`,
+		);
+	const codeMonth = newest((m) => monthNum(m, "commits") > 0);
+	if (codeMonth && (p.lastCommit ?? "").slice(0, 7) < codeMonth)
+		throw new Error(
+			`${p.slug}: last commit ${p.lastCommit}, its months show commits in ${codeMonth}`,
+		);
+	// and the other way: a last commit in a month the table read as none is a date no repository we read shows
+	const commitMonth = (p.lastCommit ?? "").slice(0, 7);
+	const atCommit = mine.find((m) => m[MF.month] === commitMonth);
+	if (atCommit && atCommit[MF.commits] === 0)
+		// read and none: null (not read) does not count
+		throw new Error(
+			`${p.slug}: last commit ${p.lastCommit}, its month reads 0 commits in the repositories we read`,
+		);
+	// the same for the last on-chain event: a month whose contract events and account operations were both read as none
+	const atChain = mine.find(
+		(m) => m[MF.month] === (p.lastOnchainEvent ?? "").slice(0, 7),
+	);
+	if (
+		atChain &&
+		atChain[MF.contractEvents] === 0 &&
+		!atChain[MF.contractEventsIsFloor] &&
+		atChain[MF.accountOps] === 0
+	)
+		throw new Error(
+			`${p.slug}: last on-chain event ${p.lastOnchainEvent}, its month reads no contract event and no account operation`,
+		);
+	if (
+		p.lastCommit &&
+		(p.lastActivity ?? "").slice(0, 10) < p.lastCommit.slice(0, 10)
+	)
+		throw new Error(
+			`${p.slug}: last activity ${p.lastActivity} is before its last commit ${p.lastCommit}`,
+		);
+	// the two day-180 readings agree where nothing was seen or could be checked
+	for (const v of ["no activity seen", "could not check"])
+		if ((p.day180Reading ?? "").startsWith(v) && p.day180TwoSignals !== v)
+			throw new Error(
+				`${p.slug}: day 180 reads '${p.day180Reading}' and by two signals '${p.day180TwoSignals}'`,
+			);
+	if (
+		p.launchKnownBasis !== "dated" ||
+		!p.launchDate ||
+		!p.day180TwoSignals ||
+		["too early", "no launch date"].includes(p.day180TwoSignals)
+	)
+		continue;
+	const from = plusDays(p.launchDate, 150);
+	const to = plusDays(p.launchDate, 210);
+	const inside = mine.filter((m) => {
+		const month = m[MF.month] as string;
+		return `${month}-01` >= from && lastDayOf(month) <= to;
+	});
+	const kinds = new Set<string>(p.day180SignalKinds ?? []);
+	const lacks = (kind: string, shown: string) => {
+		if (!kinds.has(kind))
+			throw new Error(
+				`${p.slug}: day 180 (${from} to ${to}) lacks the ${kind} kind, and ${shown}`,
+			);
+	};
+	if (
+		inside.some(
+			(m) =>
+				monthNum(m, "commits") > 0 ||
+				monthNum(m, "releases") > 0 ||
+				monthNum(m, "packageVersions") > 0,
+		)
+	)
+		lacks("code", "its months show commits or releases inside the window");
+	// on chain, any sender counts unless every sender was looked up and is the team's
+	if (
+		inside.some(
+			(m) =>
+				(monthNum(m, "contractEvents") > 0 && m[MF.outsideCaller] !== false) ||
+				monthNum(m, "accountOps") > 0,
+		)
+	)
+		lacks("on-chain", "its months show events inside the window");
+	// the chain block of a row with no contract of its own counts only its
+	// asset's movements, which may be order-book trades: the months decide there
+	const c = p.day180Chain;
+	// unless the row names those events as all the team's own, by months the
+	// table shows looked up and team-only
+	const teamOnly = (p.day180Signals ?? [])
+		.map((x) =>
+			/^not counted: (\d+) events in the window, in ([\d, -]+), months whose transactions were every one looked up and all the team's own/.exec(
+				x,
+			),
+		)
+		.find(Boolean);
+	const teamOnlyHolds =
+		!!teamOnly &&
+		Number(teamOnly[1]) === c?.events &&
+		teamOnly[2]
+			.split(",")
+			.map((x) => x.trim())
+			.every((month) =>
+				mine.some(
+					(m) =>
+						m[MF.month] === month &&
+						monthNum(m, "contractEvents") > 0 &&
+						m[MF.outsideCaller] === false,
+				),
+			);
+	if (
+		c &&
+		ownIds(p.slug, "contract").length > 0 &&
+		(c.events ?? 0) > 0 &&
+		!(c.eventsOutsideTeam === 0 && !c.outsideIsFloor) &&
+		!teamOnlyHolds
+	)
+		lacks("on-chain", `the chain block counts ${c.events} events`);
+	if (
+		(hackathons[p.slug] ?? []).some(
+			(e) =>
+				e.basis === "product" &&
+				!!e.endedAt &&
+				e.endedAt >= from &&
+				e.endedAt <= to,
+		)
+	)
+		lacks("hackathon", "an entry that became it ended inside the window");
+}
+// A kind read as a day-180 signal was readable: the headline's both-readable
+// group is counted from day180KindsReadable.
+for (const p of projects)
+	for (const k of p.day180SignalKinds ?? [])
+		if (
+			(k === "on-chain" || k === "code") &&
+			!p.day180KindsReadable?.includes(k)
+		)
+			throw new Error(
+				`${p.slug}: ${k} is a day-180 signal kind and not in day180KindsReadable`,
+			);
+// sameTeamAs names another cohort row, or SDF itself.
+{
+	const inCohort = new Set(
+		projects.filter((p) => p.inCohort).map((p) => p.slug),
+	);
+	for (const p of projects)
+		if (
+			p.sameTeamAs &&
+			p.sameTeamAs !== "sdf" &&
+			(!inCohort.has(p.sameTeamAs) || p.sameTeamAs === p.slug)
+		)
+			throw new Error(
+				`${p.slug}: sameTeamAs '${p.sameTeamAs}' is not another cohort row`,
+			);
+}
+// A rejected SCF submission is not a day-180 signal; it may stand only under
+// "not counted:".
+for (const p of projects) {
+	const counted = (p.day180Signals ?? []).filter(
+		(x) => !/^not counted:/i.test(x),
+	);
+	if (counted.some((x) => /^SCF: a submission not awarded/i.test(x)))
+		throw new Error(`${p.slug}: a submission not awarded is a day-180 signal`);
+	if (
+		p.day180SignalKinds?.includes("SCF") &&
+		!counted.some((x) => /^SCF:/i.test(x))
+	)
+		throw new Error(`${p.slug}: SCF is a day-180 kind with no SCF signal`);
+}
+// Team-only contract events are not the on-chain kind: refused where every
+// month of the window holding events is all the team's own, and nothing else
+// on chain (account operations, outside events in the chain block,
+// trustlines) stands beside them.
+for (const p of projects) {
+	if (!p.day180SignalKinds?.includes("on-chain") || !p.launchDate) continue;
+	const from = plusDays(p.launchDate, 150);
+	const to = plusDays(p.launchDate, 210);
+	const over = (monthsOf.get(p.slug) ?? []).filter((m) => {
+		const month = m[MF.month] as string;
+		return `${month}-01` <= to && lastDayOf(month) >= from;
+	});
+	const withEvents = over.filter((m) => monthNum(m, "contractEvents") > 0);
+	if (
+		withEvents.length > 0 &&
+		withEvents.every((m) => m[MF.outsideCaller] === false) &&
+		!over.some((m) => monthNum(m, "accountOps") > 0) &&
+		!((p.day180Chain?.eventsOutsideTeam ?? 0) > 0) &&
+		!(p.day180Signals ?? []).some(
+			(x) => !/^not counted:/i.test(x) && /trustline/i.test(x),
+		)
+	)
+		throw new Error(
+			`${p.slug}: on-chain is a day-180 kind while every window month with events is all the team's own`,
+		);
+}
+// Confidence is low where our own data contradicts the record, as the
+// definition says.
+for (const p of projects)
+	if (
+		p.confidence &&
+		p.confidence !== "low" &&
+		(p.statusDisputed ||
+			(p.evidenceNotes ?? []).some((n) =>
+				/after we recorded it Inactive/i.test(n),
+			))
+	)
+		throw new Error(
+			`${p.slug}: confidence ${p.confidence} while evidenceNotes contradict the record`,
+		);
+// A pre-release does not launch a developer tool, and a Horizon ledger or
+// transaction link from before its public history (2025-10-24) answers 410.
+const HORIZON_FROM = "2025-10-24";
+for (const [slug, rows] of Object.entries(journey))
+	for (const e of rows) {
+		const [date, , , stage, event, detail, url] = e as (string | null)[];
+		if (
+			stage === "launched" &&
+			/release|package/i.test(event ?? "") &&
+			/(^|[\s/])v?\d+(\.\d+)*-(alpha|beta|rc|pre|preview|dev)/i.test(
+				`${detail ?? ""} ${url ?? ""}`,
+			)
+		)
+			throw new Error(`${slug}: launched by a pre-release (${detail})`);
+		if (
+			date &&
+			date < HORIZON_FROM &&
+			/^https:\/\/horizon\.stellar\.org\/(ledgers|transactions)\//.test(
+				url ?? "",
+			)
+		)
+			throw new Error(
+				`${slug}: ${date} links ${url}, before Horizon's public history`,
+			);
+	}
+// A last date says how exact it is once the sources carry the column: a date
+// with no precision, or a precision with no date, is refused.
+if (projects.some((p) => p.lastActivityPrecision))
+	for (const p of projects)
+		for (const [d, q] of [
+			[p.lastActivity, p.lastActivityPrecision],
+			[p.lastCommit, p.lastCommitPrecision],
+			[p.lastOnchainEvent, p.lastOnchainEventPrecision],
+		] as const)
+			if (!d !== !q || (q === "month" && !d?.endsWith("-01")))
+				throw new Error(`${p.slug}: last date ${d} with precision ${q}`);
+// The first change to Inactive in the history is the day inactiveRecordedOn
+// gives: the same write, one day.
+for (const p of projects) {
+	const first = p.statusHistory.find((c) => c.to === "Inactive");
+	if (p.inactiveRecordedOn && first && first.date !== p.inactiveRecordedOn)
+		throw new Error(
+			`${p.slug}: inactiveRecordedOn ${p.inactiveRecordedOn} and the history's first change to Inactive ${first.date}`,
+		);
+}
+// Paid in full never contradicts SCF's own page.
+for (const p of projects) {
+	const pageSays = awards
+		.filter((a) => a.slug === p.slug)
+		.map((a) => a.pagePaidAtLeastAwarded);
+	if (
+		(p.scfPaidAtLeastAwarded === true && pageSays.includes(false)) ||
+		(p.scfPaidAtLeastAwarded === false &&
+			pageSays.length &&
+			pageSays.every((v) => v === true) &&
+			new Set(awards.filter((a) => a.slug === p.slug).map((a) => a.scfPage))
+				.size === 1)
+	)
+		throw new Error(
+			`${p.slug}: scfPaidAtLeastAwarded ${p.scfPaidAtLeastAwarded} against SCF's page`,
+		);
+}
+// A dated launch is one day with its page: a range belongs in the window.
+for (const p of projects)
+	if (
+		p.launchKnownBasis === "dated" &&
+		(!p.launchEvidenceUrl || /^between /i.test(p.launchBasis ?? ""))
+	)
+		throw new Error(
+			`${p.slug}: a dated launch by '${p.launchBasis}' with page ${p.launchEvidenceUrl}`,
+		);
+// What our own read contradicts is said on the row.
+for (const p of projects)
+	if (
+		p.launchWindow?.conclusion === "not-launched" &&
+		p.launchKnownBasis &&
+		!p.evidenceNotes?.length
+	)
+		throw new Error(
+			`${p.slug}: launch known by ${p.launchKnownBasis}, its window says not launched, and no evidence note says so`,
+		);
+// A first release or package dates a launch for developer tools only.
+for (const p of projects)
+	if (
+		/first GitHub release|first package published/i.test(p.launchBasis ?? "") &&
+		p.category !== "Tooling"
+	)
+		throw new Error(
+			`${p.slug}: launch dated by '${p.launchBasis}' and the category is ${p.category}`,
+		);
+// A launch dated by the project's own contract or asset needs one the id list
+// ties to it: the contract map moved, and a date must not outlive its tie.
+for (const p of projects) {
+	const b = p.launchBasis ?? "";
+	if (/contract/i.test(b) && !ownIds(p.slug, "contract").length)
+		throw new Error(
+			`${p.slug}: launch dated by '${b}' and the id list ties no contract to it`,
+		);
+	if (
+		/own asset/i.test(b) &&
+		!ownIds(p.slug, "asset").length &&
+		!ownIds(p.slug, "account").length
+	)
+		throw new Error(
+			`${p.slug}: launch dated by '${b}' and the id list ties no asset or account to it`,
+		);
+}
+// An Inactive project whose contracts outside accounts still call is marked
+// disputed. Movement of an asset alone does not count: the order book trades
+// a token long after its issuer stopped.
+for (const p of projects)
+	if (
+		p.status === "Inactive" &&
+		!p.statusDisputed &&
+		ownIds(p.slug, "contract").length > 0 &&
+		p.usage?.some(
+			(u) => (u.distinctCallers90d ?? 0) > 0 && (u.events90d ?? 0) > 0,
+		)
+	)
+		throw new Error(
+			`${p.slug}: Inactive with outside callers in its contracts in 90 days and not marked disputed`,
+		);
+// A store release dates the launch of an app that was a Stellar app at that
+// release: the day is the app's first release, or a note says why not.
+for (const p of projects)
+	if (
+		/released in a store/i.test(p.launchBasis ?? "") &&
+		p.launchDate !== p.appReleased &&
+		!p.evidenceNotes?.length
+	)
+		throw new Error(
+			`${p.slug}: launch ${p.launchDate} by '${p.launchBasis}', its app was first released ${p.appReleased}, and no evidence note says why`,
+		);
+// A TVL day needs something on Stellar to hold the value.
+for (const p of projects) {
+	if (!/TVL/.test(p.launchBasis ?? "") || !p.launchDate) continue;
+	const born = idRows
+		.filter(
+			(x) =>
+				x.slug === p.slug &&
+				x.created &&
+				(x.tier === "proved" || x.tier === "labelled"),
+		)
+		.map((x) => (x.created as string).slice(0, 10));
+	if (born.length && born.every((d) => d > (p.launchDate as string)))
+		throw new Error(
+			`${p.slug}: launch ${p.launchDate} by '${p.launchBasis}' is before every contract and asset it holds was created (earliest ${born.sort()[0]})`,
+		);
+}
+// Last activity is not before the launch, and a usage read of zero events
+// agrees with the months.
+const monthBefore = (n: number) =>
+	new Date(
+		Date.UTC(Number(ASOF.slice(0, 4)), Number(ASOF.slice(5, 7)) - 1 - n, 1),
+	)
+		.toISOString()
+		.slice(0, 7);
+// A launch the source gives only to the quarter is held on the quarter's last
+// day; a last act inside that quarter is not before it.
+const launchFloor = (p: CohortProject) =>
+	p.launchDate && /quarter precision/i.test(p.launchBasis ?? "")
+		? `${p.launchDate.slice(0, 5)}${String(Math.floor((Number(p.launchDate.slice(5, 7)) - 1) / 3) * 3 + 1).padStart(2, "0")}-01`
+		: p.launchDate;
+for (const p of projects) {
+	const floor = launchFloor(p);
+	if (
+		floor &&
+		p.launchDate &&
+		p.launchDate <= ASOF &&
+		p.lastActivity &&
+		// a last act known to the month only is compared by month
+		(p.lastActivityPrecision === "month"
+			? p.lastActivity.slice(0, 7) < floor.slice(0, 7)
+			: p.lastActivity.slice(0, 10) < floor)
+	)
+		throw new Error(
+			`${p.slug}: last activity ${p.lastActivity} is before its launch ${p.launchDate}`,
+		);
+	const recent = (monthsOf.get(p.slug) ?? []).filter(
+		(m) => m[MF.month] === monthBefore(1) || m[MF.month] === monthBefore(2),
+	);
+	if (
+		p.usage?.length &&
+		p.usage.every((u) => u.events90d === 0) &&
+		recent.some((m) => monthNum(m, "contractEvents") > 0)
+	)
+		throw new Error(
+			`${p.slug}: usage reads 0 events in 90 days and its months show contract events in ${monthBefore(2)} or ${monthBefore(1)}`,
+		);
+}
+// Every stage on a journey is one the journey call explains.
+for (const [slug, list] of Object.entries(journey))
+	for (const e of list)
+		if (!(e[3] in JOURNEY_STAGES))
+			throw new Error(`${slug}: journey stage '${e[3]}' has no definition`);
+// Every hackathon entry tied to a project is on that project's journey.
+for (const [slug, list] of Object.entries(hackathons)) {
+	const onJourney = (journey[slug] ?? []).filter(
+		(e) => e[4] === "hackathon entry",
+	).length;
+	if (onJourney < list.length)
+		throw new Error(
+			`${slug}: ${list.length} hackathon entries tied, ${onJourney} on its journey`,
+		);
+}
+// No paid share is seen before the day the awards definition says we began.
+for (const x of awards)
+	for (const d of [x.paidShareSeenBy, x.paidShareNotSeenAt])
+		if (d && d < SCF_PAGES_READ_SINCE)
+			throw new Error(
+				`${x.scfPage}: a read on ${d}, before ${SCF_PAGES_READ_SINCE}`,
+			);
+// No month after the snapshot, and the snapshot's own month says it is not over.
+for (const m of months) {
+	const month = m[1] as string;
+	if (month > ASOF.slice(0, 7))
+		throw new Error(`${m[0]}: a month after the snapshot, ${month}`);
+	if (month === ASOF.slice(0, 7) && m[2] !== true)
+		throw new Error(`${m[0]}: ${month} is not over and not marked partial`);
+}
 
 // Nothing private may ride along: no local paths and no internal ids
 // (ledger rows, lanes, the routing gate) in served text.
@@ -369,14 +1295,38 @@ const text = servedText(bundle);
 for (const bad of BANNED_IN_BUNDLE)
 	if (bad.test(text)) throw new Error(`bundle matches ${bad}`);
 
-// The SCF figures must be the public API's, read together with the rows.
+// The SCF figures must be the public API's. Until the live directory re-reads
+// SCF's pages with the corrected split, the rows listed in
+// paid_split_differences.json are behind; nothing else may differ.
+type SplitRead = { shares: string | null } | null;
+const behind = json<{
+	rows: { status: string; served: SplitRead; today: SplitRead }[];
+}>("paid_split_differences.json").rows.filter((x) => x.status !== "Draft");
+const late = (is: (share: string) => boolean) => {
+	const n = (r: SplitRead) =>
+		[...(r?.shares ?? "").matchAll(/:(\S+)/g)].filter((m) => is(m[1])).length;
+	return behind.reduce((sum, x) => sum + n(x.today) - n(x.served), 0);
+};
 const check = cohortRetention(bundle).deliveryByRound;
+const expected = {
+	read: scfRounds.totals.buildSharesRead + late((s) => s !== "unread"),
+	paid: scfRounds.totals.buildFinalTranchePaid + late((s) => Number(s) === 1),
+};
 if (
-	check.awardsRead !== scfRounds.totals.buildSharesRead ||
-	check.mainnetTranchePaid !== scfRounds.totals.buildFinalTranchePaid
+	check.awardsRead !== expected.read ||
+	check.mainnetTranchePaid !== expected.paid
 )
 	throw new Error(
-		`delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead} differs from scf-rounds ${scfRounds.totals.buildFinalTranchePaid} of ${scfRounds.totals.buildSharesRead}`,
+		`delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead} differs from scf-rounds plus the listed differences, ${expected.paid} of ${expected.read}`,
+	);
+// The awards list counts the same shares, over every row it names.
+const listed = awards.filter((x) => x.paidShare !== null);
+if (
+	listed.length !== check.awardsRead ||
+	listed.filter((x) => x.mainnetTranchePaid).length !== check.mainnetTranchePaid
+)
+	throw new Error(
+		`the awards list reads ${listed.filter((x) => x.mainnetTranchePaid).length} of ${listed.length}, delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead}`,
 	);
 
 const out = encryptBundle(bundle, KEY);

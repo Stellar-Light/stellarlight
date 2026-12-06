@@ -1,7 +1,7 @@
 {
 	"$comment": "Known SCF round shortfalls: rounds where the directory carries fewer awards than SCF's own round page lists, each naming the SCF award pages (https://communityfund.stellar.org/project/<slug>) no served row carries in that round, the intake list in improvements/TODO.md. A ratchet read by scripts/eval/scf-round-counts.ts after every enrich-scf execute: a short round not listed here, a listed round whose shortfall grew, any round where ours is over SCF, and a listed SCF page no row carries that its round's entry does not name fail; a listed round whose shortfall shrank or closed, and a named page that is carried now, also fail until the entry is lowered or the page dropped. Entries are only ever lowered or removed, never raised or added, except in a reviewed change. An entry whose counts agree (scf equal to ours) records a swap and must name its pages. Since sls-116 the check reads every page outside SCF's 531-row listing that a round page names, so those pages are named and judged by slug too; an award with no project page is named by its submission record id and is not judged.",
-	"asOf": "2026-11-23",
-	"basis": "Owner decisions of 2026-11-23 (sls-116 decision sheet): SCF's round pages list 893 awards in rounds 1 to 44 (read 2026-11-23); after the curate-projects and enrich-scf executes that apply the sheet, every one is carried but these 6, which the owner declared out of scope: RAMM (#22, a Draft row the owner withdrew on 2026-09-06), Free Voting Platform (#5, a Draft row the owner removed on 2026-08-29), Mythforge (#10, #11, a 2022 game with no site or repository and no row), and 2 awards SCF links to no project page (WAVY by LINK, #18; Stellar USDC to GCash off-ramp, #15). The Round counts step after those executes confirms it.",
+	"asOf": "2026-12-04",
+	"basis": "Owner decisions of 2026-11-23 (sls-116 decision sheet): SCF's round pages list 893 awards in rounds 1 to 44 (read 2026-11-23); after the curate-projects and enrich-scf executes that apply the sheet, every one is carried but 6 the owner declared out of scope: RAMM (#22, a Draft row the owner withdrew on 2026-09-06), Free Voting Platform (#5, a Draft row the owner removed on 2026-08-29), Mythforge (#10, #11, a 2022 game with no site or repository and no row), and 2 awards SCF links to no project page (WAVY by LINK, #18; Stellar USDC to GCash off-ramp, #15). The Round counts step after those executes confirms it. 2026-12-04: Free Voting Platform left the list, so 5 remain. Its round 5 proposal is Blue Orion's (https://galactictalk.org/d/2420-free-voting-platform links blueorion.cc, the blue-orion row's site), so its page joins that row (SCF_SLUG_OVERRIDES) and the award is carried from the next enrich-scf execute.",
 	"rounds": [
 		{
 			"round": 22,
@@ -32,12 +32,6 @@
 			"scf": 15,
 			"ours": 14,
 			"missing": ["mythforge-3tz"]
-		},
-		{
-			"round": 5,
-			"scf": 9,
-			"ours": 8,
-			"missing": ["free-voting-platform-0pp"]
 		}
 	]
 }

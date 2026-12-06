@@ -8,13 +8,17 @@
  * outside the listing) awards SCF #2 and marks #30 Not Awarded.
  */
 import { describe, expect, it } from "vitest";
+import { ALIAS_ADD, SEEDS } from "../../../scripts/data/curation-maps";
 import {
 	type JoinRow,
 	joinOffListing,
+	matchListingRow,
 	SCF_PAGES_BEYOND_CAP,
 	SCF_SLUG_OVERRIDES,
+	STRANDED_CEILING,
 	sharedLink,
 	strandedAwards,
+	strandedWrites,
 } from "../../../scripts/data/scf-joins";
 import {
 	offListingAwardees,
@@ -23,7 +27,13 @@ import {
 	storedTotal,
 	uniqueNames,
 } from "../../../scripts/eval/scf-official";
-import { compareRoundCounts, type ScfRound } from "../scf-round-counts";
+import baselineFile from "../../../scripts/eval/scf-round-shortfalls.json";
+import {
+	compareRoundCounts,
+	judgeAgainstBaseline,
+	parseShortfallBaseline,
+	type ScfRound,
+} from "../scf-round-counts";
 
 const PAGE = "https://communityfund.stellar.org/project/";
 /** One SCF page as the browser receives it: the flight stream in chunks. */
@@ -409,5 +419,288 @@ describe("the round-count ratchet judges awards outside the listing by their own
 			verdict: "agrees",
 			uncited: [],
 		});
+	});
+});
+
+describe("two awards credited to the wrong row (2026-12-04)", () => {
+	it("Boundless's page joins the bounty platform whose links it gives, and the namesake loses the copy", () => {
+		const rows = [
+			// boundless.network: another company, with the page's exact name
+			{
+				slug: "boundless",
+				name: "Boundless",
+				links: {
+					website: "https://boundless.network/",
+					github: "https://github.com/boundless-xyz",
+				},
+				scf: {
+					awarded: true,
+					slug: "boundless-xqk",
+					basis: "official-record",
+					awardedRounds: [40],
+				},
+			},
+			{
+				slug: "boundless-bounties",
+				name: "Boundless (Bounties)",
+				links: {
+					website: "https://www.boundlessfi.xyz/",
+					github: "https://github.com/boundlessfi",
+				},
+				scf: { awarded: false },
+			},
+		];
+		const index = indexOf(rows);
+		const joined = matchListingRow(
+			{ slug: "boundless-xqk", title: "Boundless" },
+			index,
+		);
+		expect(joined?.slug).toBe("boundless-bounties");
+		// the page's own site and GitHub owner are that row's
+		expect(
+			sharedLink(
+				{
+					website: "https://boundlessfi.xyz",
+					github: "https://github.com/boundlessfi",
+				},
+				rows[1],
+			),
+		).toBe("site boundlessfi.xyz");
+		expect(
+			sharedLink(
+				{
+					website: "https://boundlessfi.xyz",
+					github: "https://github.com/boundlessfi",
+				},
+				rows[0],
+			),
+		).toBeNull();
+		// one page, one row: the sync then removes the namesake's copy
+		expect(
+			strandedAwards(
+				rows,
+				new Map([["boundless-xqk", joined?.slug]]),
+				new Set([joined?.slug]),
+				index.identityOf,
+			).map((s) => [s.row.slug, s.page, s.owner]),
+		).toEqual([["boundless", "boundless-xqk", "boundless-bounties"]]);
+	});
+
+	it("Free Voting Platform's round 5 award joins Blue Orion, whose proposal it was", () => {
+		const rows: JoinRow[] = [
+			{
+				slug: "blue-orion",
+				name: "Blue Orion",
+				links: { website: "https://blueorion.cc/" },
+			},
+			// a hidden row of the page's title, with no link to confirm the name
+			{ slug: "free-voting-platform", name: "Free Voting Platform", links: {} },
+		];
+		expect(
+			joinOffListing(
+				{ slug: "free-voting-platform-0pp", title: "Free Voting Platform" },
+				indexOf(rows),
+			),
+		).toMatchObject({ row: { slug: "blue-orion" }, how: "reviewed entry" });
+	});
+});
+
+// 2026-12-04: SCF's page for lomi. (#45, $95,000) was joined by name to
+// `bridge` and SCF's page "Blink" (#44, $75,000) to `blink`, each another
+// company's row. Neither recipient had a row, so both are seeded and each
+// page is bound to its seed.
+// https://communityfund.stellar.org/project/bridgeanchor-xofusdc-for-lomi-xpb
+// https://communityfund.stellar.org/project/blink-4xa
+describe("two awards whose recipient had no row (2026-12-04)", () => {
+	/** SCF page, its title, round, our seed, the row that held the award. */
+	const MOVED: Array<[string, string, number, string, string]> = [
+		[
+			"bridgeanchor-xofusdc-for-lomi-xpb",
+			"Bridge+Anchor XOF/USDC for lomi.",
+			45,
+			"lomi",
+			"bridge",
+		],
+		["blink-4xa", "Blink", 44, "blink-wallet", "blink"],
+	];
+	const seed = (slug: string) => SEEDS.find((s) => s.slug === slug);
+	/** The old rows as they are stored: the page and its award, by sync. */
+	const held = MOVED.map(([page, , round, , slug]) => ({
+		slug,
+		name: slug === "bridge" ? "Bridge" : "Blink",
+		links: {
+			website:
+				slug === "bridge" ? "https://bridge.xyz/" : "https://ourblink.cash/",
+		},
+		scf: {
+			awarded: true,
+			slug: page,
+			basis: "official-record",
+			awardedRounds: [round],
+		},
+	}));
+	const seeded = MOVED.map(([, , , slug]) => {
+		const s = seed(slug);
+		return {
+			slug,
+			name: s?.name ?? "",
+			links: s?.links,
+			scf: { awarded: false },
+		};
+	});
+
+	it("each recipient is seeded from its own site and SCF page, and claims nothing verified", () => {
+		expect(seed("lomi")).toMatchObject({
+			name: "lomi.",
+			links: {
+				website: "https://lomi.africa/",
+				github: "https://github.com/lomiafrica/stellar",
+			},
+		});
+		expect(seed("blink-wallet")).toMatchObject({
+			name: "Blink Wallet",
+			links: { website: "https://useblinkapp.com/" },
+		});
+		for (const [page, , , slug] of MOVED) {
+			const s = seed(slug);
+			expect(s, slug).toBeDefined();
+			// not verified on Stellar mainnet: the most cautious served status
+			expect(s?.status, slug).toBe("Development");
+			expect(s?.statusBasis, slug).toBe("operator-announcement");
+			expect(s?.statusSourceUrl, slug).toBe(PAGE + page);
+			expect(s?.statusAsOf, slug).toBe("2026-12-04");
+			// a stored list is served as complete
+			expect(s?.supportedNetworks, slug).toEqual([]);
+			// one field, one writer: the SCF fields are the sync's
+			expect(s && "scf" in s, slug).toBe(false);
+		}
+		// the SCF project title finds lomi., not the row whose name it opens with
+		expect(ALIAS_ADD.lomi).toEqual(["Bridge+Anchor XOF/USDC for lomi."]);
+	});
+
+	it("each page joins its seed, the old row loses the copy, and until the seed exists nothing moves", () => {
+		const index = indexOf([...held, ...seeded]);
+		const joinedPage = new Map<string, unknown>();
+		for (const [page, title, , slug] of MOVED) {
+			expect(SCF_SLUG_OVERRIDES[page], page).toBe(slug);
+			const joined = matchListingRow({ slug: page, title }, index);
+			expect(joined?.slug, page).toBe(slug);
+			joinedPage.set(page, joined?.slug);
+		}
+		const stranded = strandedAwards(
+			[...held, ...seeded],
+			joinedPage,
+			new Set(joinedPage.values()),
+			index.identityOf,
+		);
+		expect(stranded.map((s) => [s.row.slug, s.page, s.owner])).toEqual([
+			["bridge", "bridgeanchor-xofusdc-for-lomi-xpb", "lomi"],
+			["blink", "blink-4xa", "blink-wallet"],
+		]);
+		// with the Boundless removal the same run makes three, under the ceiling
+		expect(
+			strandedWrites([...stranded, "boundless"], {
+				ceiling: STRANDED_CEILING,
+				couldNotCheck: [],
+			}).refused,
+		).toBeNull();
+		// before curate has created the seeds, each page still joins the old
+		// row by name: the award stays where it is, on no third row
+		const before = indexOf(held);
+		for (const [page, title, , , old] of MOVED)
+			expect(matchListingRow({ slug: page, title }, before)?.slug, page).toBe(
+				old,
+			);
+	});
+
+	it("SCF #44 and #45 are not short once the seeds carry the awards", () => {
+		const baseline = parseShortfallBaseline(baselineFile);
+		if ("error" in baseline) throw new Error(baseline.error);
+		const rounds: ScfRound[] = [
+			...MOVED.map(([page, , round]) => ({
+				round,
+				phase: "Ended",
+				submissions: [
+					{
+						id: `sub-${round}`,
+						project: `rec-${page}`,
+						verdict: "awarded" as const,
+					},
+				],
+			})),
+			// another award, so our side is never an empty read
+			{
+				round: 43,
+				phase: "Ended",
+				submissions: [
+					{ id: "sub-43", project: "rec-other", verdict: "awarded" as const },
+				],
+			},
+			// the check refuses an index that skips a round
+			...Array.from({ length: 42 }, (_, i) => ({
+				round: i + 1,
+				phase: "Ended",
+				submissions: [
+					{
+						id: `filler-${i + 1}`,
+						project: null,
+						verdict: "declined" as const,
+					},
+				],
+			})),
+		];
+		const listing = [
+			...MOVED.map(([page, , round]) => ({
+				id: `rec-${page}`,
+				slug: page,
+				lastAwardedRound: round,
+			})),
+			{ id: "rec-other", slug: "other-page", lastAwardedRound: 43 },
+		];
+		const other = {
+			slug: "other",
+			scfAwardedRounds: [43],
+			scfSourceUrl: `${PAGE}other-page`,
+		};
+		const kinds = (
+			ours: Array<{
+				slug: string;
+				scfAwardedRounds: number[];
+				scfSourceUrl: string;
+			}>,
+		) => {
+			const report = compareRoundCounts({
+				rounds,
+				listing,
+				ours: [other, ...ours],
+			});
+			if (report.status === "could-not-check") throw new Error(report.reason);
+			return judgeAgainstBaseline(
+				report.rounds.filter((r) => r.round >= 43),
+				{ ...baseline, rounds: baseline.rounds.filter((e) => e.round >= 43) },
+			).findings.map((f) => `${f.kind} #${f.round}`);
+		};
+		// the award is carried by the row its page is bound to, when seeded
+		const carried = MOVED.flatMap(([page, , round]) => {
+			const s = seed(SCF_SLUG_OVERRIDES[page] ?? "");
+			return s
+				? [
+						{
+							slug: s.slug,
+							scfAwardedRounds: [round],
+							scfSourceUrl: PAGE + page,
+						},
+					]
+				: [];
+		});
+		expect(kinds(carried)).toEqual([]);
+		// with the old rows cleared and no seed, each round is short by one
+		// and names the page no row carries
+		expect(kinds([]).sort()).toEqual([
+			"new #44",
+			"new #45",
+			"uncited #44",
+			"uncited #45",
+		]);
 	});
 });

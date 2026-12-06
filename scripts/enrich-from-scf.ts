@@ -284,31 +284,37 @@ async function main() {
 	console.log(
 		`Loaded ${ourProjects.length} projects from ${rowsFrom ? `${rowsFrom}/api/projects` : "DB"}\n`,
 	);
-	// The newest stored paid read: a figure that differs from it changed after
-	// that run started. None with --rows-from (the collection is not public),
-	// so that plan dates no change.
-	// ponytail: the newest row only; a page that run could not read dates
-	// its next change from this run on.
-	const lastPaid = payload
+	// Every stored paid read, newest first: a total that differs from the
+	// newest changed after that run started, and a Build award's share is
+	// checked and dated against them all (nextScfPaid). None with --rows-from
+	// (the collection is not public), so that plan dates no change.
+	// ponytail: all rows in memory (one per execute, about 750 pages each);
+	// page through them if the collection passes a few hundred rows.
+	const paidReads: PreviousPaidRead[] = payload
 		? (
 				await payload.find({
 					collection: "scf-paid-reads",
 					sort: "-readAt",
-					limit: 1,
+					pagination: false,
+					select: { startedAt: true, readAt: true, pages: true },
 					depth: 0,
 					overrideAccess: true,
 				})
-			).docs[0]
-		: undefined;
-	const previousPaid: PreviousPaidRead | null =
-		lastPaid && Array.isArray(lastPaid.pages)
-			? {
-					startedAt: String(lastPaid.startedAt),
-					pages: new Map(
-						(lastPaid.pages as PaidReadPage[]).map((p) => [p.page, p]),
-					),
-				}
-			: null;
+			).docs.flatMap((r) =>
+				Array.isArray(r.pages)
+					? [
+							{
+								startedAt: String(r.startedAt),
+								readAt: String(r.readAt),
+								pages: new Map(
+									(r.pages as PaidReadPage[]).map((p) => [p.page, p]),
+								),
+							},
+						]
+					: [],
+			)
+		: [];
+	const previousPaid = paidReads[0] ?? null;
 
 	const bySlug = new Map<string, any>();
 	for (const p of ourProjects) bySlug.set(p.slug, p);
@@ -836,7 +842,7 @@ async function main() {
 				? nextScfPaid({
 						pages: detail.paid,
 						stored,
-						previous: previousPaid,
+						reads: paidReads,
 						now: new Date().toISOString(),
 					})
 				: null;

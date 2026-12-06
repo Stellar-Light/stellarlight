@@ -1591,7 +1591,7 @@ export interface components {
                  */
                 notSeenAt: string | null;
                 /**
-                 * @description Whether the paid total splits into one share per award. exact. ambiguous: more than one split fits, so those shares are null. no-fit: none fits (e.g. more paid than awarded). budgets-differ: the awarded submissions' budgets do not add up to the page's total. no-figures: the page has no paid or awarded total. no-schedule: a Build award outside rounds 30 and later. A row folding two pages reports the first page that does not split.
+                 * @description Whether the paid total splits into one share per award. exact: one split fits, at most leaving over exactly 1% of the budget of one Build award paid in full (SCF added that to at least 20 pages' paid totals in late November 2026 without saying why on the page; no share is read for it). ambiguous: more than one split fits, so those shares are null. no-fit: none fits (e.g. more paid than awarded beyond that 1%). budgets-differ: the awarded submissions' budgets do not add up to the page's total. no-figures: the page has no paid or awarded total. no-schedule: a Build award outside rounds 30 and later. A row folding two pages reports the first page that does not split.
                  * @enum {string}
                  */
                 split: "exact" | "ambiguous" | "no-fit" | "budgets-differ" | "no-figures" | "no-schedule";
@@ -1606,7 +1606,7 @@ export interface components {
                      * @enum {string|null}
                      */
                     schedule: "thirds" | "four-tranche" | null;
-                    /** @description Share of the budget SCF has paid, under its schedule. Null when the page's paid total does not split exactly (see split): never estimated. */
+                    /** @description Share of the budget SCF has paid, under its schedule. Null when the page's paid total does not split exactly (see split): never estimated. A share never falls while SCF's paid total for the page does not fall: an award read as paid in full stays at 1, with its dates, even when a later total does not split; a part-paid share that a later read puts lower, or cannot split, is null. That read's split is then not used for the page's other awards either: they are null too (one read as paid in full stays at 1), even beside split exact. When SCF's paid total falls, the lower share is served, dated between the two reads. */
                     paidShare: number | null;
                     /** @description Tranches paid, of tranches (e.g. 2 of 3, or 3 of 4 where the acceptance tranche counts as the first). Null with paidShare. */
                     tranchesPaid: number | null;

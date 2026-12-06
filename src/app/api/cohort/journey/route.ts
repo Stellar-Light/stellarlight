@@ -8,14 +8,17 @@ import { methodNotAllowed } from "@/lib/method-not-allowed";
 import {
 	cohortBadRequest,
 	cohortMeta,
+	cohortParamFault,
 	cohortRequest,
+	JOURNEY_STAGES,
 	journeyOf,
+	SIMPLE_FIELDS,
 } from "@/lib/sdf-cohort";
 
 export const dynamic = "force-dynamic";
 
 const JOURNEY_CANNOT_SEE = [
-	"Launch dates for most projects funded before 2023: SCF's Legacy awards were paid in full on award, Horizon keeps history only from 2025-10-10, and few of those products published a stellar.toml the web archive captured.",
+	"Launch dates for most projects funded before 2023: SCF's Legacy awards were paid in full on award, Horizon keeps history only from 2025-10-24, and few of those products published a stellar.toml the web archive captured.",
 	"Day-180 rows are computed from the launch date (strength derived) and carry no link; a few other rows have no stable link.",
 	"An address, repo or package tied to more than one project proves nothing and is left out, except curated issuer and token families, which carry strength labelled.",
 ];
@@ -35,15 +38,16 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const unknown = [...sp.keys()].find((k) => k !== "slug");
-	if (unknown)
-		return cohortBadRequest(`Unknown query param '${unknown}'.`, {
-			validParams: ["slug"],
-		});
+	const fault = cohortParamFault(sp, ["slug"]);
+	if (fault) return fault;
 	const slug = sp.get("slug")?.trim().toLowerCase();
 	if (!slug)
 		return cohortBadRequest("slug is required.", {
 			hint: "Pass a project slug from /api/cohort/projects.",
+		});
+	if (slug.includes(","))
+		return cohortBadRequest("One project per call.", {
+			hint: "A journey is one project's events: call once for each slug. For several projects on one screen, use /api/cohort/projects?slug=a,b with fields=.",
 		});
 	const events = journeyOf(bundle, slug);
 	if (!events)
@@ -65,6 +69,7 @@ export async function GET(req: NextRequest) {
 				},
 				order: "Oldest first by date (a window sorts by its earliest date).",
 				strengths: STRENGTHS,
+				stages: JOURNEY_STAGES,
 			},
 			project: {
 				slug,
@@ -73,6 +78,22 @@ export async function GET(req: NextRequest) {
 				category: p?.category ?? null,
 				gaps: p?.gaps ?? [],
 			},
+			summary: Object.fromEntries(
+				[
+					...SIMPLE_FIELDS,
+					"launchWindow",
+					"day180Date",
+					"day180SignalKinds",
+					"confidence",
+					"confidenceBasis",
+					"day180Chain",
+					"shutdownFrom",
+					"shutdownTo",
+					"lastSignOfLife",
+					"inactiveNote",
+					"evidenceNotes",
+				].map((f) => [f, (p as unknown as Record<string, unknown>)?.[f]]),
+			),
 			events,
 		},
 		{ headers },

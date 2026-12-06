@@ -113,9 +113,10 @@ function Table({
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((r) => (
+					{rows.map((r, n) => (
 						<tr
-							key={String(r[0])}
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed rows; a project can repeat
+							key={n}
 							className="border-b border-border/40 last:border-0"
 						>
 							{r.map((c, i) => (
@@ -141,6 +142,16 @@ const ofCell = (n: number, d: number) => (
 		<span className="text-muted-foreground">{pct(n, d)}</span>
 	</>
 );
+
+const BREAKDOWN_HEAD = [
+	"",
+	"Launched",
+	"With a launch day",
+	"Reached day 180",
+	"Active (floor)",
+	"Active, where both kinds could be seen",
+	"1,000 events around day 180",
+];
 
 type Group = CohortRetention["operatingNow"]["byFirstAwardType"][number];
 const operatingRows = (groups: Group[], label = (g: string) => g) =>
@@ -176,16 +187,37 @@ export function SdfCohortDashboard() {
 	const [data, setData] = useState<Retention | null>(null);
 	const [projects, setProjects] = useState<CohortProject[]>([]);
 	const [q, setQ] = useState("");
+	const [cut, setCut] = useState("launch half-year");
 	const [journey, setJourney] = useState<Journey | null>(null);
 
-	const get = async <T,>(path: string): Promise<T> => {
+	const ask = async (path: string) => {
 		const r = await fetch(path, {
 			headers: { Authorization: `Bearer ${key.trim()}` },
 		});
 		if (r.status === 401) throw new Error("That key cannot read the cohort.");
 		if (!r.ok) throw new Error(`The cohort did not answer (${r.status}).`);
-		return r.json() as Promise<T>;
+		return r;
 	};
+	const get = async <T,>(path: string): Promise<T> =>
+		(await ask(path)).json() as Promise<T>;
+
+	async function download(
+		kind: "projects" | "contracts" | "awards" | "monthly" | "retention",
+	) {
+		try {
+			const csv = await (await ask(`/api/cohort/${kind}?format=csv`)).text();
+			const a = document.createElement("a");
+			// Excel reads UTF-8 only with the mark in front.
+			a.href = URL.createObjectURL(
+				new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+			);
+			a.download = `cohort-${kind}-${data?.meta.asOf}.csv`;
+			a.click();
+			setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+		} catch (err) {
+			setError(err instanceof Error ? err.message : String(err));
+		}
+	}
 
 	async function unlock(e: React.FormEvent) {
 		e.preventDefault();
@@ -194,11 +226,11 @@ export function SdfCohortDashboard() {
 		try {
 			const retention = await get<Retention>("/api/cohort/retention");
 			const rows: CohortProject[] = [];
-			for (let offset = 0; ; offset += 1000) {
+			for (let offset = 0; ; offset = rows.length) {
 				const page = await get<{
 					projects: CohortProject[];
 					meta: { counts: { total: number } };
-				}>(`/api/cohort/projects?limit=1000&offset=${offset}`);
+				}>(`/api/cohort/projects?limit=500&offset=${offset}`);
 				rows.push(...page.projects);
 				if (rows.length >= page.meta.counts.total || !page.projects.length)
 					break;
@@ -233,6 +265,30 @@ export function SdfCohortDashboard() {
 			)
 			.slice(0, 12);
 	}, [q, projects]);
+
+	const changes = useMemo(
+		() =>
+			projects
+				.flatMap((p) =>
+					p.statusHistory.map((c) => ({ ...c, name: p.name ?? p.slug })),
+				)
+				.sort((a, z) => z.date.localeCompare(a.date)),
+		[projects],
+	);
+
+	type Row = CohortRetention["sorobanEra"]["table"][number];
+	const breakdown = (by: string, label: (r: Row) => string) =>
+		(data?.sorobanEra.table ?? [])
+			.filter((r) => r.cut === by && r.group !== "All projects")
+			.map((r) => [
+				label(r),
+				fmt(r.launched),
+				fmt(r.withLaunchDay),
+				fmt(r.reachedDay180),
+				ofCell(r.active, r.reachedDay180),
+				ofCell(r.activeOfBoth, r.bothReadable),
+				ofCell(r.eventsBarMet, r.eventsBarChecked),
+			]);
 
 	if (!data)
 		return (
@@ -311,7 +367,89 @@ export function SdfCohortDashboard() {
 						</div>
 					))}
 				</dl>
+				<div className="mt-6 flex flex-wrap gap-2">
+					{(
+						[
+							["projects", "Projects"],
+							["contracts", "Contracts and accounts"],
+							["awards", "SCF awards"],
+							["monthly", "Monthly activity"],
+							["retention", "Day-180 breakdown"],
+						] as const
+					).map(([kind, label]) => (
+						<button
+							key={kind}
+							type="button"
+							onClick={() => download(kind)}
+							className="h-9 rounded-lg border border-border px-3 text-xs font-medium text-foreground hover:border-white/30 transition-colors"
+						>
+							{label} (CSV)
+						</button>
+					))}
+				</div>
+				{error && (
+					<p role="alert" className="mt-3 text-xs text-red-400">
+						{error}
+					</p>
+				)}
 			</header>
+
+			<Card
+				title="Launched since Soroban went live, and active at day 180"
+				description={`The plan's recommended scope: launches on or after ${data.sorobanEra.since}. Active needs two independent kinds of signal around day 180. Only a launch with its own date can be placed there.`}
+				className="mb-6"
+			>
+				<Table head={BREAKDOWN_HEAD} rows={breakdown("all", (r) => r.group)} />
+				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+					Read the second to last column first: it counts only projects whose
+					code and on-chain activity could both be seen. The one before it is a
+					floor, because a project seen only through its code almost never shows
+					a second kind.
+				</p>
+				<label className="mt-6 mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+					Split by
+					<select
+						value={cut}
+						onChange={(e) => setCut(e.target.value)}
+						className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground"
+					>
+						{[...new Set(data.sorobanEra.table.map((r) => r.cut))]
+							.filter((c) => c !== "all")
+							.map((c) => (
+								<option key={c}>{c}</option>
+							))}
+					</select>
+				</label>
+				<Table
+					head={BREAKDOWN_HEAD}
+					rows={breakdown(cut, (r) => `${r.value}, ${r.group}`)}
+				/>
+			</Card>
+
+			<Card
+				title="Every project, by when it launched"
+				description={defs.launchPeriod}
+				className="mb-6"
+			>
+				<Table
+					head={[
+						"",
+						`Since ${data.sorobanEra.since}`,
+						"Before it",
+						"Launched, period not known",
+						"Not launched",
+						"Not known",
+					]}
+					rows={data.sorobanEra.groups.map((g) => [
+						g.group,
+						fmt(g.launched),
+						fmt(g.launchedBeforeSoroban),
+						fmt(g.launchedPeriodUnknown),
+						fmt(g.notLaunched),
+						fmt(g.launchUnknown),
+					])}
+				/>
+			</Card>
 
 			<Card
 				title="Day 180: SDF's plan definition, and ours"
@@ -631,6 +769,42 @@ export function SdfCohortDashboard() {
 			</Card>
 
 			<Card
+				title="Contracts tied to projects"
+				description={defs.idTiers}
+				className="mb-6"
+			>
+				<Table
+					head={["How it is tied", "Contracts"]}
+					rows={Object.entries(data.ids.byTier).map(([k, n]) => [k, fmt(n)])}
+				/>
+				<p className="text-xs text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+					{fmt(data.ids.projectsWithProvedOrLabelledContract)} projects hold a
+					proved or labelled contract. {fmt(data.ids.projectsWithMentionedOnly)}{" "}
+					more only name a live mainnet contract in their own code. The full
+					list, with evidence links, is /api/cohort/contracts.
+				</p>
+			</Card>
+
+			<Card
+				title={`Status changes on record, the latest ${Math.min(40, changes.length)} of ${changes.length}`}
+				description={`${defs.statusHistory} Every change is on each project's row in /api/cohort/projects (statusHistory).`}
+				className="mb-6"
+			>
+				<Table
+					head={["Project", "Date", "The date is when", "From", "To"]}
+					rows={changes
+						.slice(0, 40)
+						.map((c) => [
+							c.name,
+							c.date,
+							c.dateMeans === "recorded" ? "we recorded it" : "it was reported",
+							c.from ?? "not listed",
+							c.to,
+						])}
+				/>
+			</Card>
+
+			<Card
 				title="SCF delivery by round"
 				description={defs.deliveryByRound}
 				className="mb-6"
@@ -670,9 +844,9 @@ export function SdfCohortDashboard() {
 									{p.name ?? p.slug}
 								</button>{" "}
 								<span className="text-muted-foreground">
-									{p.slug} · {p.status ?? "no status"}
+									{p.slug}, {p.status ?? "no status"}
 									{p.inCohort ? "" : " (not in the cohort)"}
-									{p.scfAwarded ? " · SCF-funded" : ""}
+									{p.scfAwarded ? ", SCF-funded" : ""}
 								</span>
 							</li>
 						))}
