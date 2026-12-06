@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-05T14:52:57.431Z",
+	"generatedAt": "2026-12-06T14:52:26.294Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -264,7 +264,7 @@
 		},
 		{
 			"probe": "note-stale:axis-markets/js-client:npm:@axis-markets/client",
-			"note": "note (asOf 2026-09-14) cites 0.5.0; registry latest is 0.9.3 (published 2026-11-22)",
+			"note": "note (asOf 2026-09-14) cites 0.5.0; registry latest is 0.9.4 (published 2026-12-05)",
 			"surface": "code"
 		},
 		{
