@@ -1,13 +1,13 @@
 {
  "lane": "operator-toml",
- "generatedAt": "2026-12-05T16:31:38.106Z",
+ "generatedAt": "2026-12-06T16:32:43.469Z",
  "stage": 1,
  "cleanWeeks": 2,
  "stageEntryThresholdWeeks": 2,
  "lastRun": {
-  "id": 46812402480,
-  "at": "2026-12-02T04:47:37Z",
-  "event": "schedule",
+  "id": 47572940710,
+  "at": "2026-12-05T21:45:06Z",
+  "event": "workflow_dispatch",
   "conclusion": "success"
  },
  "lastCountedRunId": 46812402480,
