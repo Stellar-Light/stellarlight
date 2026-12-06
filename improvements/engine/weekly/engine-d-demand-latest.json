@@ -1,9 +1,9 @@
 {
   "windowDays": 14,
   "frame": {
-    "loggedHits": 60104,
-    "realHits": 17007,
-    "distinctQueries": 9427,
+    "loggedHits": 69061,
+    "realHits": 23838,
+    "distinctQueries": 12318,
     "replayed": 250
   },
   "okRate": 99,
@@ -11,8 +11,8 @@
     {
       "endpoint": "/api/research",
       "query": "test",
-      "hits": 36,
-      "lastSeen": "2026-11-29T14:38:31.290Z",
+      "hits": 34,
+      "lastSeen": "2026-12-06T14:46:11.306Z",
       "days": 14,
       "buckets": [
         "other"
@@ -23,9 +23,9 @@
     {
       "endpoint": "/api/repos/search",
       "query": "flurbomatic quantifold widgetron on stellar",
-      "hits": 14,
-      "lastSeen": "2026-11-29T16:27:55.321Z",
-      "days": 14,
+      "hits": 13,
+      "lastSeen": "2026-12-06T16:31:46.546Z",
+      "days": 13,
       "buckets": [
         "other"
       ],
@@ -33,6 +33,6 @@
       "evidence": "0 results"
     }
   ],
-  "generatedAt": "2026-11-29T17:38:32Z",
+  "generatedAt": "2026-12-06T17:51:37Z",
   "evalKey": "engine-d-demand"
 }

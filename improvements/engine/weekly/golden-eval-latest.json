@@ -45,7 +45,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8306803703308105,
+      "topScore": 0.8303866386413574,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -351,7 +351,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8462896347045898,
+      "topScore": 0.8463366627693176,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -449,7 +449,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Live network value — served by adapters/RPC, not the static research corpus."
+      "sample": "Live network value \u2014 served by adapters/RPC, not the static research corpus."
     },
     {
       "id": "soroban-sdk-version",
@@ -467,7 +467,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Today's pinned version is a live fact (crates.io) — not the static corpus's job."
+      "sample": "Today's pinned version is a live fact (crates.io) \u2014 not the static corpus's job."
     },
     {
       "id": "repos-zk",
@@ -665,7 +665,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Software Versions"
+      "sample": "Stellar Weekly Roundup: Week of Dec 4, 2026"
     },
     {
       "id": "recent-mainnet-upgrade",
@@ -797,11 +797,16 @@
       "id": "security-program-consolidation",
       "category": "security-program",
       "mode": "research",
-      "status": "PASS",
-      "matched": true,
-      "missingRegexes": [],
+      "status": "FAIL",
+      "matched": false,
+      "missingRegexes": [
+        "hackerone",
+        "immunefi",
+        "2026-05-07|7 may 2026|may 7,? 2026",
+        "openzeppelin"
+      ],
       "forbiddenHits": [],
-      "topScore": 0.8535006046295166,
+      "topScore": 0.6754000782966614,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -809,7 +814,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Meridian 2026: Institutional Briefing"
+      "sample": "Stellar Weekly Roundup: Week of Dec 4, 2026"
     },
     {
       "id": "q-org-sdf-structure-mandate",
@@ -819,7 +824,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8621789216995239,
+      "topScore": 0.86220782995224,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -911,7 +916,7 @@
         "LimitExceeded"
       ],
       "forbiddenHits": [],
-      "topScore": 0.7705296277999878,
+      "topScore": 0.7704063653945923,
       "urlOk": true,
       "scoreOk": true,
       "top1Ok": null,
@@ -958,5 +963,6 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-06T14:45:54Z"
+  "generatedAt": "2026-12-06T17:51:38Z",
+  "evalKey": "golden-eval"
 }

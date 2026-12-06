@@ -343,20 +343,20 @@
     ]
   },
   "s4_staleness": {
-    "liveNoDatedSignal": 368,
+    "liveNoDatedSignal": 366,
     "liveStale365": 133,
     "sample": [
       {
         "slug": "nodies",
         "name": "Nodies",
-        "ageDays": 636,
+        "ageDays": 643,
         "hasDated": true,
         "tvlUSD": null
       },
       {
         "slug": "band",
         "name": "Band",
-        "ageDays": 1004,
+        "ageDays": 1011,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -398,7 +398,7 @@
       {
         "slug": "lightecho",
         "name": "Lightecho",
-        "ageDays": 447,
+        "ageDays": 454,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -488,6 +488,6 @@
       }
     ]
   },
-  "generatedAt": "2026-11-29T17:38:32Z",
+  "generatedAt": "2026-12-06T17:51:38Z",
   "evalKey": "engine-b-sweeps"
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:38:32Z",
+  "generatedAt": "2026-12-06T17:51:37Z",
   "frame": {
     "scf": 531,
     "directory": 1021,
@@ -87,22 +87,22 @@
       "reason": "no submission verdict found for round(s) #41"
     },
     {
-      "slug": "pods",
-      "name": "Pods",
-      "ourRounds": [
-        "45"
-      ],
-      "url": "https://communityfund.stellar.org/project/pods-dxl",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
       "slug": "canary-protocol",
       "name": "Canary Protocol",
       "ourRounds": [
         "45"
       ],
       "url": "https://communityfund.stellar.org/project/canary-protocol-y4l",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "pods",
+      "name": "Pods",
+      "ourRounds": [
+        "45"
+      ],
+      "url": "https://communityfund.stellar.org/project/pods-dxl",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },

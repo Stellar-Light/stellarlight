@@ -1,7 +1,7 @@
 {
   "frame": {
-    "chunks": 19222,
-    "docs": 3460
+    "chunks": 19434,
+    "docs": 3478
   },
   "s5_junk_urls": {
     "count": 0,
@@ -14,44 +14,58 @@
   },
   "s7_coverage": {
     "lumenloop-research": {
-      "chunks": 619,
+      "chunks": 627,
       "datedPct": 100,
       "newestAgeDays": 2,
       "undated": false,
       "stalled": false
     },
-    "stellar-discussions": {
-      "chunks": 637,
+    "sdf-blog": {
+      "chunks": 2513,
       "datedPct": 100,
-      "newestAgeDays": 2,
+      "newestAgeDays": 3,
+      "undated": false,
+      "stalled": false
+    },
+    "audit": {
+      "chunks": 1400,
+      "datedPct": 100,
+      "newestAgeDays": 47,
+      "undated": false,
+      "stalled": false
+    },
+    "release": {
+      "chunks": 271,
+      "datedPct": 100,
+      "newestAgeDays": 4,
+      "undated": false,
+      "stalled": false
+    },
+    "sep": {
+      "chunks": 699,
+      "datedPct": 99,
+      "newestAgeDays": 21,
       "undated": false,
       "stalled": false
     },
     "dev-docs": {
-      "chunks": 5411,
+      "chunks": 5416,
       "datedPct": 60,
-      "newestAgeDays": 40,
+      "newestAgeDays": 47,
+      "undated": false,
+      "stalled": false
+    },
+    "stellar-discussions": {
+      "chunks": 638,
+      "datedPct": 100,
+      "newestAgeDays": 7,
       "undated": false,
       "stalled": false
     },
     "incident": {
       "chunks": 3,
       "datedPct": 100,
-      "newestAgeDays": 28,
-      "undated": false,
-      "stalled": false
-    },
-    "release": {
-      "chunks": 268,
-      "datedPct": 100,
-      "newestAgeDays": 6,
-      "undated": false,
-      "stalled": false
-    },
-    "sdf-blog": {
-      "chunks": 2490,
-      "datedPct": 100,
-      "newestAgeDays": 7,
+      "newestAgeDays": 35,
       "undated": false,
       "stalled": false
     },
@@ -67,28 +81,21 @@
     "slp": {
       "chunks": 55,
       "datedPct": 100,
-      "newestAgeDays": 28,
+      "newestAgeDays": 35,
       "undated": false,
       "stalled": false
     },
     "sdf-org": {
       "chunks": 141,
       "datedPct": 16,
-      "newestAgeDays": 40,
-      "undated": false,
-      "stalled": false
-    },
-    "audit": {
-      "chunks": 1237,
-      "datedPct": 100,
-      "newestAgeDays": 40,
+      "newestAgeDays": 47,
       "undated": false,
       "stalled": false
     },
     "cap": {
       "chunks": 959,
       "datedPct": 98,
-      "newestAgeDays": 40,
+      "newestAgeDays": 47,
       "undated": false,
       "stalled": false
     },
@@ -101,17 +108,10 @@
       "reason": "GitHub READMEs state no publication date",
       "stalled": false
     },
-    "sep": {
-      "chunks": 690,
-      "datedPct": 99,
-      "newestAgeDays": 14,
-      "undated": false,
-      "stalled": false
-    },
     "ec-developer-report": {
       "chunks": 45,
       "datedPct": 100,
-      "newestAgeDays": 1429,
+      "newestAgeDays": 1436,
       "undated": false,
       "stalled": false
     },
@@ -127,35 +127,42 @@
     "security-program": {
       "chunks": 10,
       "datedPct": 100,
-      "newestAgeDays": 207,
+      "newestAgeDays": 214,
       "undated": false,
       "stalled": false
     },
     "lumenloop": {
       "chunks": 246,
       "datedPct": 62,
-      "newestAgeDays": 169,
+      "newestAgeDays": 176,
       "undated": false,
       "stalled": false
     },
     "paper": {
       "chunks": 27,
       "datedPct": 100,
-      "newestAgeDays": 3931,
+      "newestAgeDays": 3938,
       "undated": false,
       "stalled": false
     }
   },
   "s7_stalled": [],
   "s8_mirrors": {
-    "count": 0,
-    "sample": [],
+    "count": 1,
+    "sample": [
+      {
+        "urls": [
+          "https://developers.stellar.org/docs/data/analytics/providers",
+          "https://developers.stellar.org/docs/data/analytics/analytics-providers"
+        ]
+      }
+    ],
     "meaning": "actionable mirror components only (republication candidates + ambiguous identical pairs). Template siblings and boilerplate overlap are distinct documents sharing text, enumerated below, never counted as dirt.",
     "informational": {
-      "templateSiblings": 10,
-      "boilerplateOverlap": 164
+      "templateSiblings": 9,
+      "boilerplateOverlap": 166
     }
   },
-  "generatedAt": "2026-11-29T17:38:33Z",
+  "generatedAt": "2026-12-06T17:51:38Z",
   "evalKey": "corpus-health"
 }

@@ -1,16 +1,23 @@
 {
-	"generatedAt": "2026-11-29T17:38:32.738Z",
+	"generatedAt": "2026-12-06T17:51:37.798Z",
 	"gateway": "https://agents.stellar.buzz/mcp",
 	"frame": {
 		"graded": 47,
-		"passed": 47,
-		"failed": 0
+		"passed": 46,
+		"failed": 1
 	},
-	"okRate": 1,
-	"misses": [],
+	"okRate": 0.98,
+	"misses": [
+		{
+			"query": "Effective 7 MAY 2026 SDF consolidated bug bounty single HackerOne Immunefi deprecated",
+			"mode": "research",
+			"failureMode": "mismatch",
+			"expected": "hackerone | immunefi | 2026-05-07|7 may 2026|may 7,? 2026 | openzeppelin"
+		}
+	],
 	"demand": {
-		"checked": 1,
-		"parityHeld": 1,
+		"checked": 0,
+		"parityHeld": 0,
 		"deadends": 0,
 		"goneNow": 0
 	},
