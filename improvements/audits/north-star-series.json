@@ -155,6 +155,14 @@
 			"ok": 2305,
 			"probes": 2305,
 			"evidence": "improvements/engine/weekly/engine-a-recall-latest.json"
+		},
+		{
+			"date": "2026-12-06",
+			"label": "Engine A full matrix (8 buckets)",
+			"okRate": 100,
+			"ok": 2305,
+			"probes": 2305,
+			"evidence": "improvements/engine/weekly/engine-a-recall-latest.json"
 		}
 	]
 }
