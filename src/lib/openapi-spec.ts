@@ -118,6 +118,7 @@ import {
 	LAUNCH_KNOWN_BASES,
 	LAUNCH_PERIODS,
 	type MONTH_FIELDS,
+	OUTSIDE_CALLER_READINGS,
 	PLAN_TYPES,
 	PUBLISHED,
 	READABLE_KINDS,
@@ -1759,7 +1760,8 @@ const COHORT_PROJECT = {
 		},
 		sourcesSeeingIt: {
 			type: "integer",
-			description: "Distinct sources with an event for it.",
+			description:
+				"Distinct sources among the project's journey events: the number of different source values GET /api/cohort/journey serves for it.",
 		},
 		firstSignal: cd(
 			"First strong signal (a domain or archive date never counts).",
@@ -1897,6 +1899,13 @@ const COHORT_PROJECT = {
 				},
 				note: cs("What the count leaves out, when it does."),
 			},
+		},
+		day180OutsideCaller: {
+			type: "string",
+			nullable: true,
+			enum: [...OUTSIDE_CALLER_READINGS],
+			description:
+				"Whether an account outside the team called the project inside its day-180 window, by the chain block and the monthly table (meta.definitions.day180OutsideCaller). null where day180Chain is null.",
 		},
 		day180Code: cs("Day-180 window on code: active, not active, not covered."),
 		day180Onchain: cs(
@@ -18290,6 +18299,31 @@ export const partnerSpec: OpenAPISpec = {
 					eventsBarChecked: {
 						type: "integer",
 						description: "How many that bar could be checked for.",
+					},
+					outsideCallerInWindow: {
+						type: "integer",
+						description:
+							"Past day 180, with an account outside the team calling inside the window (day180OutsideCaller in the window).",
+					},
+					outsideCallerEdgeMonthOnly: {
+						type: "integer",
+						description:
+							"Past day 180, whose only outside caller is in a month the window covers in part (day180OutsideCaller edge month only).",
+					},
+					outsideCallerNoneInWindow: {
+						type: "integer",
+						description:
+							"Past day 180, read with no outside caller inside the window (day180OutsideCaller none in the window).",
+					},
+					outsideCallerCouldNotCheck: {
+						type: "integer",
+						description:
+							"Past day 180, with a chain block and no reading of outside callers (day180OutsideCaller could not check).",
+					},
+					eventsBarNotMetOutsideCallerInWindow: {
+						type: "integer",
+						description:
+							"Under the 1,000-event bar (not met) and still called by an outside account inside the window.",
 					},
 					activeSlugs: {
 						type: "array",

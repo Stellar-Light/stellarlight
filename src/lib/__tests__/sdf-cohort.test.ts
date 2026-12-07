@@ -40,6 +40,8 @@ import {
 	journeyOf,
 	kindsReadable,
 	launchPeriodOf,
+	MONTH_FIELDS,
+	outsideCallerOf,
 	RETENTION_DEFINITIONS,
 	retentionTable,
 	servedText,
@@ -115,6 +117,7 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		day180Reading: null,
 		day180KindsReadable: null,
 		day180Chain: null,
+		day180OutsideCaller: null,
 		builderSupport: [],
 		day180TwoSignals: null,
 		day180SignalKinds: null,
@@ -179,6 +182,7 @@ const BUNDLE: CohortBundle = {
 				eventsBar: "met",
 				note: null,
 			},
+			day180OutsideCaller: "in the window",
 			confidence: "high",
 			confidenceScore: 3,
 			confidenceBasis: "day-180 signals seen: on-chain (2) + code (1) = 3",
@@ -538,6 +542,68 @@ describe("day-180 kinds readable", () => {
 		expect(kindsReadable("active", "not covered")).toEqual(["code"]);
 		expect(kindsReadable("not active", "active")).toEqual(["on-chain", "code"]);
 		expect(kindsReadable("not covered", null)).toEqual([]);
+	});
+});
+
+describe("day-180 outside caller", () => {
+	// launch 2025-01-01: the window runs 2025-05-31 to 2025-07-30, so June is
+	// wholly inside it and May and July are edge months
+	const chain = {
+		contractsRead: 1,
+		events: null,
+		eventsIsFloor: false,
+		eventsOutsideTeam: null,
+		outsideIsFloor: false,
+		outsideCallers: null,
+		callersIsFloor: false,
+		eventsBar: "could not check" as const,
+		note: null,
+	};
+	const month = (m: string, outside: boolean | null) =>
+		MONTH_FIELDS.map((f) =>
+			f === "slug"
+				? "x"
+				: f === "month"
+					? m
+					: f === "outsideCaller"
+						? outside
+						: null,
+		);
+	it("counts a month wholly inside the window, and only flags an edge month", () => {
+		expect(outsideCallerOf("2025-01-01", chain, [month("2025-06", true)])).toBe(
+			"in the window",
+		);
+		expect(
+			outsideCallerOf("2025-01-01", chain, [
+				month("2025-05", true),
+				month("2025-06", null),
+			]),
+		).toBe("edge month only");
+		expect(
+			outsideCallerOf("2025-01-01", chain, [
+				month("2025-05", false),
+				month("2025-06", false),
+				month("2025-07", false),
+			]),
+		).toBe("none in the window");
+		expect(outsideCallerOf("2025-01-01", chain, [])).toBe("could not check");
+		expect(outsideCallerOf("2025-01-01", null, [])).toBeNull();
+	});
+	it("trusts the chain block's own count over the months", () => {
+		expect(
+			outsideCallerOf(
+				"2025-01-01",
+				{ ...chain, eventsOutsideTeam: 3, eventsBar: "not met", events: 3 },
+				[],
+			),
+		).toBe("in the window");
+		expect(
+			outsideCallerOf(
+				"2025-01-01",
+				{ ...chain, events: 0, eventsOutsideTeam: 0, eventsBar: "not met" },
+				[month("2025-05", true)],
+			),
+		).toBe("none in the window");
 	});
 });
 
@@ -1313,6 +1379,8 @@ describe("day-180 breakdown table", () => {
 			couldStillPass: 0,
 			eventsBarMet: 1,
 			eventsBarChecked: 1,
+			outsideCallerInWindow: 1,
+			eventsBarNotMetOutsideCallerInWindow: 0,
 			slugs: ["alpha", "beta"],
 		});
 	});

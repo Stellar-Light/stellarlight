@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-07",
+		surfaces: ["api"],
+		version: "spec@1.9.175",
+		type: "fixed",
+		summary:
+			"Partner-only cohort data: each project row past day 180 says whether an account outside the team called it inside its day-180 window (day180OutsideCaller), and the retention table counts those rows beside the events bar, including the projects under the bar that still had outside callers.",
+		detail:
+			"No public operation changed. day180OutsideCaller reads in the window, edge month only, none in the window or could not check, from the window's own count and from months that lie wholly inside the window; no transaction is dated, so a call in a month the window only partly covers is not counted as in it. sourcesSeeingIt now counts the distinct sources among the project's served journey events, as its description says. lastSignOfLife is never older than the row's own last activity or a sign of life its evidence notes date. confidenceBasis names a status dispute only where statusDisputed is true, and otherwise says our own data contradicts the record. A day-180 window whose contracts had emitted no event by its end says why it cannot be called quiet, and a chain note that could not be read whole says how it stands beside day180Onchain. The start page answers two more questions (contracts that belong to no listed project, and a project's status history) and its events-bar question asks for every row in one page. cannotSee says SCF milestone updates are not read.",
+	},
+	{
 		date: "2026-12-05",
 		surfaces: ["api"],
 		version: "spec@1.9.174",

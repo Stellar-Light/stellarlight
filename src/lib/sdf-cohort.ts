@@ -133,6 +133,14 @@ export const HACKATHON_TABLES = ["events", "entries"] as const;
 export const TRUE_FALSE_UNKNOWN = ["true", "false", "unknown"] as const;
 /** SDF's plan's on-chain events bar around day 180. */
 export const EVENTS_BAR = ["met", "not met", "could not check"] as const;
+/** Whether an account outside the team called the project inside its day-180
+ * window (meta.definitions.day180OutsideCaller). */
+export const OUTSIDE_CALLER_READINGS = [
+	"in the window",
+	"edge month only",
+	"none in the window",
+	"could not check",
+] as const;
 
 export interface BuildAward {
 	/** SCF round number. */
@@ -217,6 +225,9 @@ export interface CohortProject {
 	day180KindsReadable: (typeof READABLE_KINDS)[number][] | null;
 	/** Events counted inside the window; null without a window or a contract. */
 	day180Chain: Day180Chain | null;
+	/** An outside caller inside the window, by the chain block and the months;
+	 * null where day180Chain is null. */
+	day180OutsideCaller: (typeof OUTSIDE_CALLER_READINGS)[number] | null;
 	day180Code: string | null;
 	day180Onchain: string | null;
 	day180TwoSignals: (typeof DAY180_TWO_SIGNAL_READINGS)[number] | null;
@@ -766,8 +777,8 @@ export function cohortStart(b: CohortBundle) {
 			},
 			{
 				ask: "Does it meet our bar of 1,000 on-chain events around day 180?",
-				get: "/api/cohort/projects?launchPeriod=since-soroban&fields=slug,scfAwarded,launchKnownBasis,launchDate,day180Date,day180TwoSignals,day180Chain",
-				read: "day180Chain.eventsBar on each row (met, not met or could not check; day180Chain is null where the window was not read: no contract or asset of its own that we hold, or no dated launch), with the events and outside callers counted and the note saying what was read. JSON, because day180Chain is an object; retention's eventsBarMet and eventsBarChecked give the totals.",
+				get: "/api/cohort/projects?launchPeriod=since-soroban&limit=500&fields=slug,scfAwarded,launchKnownBasis,launchDate,day180Date,day180TwoSignals,day180Chain,day180OutsideCaller",
+				read: "day180Chain.eventsBar on each row (met, not met or could not check; day180Chain is null where the window was not read: no contract or asset of its own that we hold, or no dated launch), with the events and outside callers counted and the note saying what was read. day180OutsideCaller says whether an account outside the team called the project inside the window, which a project under the bar can still show. limit=500 returns every row in one page (meta.counts.total says how many). JSON, because day180Chain is an object; retention's eventsBarMet and eventsBarChecked give the totals, and outsideCallerInWindow and eventsBarNotMetOutsideCallerInWindow the outside callers.",
 			},
 			{
 				ask: "Which contracts belong to a project, and how sure are you?",
@@ -778,6 +789,11 @@ export function cohortStart(b: CohortBundle) {
 				ask: "I have contract or account ids. Whose are they?",
 				get: "/api/cohort/contracts?id=CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
 				read: "Up to 200 ids with commas. Each known id comes back with its project and how it is tied; meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist.",
+			},
+			{
+				ask: "Which verified mainnet contracts belong to no listed project?",
+				get: "/api/cohort/contracts?tier=unattached&format=csv",
+				read: "One line per contract (tier unattached, slug empty): evidenceUrl is the repository its code sits in, and note says why it belongs to no listed project where we know (a hackathon entry, a course or workshop project, a repository no longer public). An empty note means we do not know why.",
 			},
 			{
 				ask: "A plain spreadsheet of every project",
@@ -793,6 +809,11 @@ export function cohortStart(b: CohortBundle) {
 				ask: "What has SCF paid for, and who delivered mainnet?",
 				get: "/api/cohort/awards?kind=build&format=csv",
 				read: "One row per award: amountUsd, paidShare, paidThrough, mainnetTranchePaid, plannedMainnetBy. Totals by round: deliveryByRound in /api/cohort/retention.",
+			},
+			{
+				ask: "When did a project's status change, for example from Live to Inactive?",
+				get: "/api/cohort/projects?fields=name,slug,status,statusHistory,inactiveRecordedOn,statusDisputed&format=csv",
+				read: "statusHistory on each line is every change we recorded since 2026-06-14, oldest first, each with from, to, date and the ground it rested on; [] means none recorded. Each date is the day we recorded the change, not the day the project stopped: for the stop itself, ask the next question. statusDisputed true marks a row whose status our own data contradicts.",
 			},
 			{
 				ask: "Which projects stopped, and when?",
@@ -952,6 +973,7 @@ export const RETENTION_DEFINITIONS = [
 	"day180",
 	"day180KindsReadable",
 	"day180Chain",
+	"day180OutsideCaller",
 	"operatingNow",
 	"observable",
 	"confidence",
@@ -965,6 +987,7 @@ export const RETENTION_DEFINITIONS = [
 
 export const COHORT_CANNOT_SEE = [
 	"Exact SCF tranche approval and payment dates: SDF holds them. We read SCF's paid amounts, and dates only through web archive captures of SCF pages since about March 2026, so a launch known from SCF's payment carries an upper bound, not a date.",
+	"SCF milestone updates (the progress a team reports between tranches) are not read: neither their text nor their dates. A tranche paid says SCF accepted a deliverable, not what the update said.",
 	"Contract callers are measured for the projects with ids in our map (usage on each row): distinct accounts outside the team in the 90 days to the read, from Stellar Index events and Horizon transactions. The team is excluded where our map, a contract's storage or its behaviour names it; a team bot no record names counts as one user, and samples or read caps make some counts a floor (usage[].lowerBound).",
 	"SDF's plan's events bar (1,000 on-chain events in the 60 days around day 180, deployer excluded) is read for projects whose contracts or asset we know (day180Chain). It leaves out the team accounts we can name; a team account no record names counts as an outside one, and a contract we have not tied to its project is not counted at all. Where every day of a window was read from SDF's public ledger files (the open copy of every mainnet ledger SDF publishes on AWS), the counts come from those; elsewhere from Stellar Index's event history, which limited our reads partway through this snapshot. A window read in part gives a floor, and a floor under 1,000 reads could not check, never not met (day180Chain.note says which source and what was read).",
 	"Closed-source products: with no public code, silence in commits says little. Absence of a reading is never inactivity.",
@@ -999,7 +1022,7 @@ export const COHORT_DEFINITIONS = {
 	day180TwoSignals:
 		"SDF's plan definition, the headline: active at day 180 needs at least two independent signal kinds in the window (day 150 to day 210 after a dated launch), and commits are never enough alone. Kinds we can read: on-chain (contract events, counted events or account operations, new trustlines), code (commits, releases and package versions are one kind, the repository), SCF (an award decided in the window, or a tranche paid inside it; a submission not awarded is not a signal), hackathon (an entry that became the project, at an event that ended in it). On chain any sender counts; the kind is left out only where every transaction in the window was looked up and all were the team's own, and day180Signals says so. one signal kind: not active by this definition. For a bar of three kinds, count day180SignalKinds. Social posts, news and reported users are not read; composability is not dated. no activity seen, could not check, too early and no launch date are read as in day180.",
 	day180:
-		"Ours, shown beside SDF's plan definition: one signal is enough. The window is day 150 to day 210 after launch. activity seen: at least one signal showed activity in the window. no activity seen: a signal source held a value for the window and none showed activity (read it with day180SignalsChecked). could not check: nothing we hold has a value for that window (in day180Reading the value carries that reason in brackets). too early: day 210 is after the readings' date. A project that launched on chain is only called quiet by its contract events or its asset's trustlines.",
+		"Ours, shown beside SDF's plan definition: one signal is enough. The window is day 150 to day 210 after launch. activity seen: at least one signal showed activity in the window. no activity seen: a signal source held a value for the window and none showed activity (read it with day180SignalsChecked). could not check: nothing we hold has a value for that window, or the only value is a zero from contracts that had emitted no event by the window's end, which cannot tell use from quiet (in day180Reading the value carries the reason in brackets). too early: day 210 is after the readings' date. A project that launched on chain is only called quiet by its contract events or its asset's trustlines.",
 	operatingNow:
 		"Ours, not in SDF's plan. For SCF projects whose first award is at least 180 days old on the readings' date: the strongest current evidence it operates. on-chain: an event on a contract proved to be the project's, or a movement of its own asset, in the last 90 days; any caller counts, the team's own and keeper calls included and no deployer excluded, so this is activity on chain, not use by others (usage measures that). product: the live product shows Stellar (product probe, meta.asOfDates.productProbe). person: a person's check recorded in the directory in the last 90 days. app: a store release in the last 180 days (a longer window). code: commits in the last 3 months, maintenance, counted apart. recorded inactive: the directory's status, served as recorded and read before any evidence; evidenceNotes says where our own data contradicts it. none: no reading, never inactive. null: first award under 180 days old or no SCF award, not read, and left out of every denominator.",
 	observable:
@@ -1025,7 +1048,7 @@ export const COHORT_DEFINITIONS = {
 	statusHistory:
 		"Every status change we can prove, back to 2026-06-14: from the directory's daily snapshots since 2026-10-02, and before that from the dated public record of our own decisions. Each date is the day we recorded the change (dateMeans recorded), which says when we looked and never when a project stopped; many were recorded in batches. reported would be a day a source gives for the change itself. Rows folded into another row as duplicates are left out. A change that did not hold, because our own daily job wrote the old status back, is followed by the change back, dated by the first day a source shows it. basis and url are the ground the directory's row named that day; url can be a page that shows only that something is gone. [] means none recorded, not that the status never changed.",
 	shutdown:
-		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range; where the statement gives no day of its own, the range runs from the event it names to the day the statement is first seen, and shutdownWhat says so. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which for most projects is more than a year after the last sign of life, so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
+		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range; where the statement gives no day of its own, the range runs from the event it names to the day the statement is first seen, and shutdownWhat says so. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. It is never older than the row's own lastActivity or a sign of life its evidenceNotes date, except where that act is the stop announcement itself; where only the month is known, the date is the month's first day and lastSignOfLifeWhat says so. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which for most projects is more than a year after the last sign of life, so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
 	awards: `One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). An award sits on the project whose site, code or account SCF's page names, which is not always the directory row of the same name. Two awards in SCF's round lists (rounds 15 and 18) have no project page and are not here. status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). A Public Goods page can also show one entry at Schedule Payment with no round or amount; SCF's own project list counts no award for it, so it is left out. Awarded (50%) and Awarded (10%) are SCF's words too, on some Public Goods awards and a few awards of rounds 17 to 21; SCF's pages do not say what the percentage is of, so no figure here is worked out from it. amountUsd is the figure on the submission; on a few dozen pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); 1 when the page shows at least the whole award paid (some pages show about 1% more paid than awarded); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since ${SCF_PAGES_READ_SINCE}, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: the award's SCF page shows a paid total at least its own awarded total, to within one dollar (SCF's pages round: 89,499.99 paid of 89,500 is paid), which matters where the share itself could not be read. It is the page's figure: a project with awards on two pages is paid in full only when both are (scfPaidAtLeastAwarded on the project row). onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one. ?mainnetPaid=unknown lists the awards where that cannot be read, which includes every award that is not a Build award; with true or false, meta.counts.mainnetPaidUnknown says how many were left out.`,
 	hackathons:
 		"Hackathon entries tied to the project, with the placement and prize the event's results give. basis product: the entry is this project, by its repository, site, submission links or name and owner. basis team: the project's own organisation entered another product (its GitHub organisation, or the team's own statement). A shared personal account alone is not enough. [] means none tied, not none entered. The events behind it, and the ones with no public results, are in GET /api/cohort/hackathons.",
@@ -1037,12 +1060,14 @@ export const COHORT_DEFINITIONS = {
 		"Which of on-chain activity and code had data for the project's day-180 window: the same reads as day180Onchain and day180Code, where a kind is readable when it reads active or not active and not when it reads not covered. A project with one of the two can hardly show two independent kinds, so compare active only among projects with both, or read its misses as could not see.",
 	day180Chain:
 		"On-chain events counted inside the window, day 150 to day 210 after the launch: every event, and the events from transactions that no account we know as the team's sent. Counted over the project's proved and labelled contracts (/api/cohort/contracts), the contracts those created (a factory's pools and vaults, which the contract list does not name one by one) and the token contracts of the assets its issuer issues; note gives the number. An asset's movements are events too, which is how a window before Soroban went live can hold some. eventsBar is SDF's plan's test: at least 1,000 events in those 60 days with the team left out. A value marked as a floor was read up to a cap or in part, so the real one is higher; a window read in part reads could not check until it reaches 1,000, never not met. null: no launch day, the window is not over, or no contract or asset of the project's is known. could not check with nothing counted: the row holds contracts or assets and they could not be read, or they never emitted an event; note says which.",
+	day180OutsideCaller:
+		"Whether an account outside the team called the project inside its day-180 window (day 150 to day 210 after the launch day): the test of use that SDF's plan's events bar leaves out for a project with fewer than 1,000 events. in the window: the chain block counted events from senders outside the team, or the monthly table shows an outside caller (monthly outsideCaller true) in a month that lies wholly inside the window. edge month only: the only outside caller is in a month the window covers in part, so the call may fall before or after the window; no transaction is dated here, so it is not counted as in the window. none in the window: the window was read whole and held no event, or every sender was looked up and all were the team's, or every month the window touches reads outsideCaller false. could not check: none of these could be read. null where day180Chain is null. The team is left out as in the monthly table: a team account no record names counts as outside.",
 	builderSupport:
 		"Support our records show: SCF award, and hackathon prize (the project's own entry placed or won money at an event we hold results for). Not the whole of SDF's plan's builder-support funded origin (see cannotSee). [] means none we hold, not none received.",
 	months:
 		"One row per project and month since 2024-02, for projects at least one monthly source can see; a project with no rows cannot be followed by month, which is not the same as quiet (in JSON, meta.slugsWithNoMonths names the slugs asked for that have none). commits, activeRepos, releases, packageVersions and tvlUsd were read from 2024-06 on: an earlier month is null for them. A project's rows start at the first month any source saw it, so an early month missing is before we could see it, not a quiet month. A month after a source's last read is null for that source, never 0. null: we could not see it. 0: read, and there was none. commits, activeRepos, releases and packageVersions are from the project's public repositories and packages. npmDownloads is npm's own counter for packages tied to the project: it counts build servers and mirrors, so read the trend and not the size. contractEvents counts events of the project's own contracts and asset, from any caller; contractEventsIsFloor means contractEvents is a lower bound: a contract with 500 or more events in a month is counted as 500, a protocol with more than 60 pools is read through its 20 most active, or one of the project's contracts could not be read that month. With the flag set and contractEvents null, nothing could be counted, which is not zero. outsideCaller true: at least one transaction that month was sent by an account that is not the team's, as far as we can name it, with that transaction in outsideCallerTx. false: every transaction behind that month's events was looked up and all were the team's, or the month had no event. null: not every transaction was looked up, and none of those looked up came from outside. For an issued asset, an outside caller is an account other than the issuer and the project's known accounts that sent an operation moving the asset to or from another account that month. A path payment or an order-book offer does not count: the read cannot tell a trade routed through the asset, or an account paying itself through the order book, from use, so a month with only those reads null. A plain payment an account sends to itself, or a transfer of zero, is not yet told apart from use: the read keeps each operation's type and sender, not its destination or amount, so a few asset months read true on such payments. An Inactive project's status is never disputed on its asset's movement alone. accountOps are operations of the project's own accounts, read from 2025-10 on. A payment into those accounts from outside the team worth under one US cent is not counted: such payments were taken out of the months after an account's newest other operation, the month holding that operation counts at most what it shows, and earlier months may still include them. tvlUsd is the month-end value on Stellar from DefiLlama. scfAwards and hackathonEntries are the rows of /api/cohort/awards and of the entries table, dated to the round's decision and the event's end; an award with no decision day is in no month. partial: the month is not over.",
 	retentionTable:
-		"sorobanEra.table, and GET /api/cohort/retention?format=csv: launches since Soroban's mainnet cut by launch half-year, project type, confidence, builder support (SCF award or hackathon prize on record, against none: on the group All projects this is the plan's two origins as far as our records go), launch timing, first award round, type and size, and days from award to launch, for SCF-funded, everyone else, and all projects together (group). A project is in one row of each cut; slugs names the projects in the row and activeSlugs the ones active at day 180 (slugs=false leaves both lists out). bothReadable: past day 180 with data for both code and on-chain activity. activeOfBoth: how many of those were active, a rate for that smaller group only, which can sit outside the row's floor and ceiling. Read the floor and ceiling first: active over reachedDay180 is a floor, because a project we can see only through its code almost never shows a second kind; couldStillPass counts those not shown active where a kind could not be read (day180TwoSignals could not check, or one signal kind with fewer than two of code and on-chain in day180KindsReadable), so the true share is between active and active plus couldStillPass, over reachedDay180. The three shares are worked out on each row: activeShareOfBoth, activeShareFloor and activeShareCeiling, as fractions of 1, null where nothing is in the denominator. activeNotCountingScf leaves out SCF awards and tranches as a signal, which everyone else cannot have: use it to compare the two groups. eventsBarMet of eventsBarChecked is SDF's 1,000-event test. With fewer than about 20 projects in a row, use the counts and not a percentage.",
+		"sorobanEra.table, and GET /api/cohort/retention?format=csv: launches since Soroban's mainnet cut by launch half-year, project type, confidence, builder support (SCF award or hackathon prize on record, against none: on the group All projects this is the plan's two origins as far as our records go), launch timing, first award round, type and size, and days from award to launch, for SCF-funded, everyone else, and all projects together (group). A project is in one row of each cut; slugs names the projects in the row and activeSlugs the ones active at day 180 (slugs=false leaves both lists out). bothReadable: past day 180 with data for both code and on-chain activity. activeOfBoth: how many of those were active, a rate for that smaller group only, which can sit outside the row's floor and ceiling. Read the floor and ceiling first: active over reachedDay180 is a floor, because a project we can see only through its code almost never shows a second kind; couldStillPass counts those not shown active where a kind could not be read (day180TwoSignals could not check, or one signal kind with fewer than two of code and on-chain in day180KindsReadable), so the true share is between active and active plus couldStillPass, over reachedDay180. The three shares are worked out on each row: activeShareOfBoth, activeShareFloor and activeShareCeiling, as fractions of 1, null where nothing is in the denominator. activeNotCountingScf leaves out SCF awards and tranches as a signal, which everyone else cannot have: use it to compare the two groups. eventsBarMet of eventsBarChecked is SDF's 1,000-event test. outsideCallerInWindow, outsideCallerEdgeMonthOnly, outsideCallerNoneInWindow and outsideCallerCouldNotCheck count the rows past day 180 by day180OutsideCaller (only rows with a chain block have one), and eventsBarNotMetOutsideCallerInWindow counts the rows under the bar (not met) that still had an outside caller inside the window. With fewer than about 20 projects in a row, use the counts and not a percentage.",
 	sorobanEra:
 		"SDF's plan's recommended scope: projects that launched on or after 2024-02-20, the day Soroban went live on mainnet (launchPeriod since-soroban). dated: a launch with its own day, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. byWindowOnly: proved to have launched between two dates after that day. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). The other four counts are the rest of the group by launchPeriod, so the five periods add up to it.",
 	evidenceNotes:
@@ -1702,6 +1727,65 @@ export const kindsReadable = (code: string | null, onchain: string | null) => [
 	...(READ.test(code ?? "") ? (["code"] as const) : []),
 ];
 
+/**
+ * Whether an account outside the team called the project inside its day-180
+ * window (day 150 to day 210 after the launch day). Read from what the bundle
+ * serves and nothing else: the chain block's own count, which is exact to the
+ * window, and the monthly table, which is exact only to the month. No
+ * transaction is dated here, so a call in a month the window only partly
+ * covers stays "edge month only". null without a launch day or a chain block.
+ */
+export function outsideCallerOf(
+	launchDate: string | null,
+	chain: Day180Chain | null,
+	months: MonthTuple[],
+): (typeof OUTSIDE_CALLER_READINGS)[number] | null {
+	if (!launchDate || !chain) return null;
+	const at = (days: number) =>
+		new Date(Date.parse(launchDate.slice(0, 10)) + days * 86_400_000)
+			.toISOString()
+			.slice(0, 10);
+	const from = at(150);
+	const to = at(210);
+	const month = MONTH_FIELDS.indexOf("month");
+	const caller = MONTH_FIELDS.indexOf("outsideCaller");
+	const lastDay = (m: string) =>
+		new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0))
+			.toISOString()
+			.slice(0, 10);
+	const over = months.filter((m) => {
+		const mo = String(m[month]);
+		return `${mo}-01` <= to && lastDay(mo) >= from;
+	});
+	const inside = over.filter((m) => {
+		const mo = String(m[month]);
+		return `${mo}-01` >= from && lastDay(mo) <= to;
+	});
+	// counted inside the window, or a month that lies wholly inside it
+	if (
+		(chain.eventsOutsideTeam ?? 0) > 0 ||
+		inside.some((m) => m[caller] === true)
+	)
+		return "in the window";
+	// the window was read whole and held no event: nobody called it in it
+	const readWhole =
+		chain.eventsBar !== "could not check" &&
+		chain.events === 0 &&
+		!chain.eventsIsFloor;
+	if (readWhole) return "none in the window";
+	if (over.some((m) => m[caller] === true)) return "edge month only";
+	// every sender was looked up and none was outside, or every month the
+	// window touches was read as the team's own or as quiet
+	if (
+		(chain.eventsOutsideTeam === 0 &&
+			!chain.outsideIsFloor &&
+			chain.eventsBar !== "could not check") ||
+		(over.length > 0 && over.every((m) => m[caller] === false))
+	)
+		return "none in the window";
+	return "could not check";
+}
+
 /** Before or since Soroban's mainnet, from the dated launch, else from the
  * bounds proved, else from SCF's payment of the mainnet tranche. */
 export function launchPeriodOf(
@@ -1828,6 +1912,8 @@ export function retentionTable(b: CohortBundle) {
 				const active = (p: CohortProject) => p.day180TwoSignals === "active";
 				const bar = (x: (typeof EVENTS_BAR)[number]) =>
 					count(past, (p) => p.day180Chain?.eventsBar === x);
+				const caller = (x: (typeof OUTSIDE_CALLER_READINGS)[number]) =>
+					count(past, (p) => p.day180OutsideCaller === x);
 				const couldStillPass = count(
 					past,
 					(p) =>
@@ -1859,6 +1945,16 @@ export function retentionTable(b: CohortBundle) {
 					activeShareCeiling: share(is("active") + couldStillPass, past.length),
 					eventsBarMet: bar("met"),
 					eventsBarChecked: bar("met") + bar("not met"),
+					outsideCallerInWindow: caller("in the window"),
+					outsideCallerEdgeMonthOnly: caller("edge month only"),
+					outsideCallerNoneInWindow: caller("none in the window"),
+					outsideCallerCouldNotCheck: caller("could not check"),
+					eventsBarNotMetOutsideCallerInWindow: count(
+						past,
+						(p) =>
+							p.day180Chain?.eventsBar === "not met" &&
+							p.day180OutsideCaller === "in the window",
+					),
 					activeSlugs: past
 						.filter(active)
 						.map((p) => p.slug)
