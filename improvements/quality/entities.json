@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T17:46:22.324Z",
+ "generatedAt": "2026-12-07T20:58:58.622Z",
  "surfaces": [
   {
    "surface": "code",
@@ -9770,11 +9770,11 @@
     },
     {
      "label": "slowing",
-     "count": 1264
+     "count": 1265
     },
     {
      "label": "active",
-     "count": 966
+     "count": 965
     },
     {
      "label": "unknown",
