@@ -42,6 +42,7 @@ import {
 	launchPeriodOf,
 	MONTH_FIELDS,
 	type MonthTuple,
+	outsideCallerOf,
 	parseRegister,
 	planTypeOf,
 	SCF_PAGES_READ_SINCE,
@@ -348,6 +349,35 @@ const chainOf = (slug: string, launch: string | null): Day180Chain | null => {
 		);
 	return rest;
 };
+// A window whose contracts had emitted no event by its end, and none since:
+// its zero cannot tell use from quiet.
+const SILENT = "had emitted an event by then, and none has since";
+const silentWindow = (slug: string) =>
+	!!chain[slug]?.note?.includes(SILENT) &&
+	/^could not check \(no source of its contract events/.test(
+		fingerprint.get(slug)?.day180_reading ?? "",
+	);
+// The note says why a silent window is not a quiet one, and where this count
+// could not be read while day180Onchain reads not active, it says so too.
+const chainNoted = (
+	slug: string,
+	launch: string | null,
+	onchain: string | null,
+): Day180Chain | null => {
+	const c = chainOf(slug, launch);
+	if (!c?.note) return c;
+	let note = c.note.replace(
+		"does carry events",
+		"does carry events (left out because a widely held token's events count every holder's transfers and trades, not only the project's use)",
+	);
+	if (/had emitted an event by then/.test(note))
+		note +=
+			"; a contract can be called without emitting an event, so a window with none is not a quiet one";
+	if (c.eventsBar === "could not check" && onchain === "not active")
+		note +=
+			"; day180Onchain still reads not active, by the reads day180SignalsChecked names: this count was not read whole, so it neither confirms nor contradicts that";
+	return { ...c, note };
+};
 // What a project holds on chain is read off the ids list, so the row and
 // GET /api/cohort/contracts cannot differ. An asset's built-in token contract
 // (kind asset-contract) is in neither count.
@@ -532,7 +562,9 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			launchWindow: x.launchWindow,
 			launchPeriod: cohort.has(f.slug) ? launchPeriodOf(x) : null,
 			day180Date: str(c.day180_date),
-			day180Reading: str(f.day180_reading),
+			day180Reading: silentWindow(f.slug)
+				? "could not check (none of its contracts had emitted an event by the window's end, and a contract can be called without emitting one, so the window cannot be called quiet)"
+				: str(f.day180_reading),
 			day180Signals: list(c.day180_signals),
 			day180SignalsChecked: list(c.day180_signals_checked),
 			// The same reads day180Code and day180Onchain report: a kind was
@@ -544,14 +576,22 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180Chain:
 				!str(c.day180_date) || /^too early/i.test(str(f.day180_reading) ?? "")
 					? null
-					: chainOf(f.slug, str(f.launch_date)),
+					: chainNoted(f.slug, str(f.launch_date), str(c.day180_onchain)),
+			day180OutsideCaller: null, // from the months, below
 			day180Code: str(c.day180_code),
 			day180Onchain: str(c.day180_onchain),
 			day180TwoSignals: x.day180TwoSignals,
 			day180SignalKinds: x.day180SignalKinds,
 			confidence: x.confidence,
 			confidenceScore: x.confidenceScore,
-			confidenceBasis: x.confidenceBasis,
+			// A sign of life after a stop lowers confidence; it is a status
+			// dispute only where statusDisputed says so.
+			confidenceBasis: x.statusDisputed
+				? x.confidenceBasis
+				: (x.confidenceBasis?.replace(
+						"a status dispute: ",
+						"contradicted by our own data (see evidenceNotes): ",
+					) ?? null),
 			planType: planTypeOf(category),
 			operatingNow: str(f.operating_now),
 			operatingEvidenceDate: str(o.evidence_date),
@@ -655,6 +695,36 @@ for (const e of journeyRows) {
 		e.strength,
 		e.basis.replace("; see scf_cohort.csv", ""),
 	]);
+}
+
+// sourcesSeeingIt counts the distinct sources among the journey events served.
+for (const p of projects)
+	p.sourcesSeeingIt = new Set((journey[p.slug] ?? []).map((e) => e[7])).size;
+
+// lastSignOfLife is the newest sign we hold for an Inactive row: the stop
+// record's own, or the row's last activity unless that act is the stop
+// announcement itself.
+const STOP_ACT = /stop|shut|clos/i;
+const signOf = (p: CohortProject) =>
+	p.status === "Inactive" &&
+	p.lastActivity &&
+	p.lastActivityEvent &&
+	!STOP_ACT.test(p.lastActivityEvent)
+		? p.lastActivity.slice(0, 10)
+		: null;
+for (const p of projects) {
+	const day = signOf(p);
+	if (!day || day <= (p.lastSignOfLife ?? "")) continue;
+	const e = (journey[p.slug] ?? []).find(
+		(j) => j[0].slice(0, 10) === day && j[4] === p.lastActivityEvent,
+	);
+	p.lastSignOfLife = day;
+	const what = e?.[5] ? `${p.lastActivityEvent}, ${e[5]}` : p.lastActivityEvent;
+	p.lastSignOfLifeWhat =
+		p.lastActivityPrecision === "month"
+			? `${what} in ${day.slice(0, 7)}: the month is known, not the day (the monthly table)`
+			: `${what} (${e?.[7] ?? "the monthly table"})`;
+	p.lastSignOfLifeUrl = e?.[6] ?? null;
 }
 
 const nameOf = new Map(projects.map((p) => [p.slug, p.name]));
@@ -835,6 +905,12 @@ for (const m of months) {
 	const slug = m[MF.slug] as string;
 	monthsOf.set(slug, [...(monthsOf.get(slug) ?? []), m]);
 }
+for (const p of projects)
+	p.day180OutsideCaller = outsideCallerOf(
+		p.launchDate,
+		p.day180Chain,
+		monthsOf.get(p.slug) ?? [],
+	);
 const plusDays = (iso: string, days: number) =>
 	new Date(Date.parse(iso.slice(0, 10)) + days * 86_400_000)
 		.toISOString()
@@ -1287,6 +1363,51 @@ for (const m of months) {
 		throw new Error(`${m[0]}: a month after the snapshot, ${month}`);
 	if (month === ASOF.slice(0, 7) && m[2] !== true)
 		throw new Error(`${m[0]}: ${month} is not over and not marked partial`);
+}
+
+// The audit fixes hold on every row: sourcesSeeingIt recounts from the
+// journey, a sign of life is never older than the row's own, a dispute is
+// named only where statusDisputed says so, and a chain note agrees with
+// day180Onchain.
+const SIGN_NOTE =
+	/^A sign of life .*(?:, on (\d{4}-\d{2}-\d{2}) \(\S+\)| in (\d{4}-\d{2}))\.$/;
+for (const p of projects) {
+	const seen = new Set((journey[p.slug] ?? []).map((e) => e[7])).size;
+	if (p.sourcesSeeingIt !== seen)
+		throw new Error(
+			`${p.slug}: sourcesSeeingIt ${p.sourcesSeeingIt}, its journey has ${seen} sources`,
+		);
+	if (p.status === "Inactive") {
+		const notes = (p.evidenceNotes ?? [])
+			.filter((n) => n.startsWith("A sign of life"))
+			.map((n) => {
+				const m = SIGN_NOTE.exec(n);
+				if (!m) throw new Error(`${p.slug}: a sign-of-life note with no date`);
+				return m[1] ?? `${m[2]}-01`;
+			});
+		for (const day of [signOf(p), ...notes])
+			if (day && day > (p.lastSignOfLife ?? ""))
+				throw new Error(
+					`${p.slug}: lastSignOfLife ${p.lastSignOfLife} is older than its own sign of ${day}`,
+				);
+	}
+	if (!p.statusDisputed && /status dispute/.test(p.confidenceBasis ?? ""))
+		throw new Error(`${p.slug}: confidenceBasis names a status dispute`);
+	const c = p.day180Chain;
+	if (
+		c?.eventsBar === "could not check" &&
+		p.day180Onchain === "not active" &&
+		!c.note?.includes("day180Onchain")
+	)
+		throw new Error(`${p.slug}: its chain note does not answer day180Onchain`);
+	if (
+		/^could not check/.test(p.day180Reading ?? "") &&
+		c?.note?.includes(SILENT) &&
+		!/emitted/.test(p.day180Reading ?? "")
+	)
+		throw new Error(`${p.slug}: a silent window read as uncovered`);
+	if ((p.day180OutsideCaller === null) !== (c === null))
+		throw new Error(`${p.slug}: day180OutsideCaller without a chain block`);
 }
 
 // Nothing private may ride along: no local paths and no internal ids
