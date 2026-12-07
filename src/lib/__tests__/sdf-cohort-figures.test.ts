@@ -259,15 +259,19 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 		[
 			"Funnel by launch timing",
 			(r) => {
-				const [before, after] = r.funnelByLaunchTiming;
+				const [before, after, unknown] = r.funnelByLaunchTiming;
 				return [
 					30,
 					before.operating,
 					before.read,
 					pct(before.operating, before.read),
+					30,
 					after.operating,
 					after.read,
 					pct(after.operating, after.read),
+					unknown.operating,
+					unknown.read,
+					pct(unknown.operating, unknown.read),
 				];
 			},
 		],
@@ -279,7 +283,7 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 					Object.entries(c.noReadingByCode).find(([x]) =>
 						x.startsWith(k),
 					)?.[1] ?? 0;
-				const [before, after] = c.byLaunchTiming;
+				const [before, after, unknown] = c.byLaunchTiming;
 				return [
 					c.operatingNow,
 					c.read,
@@ -296,6 +300,8 @@ const CHECKS: Array<[fact: string, numbers: (r: CohortRetention) => number[]]> =
 					before.read,
 					after.operating,
 					after.read,
+					unknown.operating,
+					unknown.read,
 				];
 			},
 		],
@@ -341,9 +347,9 @@ describe.skipIf(!bundle)("cohort figures equal the facts register", () => {
 
 	it("the SCF-confirmed funnel stage is the same rule as the register's retention row", () => {
 		const c = r.scfConfirmedRetention;
-		expect(c.launchBasis.dated + c.launchBasis.scfPaidBy).toBe(
-			c.launchAtLeast180DaysOld,
-		);
+		expect(
+			c.launchBasis.dated + c.launchBasis.bounded + c.launchBasis.scfPaidBy,
+		).toBe(c.launchAtLeast180DaysOld);
 		expect(c.read + c.notRead).toBe(c.launchAtLeast180DaysOld);
 		expect(r.funnel[1].projects).toBe(r.scf.launchKnown.projects);
 	});

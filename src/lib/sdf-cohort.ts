@@ -1032,7 +1032,7 @@ export const COHORT_DEFINITIONS = {
 	deliveryByRound:
 		"From SCF's own figures. Build awards whose paid share SCF's page figures give exactly, by round, and how many have the final (mainnet) tranche paid, over every directory row except drafts, as /api/projects/scf-rounds counts them, and the awards on an SCF page that no directory row holds yet (slug null in /api/cohort/awards). The tranche schedule: for rounds 41 on, the SCF Handbook's four tranches (10%, 20%, 30%, 40%, the last on mainnet launch); for rounds 30 to 40 it is inferred from the paid shares on single-award pages (one third, two thirds, all: three equal tranches, the third on mainnet), as the current Handbook does not state it. The latest rounds are still inside SCF's tranche deadlines.",
 	confidence:
-		"The confidence of a record's reading, by the cohort's rule: on-chain evidence weighs 2; SCF, hackathon and code (commits) weigh 1 each, summed over the evidence behind the reading (the day-180 kinds seen, or for no activity seen the kinds checked, or else the launch evidence). high: 3 or more; medium: 2; low: 1 or less. Always low when the launch is backfilled from SCF's payment bound, when our own data contradicts the record (evidenceNotes), or when no activity seen rests on code alone. SDF's plan rates any single signal low; under this rule on-chain alone reaches medium. confidenceBasis shows the sum. To apply the plan's own wording instead, rate a record low when launchKnownBasis is not dated, when statusDisputed is true, or when day180SignalKinds names fewer than two kinds. ?confidence= on the project list gives the records to review, and the day-180 table has a confidence cut, so the headline can be read with its error bar.",
+		"The confidence of a record's reading, by the cohort's rule: on-chain evidence weighs 2; SCF, hackathon and code (commits) weigh 1 each, summed over the evidence behind the reading (the day-180 kinds seen, or for no activity seen the kinds checked, or else the launch evidence). high: 3 or more; medium: 2; low: 1 or less. Always low when the launch is backfilled from SCF's payment bound, when our own data contradicts the record (statusDisputed, or a sign of life after we recorded it Inactive, both in evidenceNotes; other evidenceNotes are context and leave confidence alone), or when no activity seen rests on code alone. SDF's plan rates any single signal low; under this rule on-chain alone reaches medium. confidenceBasis shows the sum. To apply the plan's own wording instead, rate a record low when launchKnownBasis is not dated, when statusDisputed is true, or when day180SignalKinds names fewer than two kinds. ?confidence= on the project list gives the records to review, and the day-180 table has a confidence cut, so the headline can be read with its error bar.",
 	planType:
 		"SDF's plan's project types, mapped from the directory category: User-Facing App and Protocol/Contract to application, Infrastructure and Anchor to infrastructure, Tooling to developer tool, Asset to asset issuer (the plan's RWA provider or asset issuer type, which it leaves for SDF to decide: filter planType=asset issuer to see those rows, or leave them out). null where the directory gives no category, or one the plan has no type for (Partner Integration).",
 	usedByProjects:
@@ -1046,7 +1046,7 @@ export const COHORT_DEFINITIONS = {
 	contractsMentioned:
 		"How many live mainnet contracts the project's own repositories name that are not shown to be its own (GET /api/cohort/contracts?tier=mentioned). A lead to check, never counted as the project's contracts.",
 	statusHistory:
-		"Every status change we can prove, back to 2026-06-14: from the directory's daily snapshots since 2026-10-02, and before that from the dated public record of our own decisions. Each date is the day we recorded the change (dateMeans recorded), which says when we looked and never when a project stopped; many were recorded in batches. reported would be a day a source gives for the change itself. Rows folded into another row as duplicates are left out. A change that did not hold, because our own daily job wrote the old status back, is followed by the change back, dated by the first day a source shows it. basis and url are the ground the directory's row named that day; url can be a page that shows only that something is gone. [] means none recorded, not that the status never changed.",
+		"Every status change we can prove, back to 2026-06-14: from the directory's daily snapshots since 2026-10-02, and before that from the dated public record of our own decisions. Each date is the day we recorded the change (dateMeans recorded), which says when we looked and never when a project stopped; many were recorded in batches. reported would be a day a source gives for the change itself. Rows folded into another row as duplicates are left out. A change that did not hold, because our own daily job wrote the old status back, is followed by the change back, dated by the first day a source shows it. basis and url are the ground the directory's row named that day; url can be a page that shows only that something is gone; basis is null where the row named none. from is null where the row first appeared in the directory with that status; Draft is a row not yet published. [] means none recorded, not that the status never changed.",
 	shutdown:
 		"Three kinds of date, never mixed. shutdownFrom and shutdownTo: the day the project stopped, only where the project or its company said so itself (shutdownUrl is the statement, shutdownWhat says what exactly ended, shutdownAnnouncedFrom and To when it said so); the same day twice when one day is known, otherwise a range; where the statement gives no day of its own, the range runs from the event it names to the day the statement is first seen, and shutdownWhat says so. lastSignOfLife: for an Inactive project, the newest day a source shows it working (lastSignOfLifeWhat names the source); without a notice it stopped on that day or later. It is never older than the row's own lastActivity or a sign of life its evidenceNotes date, except where that act is the stop announcement itself; where only the month is known, the date is the month's first day and lastSignOfLifeWhat says so. Where lastSignOfLifeWhat says SCF paid the project after this day, the only sign is SCF's own payment, not the product working. inactiveRecordedOn: the day we recorded it Inactive, which for most projects is more than a year after the last sign of life, so it must not be read as a stop date. stopReportedByOthers: a stop only press or partners report. inactiveNote: why an Inactive row is not a plain stop (the company operates on other chains, a finished programme, its site still answers).",
 	awards: `One row per award on SCF's own project pages, whether or not the directory lists the project (slug null when it does not). An award sits on the project whose site, code or account SCF's page names, which is not always the directory row of the same name. Two awards in SCF's round lists (rounds 15 and 18) have no project page and are not here. status is SCF's own word: Awarded, or the sign-up step before the first payment (Information Collection, Test Transaction, Ready for Payment). A Public Goods page can also show one entry at Schedule Payment with no round or amount; SCF's own project list counts no award for it, so it is left out. Awarded (50%) and Awarded (10%) are SCF's words too, on some Public Goods awards and a few awards of rounds 17 to 21; SCF's pages do not say what the percentage is of, so no figure here is worked out from it. amountUsd is the figure on the submission; on a few dozen pages SCF's own project total differs from the sum of them, and Public Goods awards show no amount at all. decided is the closing day of the round's community vote as SCF's awards page lists it (the opening day where it lists no close), not the day money moved; awards outside a numbered round have none. paidShare is the part of a Build award SCF has paid, worked out from the paid total on SCF's page and the tranche schedule (thirds: rounds 30 to 40; four-tranche: rounds 41 on, 10% on acceptance, 30% after the MVP, 60% after testnet, 100% after mainnet); 1 when the page shows at least the whole award paid (some pages show about 1% more paid than awarded); null when the page's figures do not split exactly, and for every award that is not a Build award. paidShareSeenBy is the read that first showed that share and paidShareNotSeenAt the last read that did not: the payment fell between them. We have read SCF's pages since ${SCF_PAGES_READ_SINCE}, so a share already there then has no earlier bound here (mainnetPaidBy on the project row uses web archive captures too). plannedMainnetBy is the team's plan in its submission, not what happened, and null where we read no date there. plannedMainnetOverdueDays: the days that plan is past on the day we read SCF's pages, with the mainnet tranche not paid; SCF's own deadlines are not public, so this is the team's date and not SCF's. tranchesPaid of tranchesTotal counts the tranches the paid share covers. pagePaidAtLeastAwarded: the award's SCF page shows a paid total at least its own awarded total, to within one dollar (SCF's pages round: 89,499.99 paid of 89,500 is paid), which matters where the share itself could not be read. It is the page's figure: a project with awards on two pages is paid in full only when both are (scfPaidAtLeastAwarded on the project row). onchainMetric is the team's own text; SCF added the question in 2026, so few awards have one. ?mainnetPaid=unknown lists the awards where that cannot be read, which includes every award that is not a Build award; with true or false, meta.counts.mainnetPaidUnknown says how many were left out.`,
@@ -1640,25 +1640,24 @@ const SIZE_ORDER = [
 /** Past day 180 and read, split by when the launch came against the first
  * award: an older product funded later is not a launch the grant produced. */
 function byLaunchTiming(past: CohortProject[]) {
-	const before = (p: CohortProject) =>
-		p.launchKnownBasis === "dated" && p.launchBeforeFirstAward === true;
 	return (
 		[
+			["launched more than 30 days before the first award", true],
+			["launched within 30 days of the first award or after it", false],
 			[
-				"launched more than 30 days before the first award",
-				past.filter(before),
-			],
-			[
-				"launched on or after the first award, or known only from SCF's payment",
-				past.filter((p) => !before(p)),
+				"launch not known well enough to say, or known only from SCF's payment",
+				null,
 			],
 		] as const
-	).map(([group, rows]) => ({
-		group,
-		pastDay180: rows.length,
-		read: count(rows, read),
-		operating: count(rows, operating),
-	}));
+	).map(([group, flag]) => {
+		const rows = past.filter((p) => p.launchBeforeFirstAward === flag);
+		return {
+			group,
+			pastDay180: rows.length,
+			read: count(rows, read),
+			operating: count(rows, operating),
+		};
+	});
 }
 
 const callersOf = (p: CohortProject) =>
@@ -2021,7 +2020,12 @@ export function cohortRetention(b: CohortBundle) {
 		notRead: paidPast.length - paidRead.length,
 		launchBasis: {
 			dated: count(paidPast, (p) => p.launchKnownBasis === "dated"),
-			scfPaidBy: count(paidPast, (p) => p.launchKnownBasis !== "dated"),
+			bounded: count(paidPast, (p) => p.launchKnownBasis === "bounded"),
+			scfPaidBy: count(
+				paidPast,
+				(p) =>
+					p.launchKnownBasis !== "dated" && p.launchKnownBasis !== "bounded",
+			),
 		},
 		operatingNow: count(paidRead, operating),
 		codeOnly: count(paidRead, (p) => p.operatingNow === "code"),

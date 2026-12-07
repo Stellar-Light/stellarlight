@@ -18085,7 +18085,16 @@ export const partnerSpec: OpenAPISpec = {
 													type: "object",
 													properties: {
 														dated: { type: "integer" },
-														scfPaidBy: { type: "integer" },
+														bounded: {
+															type: "integer",
+															description:
+																"Launch inside a proved window that is not SCF's payment (launchKnownBasis bounded).",
+														},
+														scfPaidBy: {
+															type: "integer",
+															description:
+																"Launch known only from SCF's mainnet payment (paid by, or paid with no date).",
+														},
 													},
 												},
 												operatingNow: { type: "integer" },
@@ -18582,7 +18591,7 @@ export const partnerSpec: OpenAPISpec = {
 			CohortLaunchTiming: {
 				type: "object",
 				description:
-					"Past day 180, split by when the launch came against the first award: read = operating state read, operating = of those read.",
+					"Past day 180, split three ways by launchBeforeFirstAward (true, false, null): read = operating state read, operating = of those read.",
 				properties: {
 					group: { type: "string" },
 					pastDay180: { type: "integer" },
