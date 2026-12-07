@@ -1113,6 +1113,8 @@ export const BANNED_IN_BUNDLE = [
 	// a pointer to a file the reader does not have
 	/\blane [A-Z]{1,2}\d?\b|\bLane [A-Z]{1,2}\d?\b|\(our site\)|\bsee [\w-]+\.(?:csv|md|json|txt|py)\b/,
 	/\brecheck(?:ed)?\b|\baddend(?:um|a)\b|\bcold test\b|\bStage B\b/i,
+	// our snapshot called a round ("which this round leaves out"), not an SCF round
+	/\bthis round(?:'s)? (?:leaves|left|reads?|counts?|skips?)\b/i,
 	// a Windows path, an email address
 	/\b[A-Z]:\\Users\\|[\w.+-]+@[\w-]+\.[a-z]{2,}\b/,
 	// a value nobody filled in

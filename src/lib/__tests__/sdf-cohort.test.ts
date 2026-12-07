@@ -565,6 +565,10 @@ describe("what may not be served", () => {
 		expect(banned("see notes.txt")).toBe(true);
 		expect(banned("Lane H2 found it")).toBe(true);
 		expect(banned("after a recheck of the page")).toBe(true);
+		expect(
+			banned("its token contract, which this round leaves out, carries events"),
+		).toBe(true);
+		expect(banned("SCF round 30 paid this round's first tranche")).toBe(false);
 		expect(banned("write to someone@example.org")).toBe(true);
 		expect(banned("C:\\Users\\someone\\x")).toBe(true);
 		expect(banned('{"fact":"Contracts","value":"TODO"}')).toBe(true);
