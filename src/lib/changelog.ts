@@ -31,6 +31,26 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-05",
+		surfaces: ["api"],
+		version: "spec@1.9.174",
+		type: "changed",
+		summary:
+			"Partner-only cohort data, rebuilt for a partner's own agent. It gets a start page that says what the data is and which call answers which question, a served OpenAPI document, CSV on every list, and answers that name what they left out (unknown slugs, ids we do not hold, facts that cannot be read). New partner lists: one row per SCF award, every on-chain id with how strongly it is tied to its project, monthly activity, status history with stated shutdowns, and hackathon events and entries.",
+		detail:
+			"No public operation changed: the cohort operations live in the partner document, served only to keys on the cohort allowlist. A launch can be a window (between two dated sources, or no later than one) where no exact day is known, and a launch known only from SCF's paid mainnet tranche carries no day-180 reading. A stop date is the project's own, never the day the directory recorded it. A contract id is proved only by something a reader can check (the project's code, the ledger, a protocol registry); a label, a documentation page or our own directory's record is served as labelled, and an asset's built-in token contract is its own kind, never counted as a project's contract. A hackathon entry counts toward a project only when it became that project, not when the same team entered something else. A month after a source's last read is null, never zero. A limit over a list's maximum is refused with the way to page, and every list says the offset of its next page. At day 180 a rejected SCF submission is not a signal, and contract events sent only by the team's own accounts are not the on-chain kind. A pre-release does not launch a developer tool. A row says when another row's team made it (sameTeamAs), so a partner can count teams rather than rows. An evidence link to a ledger older than Horizon's public history points to SDF's public ledger file for it. The same change corrects public directory records: SCF awards and pages that sat on the wrong project, two new project rows for award recipients the directory did not list, and on-chain accounts that belonged to a parent company or a sister token.",
+	},
+	{
+		date: "2026-12-02",
+		surfaces: ["api"],
+		version: "spec@1.9.174",
+		type: "fixed",
+		summary:
+			"SCF paid shares read through a 1% top-up and never fall. Between the 24 and 25 Nov 2026 reads SCF added exactly 1% of one Build award's budget to at least 20 project pages' paid totals; the split now reads through it where the rest of the total splits, so `scfPaid` on those rows serves the shares again (fastbuka's SCF #38 award paid in full, not 2/3; lendwise's #45 paid in full, not null).",
+		detail:
+			"`scfPaid.split` exact may leave over exactly 1% of the budget of one Build award paid in full (on all 20 pages that split only with it, the award carrying it was paid in full; tipper and minah rose by 1% too and split neither way); no share is read for it, and the page does not say what it is. A fit must now land within $1 of SCF's paid total (it was 0.2% of the awarded total, which let fastbuka's 94,700 read as #44 at 0.6 and #38 at 2/3). A `buildAwards[].paidShare` never falls while SCF's paid total for the page does not fall: an award read as paid in full stays at 1 with its dates, and a part-paid share that a later read puts lower, or cannot split, is null; that read's split is then not used for the page's other awards (null, or 1 for one read as paid in full), and a later read is held to what that read served, not to the split it recorded. Earlier reads are re-split by the same rule, so the restored shares are dated to the read that first showed them (24 Nov 2026 for fastbuka and lendwise), not to the run that applies the fix. No field, enum or parameter changed.",
+	},
+	{
 		date: "2026-11-24",
 		surfaces: ["mcp"],
 		version: "scout-mcp@1.10.1",

@@ -55,11 +55,12 @@ import {
 	verifiedRepoOf,
 } from "../../src/lib/onchain-join";
 import {
+	accountOwners,
 	endedAtOf,
 	type OnchainMapLink,
+	orphanLosses,
 	type Presence,
 	selectLinks,
-	settledElsewhere,
 } from "../../src/lib/onchain-map";
 import {
 	accountPresence,
@@ -304,7 +305,13 @@ async function run() {
 	// never files it under another row; what a curator held back stays back.
 	let mapContracts = 0;
 	let mapAccounts = 0;
-	for (const l of selectLinks(onchainMap.links as OnchainMapLink[]).kept) {
+	const mapKept = selectLinks(onchainMap.links as OnchainMapLink[]).kept;
+	// The row each map account belongs to, for the rows left with no join key
+	// (the orphan pass below).
+	const accountOwner = accountOwners(
+		mapKept.filter((l) => !heldBack(l.slug).has(l.address)),
+	);
+	for (const l of mapKept) {
 		if (heldBack(l.slug).has(l.address)) {
 			console.log(
 				`  held back: map ${l.kind} ${l.address.slice(0, 8)}… is not joined to ${l.slug} (a curator named it as another product's)`,
@@ -898,7 +905,10 @@ async function run() {
 	// evidence that the asset stopped being the row's. The one exception is a
 	// contract a seed or the map now gives to another row: that is a reading,
 	// not a failed read, so it leaves (comet, 2026-11-24: its three registry
-	// contracts were Blend's pool and BLNT's two pools).
+	// contracts were Blend's pool and BLNT's two pools). An account the map
+	// gives to another row leaves the same way (soroban-governor, 2026-12-04:
+	// its one account issues YBX and is yieldblox's; without this the row
+	// would keep serving it beside yieldblox).
 	const held = await payload.find({
 		collection: "projects",
 		where: { "onchain.asOf": { exists: true } },
@@ -911,24 +921,28 @@ async function run() {
 	for (const d of held.docs as any[]) {
 		if (!d.slug || bySlug.has(d.slug)) continue;
 		orphans += 1;
-		const stored: Array<{ address?: unknown; label?: unknown }> = Array.isArray(
-			d.onchain?.contracts,
-		)
-			? d.onchain.contracts
-			: [];
-		const { keep, gone } = settledElsewhere(d.slug, stored, seedOwner);
+		const {
+			contracts: { keep, gone },
+			accounts,
+			write,
+		} = orphanLosses(d.slug, d.onchain, seedOwner, accountOwner);
 		for (const g of gone)
 			console.log(
 				`    DROPPED ${String(g.contract?.label)} ${String(g.contract?.address)} from ${d.slug}: ${g.to} holds it now (a seed or the map)`,
 			);
+		for (const g of accounts.gone)
+			console.log(
+				`    DROPPED account ${String(g.contract?.address)} from ${d.slug}: ${g.to} holds it now (the map)`,
+			);
+		const moved = gone.length + accounts.gone.length;
 		console.log(
-			`ORPHAN ${d.slug}: holds ${d.onchain?.assetCode ? `${d.onchain.assetCode} ` : ""}${keep.length} contract(s) read ${day(d.onchain?.asOf)}, no join key this run; ${gone.length ? `${gone.length} given to another row ${execute ? "removed" : "would be removed"}, the rest ` : ""}left as it was`,
+			`ORPHAN ${d.slug}: holds ${d.onchain?.assetCode ? `${d.onchain.assetCode} ` : ""}${keep.length} contract(s) read ${day(d.onchain?.asOf)}, no join key this run; ${moved ? `${moved} given to another row ${execute ? "removed" : "would be removed"}, the rest ` : ""}left as it was`,
 		);
-		if (!gone.length || !execute) continue;
+		if (!write || !execute) continue;
 		await payload.update({
 			collection: "projects",
 			id: d.id,
-			data: { onchain: { ...d.onchain, contracts: keep } },
+			data: { onchain: { ...d.onchain, ...write } },
 		});
 		const back = await payload.findByID({
 			collection: "projects",
@@ -945,6 +959,20 @@ async function run() {
 		) {
 			console.error(
 				`READ-BACK ${d.slug}: contracts ${got.join(", ") || "none"} after removing ${gone.length}`,
+			);
+			projectReadBackFailed += 1;
+		}
+		// biome-ignore lint/suspicious/noExplicitAny: stored group shape
+		const gotAccounts = ((back as any).onchain?.accounts ?? []).map(
+			// biome-ignore lint/suspicious/noExplicitAny: stored array rows
+			(a: any) => a?.address,
+		);
+		if (
+			accounts.gone.length &&
+			gotAccounts.join() !== accounts.keep.map((a) => a?.address).join()
+		) {
+			console.error(
+				`READ-BACK ${d.slug}: accounts ${gotAccounts.join(", ") || "none"} after removing ${accounts.gone.length}`,
 			);
 			projectReadBackFailed += 1;
 		}

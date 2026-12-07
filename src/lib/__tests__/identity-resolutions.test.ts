@@ -653,3 +653,152 @@ describe("claims on taken-over GitHub paths are removed (2026-11-12)", () => {
 		expect(isDenied("tolgayayci/sora")).toBe(false);
 	});
 });
+
+describe("rows that stored another project's SCF page lose it (2026-12-04)", () => {
+	/** [row, the other project's page it stored, with no award]. */
+	const NO_AWARD: Array<[string, string]> = [
+		["rails", "agtrail-stellar-food-traceability-rpw"],
+		["trace", "agtrail-stellar-food-traceability-rpw"],
+		["mesh", "bpv-stellarmesh-anchor-afq"],
+		["dd", "choppaddi-vmf"],
+		["merkl", "merkle-science-plattform-for-soroban-lhx"],
+		[
+			"brl",
+			"regulated-brl-settlement-for-fx-and-institutional-payments-on-stellar-2vu",
+		],
+		["ars", "stellar-surge-1gh"],
+		["lemon", "unstoppable-money-eii"],
+		["usdc", "vank-anchor-usdc-cop-onoff-ramp-for-the-stellar-ecosystem-xeq"],
+		["velo", "wirex-vottun-stellar-sdk-a-scalable-development-framework-icl"],
+		["arf", "stellar-flutter-sdk-mw3"],
+	];
+	const stored = () =>
+		NO_AWARD.map(([slug, page]) =>
+			row(slug, {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: page,
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [],
+					// a payment record read off the page goes with the page
+					paid: { totalAwarded: 0, totalPaid: 1, builds: [] },
+				},
+			}),
+		);
+	const all = NO_AWARD;
+
+	it("the dry run names the page each row loses", async () => {
+		const lines = await curate(stored(), false);
+		for (const [slug, page] of NO_AWARD)
+			expect(lines).toContain(
+				`  ${slug}: scf awarded=false→false total=null→null rounds=[]→[] page=${page}→null`,
+			);
+		expect(state.updates).toEqual([]);
+	});
+
+	it("an execute leaves no page, award, round award or payment record", async () => {
+		await curate(stored(), true);
+		for (const [slug] of all) {
+			const written = state.updates.find((u) => u.id === `id-${slug}`)?.data
+				.scf;
+			expect(written, slug).toMatchObject({
+				awarded: false,
+				totalAwarded: null,
+				awardedRounds: [],
+				roundAwards: [],
+				slug: null,
+				sourceUrl: null,
+				lastAwardedRound: null,
+				paid: null,
+				// curate's record: the SCF sync holds it and writes nothing back
+				basis: "human-verified",
+			});
+		}
+	});
+
+	it("a second run plans nothing", async () => {
+		await curate(stored(), true);
+		const after = stored().map((r) => ({
+			...r,
+			scf: state.updates.find((u) => u.id === r.id)?.data.scf,
+		}));
+		const lines = await curate(after, true);
+		for (const [slug] of all)
+			expect(lines).toContain(`  ${slug}: scf already in sync, skip`);
+		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
+	});
+
+	// An unlink kept whatever round awards the row stored. hermes, unlinked on
+	// 2026-09-06, still served ZENEX's SCF #32 Build award of $150,000 as a
+	// round award on 2026-12-04, with no page to cite:
+	// https://stellarlight.xyz/api/projects?where[slug][equals]=hermes
+	it("a round award read off the other project's page goes with the page", async () => {
+		const copied = (round: number, amountUSD: number) => ({
+			round,
+			awardName: null,
+			amountUSD,
+			awardType: "Build",
+			sourceUrl: null,
+		});
+		const rows = () => [
+			// the state hermes served: unlinked and stamped, the list left behind
+			row("hermes", {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: null,
+					sourceUrl: null,
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [copied(32, 150000)],
+					paid: null,
+					basis: "human-verified",
+				},
+			}),
+			// one of the eleven, had the SCF sync written the page's award first
+			row("rails", {
+				scf: {
+					awarded: false,
+					lastAwardedRound: null,
+					slug: "agtrail-stellar-food-traceability-rpw",
+					totalAwarded: null,
+					awardedRounds: [],
+					roundAwards: [copied(30, 50000)],
+					paid: null,
+				},
+			}),
+		];
+		const lines = await curate(rows(), false);
+		expect(lines).toContain(
+			"  hermes: scf awarded=false→false total=null→null rounds=[]→[] page=null→null roundAwards=1→0",
+		);
+		expect(lines).toContain(
+			"  rails: scf awarded=false→false total=null→null rounds=[]→[] page=agtrail-stellar-food-traceability-rpw→null roundAwards=1→0",
+		);
+		await curate(rows(), true);
+		for (const slug of ["hermes", "rails"])
+			expect(
+				state.updates.find((u) => u.id === `id-${slug}`)?.data.scf.roundAwards,
+				slug,
+			).toEqual([]);
+	});
+
+	// bridge and blink served lomi.'s SCF #45 and Blink Wallet's SCF #44.
+	// Both recipients are seeded and the SCF sync moves the awards, so no
+	// hand record is left to hold either row against it.
+	it("bridge and blink are left to the SCF sync: curate plans nothing for their awards", async () => {
+		const rows = [
+			row("bridge", {
+				scf: scf("bridgeanchor-xofusdc-for-lomi-xpb", [45], 95000),
+			}),
+			row("blink", { scf: scf("blink-4xa", [44], 75000) }),
+		];
+		const lines = await curate(rows, true);
+		expect(lines.filter((l) => /^ {2}(bridge|blink): scf /.test(l))).toEqual(
+			[],
+		);
+		expect(state.updates.filter((u) => "scf" in u.data)).toEqual([]);
+	});
+});

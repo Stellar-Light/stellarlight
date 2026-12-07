@@ -72,10 +72,23 @@ export interface OnchainMapLink {
  * has no builtBy link between issuer and token rows (null for all of them,
  * read 2026-11-23), so the families are curated. The first slug is the
  * issuer; a contract the family shares is served under it on /api/contracts.
+ *
+ * A family is the issuer and its tokens, not every product on the issuer's
+ * site. Circle's transfer protocol was a member until 2026-12-04 and held
+ * Circle's four accounts by the shared domain alone: Circle's account file
+ * names them as Circle's, two of them the USDC and EURC issuers
+ * (https://www.circle.com/.well-known/stellar.toml), and its page of the
+ * protocol's Stellar contracts names contracts and no account
+ * (https://developers.circle.com/cctp/references/stellar-contracts).
+ *
+ * A token member shares one account with its issuer: the account that
+ * issues its own asset. The map's source lists a token row with that
+ * account only (2026-12-04; before, usdc also held the EURC issuer and ars
+ * the PEN issuer), and the issuer's row keeps every account.
  */
 export const ISSUER_TOKEN_FAMILIES: readonly (readonly string[])[] = [
 	["fxdao", "usdx", "eurx", "gbpx"],
-	["circle", "usdc", "circle-cctp-cross-chain-transfer-protocol"],
+	["circle", "usdc"],
 	["anclap", "ars", "pen"],
 	["mykobo", "eurckobo"],
 	["brale", "mxne"],
@@ -218,10 +231,27 @@ export function leaveOutOtherOperators<
 }
 
 /**
- * The contracts a stored row holds that a seed or the map now gives to
- * another row (`owner`: address to slug). They leave the row even when it has
- * no join key left: that is a curator's or the map's reading, not a read that
- * failed. `gone` names the row that holds each one now.
+ * The row each map account belongs to (address to slug), for a row that has
+ * no join key left. An account an issuer and its tokens share has no single
+ * owner, so it is not listed and stays on every row that stores it.
+ */
+export function accountOwners(
+	links: ReadonlyArray<
+		Pick<OnchainMapLink, "slug" | "address" | "kind" | "sharedWithinFamily">
+	>,
+): Map<string, string> {
+	const owner = new Map<string, string>();
+	for (const l of links)
+		if (l.kind === "account" && !l.sharedWithinFamily)
+			owner.set(l.address, l.slug);
+	return owner;
+}
+
+/**
+ * The contracts (or accounts) a stored row holds that a seed or the map now
+ * gives to another row (`owner`: address to slug). They leave the row even
+ * when it has no join key left: that is a curator's or the map's reading, not
+ * a read that failed. `gone` names the row that holds each one now.
  */
 export function settledElsewhere<T extends { address?: unknown }>(
 	slug: string,
@@ -237,6 +267,41 @@ export function settledElsewhere<T extends { address?: unknown }>(
 		else keep.push(c);
 	}
 	return { keep, gone };
+}
+
+/**
+ * What a stored on-chain block loses when its row has no join key left: the
+ * contracts a seed or the map gives to another row, and the accounts the map
+ * gives to another row. `write` holds only the lists that change, null when
+ * nothing leaves: a row that stored no list is not handed an empty one, which
+ * would read as checked and none.
+ */
+export function orphanLosses(
+	slug: string,
+	onchain: { contracts?: unknown; accounts?: unknown } | null | undefined,
+	contractOwner: ReadonlyMap<string, string>,
+	accountOwner: ReadonlyMap<string, string>,
+) {
+	type Stored = { address?: unknown; label?: unknown };
+	const list = (xs: unknown): Stored[] => (Array.isArray(xs) ? xs : []);
+	const contracts = settledElsewhere(
+		slug,
+		list(onchain?.contracts),
+		contractOwner,
+	);
+	const accounts = settledElsewhere(
+		slug,
+		list(onchain?.accounts),
+		accountOwner,
+	);
+	const write =
+		contracts.gone.length || accounts.gone.length
+			? {
+					...(contracts.gone.length ? { contracts: contracts.keep } : {}),
+					...(accounts.gone.length ? { accounts: accounts.keep } : {}),
+				}
+			: null;
+	return { contracts, accounts, write };
 }
 
 /** Present, absent, or null when it could not be checked. */

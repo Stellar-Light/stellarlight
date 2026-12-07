@@ -16,8 +16,14 @@
  *
  * The page gives one paid total, so a share per award exists only where the
  * total splits one way: every award's share comes from its schedule and the
- * shares times the budgets sum to the paid total. Where it does not split,
- * the share is null, never a guess.
+ * shares times the budgets sum to the paid total, less at most one top-up of
+ * 1% of the budget of one Build award paid in full (TOP_UP). Where it does not split, the share
+ * is null, never a guess.
+ *
+ * A share never falls between reads unless SCF's own paid total for the page
+ * falls (nextScfPaid): an award read as paid in full stays so, any other
+ * share a later read puts lower, or cannot split, is null, and that read's
+ * split is not used for the page's other awards either.
  *
  * The writer is scripts/enrich-from-scf.ts (projects.scf.paid, and one
  * scf-paid-reads row per execute); the API serves it as scfPaid.
@@ -93,11 +99,33 @@ export interface PaidReadPage {
 	builds: Array<{ submission: string; paidShare: number | null }>;
 }
 
-/** The newest scf-paid-reads row, as the next run reads it. */
+/** One stored scf-paid-reads row, as the next run reads it. */
 export interface PreviousPaidRead {
 	startedAt: string;
+	/** When the read ended (the row's readAt). */
+	readAt: string;
 	pages: ReadonlyMap<string, PaidReadPage>;
 }
+
+/**
+ * Between the 2026-11-24 and 11-25 reads, at least 20 SCF pages' paid totals
+ * rose by exactly 1% of one Build award's budget and by nothing else
+ * (fastbuka 94,000 to 94,700 beside a #38 award of 70,000; lendwise 66,670 to
+ * 67,336.7 on its one #45 award). Read 2026-12-02, 20 pages split only with
+ * it, and on all 20 the award carrying it was paid in full, so a top-up is
+ * read only on an award paid in full (tipper and minah rose by 1% too and
+ * split neither way). The page does not say what the 1% is, so the split
+ * reads through it and states no share for it.
+ */
+const TOP_UP = 0.01;
+
+/**
+ * How far a fit may sit from SCF's paid total. On SCF's pages read 2026-12-02
+ * every best fit sat within $0.01 of the total or more than $300 from it,
+ * except fastbuka's misread at $33.33; the 0.2% of the awarded total allowed
+ * before ($300 there) is what let that misread fit.
+ */
+const TOLERANCE_USD = 1;
 
 const isBuild = (a: PaidAward) => /^Build\b/i.test(a.awardType ?? "");
 
@@ -148,13 +176,21 @@ export function splitPaidPage(page: PaidPage): {
 	// combinations (7+ Build awards) is reported ambiguous, never searched.
 	if (opts.reduce((n, o) => n * o.length, 1) > 100_000)
 		return none("ambiguous");
-	const tol = Math.max(1, 0.002 * totalAwarded);
+	const tol = TOLERANCE_USD;
 	let combos: number[][] = [[]];
 	for (const o of opts) combos = combos.flatMap((c) => o.map((x) => [...c, x]));
-	const fits = combos.filter(
-		(c) =>
-			Math.abs(c.reduce((s, f, i) => s + f * budgets[i], 0) - totalPaid) <= tol,
-	);
+	const fits = combos.filter((c) => {
+		const rest = totalPaid - c.reduce((s, f, i) => s + f * budgets[i], 0);
+		return (
+			Math.abs(rest) <= tol ||
+			page.awards.some(
+				(a, i) =>
+					isBuild(a) &&
+					c[i] === 1 &&
+					Math.abs(rest - TOP_UP * budgets[i]) <= tol,
+			)
+		);
+	});
 	if (!fits.length) return none("no-fit");
 	let exact = true;
 	const out = builds.map((award) => {
@@ -192,18 +228,40 @@ const sum = (xs: Array<number | null>) =>
 
 /**
  * A row's paid record from the pages read for it now (one, or several a row
- * folds). Dates carry over while the figures stand; a changed figure is
- * seen by `now` (a time after the pages were read) and not seen at the start
- * of the previous sync read when that read showed a different value. Null
- * when no page was read.
+ * folds). Dates carry over while the figures stand; a changed total is seen
+ * by `now` (a time after the pages were read) and not seen at the start of
+ * the previous sync read when that read showed a different value.
+ *
+ * A Build award's share is checked against the earlier reads (`reads`, every
+ * stored scf-paid-reads row, newest first), each re-split by this code with
+ * today's awards when the page's awarded total is unchanged: a recorded
+ * share can be an older code's misread. The rule is replayed over those
+ * reads in order, so what a read served (not the split it recorded) is what
+ * later reads are held to. A share never falls unless SCF's own paid total
+ * for the page fell: then the lower reading stands, dated between the two
+ * reads. Otherwise a split that puts any award below the highest share
+ * served since is not used for the page: an award read as paid in full stays
+ * paid in full with its dates, and every other share on the page is null
+ * (unknown: an old share would read as "not yet" for an award SCF may since
+ * have paid, and the split's other shares rest on the share it got wrong). A
+ * share is seen by the earliest read in the unbroken run of reads that
+ * served it, and not seen at the start of the read before that run when it
+ * served another share. Null when no page was read.
+ *
+ * ponytail: a re-split uses today's award statuses, so a non-Build award
+ * whose "Awarded (50%)" changed between reads with the awarded total
+ * unchanged re-splits that old read wrongly (no row on 2026-12-02); store
+ * the statuses in scf-paid-reads if that ever happens.
  */
 export function nextScfPaid(input: {
 	pages: readonly PaidPage[];
 	stored?: StoredScfPaid | null;
-	previous?: PreviousPaidRead | null;
+	reads?: readonly PreviousPaidRead[];
 	now: string;
 }): StoredScfPaid | null {
-	const { pages, previous, now } = input;
+	const { pages, now } = input;
+	const reads = input.reads ?? [];
+	const previous = reads[0] ?? null;
 	// a stored value of another shape is no record
 	const stored = Array.isArray(input.stored?.builds) ? input.stored : null;
 	if (!pages.length) return null;
@@ -223,8 +281,55 @@ export function nextScfPaid(input: {
 				sum(prevPages.map((p) => p?.totalPaid ?? null)),
 			]
 		: null;
-	const builds = splits.flatMap((s) =>
-		s.builds.map((b): StoredBuildAward => {
+	const builds = splits.flatMap((s) => {
+		const subs = s.builds.map((b) => b.award.submission);
+		// this page in each earlier read, oldest first: its split per award
+		const hist = [...reads].reverse().flatMap((r) => {
+			const p = r.pages.get(pageSlugOf(s.page.sourceUrl));
+			if (!p) return [];
+			const again =
+				p.totalAwarded === s.page.totalAwarded
+					? splitPaidPage({ ...s.page, totalPaid: p.totalPaid }).builds
+					: null;
+			const shares = subs.map(
+				(x) =>
+					(again
+						? again.find((b) => b.award.submission === x)?.paidShare
+						: p.builds.find((b) => b.submission === x)?.paidShare) ?? null,
+			);
+			return [{ read: r, paid: p.totalPaid, shares }];
+		});
+		// What the rule serves at each read and now, replayed in order, so a
+		// held share outlasts the run that holds it (reads record the split,
+		// not what was served). floor: the highest share served per award
+		// since SCF's paid total last fell.
+		const floor = new Map<number, number>();
+		let lastPaid: number | null = null;
+		const served = [
+			...hist,
+			{ paid: s.page.totalPaid, shares: s.builds.map((b) => b.paidShare) },
+		].map(({ paid, shares }) => {
+			if (typeof paid === "number") {
+				if (lastPaid !== null && paid < lastPaid) floor.clear();
+				lastPaid = paid;
+			}
+			// a split that puts any award below its floor is not evidence for
+			// the page: an award paid in full stays so, every other share is null
+			const disowned = shares.some((x, i) => {
+				const b = floor.get(i);
+				return b !== undefined && b > 0 && (x === null || x < b);
+			});
+			const out = disowned
+				? shares.map((_, i) => (floor.get(i) === 1 ? 1 : null))
+				: shares;
+			out.forEach((x, i) => {
+				if (x !== null) floor.set(i, Math.max(floor.get(i) ?? 0, x));
+			});
+			return out;
+		});
+		const today = served.length - 1;
+		return s.builds.map((b, j): StoredBuildAward => {
+			const paidShare = served[today][j];
 			const was = stored?.builds.find(
 				(x) => x.submission === b.award.submission,
 			);
@@ -234,29 +339,33 @@ export function nextScfPaid(input: {
 				round: b.award.round,
 				budgetUSD: b.award.budgetUSD,
 				schedule: b.schedule,
-				paidShare: b.paidShare,
+				paidShare,
 			};
-			if (b.paidShare === null)
+			if (paidShare === null)
 				return { ...base, paidShareSeenBy: null, paidShareNotSeenAt: null };
-			if (was && was.paidShare === b.paidShare && was.paidShareSeenBy)
+			if (was && was.paidShare === paidShare && was.paidShareSeenBy)
 				return {
 					...base,
 					paidShareSeenBy: was.paidShareSeenBy,
 					paidShareNotSeenAt: was.paidShareNotSeenAt,
 				};
-			const before = previous?.pages
-				.get(pageSlugOf(s.page.sourceUrl))
-				?.builds.find((x) => x.submission === b.award.submission)?.paidShare;
+			let seenBy = now;
+			let notSeenAt: string | null = null;
+			for (let i = today - 1; i >= 0; i--) {
+				if (served[i][j] === paidShare) {
+					seenBy = hist[i].read.readAt;
+					continue;
+				}
+				if (served[i][j] !== null) notSeenAt = hist[i].read.startedAt;
+				break;
+			}
 			return {
 				...base,
-				paidShareSeenBy: now,
-				paidShareNotSeenAt:
-					previous && typeof before === "number" && before !== b.paidShare
-						? previous.startedAt
-						: null,
+				paidShareSeenBy: seenBy,
+				paidShareNotSeenAt: notSeenAt,
 			};
-		}),
-	);
+		});
+	});
 	return {
 		totalAwarded,
 		totalPaid,
