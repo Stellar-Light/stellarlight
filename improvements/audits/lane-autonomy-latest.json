@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-30T20:31:40.531Z",
+	"generatedAt": "2026-12-07T21:01:22.827Z",
 	"source": "scripts/check-lane-autonomy.ts",
 	"registry": "improvements/lanes/lanes.json",
 	"interventionLog": "improvements/lanes/interventions.json",
@@ -25,7 +25,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -34,7 +34,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "apply-content-pass",
@@ -83,7 +83,7 @@
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
 			"unattendedRuns": 0,
-			"attendedRuns": 4,
+			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
 			"interventionFreeWeeks": 0,
@@ -91,11 +91,49 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "4 completed run(s) in window · 0 successful run(s) the lane started itself, 4 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "0 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "award-publish",
 			"workflow": "award-publish.yml",
+			"cadence": "dispatch",
+			"writeSet": null,
+			"lastInterventionAt": null,
+			"lastInterventionWhat": null,
+			"lastInterventionSource": null,
+			"unattendedRuns": 0,
+			"attendedRuns": 0,
+			"executesAreLowerBound": false,
+			"spanBasis": "start of the 8-week observation window",
+			"interventionFreeWeeks": 0,
+			"stage": 1,
+			"promotedAt": null,
+			"endStateClaim": null,
+			"state": "could-not-check",
+			"why": "0 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+		},
+		{
+			"id": "award-reconcile",
+			"workflow": "award-reconcile.yml",
+			"cadence": "cron 30 5 * * *",
+			"writeSet": null,
+			"lastInterventionAt": null,
+			"lastInterventionWhat": null,
+			"lastInterventionSource": null,
+			"unattendedRuns": 55,
+			"attendedRuns": 1,
+			"executesAreLowerBound": false,
+			"spanBasis": "start of the 8-week observation window",
+			"interventionFreeWeeks": 8,
+			"stage": 1,
+			"promotedAt": null,
+			"endStateClaim": null,
+			"state": "could-not-check",
+			"why": "57 completed run(s) in window · 55 successful run(s) the lane started itself, 1 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+		},
+		{
+			"id": "award-round",
+			"workflow": "award-round.yml",
 			"cadence": "dispatch",
 			"writeSet": null,
 			"lastInterventionAt": null,
@@ -111,44 +149,6 @@
 			"endStateClaim": null,
 			"state": "could-not-check",
 			"why": "2 completed run(s) in window · 0 successful run(s) the lane started itself, 2 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
-		},
-		{
-			"id": "award-reconcile",
-			"workflow": "award-reconcile.yml",
-			"cadence": "cron 30 5 * * *",
-			"writeSet": null,
-			"lastInterventionAt": null,
-			"lastInterventionWhat": null,
-			"lastInterventionSource": null,
-			"unattendedRuns": 56,
-			"attendedRuns": 3,
-			"executesAreLowerBound": false,
-			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 8,
-			"stage": 1,
-			"promotedAt": null,
-			"endStateClaim": null,
-			"state": "could-not-check",
-			"why": "60 completed run(s) in window · 56 successful run(s) the lane started itself, 3 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
-		},
-		{
-			"id": "award-round",
-			"workflow": "award-round.yml",
-			"cadence": "dispatch",
-			"writeSet": null,
-			"lastInterventionAt": null,
-			"lastInterventionWhat": null,
-			"lastInterventionSource": null,
-			"unattendedRuns": 0,
-			"attendedRuns": 9,
-			"executesAreLowerBound": false,
-			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 0,
-			"stage": 1,
-			"promotedAt": null,
-			"endStateClaim": null,
-			"state": "could-not-check",
-			"why": "9 completed run(s) in window · 0 successful run(s) the lane started itself, 9 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "award-test-setup",
@@ -215,7 +215,7 @@
 			"lastInterventionAt": "2026-09-05",
 			"lastInterventionWhat": "The nightly step was gated to workflow_dispatch, so the 3 scheduled runs since the cron was added on 2026-09-02 executed nothing (18 completed runs in total, most manual dispatches; corrected 2026-09-05 from the runs' job steps); the gate was removed so schedule runs write. Found by the lane-autonomy counter's first run.",
 			"lastInterventionSource": "PR night/notes-nightly (this fix); runs 33851502654 and 33731681303 show the step skipped",
-			"unattendedRuns": 34,
+			"unattendedRuns": 27,
 			"attendedRuns": 1,
 			"executesAreLowerBound": false,
 			"spanBasis": "last logged intervention",
@@ -224,7 +224,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "58 completed run(s) in window · 34 successful run(s) the lane started itself, 1 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
+			"why": "57 completed run(s) in window · 27 successful run(s) the lane started itself, 1 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
 		},
 		{
 			"id": "backfill-lifecycle",
@@ -291,7 +291,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -300,7 +300,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "backfill-version-status",
@@ -405,16 +405,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 38,
+			"unattendedRuns": 44,
 			"attendedRuns": 2,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 6,
+			"interventionFreeWeeks": 7,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "40 completed run(s) in window · 38 successful run(s) the lane started itself, 2 a human dispatched (they earn nothing) · 6 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "46 completed run(s) in window · 44 successful run(s) the lane started itself, 2 a human dispatched (they earn nothing) · 7 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "check-links",
@@ -424,7 +424,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 55,
+			"unattendedRuns": 54,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -433,7 +433,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 55 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 54 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "curate-partners",
@@ -463,7 +463,7 @@
 			"lastInterventionWhat": "A July STATUS_FIX entry for blend (Live→Live, basis site-liveness) re-stamped site-liveness on every execute, erasing the onchain-activity the basis lane awards; 16 entries carry a weak basis. Fixed: a weak curated basis never overwrites a strong lane-earned one when the status is unchanged.",
 			"lastInterventionSource": "basis-from-onchain dry run 2026-09-05 (AWARD blend site-liveness → onchain-activity, again); fix PR in this session",
 			"unattendedRuns": 8,
-			"attendedRuns": 38,
+			"attendedRuns": 37,
 			"executesAreLowerBound": false,
 			"spanBasis": "last logged intervention",
 			"interventionFreeWeeks": 8,
@@ -471,7 +471,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "47 completed run(s) in window · 8 successful run(s) the lane started itself, 38 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
+			"why": "46 completed run(s) in window · 8 successful run(s) the lane started itself, 37 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
 		},
 		{
 			"id": "curated-builds",
@@ -576,16 +576,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 6,
+			"unattendedRuns": 7,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 3,
+			"interventionFreeWeeks": 4,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "8 completed run(s) in window · 6 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 3 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "8 completed run(s) in window · 7 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 4 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "enrich-builder-repos",
@@ -614,7 +614,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -623,7 +623,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "enrich-entities",
@@ -653,15 +653,15 @@
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
 			"unattendedRuns": 6,
-			"attendedRuns": 8,
+			"attendedRuns": 6,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 1,
+			"interventionFreeWeeks": 2,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "16 completed run(s) in window · 6 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 1 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "14 completed run(s) in window · 6 successful run(s) the lane started itself, 6 a human dispatched (they earn nothing) · 2 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "enrich-partner-onchain",
@@ -709,7 +709,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -718,7 +718,7 @@
 			"promotedAt": "2026-09-14",
 			"endStateClaim": "read-back of every row whose update resolved via verifyWrites (src/lib/utils/read-back) against the exact payload sent — activitySignals (commits90d / lastReleaseAt / releaseTag / openPRs / asOf), lastCommitAt, stars, openIssues, isArchived, primaryLanguage — with a single-key re-fetch before a row is called missing; exit 1 on any field that did not persist or any update that threw; exit 2 when GitHub gave no answer for more than half the candidates (could-not-look, dry runs included); malformed / answered-error / no-answer counts printed every run",
 			"state": "ok",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "enrich-repos",
@@ -732,12 +732,12 @@
 			"attendedRuns": 8,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 2,
+			"interventionFreeWeeks": 3,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "263 completed run(s) in window · 3 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 2 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "252 completed run(s) in window · 3 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 3 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "enrich-scf",
@@ -747,16 +747,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 1,
+			"unattendedRuns": 2,
 			"attendedRuns": 14,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 1,
+			"interventionFreeWeeks": 2,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "16 completed run(s) in window · 1 successful run(s) the lane started itself, 14 a human dispatched (they earn nothing) · 1 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "17 completed run(s) in window · 2 successful run(s) the lane started itself, 14 a human dispatched (they earn nothing) · 2 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "enrich-tvl",
@@ -770,12 +770,12 @@
 			"attendedRuns": 5,
 			"executesAreLowerBound": false,
 			"spanBasis": "last logged intervention",
-			"interventionFreeWeeks": 5,
+			"interventionFreeWeeks": 6,
 			"stage": "2→1 (intervention after promotion)",
 			"promotedAt": "2026-09-13",
 			"endStateClaim": "read-back of every written row via verifyWrites (src/lib/utils/read-back) against the exact payload sent, fields tvlUSD / tvlAsOf / llamaSlugs / tvlUnavailable / tvlSource / tvlMethod / llamaListing; exit 1 on any field that did not persist as sent, and on any mapped slug DefiLlama's list does not hold or a family it publishes a Stellar figure for only in part; nothing written from a list with fewer than 20 Stellar rows; skipped rows counted and printed",
 			"state": "ok",
-			"why": "14 completed run(s) in window · 9 successful run(s) the lane started itself, 5 a human dispatched (they earn nothing) · 5 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-10-23)"
+			"why": "14 completed run(s) in window · 9 successful run(s) the lane started itself, 5 a human dispatched (they earn nothing) · 6 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-10-23)"
 		},
 		{
 			"id": "fix-dev-docs-titles",
@@ -870,7 +870,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "59 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "58 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "import-replit-stablecoin-history",
@@ -941,12 +941,12 @@
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 2,
+			"interventionFreeWeeks": 3,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "9 completed run(s) in window · 8 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 2 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "9 completed run(s) in window · 8 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 3 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "link-canonical-slug",
@@ -1089,7 +1089,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 30,
+			"unattendedRuns": 23,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -1098,7 +1098,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "56 completed run(s) in window · 30 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "55 completed run(s) in window · 23 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "refresh-oracle-feeds",
@@ -1108,16 +1108,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 38,
+			"unattendedRuns": 48,
 			"attendedRuns": 2,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 3,
+			"interventionFreeWeeks": 4,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "40 completed run(s) in window · 38 successful run(s) the lane started itself, 2 a human dispatched (they earn nothing) · 3 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "50 completed run(s) in window · 48 successful run(s) the lane started itself, 2 a human dispatched (they earn nothing) · 4 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "refresh-research-corpus",
@@ -1127,16 +1127,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 16,
+			"unattendedRuns": 14,
 			"attendedRuns": 7,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 8,
+			"interventionFreeWeeks": 0,
 			"stage": 2,
 			"promotedAt": "2026-09-13",
 			"endStateClaim": "post-execute re-plan of every ingester (--replan: the same fetch, the same DB diff, no write) must print writes=0 — new + updated + metadata-only + pending deletes/prunes; an ingester with no plan line is could-not-check, named, never counted clean (Idempotence step); then every canonical page present with its signature text intact (exit 1 / could-not-look 2)",
 			"state": "ok",
-			"why": "65 completed run(s) in window · 16 successful run(s) the lane started itself, 7 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "64 completed run(s) in window · 14 successful run(s) the lane started itself, 7 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "refresh-rwa",
@@ -1146,7 +1146,7 @@
 			"lastInterventionAt": "2026-09-05",
 			"lastInterventionWhat": "The sls-023 close-out on issue #494 was overclaimed — 11 of the finding's 61 rows were treated as closing the whole probe. Recorded as a violated lesson (\"verify before advertise (#494, twice)\"); the close-out itself has not yet been reframed upstream, so this stays open as a correction against the lane that now owns those rows.",
 			"lastInterventionSource": "PR #1310 — quality: program audit wrap (merged 2026-09-05T04:04Z), QUALITY.md Lessons 2026-09-05",
-			"unattendedRuns": 103,
+			"unattendedRuns": 82,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "last logged intervention",
@@ -1155,7 +1155,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "154 completed run(s) in window · 103 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
+			"why": "143 completed run(s) in window · 82 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: last logged intervention (2026-09-05)"
 		},
 		{
 			"id": "refresh-stablecoins",
@@ -1165,16 +1165,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 118,
+			"unattendedRuns": 108,
 			"attendedRuns": 8,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 1,
+			"interventionFreeWeeks": 2,
 			"stage": 2,
 			"promotedAt": "2026-09-14",
 			"endStateClaim": "read-back of every row whose write resolved via verifyWrites (src/lib/utils/read-back) against the exact payload sent, on every key of that payload, in both collections — stablecoins (current rows and retirements, keyed on assetId) and stablecoin-snapshots (keyed on assetId:day) — with a single-key re-fetch before a row is called missing; exit 1 on any field that did not persist, any write that threw, or the rate-limit pacing finding; exit 2 when more than half the live-tracked roster came back unmeasured (could-not-look, dry runs included); kept-forward / unmeasured / retired counts printed every run",
 			"state": "ok",
-			"why": "165 completed run(s) in window · 118 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 1 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "155 completed run(s) in window · 108 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 2 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "refresh-token-integrations",
@@ -1184,16 +1184,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 1,
+			"unattendedRuns": 2,
 			"attendedRuns": 8,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 0,
+			"interventionFreeWeeks": 1,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "12 completed run(s) in window · 1 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "13 completed run(s) in window · 2 successful run(s) the lane started itself, 8 a human dispatched (they earn nothing) · 1 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "regrade-repos",
@@ -1231,7 +1231,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "56 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: lanes.json since"
+			"why": "55 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: lanes.json since"
 		},
 		{
 			"id": "repo-security",
@@ -1241,16 +1241,16 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 106,
+			"unattendedRuns": 116,
 			"attendedRuns": 4,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
-			"interventionFreeWeeks": 6,
+			"interventionFreeWeeks": 7,
 			"stage": 1,
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "110 completed run(s) in window · 106 successful run(s) the lane started itself, 4 a human dispatched (they earn nothing) · 6 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "120 completed run(s) in window · 116 successful run(s) the lane started itself, 4 a human dispatched (they earn nothing) · 7 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "scan-repo-code",
@@ -1260,7 +1260,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 199,
+			"unattendedRuns": 188,
 			"attendedRuns": 45,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -1269,7 +1269,7 @@
 			"promotedAt": "2026-09-13",
 			"endStateClaim": "read-back of every row the wave wrote via verifyWrites against the exact payload sent (codeScanState, codeScannedAt, stellarProof, codeDepth, farmScore, codeScanNote, codeScanError, mainnetContractId); exit 1 on any field that did not persist; zero-work waves already exit 1; skipped-triaged count printed",
 			"state": "ok",
-			"why": "250 completed run(s) in window · 199 successful run(s) the lane started itself, 45 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "239 completed run(s) in window · 188 successful run(s) the lane started itself, 45 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "seed-blog-posts",
@@ -1412,7 +1412,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -1421,7 +1421,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "sync-hackathon-builds",
@@ -1432,7 +1432,7 @@
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
 			"unattendedRuns": 56,
-			"attendedRuns": 27,
+			"attendedRuns": 13,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
 			"interventionFreeWeeks": 8,
@@ -1440,7 +1440,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "83 completed run(s) in window · 56 successful run(s) the lane started itself, 27 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "69 completed run(s) in window · 56 successful run(s) the lane started itself, 13 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "sync-lumenloop",
@@ -1450,7 +1450,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 52,
+			"unattendedRuns": 51,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -1459,7 +1459,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 52 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 51 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "tansu-anchor",
@@ -1470,7 +1470,7 @@
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
 			"unattendedRuns": 0,
-			"attendedRuns": 5,
+			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
 			"interventionFreeWeeks": 0,
@@ -1478,7 +1478,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "could-not-check",
-			"why": "5 completed run(s) in window · 0 successful run(s) the lane started itself, 5 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
+			"why": "0 completed run(s) in window · 0 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 0 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window · NOT IN improvements/lanes/lanes.json: nobody has written down what this lane writes, so its autonomy is not checkable"
 		},
 		{
 			"id": "task-lane",
@@ -1526,7 +1526,7 @@
 			"lastInterventionAt": null,
 			"lastInterventionWhat": null,
 			"lastInterventionSource": null,
-			"unattendedRuns": 57,
+			"unattendedRuns": 56,
 			"attendedRuns": 0,
 			"executesAreLowerBound": false,
 			"spanBasis": "start of the 8-week observation window",
@@ -1535,7 +1535,7 @@
 			"promotedAt": null,
 			"endStateClaim": null,
 			"state": "ok",
-			"why": "57 completed run(s) in window · 57 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
+			"why": "56 completed run(s) in window · 56 successful run(s) the lane started itself, 0 a human dispatched (they earn nothing) · 8 consecutive intervention-free week(s) up to this one, each proven from a run's own job steps · reset basis: start of the 8-week observation window"
 		},
 		{
 			"id": "vector-index",
@@ -1578,34 +1578,6 @@
 	],
 	"classifierVersion": 2,
 	"runCache": {
-		"38131506137": "success",
-		"38135716045": "success",
-		"38130726092": "success",
-		"38132650765": "success",
-		"37487176514": "success",
-		"37488780701": "success",
-		"37496176468": "success",
-		"37493107468": "success",
-		"38126739512": "success",
-		"37477792593": "success",
-		"37459145413": "success",
-		"38142193322": "success",
-		"37468631055": "success",
-		"38133447574": "success",
-		"37341762982": "success",
-		"37307697783": "success",
-		"37303438787": "success",
-		"38146548124": "success",
-		"37930049103": "success",
-		"38180297945": "success",
-		"38179108340": "success",
-		"38185360965": "success",
-		"38135447196": "success",
-		"38134075738": "success",
-		"38143831045": "success",
-		"37488648289": "success",
-		"38133646283": "success",
-		"37461557225": "success",
 		"39111014310": "success",
 		"39116474314": "success",
 		"39110200465": "success",
@@ -1803,6 +1775,36 @@
 		"46280993864": "success",
 		"45474242795": "success",
 		"46268351621": "success",
-		"45435909552": "success"
+		"45435909552": "success",
+		"47650304666": "success",
+		"47661540867": "success",
+		"47651976098": "success",
+		"46821721953": "success",
+		"46824329222": "success",
+		"46833627261": "success",
+		"46830211005": "success",
+		"47660651012": "success",
+		"47638717788": "success",
+		"46812402480": "success",
+		"47680416475": "success",
+		"46771037718": "success",
+		"47669447244": "success",
+		"46790922608": "success",
+		"47655941318": "success",
+		"46507992964": "success",
+		"47063856501": "success",
+		"46465149139": "success",
+		"46450900485": "success",
+		"47700858172": "success",
+		"47699254267": "success",
+		"46452400105": "success",
+		"47699810905": "success",
+		"47706941173": "success",
+		"47660730763": "success",
+		"47658020934": "success",
+		"47670252964": "success",
+		"46824123830": "success",
+		"47656753700": "success",
+		"46777478111": "success"
 	}
 }
