@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T20:58:58.622Z",
+ "generatedAt": "2026-12-08T02:52:22.940Z",
  "surfaces": [
   {
    "surface": "code",
@@ -9648,16 +9648,16 @@
   ]
  },
  "repos": {
-  "read": 13988,
-  "population": 13988,
+  "read": 14001,
+  "population": 14001,
   "coveragePct": 100,
   "duplicateRows": 0,
   "duplicateNote": "no duplicate fullName rows",
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 13988,
+  "sampled": 14001,
   "coverage": {
    "curatedIndex": {
-    "repos": 3975,
+    "repos": 3988,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
     "withCodeDepth": 3650,
     "depthPct": 92
@@ -9668,22 +9668,25 @@
     "withCodeDepth": 7950
    },
    "knowledgeNotes": {
-    "pool": 437,
+    "pool": 444,
     "poolMeans": "curated-index rows with repoScore >= 50, the set curation actually targets",
-    "withNotes": 369,
+    "withNotes": 372,
     "triaged": 31,
     "triagedMeans": "examined by the curation pass and recorded as yielding no durable, source-citable fact (internal verdict, never served) — re-examined when the repo gains a registry package or a mainnet deployment",
     "missing": [
      "57blocks/soroban-verification-service",
+     "BLNT-Protocol/blnt-sdk-js",
      "BWB-Labs/bwb-stellar",
      "BootNodeDev/strata-vault-kit",
      "EduNodeOrg/server",
      "EduNodeOrg/website",
      "Etesia-Research/etesia-portfolio-builder",
      "Etesia-Research/stellar_vault",
+     "HelixLabsDev/helix-mongolian-spring-testnet",
      "Lobstrco/signer-extension-api",
      "LuchoLeonel/lendoor-stellar",
      "NectarLabsio/nectar",
+     "NectarLabsio/policywright",
      "Neko-Protocol/neko-backend",
      "Neko-Protocol/neko-mainnet",
      "Neko-Protocol/neko-web",
@@ -9698,6 +9701,7 @@
      "axis-markets/keeper",
      "diadata-org/decentral-feeder",
      "diadata-org/diadata",
+     "diadata-org/fair-value",
      "escala-dev/collective-investment-contracts",
      "fuul-protocol/protocol-sdk-stellar",
      "lendwise-fi/lendwise",
@@ -9720,43 +9724,43 @@
    }
   },
   "curatedShape": {
-   "repos": 3975,
+   "repos": 3988,
    "scoreHistogram": [
     {
      "bucket": "0–9",
-     "count": 1067
+     "count": 1069
     },
     {
      "bucket": "10–19",
-     "count": 901
+     "count": 900
     },
     {
      "bucket": "20–29",
-     "count": 744
+     "count": 737
     },
     {
      "bucket": "30–39",
-     "count": 499
+     "count": 509
     },
     {
      "bucket": "40–49",
-     "count": 327
+     "count": 329
     },
     {
      "bucket": "50–59",
-     "count": 267
+     "count": 272
     },
     {
      "bucket": "60–69",
-     "count": 100
+     "count": 102
     },
     {
      "bucket": "70–79",
-     "count": 28
+     "count": 26
     },
     {
      "bucket": "80–89",
-     "count": 26
+     "count": 28
     },
     {
      "bucket": "90–99",
@@ -9766,15 +9770,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1471
+     "count": 1468
     },
     {
      "label": "slowing",
-     "count": 1265
+     "count": 1261
     },
     {
      "label": "active",
-     "count": 965
+     "count": 984
     },
     {
      "label": "unknown",
@@ -9782,25 +9786,25 @@
     },
     {
      "label": "archived",
-     "count": 78
+     "count": 79
     }
    ],
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1416
+     "count": 1423
     },
     {
      "label": "unknown",
-     "count": 645
+     "count": 646
     },
     {
      "label": "Rust",
-     "count": 583
+     "count": 587
     },
     {
      "label": "JavaScript",
-     "count": 420
+     "count": 421
     },
     {
      "label": "Python",
@@ -9808,11 +9812,11 @@
     },
     {
      "label": "Go",
-     "count": 126
+     "count": 127
     },
     {
      "label": "Solidity",
-     "count": 120
+     "count": 119
     },
     {
      "label": "HTML",
@@ -9830,7 +9834,7 @@
    "languageOther": 49
   },
   "withCodeDepth": 11600,
-  "withNotes": 1086,
+  "withNotes": 1092,
   "withMainnet": 153,
   "top": [
    {
@@ -9899,6 +9903,19 @@
     "mainnetJoined": false
    },
    {
+    "fullName": "Shamba-Records-Limited/microvault",
+    "repoScore": 95,
+    "tier": "quality",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Go",
+    "projectSlug": "microvault",
+    "notes": 1,
+    "codeDepth": 100,
+    "deployable": true,
+    "mainnetJoined": false
+   },
+   {
     "fullName": "fazzatti/colibri",
     "repoScore": 94,
     "tier": "community",
@@ -9935,32 +9952,6 @@
     "notes": 2,
     "codeDepth": 78,
     "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "stellar/stellar-galexie",
-    "repoScore": 92,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Go",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 1,
-    "codeDepth": 29,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "stellar/stellar-ledger-data-indexer",
-    "repoScore": 92,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Go",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 1,
-    "codeDepth": 24,
-    "deployable": false,
     "mainnetJoined": false
    },
    {
@@ -10003,16 +9994,29 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "Shamba-Records-Limited/microvault",
-    "repoScore": 92,
-    "tier": "quality",
+    "fullName": "stellar/stellar-galexie",
+    "repoScore": 91,
+    "tier": "community",
     "source": "project-link",
     "activity": "active",
     "language": "Go",
-    "projectSlug": "microvault",
+    "projectSlug": "stellar-development-foundation",
     "notes": 1,
-    "codeDepth": 100,
-    "deployable": true,
+    "codeDepth": 29,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "stellar/stellar-ledger-data-indexer",
+    "repoScore": 91,
+    "tier": "community",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Go",
+    "projectSlug": "stellar-development-foundation",
+    "notes": 1,
+    "codeDepth": 24,
+    "deployable": false,
     "mainnetJoined": false
    },
    {
@@ -10038,19 +10042,6 @@
     "projectSlug": "stellar-development-foundation",
     "notes": 1,
     "codeDepth": 30,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "hyperledger-solang/solang",
-    "repoScore": 88,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": "solang",
-    "notes": 4,
-    "codeDepth": 70,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10091,6 +10082,32 @@
     "notes": 4,
     "codeDepth": 72,
     "deployable": true,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "hyperledger-solang/solang",
+    "repoScore": 87,
+    "tier": "community",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Rust",
+    "projectSlug": "solang",
+    "notes": 4,
+    "codeDepth": 70,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "stellar/smart-account-kit",
+    "repoScore": 87,
+    "tier": "community",
+    "source": "project-link",
+    "activity": "active",
+    "language": "TypeScript",
+    "projectSlug": "stellar-development-foundation",
+    "notes": 2,
+    "codeDepth": 100,
+    "deployable": false,
     "mainnetJoined": false
    },
    {
@@ -10224,19 +10241,6 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "stellar/smart-account-kit",
-    "repoScore": 85,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 2,
-    "codeDepth": 100,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
     "fullName": "stellar/typescript-wallet-sdk",
     "repoScore": 85,
     "tier": "community",
@@ -10315,6 +10319,19 @@
     "mainnetJoined": false
    },
    {
+    "fullName": "stellarterm/stellarterm",
+    "repoScore": 83,
+    "tier": "community",
+    "source": "project-link",
+    "activity": "active",
+    "language": "JavaScript",
+    "projectSlug": "stellarterm",
+    "notes": 1,
+    "codeDepth": 85,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
     "fullName": "stellar/freighter-mobile",
     "repoScore": 83,
     "tier": "community",
@@ -10338,19 +10355,6 @@
     "notes": 1,
     "codeDepth": 53,
     "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "lightsail-network/crossmesh-ingress-contracts",
-    "repoScore": 82,
-    "tier": "quality",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Solidity",
-    "projectSlug": "lightsail",
-    "notes": 1,
-    "codeDepth": 96,
-    "deployable": true,
     "mainnetJoined": false
    }
   ],
@@ -10893,7 +10897,7 @@
   {
    "area": "repo knowledge notes",
    "limit": "Curated, dated repo facts (knowledgeNotes) exist on a minority of indexed repositories.",
-   "measurement": "369 of 437 rows in the curation pool (curated index, repoScore >= 50)",
+   "measurement": "372 of 444 rows in the curation pool (curated index, repoScore >= 50)",
    "instead": "Absence of notes is absence of curation, never evidence about the repo; fall back to codeVerified and activity fields."
   }
  ],
@@ -11329,8 +11333,8 @@
    {
     "entity": "repo",
     "field": "knowledgeNotes",
-    "missing": 12902,
-    "of": 13988,
+    "missing": 12909,
+    "of": 14001,
     "share": 92.2,
     "whyItMatters": "Curated dated facts are what let an agent cite a repo claim. Without them only raw scan fields are available.",
     "closedBy": "The repo-intel enrich pass, which writes dated notes with sources.",
@@ -11343,14 +11347,14 @@
      "SoroWill/sorowill-sdk",
      "stellar-experimental/walleterm",
      "Stellar-Light/stellar-pay",
-     "Certora/CertoraProver",
      "Vellar-Wallet/vellar-sdk",
      "ravendevteam/alternet",
      "hyperledger-cacti/cacti",
      "SimplyTokenized/soroban-smart-contracts",
      "AbdulmalikAlayande/sorokeep",
      "Neko-Protocol/neko-mainnet",
-     "official-jumpa/jumpa-web-app"
+     "official-jumpa/jumpa-web-app",
+     "eq-lab/pipeline"
     ]
    },
    {
@@ -11385,9 +11389,9 @@
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
+     "Shamba-Records-Limited/microvault",
      "fazzatti/colibri",
      "stellar/passkey-kit",
-     "Shamba-Records-Limited/microvault",
      "blend-capital/blend-contracts-v2",
      "stellar/sep45-reference",
      "Trustless-Work/trustlesswork-smart-contract-stellar",
@@ -11421,28 +11425,28 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2388,
-    "of": 13988,
+    "missing": 2401,
+    "of": 14001,
     "share": 17.1,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2388,
+    "examplePoolSize": 2401,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "leocagli/citypooling-stellar-payments",
-     "Olvisgil/stellar-pilots-community-call",
-     "manukyancloud/Otolith",
-     "ALIPHATICHYD/Tush",
-     "Josue19-08/bienstar",
-     "agamafinance/agama-qorechain",
-     "ceciliaromao/stellar-anchor-skill",
-     "Dione-b/Stellar-Notify",
-     "FabianSanchezD/aval",
-     "Olvisgil/stellar-pg-aegis-frontend",
-     "Penivera/privacy-payroll-on-stellar",
-     "PeerPesa/PeerPesa_Pay"
+     "stellar-experimental/quarterly-ascension",
+     "stellarchain/io.stellarchain",
+     "dfsventures/bumpa-rct-app",
+     "clixpesa/soroban-rosca",
+     "Hana-Technology/hana-id-sodax-sample",
+     "Ben-Platform/ben-relayer-proxy",
+     "dfns/terraform-provider-glide",
+     "gateway-fm/midenscan-frontend",
+     "OpenZeppelin/guardian-coordinator",
+     "57blocks/security-plugin",
+     "boundlessfi/boundless-pool",
+     "lightsail-network/manatee-wallet"
     ]
    },
    {
