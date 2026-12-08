@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-07T17:54:10.051Z",
+	"generatedAt": "2026-12-08T17:27:36.720Z",
 	"source": "scripts/check-repo-ranking.ts",
 	"rule": "Written ordering claims about repoScore, graded against the live index. An inversion is a finding for a human; a missing repo is never a pass.",
 	"tally": {
@@ -53,7 +53,7 @@
 			"higher": "soroswap/core",
 			"lower": "ashfrancis/chickenz",
 			"why": "A deployed AMM over a hackathon game, both Soroban, one with a product behind it.",
-			"higherScore": 63,
+			"higherScore": 62,
 			"lowerScore": 41,
 			"verdict": "holds"
 		},
