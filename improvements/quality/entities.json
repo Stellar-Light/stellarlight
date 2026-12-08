@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T17:23:11.249Z",
+ "generatedAt": "2026-12-08T19:43:06.750Z",
  "surfaces": [
   {
    "surface": "code",
@@ -476,14 +476,32 @@
   }
  },
  "projects": {
-  "read": 1021,
-  "population": 1166,
-  "servedPopulation": 1021,
+  "read": 1023,
+  "population": 1168,
+  "servedPopulation": 1023,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 1021,
+  "sampled": 1023,
   "scatter": [
+   {
+    "slug": "blink-wallet",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Development"
+   },
+   {
+    "slug": "lomi",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Development"
+   },
    {
     "slug": "blnt",
     "prominence": 0,
@@ -8705,7 +8723,7 @@
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 907
+    "count": 909
    },
    {
     "network": "mainnet",
@@ -8717,9 +8735,9 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 907,
+   "unknown": 909,
    "applicableUnknown": 193,
-   "notApplicable": 714,
+   "notApplicable": 716,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
@@ -8730,13 +8748,13 @@
    "package-release": 7
   },
   "strongBasisSplit": {
-   "population": 1021,
+   "population": 1023,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
    "livePopulation": 821,
    "weakLiveOnly": 445,
-   "weakLiveRows": 472,
-   "onchainEligible": 10,
-   "appOnly": 462,
+   "weakLiveRows": 474,
+   "onchainEligible": 13,
+   "appOnly": 461,
    "deploymentStrongStatusWeak": 6,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
@@ -8771,7 +8789,7 @@
    },
    {
     "basis": "operator-announcement",
-    "count": 26
+    "count": 28
    },
    {
     "basis": "package-release",
@@ -8779,7 +8797,7 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 502,
+  "weakestTotal": 504,
   "weakestTruncated": true,
   "weakest": [
    {
@@ -9627,7 +9645,7 @@
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 472
+    "count": 474
    },
    {
     "field": "dated",
@@ -9659,8 +9677,8 @@
    "curatedIndex": {
     "repos": 4111,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 3663,
-    "depthPct": 89
+    "withCodeDepth": 3759,
+    "depthPct": 91
    },
    "tail": {
     "repos": 10013,
@@ -9718,9 +9736,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 5930,
+    "pool": 6001,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 155
+    "joined": 157
    }
   },
   "curatedShape": {
@@ -9833,9 +9851,9 @@
    ],
    "languageOther": 49
   },
-  "withCodeDepth": 11613,
+  "withCodeDepth": 11709,
   "withNotes": 1092,
-  "withMainnet": 155,
+  "withMainnet": 157,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10368,8 +10386,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 80,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10381,8 +10399,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 86,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10394,8 +10412,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 58,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10407,7 +10425,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 32,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10433,8 +10451,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 70,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10459,7 +10477,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10472,8 +10490,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 81,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10485,8 +10503,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 69,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10498,7 +10516,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 91,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10524,8 +10542,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 56,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10537,8 +10555,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 68,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10576,8 +10594,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 64,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10589,8 +10607,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 82,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10602,8 +10620,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 96,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10641,8 +10659,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 76,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10654,8 +10672,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 74,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10680,8 +10698,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 93,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10693,9 +10711,9 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
+    "codeDepth": 81,
+    "deployable": true,
+    "mainnetJoined": true
    },
    {
     "fullName": "yazidalg/splitr",
@@ -10706,8 +10724,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 65,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10719,8 +10737,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 69,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10732,8 +10750,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 68,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10758,7 +10776,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10771,7 +10789,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10784,8 +10802,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 64,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10797,7 +10815,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10810,8 +10828,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 60,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10823,8 +10841,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 48,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10836,7 +10854,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10849,7 +10867,7 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10862,8 +10880,8 @@
     "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 76,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10885,13 +10903,13 @@
   {
    "area": "project status",
    "limit": "40% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "407 of 1021 rows (census)",
+   "measurement": "407 of 1023 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
    "area": "project types",
    "limit": "Some rows carry no type, so an exact ?type= enumeration cannot see them even when the project belongs to that vertical.",
-   "measurement": "5 of 1021 sampled rows untyped",
+   "measurement": "5 of 1023 sampled rows untyped",
    "instead": "For discovery, combine ?type= with a q= search; an empty typed result is a statement about our tagging, not about the ecosystem."
   },
   {
@@ -11360,10 +11378,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 907,
-    "of": 1021,
-    "share": 88.8,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 907 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 714 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "missing": 909,
+    "of": 1023,
+    "share": 88.9,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 909 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 716 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 4,
@@ -11382,7 +11400,7 @@
     "missing": 350,
     "of": 397,
     "share": 88.2,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5533 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5604 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 350,
@@ -11406,10 +11424,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 472,
-    "of": 1021,
-    "share": 46.2,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 10 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 462 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "missing": 474,
+    "of": 1023,
+    "share": 46.3,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 13 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 461 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -11425,35 +11443,35 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2511,
+    "missing": 2415,
     "of": 14124,
-    "share": 17.8,
+    "share": 17.1,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2511,
+    "examplePoolSize": 2415,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "alienworld1/benelo",
-     "DNO8/ReleaseProof",
-     "SofiCandia/Ladder-Chain",
-     "Bran18/reflector-mcp",
      "Gabrululu/Adviento-Stellar",
-     "Gabrululu/Stelar-Game-Jam",
      "Robson20019/wave-anchor",
-     "josiasdev/sysagua-rs",
-     "ThaisFReis/heranca-stellar",
-     "Felabs1/ProofGrowth",
-     "Timi16/motora",
-     "Cbiux/samehere"
+     "Cbiux/samehere",
+     "LucasCariddi/PartyPay-stellar-daap",
+     "mavix21/advent-of-soroban",
+     "laakal/stellar-builders",
+     "laakal/stellar-builders-sandbox",
+     "soumen0818/autopilot",
+     "XxHugheadxX/stellar-contract-verification",
+     "teethaking/streampay",
+     "anx7t/VeriFlow_Windbreakers",
+     "ranaufalmuha/lindi"
     ]
    },
    {
     "entity": "project",
     "field": "sourced",
     "missing": 35,
-    "of": 1021,
+    "of": 1023,
     "share": 3.4,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
@@ -11480,7 +11498,7 @@
     "entity": "project",
     "field": "typed",
     "missing": 5,
-    "of": 1021,
+    "of": 1023,
     "share": 0.5,
     "whyItMatters": "An untyped row is invisible to exact ?type= enumeration and to the gaps axis, even when it belongs to that vertical.",
     "closedBy": "Add the type via the curation TYPE_ADD pass, with the row's own description as evidence.",
