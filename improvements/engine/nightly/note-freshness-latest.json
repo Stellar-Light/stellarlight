@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-07T17:45:29.796Z",
+	"generatedAt": "2026-12-08T17:22:29.288Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -9,7 +9,7 @@
 		},
 		{
 			"probe": "note-stale:idos-network/idos-sdk-js:npm:@idos-network/client",
-			"note": "note (asOf 2026-08-11) cites 1.5.0; registry latest is 5.0.3 (published 2026-12-03)",
+			"note": "note (asOf 2026-08-11) cites 1.5.0; registry latest is 5.0.4 (published 2026-12-08)",
 			"surface": "code"
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-02 (published 2026-12-02)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-08 (published 2026-12-08)",
 			"surface": "code"
 		},
 		{
@@ -174,7 +174,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/stellar-disbursement-platform-frontend:docker:stellar/stellar-disbursement-platform-frontend",
-			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-11-30 (published 2026-11-30)",
+			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-12-08 (published 2026-12-08)",
 			"surface": "code"
 		},
 		{
@@ -324,7 +324,7 @@
 		},
 		{
 			"probe": "note-stale:nirvana-labs/nirvana-typescript:npm:@nirvana-labs/nirvana",
-			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.4.1 (published 2026-12-04)",
+			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.5.0 (published 2026-12-07)",
 			"surface": "code"
 		},
 		{
@@ -475,6 +475,11 @@
 		{
 			"probe": "note-repo-gone:lumenloop/lumenloop-ng-skills",
 			"note": "public note asOf 2026-09-14; github.com/lumenloop/lumenloop-ng-skills is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-predates-archival:ContentDAO/public",
+			"note": "public note asOf 2026-09-14; repo archived 2026-12-08 — the note describes a live repo",
 			"surface": "code"
 		},
 		{
