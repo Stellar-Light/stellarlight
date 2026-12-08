@@ -17981,7 +17981,21 @@ export const partnerSpec: OpenAPISpec = {
 												"SCF projects whose first award is at least 180 days old (eligible), and those operating now, by evidence and by group.",
 											properties: {
 												eligible: { type: "integer" },
-												operating: { type: "integer" },
+												operating: {
+													type: "integer",
+													description:
+														"Seen operating: a floor, since notRead rows have no reading either way. Give it as at least operating of eligible, never as the share that survive.",
+												},
+												operatingNotLaunched: {
+													type: "integer",
+													description:
+														"Of operating, rows whose launchPeriod reads not-launched: the product, app or person's check answers, while our evidence shows no mainnet launch (often a product running on testnet). Leave them out for operating on mainnet.",
+												},
+												notRead: {
+													type: "integer",
+													description:
+														"Of eligible, rows with no reading (byEvidence none): not operating was never observed for them.",
+												},
 												byEvidence: {
 													type: "object",
 													additionalProperties: { type: "integer" },

@@ -2235,6 +2235,14 @@ export function cohortRetention(b: CohortBundle) {
 		operatingNow: {
 			eligible: eligible.length,
 			operating: count(eligible, operating),
+			// counted operating while the same row is shown not launched on
+			// mainnet: the product answers, often from testnet
+			operatingNotLaunched: count(
+				eligible,
+				(p) => operating(p) && p.launchPeriod === "not-launched",
+			),
+			// no reading is not inactivity: operating is a floor
+			notRead: count(eligible, (p) => p.operatingNow === "none"),
 			byEvidence: tally(eligible.map((p) => p.operatingNow)),
 			onChainByCallers: callerBands(onchainOperating),
 			withEvidenceNotes: count(
