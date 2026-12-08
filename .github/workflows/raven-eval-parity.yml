@@ -62,6 +62,9 @@ jobs:
         run: pnpm exec tsx scripts/eval/code-truth-probes.ts
 
       - name: Golden questions — direct vs through Raven
+        # Runs even when an earlier probe step is red: skipping it left the
+        # parity series null from 2026-11-24, a dark measure, not a pass.
+        if: always()
         env:
           RAVEN_TOKEN: ${{ secrets.RAVEN_TOKEN }}
         shell: bash

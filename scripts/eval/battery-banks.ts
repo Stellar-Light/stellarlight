@@ -69,7 +69,8 @@ export function isFabricatedProbe(q: string): boolean {
 	if (!s) return false;
 	for (const bank of ABSENT_BANKS)
 		for (const probe of bank) if (s === probe.toLowerCase()) return true;
-	for (const probe of NONSENSE_PROBES) if (s === probe.toLowerCase()) return true;
+	for (const probe of NONSENSE_PROBES)
+		if (s === probe.toLowerCase()) return true;
 	return false;
 }
 
@@ -80,7 +81,25 @@ export const CATEGORY_BANKS: Array<{
 	key?: string;
 	min?: number;
 }> = [
-	{ q: "oracle price feeds on Stellar", anyOf: ["reflector", "band", "dia"] },
+	// 2026-12-07 recalibration: band/dia/reflector was the whole vertical in
+	// August. Chainlink, Pyth and RedStone are now curated Oracle rows with
+	// sourced Live statuses, and #1948 rewrote band's and dia's descriptions
+	// to their checked contracts (no "price feeds"), so they rank 9th and 10th
+	// under four price-feed oracles. The probe owes an oracle page, not those
+	// two by name.
+	{
+		q: "oracle price feeds on Stellar",
+		anyOf: [
+			"reflector",
+			"band",
+			"dia",
+			"redstone-finance",
+			"chainlink",
+			"pyth",
+			"lightecho",
+		],
+		min: 3,
+	},
 	{
 		q: "block explorer for Stellar",
 		anyOf: ["stellar-expert", "stellarchain", "steexp"],
