@@ -1022,11 +1022,19 @@ for (const m of months) {
 	const slug = m[MF.slug] as string;
 	monthsOf.set(slug, [...(monthsOf.get(slug) ?? []), m]);
 }
+// a month the window covers in part, whose every event fell on a day outside
+// the window, holds no caller inside it (the monthly table keeps its own flag)
+const edgeOutside = extra<Record<string, string[]>>("edge_outside.json");
 for (const p of projects)
 	p.day180OutsideCaller = outsideCallerOf(
 		p.launchDate,
 		p.day180Chain,
-		monthsOf.get(p.slug) ?? [],
+		(monthsOf.get(p.slug) ?? []).map((m) => {
+			if (!edgeOutside[p.slug]?.includes(m[MF.month] as string)) return m;
+			const quiet = [...m] as MonthTuple;
+			quiet[MF.outsideCaller] = false;
+			return quiet;
+		}),
 	);
 const plusDays = (iso: string, days: number) =>
 	new Date(Date.parse(iso.slice(0, 10)) + days * 86_400_000)
