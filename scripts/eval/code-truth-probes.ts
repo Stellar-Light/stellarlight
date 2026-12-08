@@ -103,7 +103,9 @@ const PROBES: Probe[] = [
 	},
 	{
 		name: "contracts registry: reflector fully joined (id + audits + domain)",
-		path: "/api/contracts?limit=20",
+		// By name, not the default first page: the registry outgrew page one
+		// (2026-11-24) and reflector fell off it while its row stayed whole.
+		path: "/api/contracts?q=reflector&limit=20",
 		strict: true,
 		test: (b) => {
 			const row = (b.contracts ?? []).find(
