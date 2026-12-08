@@ -393,11 +393,16 @@ describe("links shared by two products move to the right one", () => {
 
 describe("a status that rested on another product's evidence is withdrawn", () => {
 	it("estrela's rested on the Allbridge Core bridge SDK", () => {
+		// Owner call 2026-12-07: retired on the AMM's own repository, not
+		// the bridge's, with no launch recorded.
 		expect(STATUS_FIX.estrela).toMatchObject({
 			from: "Live",
-			to: "Live",
-			basis: "unverified",
-			withdraw: true,
+			to: "Inactive",
+			basis: "human-verified",
+			asOf: "2026-12-07",
+			sourceUrl:
+				"https://github.com/allbridge-io/dex-soroban-contracts/commits/main",
+			wasLive: false,
 		});
 		expect(
 			statusFixHold(STATUS_FIX.estrela, {

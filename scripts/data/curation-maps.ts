@@ -1214,13 +1214,19 @@ export const STATUS_FIX: Record<
 		sourceUrl: "https://allbridge.io/",
 		note: 'Verification packet 2026-09-05, owner-approved: site 200 "Cross Chain Bridge Crypto - Transfer Coins Between"; repo allbridge-io/allbridge-core-js-sdk pushed 2026-09-04 (high confidence).',
 	},
+	// Owner call 2026-12-07: the 2026-09-05 packet read DIA's site and a
+	// feeder repo, not a Stellar deployment. DIA's Stellar guide lists one
+	// oracle contract, on Testnet, and its docs index names no other Stellar
+	// page: never deployed on mainnet, so Development (no launch recorded).
 	dia: {
 		from: "Live",
-		to: "Live",
+		to: "Development",
 		basis: "human-verified",
-		asOf: "2026-09-05",
-		sourceUrl: "https://www.diadata.org/",
-		note: 'Verification packet 2026-09-05, owner-approved: site 200 "DIA | Price Any Asset. Verify Every Feed."; repo diadata-org/decentral-data-feeder pushed 2026-09-04 (high confidence).',
+		asOf: "2026-12-07",
+		withdraw: true,
+		sourceUrl:
+			"https://www.diadata.org/docs/guides/chain-specific-guide/stellar",
+		note: "DIA's Stellar guide lists one oracle contract, on Testnet (CAEDPEZDRCEJCF73ASC5JGNKCIJDV2QJQSW6DJ6B74MYALBNKCJ5IFP4), and no mainnet deployment. Read 2026-12-07.",
 	},
 	spacewalk: {
 		from: "Live",
@@ -3289,34 +3295,69 @@ export const STATUS_FIX: Record<
 	// 2026-11-12, the third-party host class: each status below rested on a
 	// page on somebody else's host (hostBasisWithdrawn). Swept over the public
 	// API's seven categories that day; the status of each row is kept.
-	"5x-crypto": hostBasisWithdrawn(
-		"Live",
-		"its YouTube channel page (youtube.com) answering",
-	),
-	"assemblyscript-soroban-sdk": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	astrocore: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	// Owner call 2026-12-07: each Live row of the class was read again. A row
+	// whose repository, release, upload feed or own site said something about
+	// the product carries that evidence (human-verified, sourced to it); a row
+	// with no evidence either way keeps the withdrawn stamp. wasLive is false
+	// where no launch was on record (no package, release or upload read).
+	"5x-crypto": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://www.youtube.com/@5x.crypto",
+		wasLive: false,
+		note: "The channel's address answers 404 (read 2026-12-07).",
+	},
+	"assemblyscript-soroban-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/Soneso/as-soroban-sdk/commit/24594b7494f11392cc709e74b94506774243bc54",
+		note: 'Its last commit, on 2026-12-03, reads "Mark the project as no longer maintained", and the repository is archived; as-soroban-sdk 1.2.0 (npm, 2025-07-20) is marked deprecated on npm. Read 2026-12-07.',
+	},
+	astrocore: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/astroband/astrocore/commits/master",
+		wasLive: false,
+		note: "Its repository (astroband/astrocore) was last committed 2019-09-20, and its README calls it a work in progress. Read 2026-12-07.",
+	},
 	"ben-wallet": hostBasisWithdrawn(
 		"Live",
 		"its GitBook docs (gitbook.io) answering",
 	),
-	constellation: hostBasisWithdrawn(
-		"Live",
-		"its GitHub organization page (github.com) answering",
-	),
-	"cross-platform-soroban-rpc-sdk": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	dobprotocol: hostBasisWithdrawn(
-		"Live",
-		"its Linktree page (linktr.ee) answering",
-	),
+	constellation: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/constellation-protocol/fe/commits/master",
+		wasLive: false,
+		note: "The newest commit across the constellation-protocol organization is from 2024-09-13, in its fe repository. Read 2026-12-07.",
+	},
+	"cross-platform-soroban-rpc-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/FrankSzendzielarz/SorobanRPCSDK/commits/main",
+		note: "Its newest release, v0.0.3, is from 2025-03-21, and its repository was last committed 2025-04-10. Read 2026-12-07.",
+	},
+	dobprotocol: {
+		from: "Live",
+		to: "Live",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://www.dobprotocol.com/",
+		replaceNote: true,
+		note: "Its own site, dobprotocol.com, lists assets live on Stellar mainnet that pay out in USDC. Read 2026-12-07.",
+	},
 	"hi-fifo": hostBasisWithdrawn(
 		"Live",
 		"its YouTube channel page (youtube.com) answering",
@@ -3325,39 +3366,69 @@ export const STATUS_FIX: Record<
 		"Live",
 		"its GitHub repository page (github.com) answering",
 	),
-	"js-worker-sdk": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"kmac-state-machine-template": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"kyc-token": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	"js-worker-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/Cloudouble/stellar-js-worker-sdk/commits/main",
+		note: "Its newest release, 0.9.4, is from 2024-05-14, and its repository was last committed 2024-05-17. Read 2026-12-07.",
+	},
+	"kmac-state-machine-template": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/huitemagico/kmac/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2025-01-11. Read 2026-12-07.",
+	},
+	"kyc-token": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/tigerblocks/BBF/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2024-04-18. Read 2026-12-07.",
+	},
 	lumenshade: hostBasisWithdrawn(
 		"Live",
 		"the stellar.toml at communityfund.stellar.org, the origin of its SCF project page (the fund's own sample, with a testnet passphrase and the fund's accounts)",
 		true,
 	),
-	"luminary-s-archive": hostBasisWithdrawn(
-		"Live",
-		"its YouTube channel page (youtube.com) answering",
-	),
-	moonlight: hostBasisWithdrawn(
-		"Live",
-		"its GitBook docs (gitbook.io) answering",
-	),
+	"luminary-s-archive": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://www.youtube.com/feeds/videos.xml?channel_id=UCDE_l-fEtKKHfinYKyA67qw",
+		note: "The channel's newest upload is from 2024-06-15 (its YouTube feed, read 2026-12-07).",
+	},
+	moonlight: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://network-dashboard.fly.storage.tigris.dev/config.js",
+		note: "The network dashboard that moonlightprotocol.io links to runs on testnet: its config sets stellarNetwork to testnet. No mainnet deployment was found. Read 2026-12-07.",
+	},
 	"net-sdk": hostBasisWithdrawn(
 		"Live",
 		"its GitHub repository page (github.com) answering",
 	),
-	"open-gamefi-sdk": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	"open-gamefi-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/yanis7774/Stellar-GameFi-integration/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2025-03-21. Read 2026-12-07.",
+	},
 	"roberto-sanz": hostBasisWithdrawn(
 		"Live",
 		"a YouTube video page (youtube.com) answering",
@@ -3366,50 +3437,96 @@ export const STATUS_FIX: Record<
 		"Live",
 		"its YouTube channel page (youtube.com) answering",
 	),
-	sanctum: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	sendin: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"simple-signer": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	solarkraft: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"soroban-copilot": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	sanctum: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/zkbricks/lib-sanctum/commits/main",
+		note: "Its repository (zkbricks/lib-sanctum) was last committed 2024-05-09, and its only release, v0.1.0, is from 2024-05-12. Read 2026-12-07.",
+	},
+	sendin: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/SendIN-Org/sendIN/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2024-07-19, and its README is the create-next-app template. Read 2026-12-07.",
+	},
+	"simple-signer": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/fsodano/simple-stellar-signer/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2025-03-14. Read 2026-12-07.",
+	},
+	solarkraft: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/freespek/solarkraft/commits/main",
+		wasLive: false,
+		note: "Its repository (freespek/solarkraft) was last committed 2025-02-25, and no solarkraft package is on npm. Read 2026-12-07.",
+	},
+	"soroban-copilot": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/mootz12/soroban-copilot/commits/main",
+		note: "Its repository was last committed 2023-12-11, the day its fixed-point-math crate 0.1.0 was published. Read 2026-12-07.",
+	},
 	"soroban-decompiler": hostBasisWithdrawn(
 		"Development",
 		"its GitHub repository page (github.com) answering",
 	),
-	"soroban-pre-order-contract": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"soroban-react": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	sorobanmath: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	sstream: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	"stellar-c-sdk": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	"soroban-pre-order-contract": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/aolieman/soroban-pre-order/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2023-02-06. Read 2026-12-07.",
+	},
+	"soroban-react": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/paltalabs/soroban-react/commits/main",
+		note: "The repository paltalabs/soroban-react is archived and was last committed 2025-02-27; its packages were last published to npm on 2024-09-29 (@soroban-react/core 9.3.0). Read 2026-12-07.",
+	},
+	sorobanmath: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/rahul-soshte/soroban-math/commits/main",
+		note: "Its repository was last committed 2025-07-10, and the soroban-math crate's newest release, 0.2.8, was published 2024-10-21. Read 2026-12-07.",
+	},
+	sstream: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/rahimklaber/SStream/commits/master",
+		wasLive: false,
+		note: "Its repository was last committed 2024-07-24, and its app at s-stream.vercel.app answers 404. Read 2026-12-07.",
+	},
+	"stellar-c-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://github.com/lightsail-network/libstellar/commits/main",
+		wasLive: false,
+		note: "Its repository (lightsail-network/libstellar) was last committed 2024-07-12. Read 2026-12-07.",
+	},
 	"stellar-command-insights": hostBasisWithdrawn(
 		"Development",
 		"its GitHub repository page (github.com) answering",
@@ -3420,10 +3537,16 @@ export const STATUS_FIX: Record<
 		"Live",
 		"a thread on galactictalk.org, the forum another directory project (galactictalk) runs, answering",
 	),
-	"stellar-nest": hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
+	"stellar-nest": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/Alkeops/It-s-not-another-package/commits/main",
+		wasLive: false,
+		note: "Its repository was last committed 2025-04-11. Read 2026-12-07.",
+	},
 	teken: hostBasisWithdrawn(
 		"Live",
 		"its GitHub repository page (github.com) answering",
@@ -3432,6 +3555,29 @@ export const STATUS_FIX: Record<
 		"Live",
 		"its Discord invite page (discord.com) answering",
 	),
+	// Owner call 2026-12-07: two Live rows whose status rested on a site that
+	// no longer answers. stellarscam.report has timed out on 109 runs of the
+	// daily link check; its last archived page (2020-11-01) called itself a
+	// prototype, so no launch is recorded. stellartools.xyz served its tool
+	// (wallet connect, assets, contracts, transactions) in archived captures
+	// from 2024-07-20 to 2026-07-19, so wasLive is kept.
+	stellarscamreport: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://stellarscam.report/",
+		wasLive: false,
+		note: "stellarscam.report does not answer: it timed out on 2026-12-07, as it has on every daily link check for 109 runs. Its last archived page, from 2020-11-01, called the site a prototype. Read 2026-12-07.",
+	},
+	"stellar-tools": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl: "https://stellartools.xyz/",
+		note: "stellartools.xyz answers HTTP 402 (deployment disabled), and its Live status rested on that page answering. Archived captures show the tool served from 2024-07-20 to 2026-07-19; its repository was last committed 2025-07-31. Read 2026-12-07.",
+	},
 	// Two rows of the class with their own answering site, where the evidence
 	// on the third-party page supports a basis of its own (2026-11-12).
 	// sentora: the stored source is Sentora's launch post in its own Medium
@@ -3465,13 +3611,17 @@ export const STATUS_FIX: Record<
 	// from the Allbridge Core bridge, and its repo-activity came from commits
 	// to the bridge's JS SDK (GITHUB_LINK_FIX moves the link to the AMM's own
 	// repo, last commit 2025-07-24). STATUS_SOURCE_RETRACT nulls the source.
+	// Owner call 2026-12-07: retired on the AMM's own evidence. An audit is
+	// not a launch, and no Estrela app was found, so no launch is recorded.
 	estrela: {
 		from: "Live",
-		to: "Live",
-		basis: "unverified",
-		asOf: "2026-11-12",
-		withdraw: true,
-		note: "Basis withdrawn 2026-11-12: this status rested on commits to allbridge-io/allbridge-core-js-sdk, the SDK of Allbridge's Core bridge, a separate product. Estrela is Allbridge's Soroban stablecoin AMM, whose own repository (allbridge-io/dex-soroban-contracts) was last committed 2025-07-24. The status stands until evidence about the AMM itself arrives; this is no finding that it stopped.",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-07",
+		sourceUrl:
+			"https://github.com/allbridge-io/dex-soroban-contracts/commits/main",
+		wasLive: false,
+		note: "Estrela's own repository, allbridge-io/dex-soroban-contracts, was last committed 2025-07-24, and allbridge.io links Estrela's audit but no Estrela app. Read 2026-12-07.",
 	},
 	// Identity lane 2026-11-12: stellar-vrf (Live) folds into vrf-soroban
 	// (Development), and the merge must not hide a running product. Read
@@ -3932,6 +4082,16 @@ export const WEBSITE_FIXES: Record<string, string> = {
 	// docs.runtimeverification.com/komet, titled "README | komet". Same
 	// product, new address. Owner-approved 2026-11-23.
 	komet: "https://docs.runtimeverification.com/komet",
+	// Owner call 2026-12-07. kaleonstellar.com answers 404 on the daily link
+	// check. The farm app's own repository, kalepail/kale-site (pushed
+	// 2026-12-05), names kalefarm.xyz as its homepage, and its Cloudflare
+	// Pages deployment answers 200 at kale-site.pages.dev. kalefarm.xyz was
+	// not loaded directly: the reading machine's web filter blocks it; its
+	// newest archived capture (2026-08-09) answered 200.
+	kale: "https://kalefarm.xyz/",
+	// xbull.app fails the daily link check (fetch failed, 29 runs); the
+	// wallet answers 200 at wallet.xbull.app (read 2026-12-07).
+	xbull: "https://wallet.xbull.app/",
 };
 
 /** Curated seeds — create-if-missing directory entries with human-verified
@@ -6972,8 +7132,9 @@ export const AVAILABILITY_SET: Record<string, AvailabilityRow[]> = {
 		{
 			platform: "web",
 			state: "available",
-			storeUrl: "https://xbull.app",
-			checkedAt: "2026-07-14",
+			storeUrl: "https://wallet.xbull.app",
+			checkedAt: "2026-12-07",
+			note: "The web wallet moved to wallet.xbull.app; xbull.app fails the daily link check",
 		},
 		{
 			platform: "browser-extension",
@@ -8719,6 +8880,10 @@ export const TYPES_ADD: Record<string, string[]> = {
 	// directory index (owner note in the 2026-09-05 row-facts PR).
 	deb: ["Payments"],
 	"spectra-finance": ["Yield"], // 2026-09-26: fixed-rate yield / PT-YT markets live on Stellar (keeps Bridge)
+	// Owner call 2026-12-07: both are Stellar block explorers first, and
+	// were served only as Analytics.
+	"stellar-expert": ["Explorer"],
+	stellarchain: ["Explorer"],
 };
 
 export const TYPES_SET: Record<string, string[]> = {
