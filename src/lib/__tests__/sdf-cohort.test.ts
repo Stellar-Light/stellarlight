@@ -757,6 +757,8 @@ describe("cohort projects", () => {
 		expect(body.meta.counts).toEqual({
 			returned: 1,
 			total: 1,
+			// the headline totals count only these
+			inCohort: 1,
 			nextOffset: null,
 		});
 		expect(

@@ -16840,7 +16840,7 @@ export const partnerSpec: OpenAPISpec = {
 						name: "inCohort",
 						in: "query",
 						description:
-							"true: Live or Inactive projects, the set every total counts. false: rows not launched yet.",
+							"true: projects the directory lists Live or Inactive, the set every total counts (a status, not proof of a launch: see launchPeriod). false: rows it lists as Development or Pre-Release.",
 						schema: { type: "boolean" },
 					},
 					{
@@ -17007,6 +17007,11 @@ export const partnerSpec: OpenAPISpec = {
 															properties: {
 																returned: { type: "integer" },
 																total: { type: "integer" },
+																inCohort: {
+																	type: "integer",
+																	description:
+																		"Of total, rows in the cohort (Live or Inactive). Every headline total counts only these, so a filter's total can be larger than the headline figure it resembles; add inCohort=true to match it.",
+																},
 																nextOffset: {
 																	type: "integer",
 																	nullable: true,
@@ -18215,6 +18220,23 @@ export const partnerSpec: OpenAPISpec = {
 					oneSignalKind: { type: "integer" },
 					noActivitySeen: { type: "integer" },
 					couldNotCheck: { type: "integer" },
+					couldStillPass: {
+						type: "integer",
+						description:
+							"Of reachedDay180: not shown active, and we could not see enough to say no.",
+					},
+					activeShareFloor: {
+						type: "number",
+						nullable: true,
+						description:
+							"active over reachedDay180, never over launched: the share if every project we could not read was inactive. null when reachedDay180 is 0.",
+					},
+					activeShareCeiling: {
+						type: "number",
+						nullable: true,
+						description:
+							"active plus couldStillPass, over reachedDay180. The true share lies between floor and ceiling: give both.",
+					},
 					tooEarly: { type: "integer" },
 					launchedBeforeSoroban: { type: "integer" },
 					launchedPeriodUnknown: { type: "integer" },
@@ -18299,6 +18321,11 @@ export const partnerSpec: OpenAPISpec = {
 						type: "integer",
 						description:
 							"Not shown active, and we could not see enough to say no.",
+					},
+					smallGroup: {
+						type: "boolean",
+						description:
+							"true when reachedDay180 is under 20: give this row's counts and not its shares, which move a long way on one project.",
 					},
 					eventsBarMet: {
 						type: "integer",

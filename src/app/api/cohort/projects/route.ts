@@ -213,6 +213,8 @@ export async function GET(req: NextRequest) {
 				counts: {
 					returned: page.length,
 					total: rows.length,
+					// every headline total counts the cohort only; a filter does not
+					inCohort: rows.filter((p) => p.inCohort).length,
 					nextOffset:
 						offset + page.length < rows.length ? offset + page.length : null,
 				},
