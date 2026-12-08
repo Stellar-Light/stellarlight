@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-12-02T05:00:30.635Z",
+	"generatedAt": "2026-12-08T19:47:37.381Z",
 	"basis": "archived repos from the public repos API (isArchived=true), restricted to the curated pool (project-linked or repoScore >= 60), compared against REPO_SUPERSESSIONS keys",
-	"archivedTotal": 306,
-	"archivedInPool": 74,
+	"archivedTotal": 317,
+	"archivedInPool": 82,
 	"covered": 39,
 	"missing": [
 		{
@@ -60,6 +60,12 @@
 			"url": "https://github.com/boundless-xyz/signal-on-stellar"
 		},
 		{
+			"fullName": "alternun-development/alternun-ui",
+			"projectSlug": "alternun",
+			"repoScore": 32,
+			"url": "https://github.com/alternun-development/alternun-ui"
+		},
+		{
 			"fullName": "boundless-xyz/stellar-risc0-verifier",
 			"projectSlug": "boundless",
 			"repoScore": 31,
@@ -82,6 +88,18 @@
 			"projectSlug": "trace",
 			"repoScore": 26,
 			"url": "https://github.com/tracefinance/frontend-challenge"
+		},
+		{
+			"fullName": "alternun-development/alternun-admin-ui",
+			"projectSlug": "alternun",
+			"repoScore": 25,
+			"url": "https://github.com/alternun-development/alternun-admin-ui"
+		},
+		{
+			"fullName": "alternun-development/alternun-sc-staking",
+			"projectSlug": "alternun",
+			"repoScore": 24,
+			"url": "https://github.com/alternun-development/alternun-sc-staking"
 		},
 		{
 			"fullName": "Wadzzo2023/wadzzoWebAR-public",
@@ -114,6 +132,12 @@
 			"url": "https://github.com/idos-network/kwil-db-economy"
 		},
 		{
+			"fullName": "Soneso/as-soroban-sdk",
+			"projectSlug": "assemblyscript-soroban-sdk",
+			"repoScore": 21,
+			"url": "https://github.com/Soneso/as-soroban-sdk"
+		},
+		{
 			"fullName": "drips-network/multiplayer",
 			"projectSlug": "drips",
 			"repoScore": 20,
@@ -126,6 +150,12 @@
 			"url": "https://github.com/idos-network/xrpl-credentials-demo"
 		},
 		{
+			"fullName": "alternun-development/alternun_deployer",
+			"projectSlug": "alternun",
+			"repoScore": 18,
+			"url": "https://github.com/alternun-development/alternun_deployer"
+		},
+		{
 			"fullName": "dfns/example-scripts",
 			"projectSlug": "dfns",
 			"repoScore": 16,
@@ -136,6 +166,18 @@
 			"projectSlug": "trace",
 			"repoScore": 16,
 			"url": "https://github.com/tracefinance/backend-challenge"
+		},
+		{
+			"fullName": "alternun-development/alternun_dapp",
+			"projectSlug": "alternun",
+			"repoScore": 15,
+			"url": "https://github.com/alternun-development/alternun_dapp"
+		},
+		{
+			"fullName": "alternun-development/alternun-sumsub",
+			"projectSlug": "alternun",
+			"repoScore": 14,
+			"url": "https://github.com/alternun-development/alternun-sumsub"
 		},
 		{
 			"fullName": "bidalihq/commerce-sdk-ios",
@@ -214,6 +256,12 @@
 			"projectSlug": "etherfuse",
 			"repoScore": 6,
 			"url": "https://github.com/etherfuse/arb"
+		},
+		{
+			"fullName": "alternun-development/alternun-deployment-scripts",
+			"projectSlug": "alternun",
+			"repoScore": 6,
+			"url": "https://github.com/alternun-development/alternun-deployment-scripts"
 		}
 	]
 }
