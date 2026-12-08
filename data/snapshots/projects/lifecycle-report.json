@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-07T17:00:20.702Z",
+	"generatedAt": "2026-12-08T16:43:56.144Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-07",
+	"latestSnapshot": "2026-12-08",
 	"historyStart": "2026-10-02",
-	"snapshots": 66,
+	"snapshots": 67,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -17,7 +17,7 @@
 			"launched": 909,
 			"markedLive": 821,
 			"liveOnStrongEvidence": 376,
-			"observedActive": 292,
+			"observedActive": 293,
 			"noActivityData": 398
 		},
 		"scf": {
@@ -25,7 +25,7 @@
 			"launched": 646,
 			"markedLive": 570,
 			"liveOnStrongEvidence": 230,
-			"observedActive": 206,
+			"observedActive": 207,
 			"noActivityData": 238
 		},
 		"nonScf": {
@@ -45,7 +45,7 @@
 				"launched": 120,
 				"markedLive": 86,
 				"liveOnStrongEvidence": 32,
-				"observedActive": 19,
+				"observedActive": 20,
 				"noActivityData": 52
 			},
 			{
