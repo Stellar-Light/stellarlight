@@ -17358,12 +17358,18 @@ export const partnerSpec: OpenAPISpec = {
 											items: {
 												type: "object",
 												properties: {
+													id: {
+														type: "string",
+														description:
+															"The award's key: the same across builds, made from SCF's page, the submission, the round and the award type. Join on it, not on project, which is SCF's name and can differ from the directory's.",
+													},
 													slug: cs(
 														"The directory project; null when the directory does not list it.",
 													),
 													project: {
 														type: "string",
-														description: "Its name on SCF's page.",
+														description:
+															"Its name on SCF's page, which can differ from the directory's name (projects.name): join on slug.",
 													},
 													scfPage: cs("SCF's project page."),
 													submission: cs("The winning submission's title."),
@@ -17421,7 +17427,7 @@ export const partnerSpec: OpenAPISpec = {
 														"SCF's page shows at least the project's whole awarded total paid.",
 													),
 													plannedMainnetOverdueDays: ci(
-														"Days the team's planned mainnet date is past with the mainnet tranche not paid; null when not past, paid, or no date.",
+														"Days the team's planned mainnet date is past with the mainnet tranche not paid, counted to meta.launchAgesCountedTo; null when not past, paid, or no date.",
 													),
 													plannedMainnetBy: cd(
 														"The team's own planned mainnet date.",

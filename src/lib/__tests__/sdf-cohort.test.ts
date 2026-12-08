@@ -341,6 +341,7 @@ const BUNDLE: CohortBundle = {
 	],
 	awards: [
 		{
+			id: "a1",
 			slug: "alpha",
 			project: "Alpha",
 			scfPage: "https://communityfund.stellar.org/project/alpha-x",
@@ -368,6 +369,7 @@ const BUNDLE: CohortBundle = {
 			onchainMetric: "100 accounts",
 		},
 		{
+			id: "a2",
 			slug: null,
 			project: "Unlisted",
 			scfPage: "https://communityfund.stellar.org/project/unlisted-y",
@@ -1241,7 +1243,7 @@ describe("cohort CSV", () => {
 		expect(res.headers.get("cache-control")).toContain("no-store");
 		const lines = (await res.text()).trimEnd().split("\r\n");
 		expect(lines).toHaveLength(1 + BUNDLE.awards.length);
-		expect(lines[0].startsWith("slug,project,scfPage,")).toBe(true);
+		expect(lines[0].startsWith("id,slug,project,scfPage,")).toBe(true);
 		const csv = await cohortCsv(
 			"awards",
 			BUNDLE,

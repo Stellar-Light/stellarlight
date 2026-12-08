@@ -514,6 +514,8 @@ export interface RegisterRow {
 
 /** One SCF award, as SCF's own pages list it. */
 export interface CohortAward {
+	/** A key that stays the same across builds: SCF's page, submission, round and award type. */
+	id: string;
 	/** The directory project; null when the directory does not list it. */
 	slug: string | null;
 	/** The project's name on SCF's page. */
@@ -782,7 +784,7 @@ export function cohortStart(b: CohortBundle) {
 			"Send the key as Authorization: Bearer <key> or x-api-key. A partner key has 1,200 requests a minute per endpoint (the X-RateLimit headers on every 200 answer say what is left).",
 			"For a few projects use JSON with ?slug= and ?fields=. For everything use ?format=csv: it returns every matching row at once and takes the same filters (limit and offset do not apply).",
 			"A slug joins every endpoint. It is the project's id in the Stellar Light directory: https://stellarlight.xyz/project/<slug>. With a name and no slug, ask GET /api/projects/resolve?q=<name> first (same key): it answers the current slug, also for a project that was renamed or merged.",
-			'null or an empty cell means we could not see it. 0 and [] mean we looked and there was none (a CSV cell holds [] for an empty list). In CSV, a list of words is joined with "; " in its cell, and a cell that begins with =, +, - or @ gets a leading apostrophe so a spreadsheet does not run it as a formula; the JSON holds it as written. Every answer names its build in the X-Cohort-Built-At header (meta.builtAt in JSON), and a CSV file in its name. Never count null as no.',
+			'null or an empty cell means we could not see it. 0 and [] mean we looked and there was none (a CSV cell holds [] for an empty list). In CSV, a list of words is joined with "; " in its cell (a few evidence notes hold "; " themselves, so split lists from the JSON), and a cell that begins with =, +, - or @ gets a leading apostrophe so a spreadsheet does not run it as a formula; the JSON holds it as written. Every answer names its build in the X-Cohort-Built-At header (meta.builtAt in JSON), and a CSV file in its name. Never count null as no.',
 			"Every date and link a row rests on is in its journey. gaps on each project row says in words what is missing for it.",
 		],
 		questions: [

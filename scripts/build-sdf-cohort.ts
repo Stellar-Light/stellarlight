@@ -19,6 +19,7 @@
  * (contributor counts, app developer names) is left out, and so is every
  * proposed status move: the bundle carries what was measured, not reviews.
  */
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -331,11 +332,31 @@ for (const list of Object.values(hackathons))
 			(a.endedAt ?? "").localeCompare(z.endedAt ?? "") ||
 			a.name.localeCompare(z.name),
 	);
-const awards = extra<CohortAward[]>("awards.json");
 // names are as SCF's pages hold them: a stray space breaks a sort or a join
-for (const a of awards) {
-	a.project = a.project.trim();
-	a.submission = a.submission?.trim() ?? null;
+const awards: CohortAward[] = extra<Omit<CohortAward, "id">[]>(
+	"awards.json",
+).map((a) => {
+	const project = a.project.trim();
+	const submission = a.submission?.trim() ?? null;
+	const id = createHash("sha256")
+		.update(
+			[a.scfPage, a.submissionUrl ?? submission, a.roundName, a.awardType].join(
+				"|",
+			),
+		)
+		.digest("hex")
+		.slice(0, 12);
+	return { id, ...a, project, submission };
+});
+{
+	const seen = new Set<string>();
+	for (const a of awards) {
+		if (seen.has(a.id))
+			throw new Error(
+				`two awards share the key of ${a.project} ${a.roundName}`,
+			);
+		seen.add(a.id);
+	}
 }
 const months = extra<MonthTuple[]>("months.json");
 const chain =
