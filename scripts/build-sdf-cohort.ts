@@ -1185,10 +1185,8 @@ for (const p of projects) {
 		!teamOnlyHolds
 	)
 		lacks("on-chain", `the chain block counts ${c.events} events`);
-	// an entry made after the launch cannot be the entry that became the
-	// project: it counts only when its event started before the launch day
-	const started = (id: string) =>
-		hackathonEvents.find((x) => x.id === id)?.start ?? null;
+	// an entry of this product itself (basis product, never the team's other
+	// entries) at an event that ended inside the window, whenever it started
 	const entered = hackathonEntries.filter(
 		(e) =>
 			e.slug === p.slug &&
@@ -1197,15 +1195,11 @@ for (const p of projects) {
 			e.endedAt >= from &&
 			e.endedAt <= to,
 	);
-	const before = (e: (typeof entered)[number]) => {
-		const s = started(e.eventId);
-		return !!s && s.slice(0, 10) < p.launchDate!.slice(0, 10);
-	};
-	if (entered.some(before))
-		lacks("hackathon", "an entry that became it ended inside the window");
-	if (kinds.has("hackathon") && !entered.some(before))
+	if (entered.length)
+		lacks("hackathon", "an entry of the product ended inside the window");
+	if (kinds.has("hackathon") && !entered.length)
 		throw new Error(
-			`${p.slug}: day 180 counts the hackathon kind, but no entry ended inside the window at an event that started before the launch`,
+			`${p.slug}: day 180 counts the hackathon kind, but no entry of the product ended inside the window`,
 		);
 }
 // A kind read as a day-180 signal was readable: the headline's both-readable
