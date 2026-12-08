@@ -1014,7 +1014,14 @@ for (const p of projects) {
 				monthNum(m, "packageVersions") > 0,
 		)
 	)
-		lacks("code", "its months show commits or releases inside the window");
+		if (
+			!(p.day180Signals ?? []).some((x) =>
+				/^not counted: .*hold no Stellar code/.test(x),
+			)
+		)
+			// the months count every public repository; the code kind counts only
+			// repositories and packages that hold Stellar code, and says what it left out
+			lacks("code", "its months show commits or releases inside the window");
 	// on chain, any sender counts unless every sender was looked up and is the team's
 	if (
 		inside.some(
