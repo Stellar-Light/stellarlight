@@ -1585,7 +1585,7 @@ const COHORT_FORMAT = {
 	name: "format",
 	in: "query",
 	description:
-		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known. A list we checked and found empty is written []. A list of words is joined with \"; \" in its cell and a nested value is JSON in its cell. A quoted cell can hold a line break, so read the file with a CSV parser, not line by line. The file name and the X-Cohort-Built-At header name the build.",
+		'csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known. A list we checked and found empty is written []. A list of words is joined with "; " in its cell and a nested value is JSON in its cell. A quoted cell can hold a line break, so read the file with a CSV parser, not line by line. The file name and the X-Cohort-Built-At header name the build.',
 	schema: { type: "string", enum: [...COHORT_FORMATS], default: "json" },
 };
 const COHORT_SLUGS = {
@@ -1652,7 +1652,9 @@ const COHORT_PROJECT = {
 		"One directory project in the cohort snapshot (meta.asOf). null means not known or not read, never none; a count of 0 was read.",
 	properties: {
 		slug: { type: "string" },
-		name: cs("Name in the cohort file; null for projects outside the cohort."),
+		name: cs(
+			"The project's name in the directory; null only where it holds none.",
+		),
 		inCohort: {
 			type: "boolean",
 			description:
@@ -1715,7 +1717,19 @@ const COHORT_PROJECT = {
 			type: "number",
 			nullable: true,
 			description:
-				"SCF's awarded total on the project's page. null where the page shows none. Some awards of such a project still carry an amount in the awards list (GET /api/cohort/awards), and that list also holds awards of projects the directory does not list, so its amounts add up to more than this column does.",
+				"The sum of amountUsd over the project's SCF award rows (GET /api/cohort/awards). null where any of them shows no amount (Public Goods awards, some Legacy awards): scfAwardedKnownUsd then adds up the amounts shown. SCF's own page total can differ from it (scfPaidSplit budgets-differ). The awards list also holds awards of projects the directory does not list, so its amounts add up to more than this column does.",
+		},
+		scfAwardedKnownUsd: {
+			type: "number",
+			nullable: true,
+			description:
+				"The sum of the amounts SCF shows on the project's award rows, leaving out awards with no amount (scfAwardsWithoutAmount counts those), so it is a floor where that count is above 0. Equal to scfTotalAwardedUsd where every award has an amount. null without an SCF award.",
+		},
+		scfAwardsWithoutAmount: {
+			type: "integer",
+			nullable: true,
+			description:
+				"How many of the project's SCF awards show no amount. null without an SCF award.",
 		},
 		scfTotalPaidUsd: {
 			type: "number",
@@ -1733,7 +1747,8 @@ const COHORT_PROJECT = {
 			type: "array",
 			nullable: true,
 			items: { $ref: "#/components/schemas/CohortBuildAward" },
-			description: "Build awards on the SCF page; null without an SCF page.",
+			description:
+				"Build awards on the SCF page; [] where the page holds none; null without an SCF award.",
 		},
 		mainnetTranchePaid: {
 			type: "boolean",
@@ -1775,9 +1790,11 @@ const COHORT_PROJECT = {
 		),
 		firstRepo: cd("First repository created."),
 		startedBuildingOnStellar: cd(
-			"The commit that first added a Stellar SDK to a manifest.",
+			"The earliest dated sign the team was building on Stellar, most often the commit that first added a Stellar SDK to a manifest; the journey event of that day names its source. Where nothing earlier is held it is the launch day itself.",
 		),
-		firstHackathon: cd("First hackathon entry."),
+		firstHackathon: cd(
+			"The end day of the first hackathon entry that became this project. Entries by the same team for other products are in hackathons, not here.",
+		),
 		mainnetContractCreated: cd("Own contract created on mainnet."),
 		firstContractEventInclSetup: cd(
 			"First contract event, including the setup call.",
@@ -1814,7 +1831,7 @@ const COHORT_PROJECT = {
 			"The page or record the launch date can be checked on; null when the source has none.",
 		),
 		launchKnownDate: cd(
-			"The launch date used for launch ages: launchDate, else mainnetPaidBy, else meta.launchAgesCountedTo when no capture bounds SCF's payment. mainnetPaidBy also when our dated launch is later than it (evidenceNotes says so).",
+			"The launch date used for launch ages: launchDate, else mainnetPaidBy, else (scf-mainnet-paid-undated) the first day our read of SCF's page showed the mainnet tranche paid, which the payment was made on or before. mainnetPaidBy also when our dated launch is later than it (evidenceNotes says so).",
 		),
 		launchKnownBasis: {
 			type: "string",
@@ -1827,7 +1844,7 @@ const COHORT_PROJECT = {
 			type: "object",
 			nullable: true,
 			description:
-				"What can be proved about a launch with no day of its own (meta.definitions.launchWindow). null when the launch is dated, and outside the cohort.",
+				"What can be proved about a launch with no day of its own (meta.definitions.launchWindow). null when the launch is dated, outside the cohort, and where no search was made for an undated cohort row.",
 			properties: {
 				conclusion: { type: "string", enum: [...WINDOW_CONCLUSIONS] },
 				notBefore: cd("It had not launched by this day."),
@@ -1843,7 +1860,7 @@ const COHORT_PROJECT = {
 			nullable: true,
 			enum: [...LAUNCH_PERIODS],
 			description:
-				"Launched before or since Soroban's mainnet (2024-02-20), not launched, or not known; every cohort project is in exactly one (meta.definitions.launchPeriod). null outside the cohort.",
+				"Launched before or since Soroban's mainnet (2024-02-20), not launched, or not known; every cohort project is in exactly one (meta.definitions.launchPeriod). null outside the cohort, even where launchKnownBasis is set.",
 		},
 		day180Date: cd("Launch date plus 180 days."),
 		day180Reading: cs(
@@ -1946,7 +1963,7 @@ const COHORT_PROJECT = {
 				"SDF's plan's project type, mapped from the directory category (meta.definitions.planType).",
 		},
 		operatingNow: cs(
-			"Strongest current evidence it operates: on-chain (any event in 90 days, the team's own included), product, person (90 days), app (a store release in 180 days); code (maintenance only), recorded inactive, none (no reading). null: first award under 180 days old or no SCF award, not read (meta.definitions.operatingNow).",
+			"Strongest current evidence it operates: on-chain (any event in 90 days, the team's own included), product, person (90 days), app (a store release in 180 days); code (maintenance only), recorded inactive, none (no reading). null: outside the cohort, first award under 180 days old or no SCF award, not read (meta.definitions.operatingNow).",
 		),
 		operatingEvidenceDate: cd("Date of the operating evidence."),
 		observable: {
@@ -1977,7 +1994,9 @@ const COHORT_PROJECT = {
 			items: { type: "string" },
 			description: "Stellar packages in its manifests; null when none read.",
 		},
-		lastOnchainEvent: cd("Latest on-chain event."),
+		lastOnchainEvent: cd(
+			"The newest on-chain act tied to the project: an event of its own contracts or asset, or an operation of its own accounts (lastOnchainEventPrecision says day or month).",
+		),
 		lastCommit: cd("Latest commit."),
 		firstOutsideCallerMonth: cs(
 			"YYYY-MM: the first month an outside account called its contracts (meta.definitions.firstOutsideCallerMonth).",
@@ -2057,7 +2076,7 @@ const COHORT_PROJECT = {
 			"A stop only press or partners report, in words; null when none.",
 		),
 		lastSignOfLife: cd(
-			"Inactive projects with no notice: the newest day a source shows it working. It stopped on that day or later.",
+			"Inactive projects: the newest day a source shows the team's own product working (a commit of the team's, an on-chain act of its own accounts or contracts, a release, its site showing the product). Holders moving a token, or other developers' commits, are not the team's. Where a stop notice gives a day, read shutdownFrom and shutdownTo first. null for a project never seen live on Stellar.",
 		),
 		lastSignOfLifeWhat: cs("The source behind lastSignOfLife."),
 		lastSignOfLifeUrl: cs("Where that can be checked."),
@@ -17366,7 +17385,7 @@ export const partnerSpec: OpenAPISpec = {
 														type: "number",
 														nullable: true,
 														description:
-															"Award amount; null when SCF shows none.",
+															"Award amount; null when SCF shows none (Public Goods awards and some Legacy awards).",
 													},
 													schedule: cs(
 														"Build awards: thirds (rounds 30 to 40) or four-tranche (rounds 41 on).",
@@ -17444,7 +17463,7 @@ export const partnerSpec: OpenAPISpec = {
 						in: "query",
 						required: true,
 						description:
-							"A project slug from listCohortRows, one project per call. Missing, or several with commas, answers 400; unknown answers 404.",
+							"A project slug from GET /api/cohort/projects, one project per call. Missing, or several with commas, answers 400; unknown answers 404.",
 						schema: { type: "string" },
 					},
 				],
@@ -17476,6 +17495,7 @@ export const partnerSpec: OpenAPISpec = {
 															description: "What each strength value means.",
 															properties: {
 																strong: { type: "string" },
+																medium: { type: "string" },
 																labelled: { type: "string" },
 																weaker: { type: "string" },
 																derived: { type: "string" },
@@ -17774,7 +17794,7 @@ export const partnerSpec: OpenAPISpec = {
 				responses: {
 					"200": {
 						description:
-							"Every figure, computed from the same rows listCohortRows serves.",
+							"Every figure, computed from the same rows GET /api/cohort/projects serves.",
 						content: {
 							"application/json": {
 								schema: {
@@ -17828,7 +17848,11 @@ export const partnerSpec: OpenAPISpec = {
 																accounts: { type: "integer" },
 																storeData: { type: "integer" },
 																codeActive: { type: "integer" },
-																nothingReadable: { type: "integer" },
+																nothingReadable: {
+																	type: "integer",
+																	description:
+																		"No on-chain id, no store data and no public code to read. A project whose public code is quiet still has code to read, so it is not counted here.",
+																},
 																anyOnchainId: { type: "integer" },
 															},
 														},
@@ -18552,7 +18576,7 @@ export const partnerSpec: OpenAPISpec = {
 					datePrecision: {
 						type: "string",
 						description:
-							"day, month, window (between date and dateUpper) or by (no later than date).",
+							"day, month, quarter (only the quarter is known), window (between date and dateUpper) or by (no later than date).",
 					},
 					dateUpper: {
 						type: "string",
@@ -18571,11 +18595,15 @@ export const partnerSpec: OpenAPISpec = {
 						description:
 							"The record the event was read from; null for computed day-180 rows and the few with no stable link.",
 					},
-					source: { type: "string" },
+					source: {
+						type: "string",
+						description:
+							"Where the event was read, in words: a registry, a store, SCF's pages, GitHub, the ledger, a web archive capture.",
+					},
 					strength: {
 						type: "string",
 						description:
-							"strong, labelled, weaker or derived (meta.strengths).",
+							"strong, medium, labelled, weaker or derived (meta.strengths).",
 					},
 					basis: { type: "string", description: "How the date was set." },
 				},
@@ -18686,10 +18714,15 @@ export const partnerSpec: OpenAPISpec = {
 			CohortError: {
 				type: "object",
 				description:
-					"Every cohort error: one line saying what is wrong, and where it helps, what to send instead.",
-				required: ["error"],
+					"Every cohort error: one line saying what is wrong, and where it helps, what to send instead. A 400 or 404 carries the X-Cohort-Built-At header of the build it was checked against.",
+				required: ["error", "start"],
 				properties: {
 					error: { type: "string" },
+					start: {
+						type: "string",
+						description:
+							"Where to start again: GET /api/cohort lists every endpoint.",
+					},
 					hint: { type: "string", description: "How to put it right." },
 					validParams: {
 						type: "array",
@@ -18750,7 +18783,8 @@ export const partnerSpec: OpenAPISpec = {
 					},
 					asOf: {
 						type: "string",
-						description: "The date the snapshot's figures describe.",
+						description:
+							"The day the directory statuses and SCF's payments were read: the headline date. Launch ages, operating readings and some dates run to launchAgesCountedTo, and a few sources were read later still; asOfDates gives each source's read day.",
 					},
 					launchAgesCountedTo: {
 						type: "string",

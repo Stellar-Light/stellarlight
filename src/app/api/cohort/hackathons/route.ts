@@ -60,6 +60,7 @@ export async function GET(req: NextRequest) {
 	if (event && !bundle.hackathonEvents.some((e) => e.id === event))
 		return NextResponse.json(
 			{
+				start: "/api/cohort",
 				error: `Unknown event '${event}'.`,
 				hint: "Pass an event id from /api/cohort/hackathons.",
 			},

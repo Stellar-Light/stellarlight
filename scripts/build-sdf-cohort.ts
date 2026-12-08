@@ -527,10 +527,17 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			// A few directory rows without an award hold another project's page.
 			scfPage: x.scfAwarded ? x.scfPage : null,
 			scfTotalAwardedUsd: usd(x.scfTotalAwardedUsd),
+			scfAwardedKnownUsd: x.scfAwarded
+				? usd(mine.reduce((n, a) => n + (a.amountUsd ?? 0), 0))
+				: null,
+			scfAwardsWithoutAmount: x.scfAwarded
+				? mine.filter((a) => a.amountUsd === null).length
+				: null,
 			scfTotalPaidUsd: usd(x.scfTotalPaidUsd),
 			scfPaidAtLeastAwarded: paidInFull,
 			scfPaidSplit: x.scfPaidSplit,
-			buildAwards: x.buildAwards,
+			// [] is a page read with no Build award on it; null is no page
+			buildAwards: x.scfAwarded && x.scfPage ? (x.buildAwards ?? []) : null,
 			mainnetTranchePaid,
 			mainnetPaidBy: x.mainnetPaidBy,
 			mainnetNotYetPaidOn: x.mainnetNotYetPaidOn,
@@ -570,7 +577,10 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180Reading: silentWindow(f.slug)
 				? "could not check (none of its contracts had emitted an event by the window's end, and a contract can be called without emitting one, so the window cannot be called quiet)"
 				: str(f.day180_reading),
-			day180Signals: list(c.day180_signals),
+			// looked and saw none is [], not null (null is could not see)
+			day180Signals:
+				list(c.day180_signals) ??
+				(/^no activity seen/.test(str(f.day180_reading) ?? "") ? [] : null),
 			day180SignalsChecked: list(c.day180_signals_checked),
 			// The same reads day180Code and day180Onchain report: a kind was
 			// readable when it reads active or not active, never 'not covered'.
@@ -675,7 +685,80 @@ const projects: CohortProject[] = [...fingerprint.values()]
 	})
 	.sort((a, b) => a.slug.localeCompare(b.slug));
 
+// the known amounts add up to the submissions' total wherever none is blank
+for (const p of projects)
+	if (
+		p.scfAwardsWithoutAmount === 0 &&
+		p.scfTotalAwardedUsd !== null &&
+		Math.abs((p.scfAwardedKnownUsd ?? 0) - p.scfTotalAwardedUsd) > 1
+	)
+		throw new Error(
+			`${p.slug}: its award rows add up to ${p.scfAwardedKnownUsd}, its submissions to ${p.scfTotalAwardedUsd}`,
+		);
+
 // --------------------------------------------------------------- journey
+
+// Where an event was read, in words a reader knows, one spelling per source.
+const SOURCE_WORDS: Record<string, string> = {
+	"scf project page totalPaid": "SCF project page (paid total)",
+	rdap: "domain registry (RDAP)",
+	"github manifest history": "GitHub (manifest history)",
+	"stellarindex code-history; archive rpc ledger metadata":
+		"Stellar Index contract code history, checked in SDF's ledger archive",
+	"horizon; archive rpc ledger metadata":
+		"Horizon, checked in SDF's ledger archive",
+	"repo-attested": "named in the project's own repository",
+	"own-repo-interface; creation proved in the ledger":
+		"runs the project's own repository code; creation proved in the ledger",
+	"stellarindex protocol registry + soroban rpc":
+		"Stellar Index protocol registry, checked on Soroban RPC",
+	"stellarlight snapshots": "Stellar Light directory snapshots",
+	"own-deployer-confirmed; creation proved in the ledger":
+		"deployed by the project's own deployer; creation proved in the ledger",
+	"scf award record (directory)": "SCF award record",
+	"directory; creation proved in the ledger":
+		"Stellar Light directory; creation proved in the ledger",
+	"public-directory-label; creation proved in the ledger":
+		"labelled in the public Stellar address directory; creation proved in the ledger",
+	"stellarlight audits": "published security audits",
+	"stellarindex contract activity": "Stellar Index contract activity",
+	"own-wasm-meta; creation proved in the ledger":
+		"the contract's own build metadata names the project; creation proved in the ledger",
+	"own-pages-confirmed; creation proved in the ledger":
+		"named on the project's own pages and confirmed; creation proved in the ledger",
+	"scope-attested": "named in a published audit's scope",
+	"protocol-registry; creation proved in the ledger":
+		"Stellar Index protocol registry; creation proved in the ledger",
+	defillama: "DefiLlama",
+	"named-on-own-pages; creation proved in the ledger":
+		"named on the project's own pages; creation proved in the ledger",
+	"stellarindex protocol registry": "Stellar Index protocol registry",
+	"stellarindex token event history + soroban rpc (holder sweep)":
+		"Stellar Index token event history, checked on Soroban RPC",
+	"own-interface-match; creation proved in the ledger":
+		"matches the project's own contract interface; creation proved in the ledger",
+	pypi: "PyPI",
+	"app store": "App Store",
+	"google play": "Google Play",
+	"firefox add-ons": "Firefox Add-ons",
+	"web archive": "Web Archive",
+};
+const plainSource = (s: string) => SOURCE_WORDS[s] ?? s;
+const plainBasis = (s: string) =>
+	plainSource(s)
+		.replace(
+			"creation ledger = sequence >> 32, account CREATED entry found in that ledger's metadata",
+			"the account's creation found in that ledger's metadata",
+		)
+		.replace(
+			/\(stellarindex activity\.first_seen\)/g,
+			"(Stellar Index's first event day)",
+		)
+		.replace(
+			/Stellar Index event index first_seen/g,
+			"Stellar Index's first event day",
+		)
+		.replace(/registry first_ledger/g, "the registry's first ledger");
 
 const journey: Record<string, JourneyTuple[]> = {};
 let events = 0;
@@ -694,11 +777,11 @@ for (const e of journeyRows) {
 		str(e.evidence_url),
 		// which version of our files a row came from, and where to look in
 		// them, mean nothing to a reader who does not have them
-		e.source
-			.replace(/^v1: /, "")
-			.replace("; see scf_cohort.csv", ""),
+		plainSource(
+			e.source.replace(/^v1: /, "").replace("; see scf_cohort.csv", ""),
+		),
 		e.strength,
-		e.basis.replace("; see scf_cohort.csv", ""),
+		plainBasis(e.basis.replace("; see scf_cohort.csv", "")),
 	]);
 }
 
@@ -1474,7 +1557,15 @@ if (
 		`the awards list reads ${listed.filter((x) => x.mainnetTranchePaid).length} of ${listed.length}, delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead}`,
 	);
 
-const out = encryptBundle(bundle, KEY);
+// one spelling of our own host, and https where the archive serves it
+const out = encryptBundle(
+	JSON.parse(
+		JSON.stringify(bundle)
+			.replaceAll("://www.stellarlight.xyz", "://stellarlight.xyz")
+			.replaceAll("http://web.archive.org", "https://web.archive.org"),
+	),
+	KEY,
+);
 writeFileSync(COHORT_FILE, out);
 const back = decryptBundle(readFileSync(COHORT_FILE), KEY);
 const r = cohortRetention(back);

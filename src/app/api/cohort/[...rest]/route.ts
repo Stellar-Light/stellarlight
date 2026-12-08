@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	return NextResponse.json(
 		{
+			start: "/api/cohort",
 			error: `No cohort endpoint at '${req.nextUrl.pathname}'.`,
 			hint: "Paths are lower case. GET /api/cohort says what each endpoint answers.",
 			endpoints: Object.keys(COHORT_ENDPOINTS),

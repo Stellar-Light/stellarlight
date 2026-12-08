@@ -674,6 +674,7 @@ describe("cohort key gate", () => {
 		expect(res.status).toBe(401);
 		expect(await res.json()).toEqual({
 			error: "A cohort partner key is required.",
+			start: "/api/cohort",
 			hint: "Send it as Authorization: Bearer <key> or x-api-key, and start at GET /api/cohort.",
 		});
 		expect(res.headers.get("x-ratelimit-limit")).toBeNull();
@@ -690,7 +691,7 @@ describe("cohort key gate", () => {
 				const res = await get(req(path, h));
 				expect(res.status).toBe(401);
 				const body = await res.json();
-				expect(Object.keys(body).sort()).toEqual(["error", "hint"]);
+				expect(Object.keys(body).sort()).toEqual(["error", "hint", "start"]);
 				// a key that was sent is refused in words, not asked for again
 				expect(body.error).toBe("This key does not open the cohort data.");
 			}
