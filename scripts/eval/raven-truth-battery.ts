@@ -341,8 +341,10 @@ async function sliceF() {
 	const d = await http("/api/projects/search?q=stellar&limit=200");
 	const rows = d.projects ?? [];
 	const top = rows.slice(0, 10);
+	// i >= 10: a random pick inside the top 10 graded the same row twice
+	// (xbull on 2026-11-20 and 2026-12-07), one fact counted as two fails.
 	const rand = rows
-		.filter((_: any, i: number) => i % 17 === dayOfYear % 17)
+		.filter((_: any, i: number) => i >= 10 && i % 17 === dayOfYear % 17)
 		.slice(0, 8);
 	for (const p of [...top, ...rand]) {
 		const problems: string[] = [];
@@ -378,8 +380,13 @@ async function sliceF() {
 					![403, 405, 429].includes(h.status)
 				)
 					problems.push(`website ${h.status}`);
-			} catch {
-				problems.push("website unreachable");
+			} catch (e) {
+				// name the transport failure: NXDOMAIN, a refused TLS handshake
+				// and a timeout are different findings
+				const err = e as { name?: string; cause?: { code?: string } };
+				problems.push(
+					`website unreachable (${err.cause?.code ?? err.name ?? "error"})`,
+				);
 			}
 		}
 		verdict(
