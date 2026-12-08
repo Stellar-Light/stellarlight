@@ -144,6 +144,9 @@ const URL_CORRECTIONS: Record<string, string> = {
 	// 2026-10-31: freighter.app 301s to varialwallet.com (SDF renamed
 	// Freighter to Varial on 2026-10-29; curate-projects REBRANDS freighter).
 	freighter: "https://varialwallet.com",
+	// 2026-12-07 (owner call): xbull.app fails the daily link check (fetch
+	// failed, 29 runs); the wallet answers 200 at wallet.xbull.app.
+	"xbull-wallet": "https://wallet.xbull.app",
 };
 
 // Explicit TYPE CORRECTIONS — OVERWRITE a wrong partnerType (the other place,

@@ -40,7 +40,8 @@ const answer = (url: string, status: number, body: unknown) => ({
 /** SDF's sample toml, as communityfund.stellar.org served it on 2026-11-12. */
 /** The fund's account, public on the ledger. The toml line naming it is
  *  joined at runtime so a secret scanner does not read it as a credential. */
-const SCF_SAMPLE_ACCOUNT = "GCTBC2ST3JM7UC6ETJK3O2IKYUE7NW3ZJJ74RZOUXA3MTZQZPS2YHE2J";
+const SCF_SAMPLE_ACCOUNT =
+	"GCTBC2ST3JM7UC6ETJK3O2IKYUE7NW3ZJJ74RZOUXA3MTZQZPS2YHE2J";
 const SCF_SIGNING_LINE = ["SIGNING", "KEY"].join("_");
 const SCF_SAMPLE_TOML = `VERSION="1.0.0"
 NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
@@ -473,6 +474,34 @@ const SWEPT: Record<string, [string, string, string, RegExp]> = {
 	],
 };
 
+/** The swept Live rows read again on 2026-12-07 (owner call), with the
+ * status that evidence supports. The rest of SWEPT keep the withdrawn stamp. */
+const REGRADED: Record<string, string> = {
+	"5x-crypto": "Inactive",
+	"assemblyscript-soroban-sdk": "Inactive",
+	astrocore: "Inactive",
+	constellation: "Inactive",
+	"cross-platform-soroban-rpc-sdk": "Inactive",
+	dobprotocol: "Live",
+	"js-worker-sdk": "Inactive",
+	"kmac-state-machine-template": "Inactive",
+	"kyc-token": "Inactive",
+	"luminary-s-archive": "Inactive",
+	moonlight: "Development",
+	"open-gamefi-sdk": "Inactive",
+	sanctum: "Inactive",
+	sendin: "Inactive",
+	"simple-signer": "Inactive",
+	solarkraft: "Inactive",
+	"soroban-copilot": "Inactive",
+	"soroban-pre-order-contract": "Inactive",
+	"soroban-react": "Inactive",
+	sorobanmath: "Inactive",
+	sstream: "Inactive",
+	"stellar-c-sdk": "Inactive",
+	"stellar-nest": "Inactive",
+};
+
 describe("each swept row loses its basis and its source, dated, and keeps its status", () => {
 	it("covers the 35 rows moved to unverified", () => {
 		expect(Object.keys(SWEPT)).toHaveLength(35);
@@ -480,6 +509,31 @@ describe("each swept row loses its basis and its source, dated, and keeps its st
 	for (const [slug, [status, basis, source, host]] of Object.entries(SWEPT))
 		it(slug, () => {
 			const fix = STATUS_FIX[slug];
+			if (slug in REGRADED) {
+				// Read again 2026-12-07: the entry carries what was read, a
+				// person stands behind it, and it writes onto the row the
+				// sweep left (status kept, basis unverified).
+				expect(fix).toMatchObject({
+					from: status,
+					to: REGRADED[slug],
+					basis: "human-verified",
+					asOf: "2026-12-07",
+				});
+				// The stored source stays retracted, and the new one is not it,
+				// so the retract (which runs first) never nulls the new source.
+				expect(STATUS_SOURCE_RETRACT[slug]).toBe(source);
+				expect(fix.sourceUrl).toBeTruthy();
+				expect(fix.sourceUrl).not.toBe(source);
+				expect(fix.note).toMatch(/2026-12-07/);
+				expect(fix.note).not.toMatch(/Basis withdrawn|[\u2013\u2014\u00b7]/);
+				expect(
+					statusFixHold(fix, { status, statusBasis: "unverified" }),
+				).toBeNull();
+				// A stamp's note only fills an empty one: dobprotocol replaces
+				// the withdrawn note it carries.
+				if (fix.from === fix.to) expect(fix.replaceNote).toBe(true);
+				return;
+			}
 			expect(fix).toMatchObject({
 				from: status,
 				to: status,
