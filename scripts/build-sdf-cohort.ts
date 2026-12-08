@@ -332,6 +332,11 @@ for (const list of Object.values(hackathons))
 			a.name.localeCompare(z.name),
 	);
 const awards = extra<CohortAward[]>("awards.json");
+// names are as SCF's pages hold them: a stray space breaks a sort or a join
+for (const a of awards) {
+	a.project = a.project.trim();
+	a.submission = a.submission?.trim() ?? null;
+}
 const months = extra<MonthTuple[]>("months.json");
 const chain =
 	extra<Record<string, Day180Chain & { launchDate: string }>>(

@@ -1585,7 +1585,7 @@ const COHORT_FORMAT = {
 	name: "format",
 	in: "query",
 	description:
-		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known. A list we checked and found empty is written [].",
+		"csv answers every matching row as a spreadsheet file (limit and offset do not apply). An empty cell is null: not known. A list we checked and found empty is written []. A list of words is joined with \"; \" in its cell and a nested value is JSON in its cell. A quoted cell can hold a line break, so read the file with a CSV parser, not line by line. The file name and the X-Cohort-Built-At header name the build.",
 	schema: { type: "string", enum: [...COHORT_FORMATS], default: "json" },
 };
 const COHORT_SLUGS = {
@@ -16833,7 +16833,7 @@ export const partnerSpec: OpenAPISpec = {
 						name: "fields",
 						in: "query",
 						description:
-							"Only these columns, with commas, in this order (names as in CohortProject). An unknown one answers 400 with the valid names.",
+							"Only these columns, with commas, in this order (names as in CohortProject). slug is always served, first, so rows can be joined. An unknown one answers 400 with the valid names.",
 						schema: { type: "string" },
 					},
 					{
@@ -18760,7 +18760,7 @@ function withCsv(item: unknown): unknown {
 							schema: {
 								type: "string",
 								description:
-									"With format=csv: one header line, then one line per row.",
+									"With format=csv: one header line, then one record per row (a quoted cell can hold a line break).",
 							},
 						},
 					},

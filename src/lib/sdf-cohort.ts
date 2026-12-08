@@ -623,7 +623,7 @@ export function cohortRequest(
 				sent
 					? {
 							error: "This key does not open the cohort data.",
-							hint: "Check that the whole key was sent, as Authorization: Bearer <key> or x-api-key. A key for the public Scout API opens this data only if it was issued for it.",
+							hint: "Check that the whole key was sent, as Authorization: Bearer <key> or x-api-key. When both headers are sent, x-api-key is the one read. A key for the public Scout API opens this data only if it was issued for it.",
 						}
 					: {
 							error: "A cohort partner key is required.",
@@ -658,7 +658,11 @@ export function cohortRequest(
 		};
 	return {
 		bundle,
-		headers: { ...rateLimitHeaders(limit), ...COHORT_PRIVATE_HEADERS },
+		headers: {
+			...rateLimitHeaders(limit),
+			...COHORT_PRIVATE_HEADERS,
+			"X-Cohort-Built-At": bundle.builtAt,
+		},
 	};
 }
 
@@ -668,7 +672,8 @@ export const cohortBadRequest = (
 	extra: Record<string, unknown>,
 ) =>
 	NextResponse.json(
-		{ error, ...extra },
+		// a value is echoed, so cut it: one bad call cannot return a long error
+		{ error: error.length > 300 ? `${error.slice(0, 300)}...` : error, ...extra },
 		{ status: 400, headers: COHORT_PRIVATE_HEADERS },
 	);
 
@@ -691,9 +696,10 @@ export function cohortParamFault(
 	const twice = keys.find((k, i) => keys.indexOf(k) !== i);
 	if (twice)
 		return cohortBadRequest(`Query param '${twice}' is given more than once.`, {
-			hint: "Give each param once. Where a param takes several values, separate them with commas.",
+			hint: "Give each param once. slug, id and fields take several values separated with commas; every other param takes one value per call.",
 		});
-	const empty = keys.find((k) => !sp.get(k)?.trim());
+	// a list of nothing but commas is empty too: it would be read as no filter
+	const empty = keys.find((k) => !sp.get(k)?.replace(/,/g, "").trim());
 	if (empty)
 		return cohortBadRequest(`Query param '${empty}' has no value.`, {
 			hint: "Leave the param out to not filter by it.",
@@ -708,7 +714,7 @@ export const COHORT_ENDPOINTS = {
 	"/api/cohort/openapi.json":
 		"The machine-readable description of every endpoint and field. No parameters.",
 	"/api/cohort/projects":
-		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas; unknown ones are named in meta.unknownSlugs) &inCohort= &scfAwarded= &status= &category= &planType= &confidence= &awardType= (type of the first SCF award) &awardKind= (holds an award of this kind, first or later: awardKind=build is every project with a Build award) &firstAwardYear= &launchPeriod= &launchedSince= (a launch with a day of its own, on or after it) &day180TwoSignals= &statusDisputed= &fields= (only these columns) &limit= (default 100, max 500) &offset= &format=csv (every matching row)",
+		"One row per project: launch, day 180, operating now, SCF awards and payments, status history, hackathons. ?slug= (several with commas; unknown ones are named in meta.unknownSlugs) &inCohort= &scfAwarded= &status= &category= &planType= &confidence= &awardType= (type of the first SCF award) &awardKind= (holds an award of this kind, first or later: awardKind=build is every project with a Build award) &firstAwardYear= &launchPeriod= &launchedSince= (a launch with a day of its own, on or after it) &day180TwoSignals= &statusDisputed= &fields= (only these columns; slug is always served) &limit= (default 100, max 500) &offset= &format=csv (every matching row)",
 	"/api/cohort/contracts":
 		"One row per contract, asset contract, account, asset or deployer to leave out, with its project and how strongly it is tied. ?id= (look up to 200 ids, with commas) &slug= (several with commas) &kind= &tier= &limit= (max 5000) &offset= &format=csv",
 	"/api/cohort/awards":
@@ -761,7 +767,7 @@ export function cohortStart(b: CohortBundle) {
 			"Send the key as Authorization: Bearer <key> or x-api-key. A partner key has 1,200 requests a minute per endpoint (the X-RateLimit headers on every 200 answer say what is left).",
 			"For a few projects use JSON with ?slug= and ?fields=. For everything use ?format=csv: it returns every matching row at once and takes the same filters (limit and offset do not apply).",
 			"A slug joins every endpoint. It is the project's id in the Stellar Light directory: https://stellarlight.xyz/project/<slug>. With a name and no slug, ask GET /api/projects/resolve?q=<name> first (same key): it answers the current slug, also for a project that was renamed or merged.",
-			"null or an empty cell means we could not see it. 0 and [] mean we looked and there was none (a CSV cell holds [] for an empty list). In CSV, text that begins with =, +, - or @ gets a leading apostrophe so a spreadsheet does not run it as a formula; the JSON holds it as written. Never count null as no.",
+			"null or an empty cell means we could not see it. 0 and [] mean we looked and there was none (a CSV cell holds [] for an empty list). In CSV, a list of words is joined with \"; \" in its cell, and a cell that begins with =, +, - or @ gets a leading apostrophe so a spreadsheet does not run it as a formula; the JSON holds it as written. Every answer names its build in the X-Cohort-Built-At header (meta.builtAt in JSON), and a CSV file in its name. Never count null as no.",
 			"Every date and link a row rests on is in its journey. gaps on each project row says in words what is missing for it.",
 		],
 		questions: [
@@ -1259,7 +1265,7 @@ export function cohortSlugs(
 	csv: boolean,
 	headers: Record<string, string>,
 ): { slugs?: string[]; unknownSlugs?: string[] } | { response: NextResponse } {
-	const asked = listParam(raw?.toLowerCase() ?? null);
+	const asked = listParam(raw?.toLowerCase() ?? null)?.map((s) => s.slice(0, 100));
 	if (!asked) return {};
 	const held = new Set(b.projects.map((p) => p.slug));
 	const unknown = asked.filter((s) => !held.has(s));
@@ -1414,7 +1420,8 @@ export function cohortCsv(
 			headers: {
 				...headers,
 				"Content-Type": "text/csv; charset=utf-8",
-				"Content-Disposition": `attachment; filename="cohort-${name}-${b.asOf}.csv"`,
+				// two builds can share an asOf: the file names the build it came from
+				"Content-Disposition": `attachment; filename="cohort-${name}-${b.asOf}-built-${b.builtAt.replace(/[-:]|\.\d+/g, "")}.csv"`,
 			},
 		},
 	);

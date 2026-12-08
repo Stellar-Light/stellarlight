@@ -126,7 +126,9 @@ export async function GET(req: NextRequest) {
 			hint: "A day, e.g. 2024-02-20.",
 		});
 	const columns = Object.keys(bundle.projects[0] ?? {});
-	const fields = listParam(sp.get("fields"));
+	const fieldsAsked = listParam(sp.get("fields"));
+	// slug is the key every other table joins on: always served
+	const fields = fieldsAsked && [...new Set(["slug", ...fieldsAsked])];
 	const noField = fields?.find((f) => !columns.includes(f));
 	if (noField)
 		return cohortBadRequest(`Unknown field '${noField}'.`, {

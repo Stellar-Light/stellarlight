@@ -854,6 +854,26 @@ describe("cohort projects", () => {
 		expect(csv.status).toBe(404);
 		expect((await csv.json()).unknownSlugs).toEqual(["nope"]);
 	});
+	it("never reads a list of nothing as no filter, and keeps a row joinable", async () => {
+		const get = (q: string) =>
+			projectsGET(req(`/api/cohort/projects?${q}`, ok));
+		// a list of only commas would have returned the whole table
+		for (const q of ["slug=,", "slug=,,,&format=csv", "fields=,"])
+			expect((await get(q)).status, q).toBe(400);
+		// fields= always carries the key column, and every answer names its build
+		const res = await get("slug=alpha&fields=name");
+		expect(Object.keys((await res.json()).projects[0])).toEqual([
+			"slug",
+			"name",
+		]);
+		expect(res.headers.get("X-Cohort-Built-At")).toBe(BUNDLE.builtAt);
+		expect(
+			(await get("format=csv")).headers.get("Content-Disposition"),
+		).toContain("-built-");
+		// a journey with an empty slug is told what to send, not to leave it out
+		const empty = await journeyGET(req("/api/cohort/journey?slug=", ok));
+		expect((await empty.json()).error).toBe("slug is required.");
+	});
 	it("answers the rows a total counts, with only the columns asked for", async () => {
 		const get = async (q: string) =>
 			(await projectsGET(req(`/api/cohort/projects?${q}`, ok))).json();

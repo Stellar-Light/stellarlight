@@ -64,6 +64,15 @@ export async function GET(req: NextRequest) {
 	// checked for a CSV too, which then ignores them: a wrong value is never silent
 	const paging = cohortPage(sp, 1000, 5000);
 	if ("response" in paging) return paging.response;
+	if (format === "csv" && slugsWithNoMonths?.length)
+		return NextResponse.json(
+			{
+				error: `No monthly rows for '${slugsWithNoMonths.join("', '")}'.`,
+				slugsWithNoMonths,
+				hint: "No monthly source can see these projects, which is not the same as quiet, and a CSV answer has no place to say so. Remove them, or ask in JSON, which lists them in meta.slugsWithNoMonths.",
+			},
+			{ status: 404, headers },
+		);
 	if (format === "csv")
 		return cohortCsv(
 			"months",

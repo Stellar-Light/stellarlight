@@ -38,9 +38,10 @@ export async function GET(req: NextRequest) {
 	if ("response" in gate) return gate.response;
 	const { bundle, headers } = gate;
 	const sp = req.nextUrl.searchParams;
-	const fault = cohortParamFault(sp, ["slug"]);
-	if (fault) return fault;
 	const slug = sp.get("slug")?.trim().toLowerCase();
+	// asked first: the shared hint for an empty value says to leave it out
+	const fault = slug ? cohortParamFault(sp, ["slug"]) : null;
+	if (fault) return fault;
 	if (!slug)
 		return cohortBadRequest("slug is required.", {
 			hint: "Pass a project slug from /api/cohort/projects.",
@@ -53,8 +54,9 @@ export async function GET(req: NextRequest) {
 	if (!events)
 		return NextResponse.json(
 			{
-				error: `Unknown project '${slug}'.`,
-				hint: "Pass a project slug from /api/cohort/projects.",
+				error: `Unknown project '${slug.slice(0, 100)}'.`,
+				unknownSlugs: [slug.slice(0, 100)],
+				hint: "Pass a project slug from /api/cohort/projects. For a name instead of a slug, or a slug that was renamed or merged, GET /api/projects/resolve?q=<name> (same key) answers the current slug.",
 			},
 			{ status: 404, headers },
 		);
