@@ -341,6 +341,7 @@ const BUNDLE: CohortBundle = {
 	],
 	awards: [
 		{
+			id: "a1",
 			slug: "alpha",
 			project: "Alpha",
 			scfPage: "https://communityfund.stellar.org/project/alpha-x",
@@ -368,6 +369,7 @@ const BUNDLE: CohortBundle = {
 			onchainMetric: "100 accounts",
 		},
 		{
+			id: "a2",
 			slug: null,
 			project: "Unlisted",
 			scfPage: "https://communityfund.stellar.org/project/unlisted-y",
@@ -674,6 +676,7 @@ describe("cohort key gate", () => {
 		expect(res.status).toBe(401);
 		expect(await res.json()).toEqual({
 			error: "A cohort partner key is required.",
+			start: "/api/cohort",
 			hint: "Send it as Authorization: Bearer <key> or x-api-key, and start at GET /api/cohort.",
 		});
 		expect(res.headers.get("x-ratelimit-limit")).toBeNull();
@@ -690,7 +693,7 @@ describe("cohort key gate", () => {
 				const res = await get(req(path, h));
 				expect(res.status).toBe(401);
 				const body = await res.json();
-				expect(Object.keys(body).sort()).toEqual(["error", "hint"]);
+				expect(Object.keys(body).sort()).toEqual(["error", "hint", "start"]);
 				// a key that was sent is refused in words, not asked for again
 				expect(body.error).toBe("This key does not open the cohort data.");
 			}
@@ -757,6 +760,8 @@ describe("cohort projects", () => {
 		expect(body.meta.counts).toEqual({
 			returned: 1,
 			total: 1,
+			// the headline totals count only these
+			inCohort: 1,
 			nextOffset: null,
 		});
 		expect(
@@ -853,6 +858,26 @@ describe("cohort projects", () => {
 		const csv = await get("slug=alpha,nope&format=csv");
 		expect(csv.status).toBe(404);
 		expect((await csv.json()).unknownSlugs).toEqual(["nope"]);
+	});
+	it("never reads a list of nothing as no filter, and keeps a row joinable", async () => {
+		const get = (q: string) =>
+			projectsGET(req(`/api/cohort/projects?${q}`, ok));
+		// a list of only commas would have returned the whole table
+		for (const q of ["slug=,", "slug=,,,&format=csv", "fields=,"])
+			expect((await get(q)).status, q).toBe(400);
+		// fields= always carries the key column, and every answer names its build
+		const res = await get("slug=alpha&fields=name");
+		expect(Object.keys((await res.json()).projects[0])).toEqual([
+			"slug",
+			"name",
+		]);
+		expect(res.headers.get("X-Cohort-Built-At")).toBe(BUNDLE.builtAt);
+		expect(
+			(await get("format=csv")).headers.get("Content-Disposition"),
+		).toContain("-built-");
+		// a journey with an empty slug is told what to send, not to leave it out
+		const empty = await journeyGET(req("/api/cohort/journey?slug=", ok));
+		expect((await empty.json()).error).toBe("slug is required.");
 	});
 	it("answers the rows a total counts, with only the columns asked for", async () => {
 		const get = async (q: string) =>
@@ -1218,7 +1243,7 @@ describe("cohort CSV", () => {
 		expect(res.headers.get("cache-control")).toContain("no-store");
 		const lines = (await res.text()).trimEnd().split("\r\n");
 		expect(lines).toHaveLength(1 + BUNDLE.awards.length);
-		expect(lines[0].startsWith("slug,project,scfPage,")).toBe(true);
+		expect(lines[0].startsWith("id,slug,project,scfPage,")).toBe(true);
 		const csv = await cohortCsv(
 			"awards",
 			BUNDLE,

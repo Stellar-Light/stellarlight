@@ -19,6 +19,7 @@
  * (contributor counts, app developer names) is left out, and so is every
  * proposed status move: the bundle carries what was measured, not reviews.
  */
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -331,7 +332,32 @@ for (const list of Object.values(hackathons))
 			(a.endedAt ?? "").localeCompare(z.endedAt ?? "") ||
 			a.name.localeCompare(z.name),
 	);
-const awards = extra<CohortAward[]>("awards.json");
+// names are as SCF's pages hold them: a stray space breaks a sort or a join
+const awards: CohortAward[] = extra<Omit<CohortAward, "id">[]>(
+	"awards.json",
+).map((a) => {
+	const project = a.project.trim();
+	const submission = a.submission?.trim() ?? null;
+	const id = createHash("sha256")
+		.update(
+			[a.scfPage, a.submissionUrl ?? submission, a.roundName, a.awardType].join(
+				"|",
+			),
+		)
+		.digest("hex")
+		.slice(0, 12);
+	return { id, ...a, project, submission };
+});
+{
+	const seen = new Set<string>();
+	for (const a of awards) {
+		if (seen.has(a.id))
+			throw new Error(
+				`two awards share the key of ${a.project} ${a.roundName}`,
+			);
+		seen.add(a.id);
+	}
+}
 const months = extra<MonthTuple[]>("months.json");
 const chain =
 	extra<Record<string, Day180Chain & { launchDate: string }>>(
@@ -434,8 +460,13 @@ const launchUrls = new Map<string, string>();
 const journeyRows = parseCsv(
 	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
 );
+// the day's first event, which is the one that dated the launch
 for (const e of journeyRows)
-	if (e.stage === "launched" && e.evidence_url)
+	if (
+		e.stage === "launched" &&
+		e.evidence_url &&
+		!launchUrls.has(`${e.slug} ${e.date}`)
+	)
 		launchUrls.set(`${e.slug} ${e.date}`, e.evidence_url);
 
 const projects: CohortProject[] = [...fingerprint.values()]
@@ -522,10 +553,17 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			// A few directory rows without an award hold another project's page.
 			scfPage: x.scfAwarded ? x.scfPage : null,
 			scfTotalAwardedUsd: usd(x.scfTotalAwardedUsd),
+			scfAwardedKnownUsd: x.scfAwarded
+				? usd(mine.reduce((n, a) => n + (a.amountUsd ?? 0), 0))
+				: null,
+			scfAwardsWithoutAmount: x.scfAwarded
+				? mine.filter((a) => a.amountUsd === null).length
+				: null,
 			scfTotalPaidUsd: usd(x.scfTotalPaidUsd),
 			scfPaidAtLeastAwarded: paidInFull,
 			scfPaidSplit: x.scfPaidSplit,
-			buildAwards: x.buildAwards,
+			// [] is a page read with no Build award on it; null is no page
+			buildAwards: x.scfAwarded && x.scfPage ? (x.buildAwards ?? []) : null,
 			mainnetTranchePaid,
 			mainnetPaidBy: x.mainnetPaidBy,
 			mainnetNotYetPaidOn: x.mainnetNotYetPaidOn,
@@ -565,7 +603,10 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180Reading: silentWindow(f.slug)
 				? "could not check (none of its contracts had emitted an event by the window's end, and a contract can be called without emitting one, so the window cannot be called quiet)"
 				: str(f.day180_reading),
-			day180Signals: list(c.day180_signals),
+			// looked and saw none is [], not null (null is could not see)
+			day180Signals:
+				list(c.day180_signals) ??
+				(/^no activity seen/.test(str(f.day180_reading) ?? "") ? [] : null),
 			day180SignalsChecked: list(c.day180_signals_checked),
 			// The same reads day180Code and day180Onchain report: a kind was
 			// readable when it reads active or not active, never 'not covered'.
@@ -670,7 +711,80 @@ const projects: CohortProject[] = [...fingerprint.values()]
 	})
 	.sort((a, b) => a.slug.localeCompare(b.slug));
 
+// the known amounts add up to the submissions' total wherever none is blank
+for (const p of projects)
+	if (
+		p.scfAwardsWithoutAmount === 0 &&
+		p.scfTotalAwardedUsd !== null &&
+		Math.abs((p.scfAwardedKnownUsd ?? 0) - p.scfTotalAwardedUsd) > 1
+	)
+		throw new Error(
+			`${p.slug}: its award rows add up to ${p.scfAwardedKnownUsd}, its submissions to ${p.scfTotalAwardedUsd}`,
+		);
+
 // --------------------------------------------------------------- journey
+
+// Where an event was read, in words a reader knows, one spelling per source.
+const SOURCE_WORDS: Record<string, string> = {
+	"scf project page totalPaid": "SCF project page (paid total)",
+	rdap: "domain registry (RDAP)",
+	"github manifest history": "GitHub (manifest history)",
+	"stellarindex code-history; archive rpc ledger metadata":
+		"Stellar Index contract code history, checked in SDF's ledger archive",
+	"horizon; archive rpc ledger metadata":
+		"Horizon, checked in SDF's ledger archive",
+	"repo-attested": "named in the project's own repository",
+	"own-repo-interface; creation proved in the ledger":
+		"runs the project's own repository code; creation proved in the ledger",
+	"stellarindex protocol registry + soroban rpc":
+		"Stellar Index protocol registry, checked on Soroban RPC",
+	"stellarlight snapshots": "Stellar Light directory snapshots",
+	"own-deployer-confirmed; creation proved in the ledger":
+		"deployed by the project's own deployer; creation proved in the ledger",
+	"scf award record (directory)": "SCF award record",
+	"directory; creation proved in the ledger":
+		"Stellar Light directory; creation proved in the ledger",
+	"public-directory-label; creation proved in the ledger":
+		"labelled in the public Stellar address directory; creation proved in the ledger",
+	"stellarlight audits": "published security audits",
+	"stellarindex contract activity": "Stellar Index contract activity",
+	"own-wasm-meta; creation proved in the ledger":
+		"the contract's own build metadata names the project; creation proved in the ledger",
+	"own-pages-confirmed; creation proved in the ledger":
+		"named on the project's own pages and confirmed; creation proved in the ledger",
+	"scope-attested": "named in a published audit's scope",
+	"protocol-registry; creation proved in the ledger":
+		"Stellar Index protocol registry; creation proved in the ledger",
+	defillama: "DefiLlama",
+	"named-on-own-pages; creation proved in the ledger":
+		"named on the project's own pages; creation proved in the ledger",
+	"stellarindex protocol registry": "Stellar Index protocol registry",
+	"stellarindex token event history + soroban rpc (holder sweep)":
+		"Stellar Index token event history, checked on Soroban RPC",
+	"own-interface-match; creation proved in the ledger":
+		"matches the project's own contract interface; creation proved in the ledger",
+	pypi: "PyPI",
+	"app store": "App Store",
+	"google play": "Google Play",
+	"firefox add-ons": "Firefox Add-ons",
+	"web archive": "Web Archive",
+};
+const plainSource = (s: string) => SOURCE_WORDS[s] ?? s;
+const plainBasis = (s: string) =>
+	plainSource(s)
+		.replace(
+			"creation ledger = sequence >> 32, account CREATED entry found in that ledger's metadata",
+			"the account's creation found in that ledger's metadata",
+		)
+		.replace(
+			/\(stellarindex activity\.first_seen\)/g,
+			"(Stellar Index's first event day)",
+		)
+		.replace(
+			/Stellar Index event index first_seen/g,
+			"Stellar Index's first event day",
+		)
+		.replace(/registry first_ledger/g, "the registry's first ledger");
 
 const journey: Record<string, JourneyTuple[]> = {};
 let events = 0;
@@ -689,11 +803,11 @@ for (const e of journeyRows) {
 		str(e.evidence_url),
 		// which version of our files a row came from, and where to look in
 		// them, mean nothing to a reader who does not have them
-		e.source
-			.replace(/^v1: /, "")
-			.replace("; see scf_cohort.csv", ""),
+		plainSource(
+			e.source.replace(/^v1: /, "").replace("; see scf_cohort.csv", ""),
+		),
 		e.strength,
-		e.basis.replace("; see scf_cohort.csv", ""),
+		plainBasis(e.basis.replace("; see scf_cohort.csv", "")),
 	]);
 }
 
@@ -705,8 +819,11 @@ for (const p of projects)
 // record's own, or the row's last activity unless that act is the stop
 // announcement itself.
 const STOP_ACT = /stop|shut|clos/i;
+// a row never live on Stellar has no Stellar sign of life to give
+const NEVER_LIVE = /^(never seen live on Stellar|operates on other chains):/;
 const signOf = (p: CohortProject) =>
 	p.status === "Inactive" &&
+	!NEVER_LIVE.test(statusHistory[p.slug]?.stop?.note ?? "") &&
 	p.lastActivity &&
 	p.lastActivityEvent &&
 	!STOP_ACT.test(p.lastActivityEvent)
@@ -905,11 +1022,19 @@ for (const m of months) {
 	const slug = m[MF.slug] as string;
 	monthsOf.set(slug, [...(monthsOf.get(slug) ?? []), m]);
 }
+// a month the window covers in part, whose every event fell on a day outside
+// the window, holds no caller inside it (the monthly table keeps its own flag)
+const edgeOutside = extra<Record<string, string[]>>("edge_outside.json");
 for (const p of projects)
 	p.day180OutsideCaller = outsideCallerOf(
 		p.launchDate,
 		p.day180Chain,
-		monthsOf.get(p.slug) ?? [],
+		(monthsOf.get(p.slug) ?? []).map((m) => {
+			if (!edgeOutside[p.slug]?.includes(m[MF.month] as string)) return m;
+			const quiet = [...m] as MonthTuple;
+			quiet[MF.outsideCaller] = false;
+			return quiet;
+		}),
 	);
 const plusDays = (iso: string, days: number) =>
 	new Date(Date.parse(iso.slice(0, 10)) + days * 86_400_000)
@@ -1009,7 +1134,14 @@ for (const p of projects) {
 				monthNum(m, "packageVersions") > 0,
 		)
 	)
-		lacks("code", "its months show commits or releases inside the window");
+		if (
+			!(p.day180Signals ?? []).some((x) =>
+				/^not counted: .*hold no Stellar code/.test(x),
+			)
+		)
+			// the months count every public repository; the code kind counts only
+			// repositories and packages that hold Stellar code, and says what it left out
+			lacks("code", "its months show commits or releases inside the window");
 	// on chain, any sender counts unless every sender was looked up and is the team's
 	if (
 		inside.some(
@@ -1053,16 +1185,22 @@ for (const p of projects) {
 		!teamOnlyHolds
 	)
 		lacks("on-chain", `the chain block counts ${c.events} events`);
-	if (
-		(hackathons[p.slug] ?? []).some(
-			(e) =>
-				e.basis === "product" &&
-				!!e.endedAt &&
-				e.endedAt >= from &&
-				e.endedAt <= to,
-		)
-	)
-		lacks("hackathon", "an entry that became it ended inside the window");
+	// an entry of this product itself (basis product, never the team's other
+	// entries) at an event that ended inside the window, whenever it started
+	const entered = hackathonEntries.filter(
+		(e) =>
+			e.slug === p.slug &&
+			e.basis === "product" &&
+			!!e.endedAt &&
+			e.endedAt >= from &&
+			e.endedAt <= to,
+	);
+	if (entered.length)
+		lacks("hackathon", "an entry of the product ended inside the window");
+	if (kinds.has("hackathon") && !entered.length)
+		throw new Error(
+			`${p.slug}: day 180 counts the hackathon kind, but no entry of the product ended inside the window`,
+		);
 }
 // A kind read as a day-180 signal was readable: the headline's both-readable
 // group is counted from day180KindsReadable.
@@ -1450,7 +1588,15 @@ if (
 		`the awards list reads ${listed.filter((x) => x.mainnetTranchePaid).length} of ${listed.length}, delivery by round ${check.mainnetTranchePaid} of ${check.awardsRead}`,
 	);
 
-const out = encryptBundle(bundle, KEY);
+// one spelling of our own host, and https where the archive serves it
+const out = encryptBundle(
+	JSON.parse(
+		JSON.stringify(bundle)
+			.replaceAll("://www.stellarlight.xyz", "://stellarlight.xyz")
+			.replaceAll("http://web.archive.org", "https://web.archive.org"),
+	),
+	KEY,
+);
 writeFileSync(COHORT_FILE, out);
 const back = decryptBundle(readFileSync(COHORT_FILE), KEY);
 const r = cohortRetention(back);

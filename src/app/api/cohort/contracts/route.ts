@@ -94,6 +94,7 @@ export async function GET(req: NextRequest) {
 		if (missing.length)
 			return NextResponse.json(
 				{
+					start: "/api/cohort",
 					error: `${missing.length} of the ${askedIds?.length} ids asked for cannot be answered.`,
 					notInOurMap,
 					malformedIds,
