@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-08",
+		surfaces: ["api"],
+		version: "spec@1.9.176",
+		type: "fixed",
+		summary:
+			"Partner-only cohort data: rebuilt with corrected launch days, dated outside callers and plain-word notes; every error answer links back to the start page; award rows carry a stable id; scfAwardedKnownUsd and scfAwardsWithoutAmount keep an award with no amount from blanking a project's total.",
+		detail:
+			"No public operation changed. The day-180 code kind counts only repositories and packages that hold Stellar code (the monthly table still counts every public repository), and day180Signals names what it left out. A launch our own read shows as not launched, at medium or high confidence, is no longer counted from SCF's payment alone, and a first TVL day (DefiLlama's listing day) bounds a launch instead of dating it. A looked-and-none reading is [] rather than null on day180Signals and buildAwards. Spec lines that described a field differently from the data it holds were corrected, and a definition names the fields that quote text written by others.",
+	},
+	{
 		date: "2026-12-07",
 		surfaces: ["api"],
 		version: "spec@1.9.175",

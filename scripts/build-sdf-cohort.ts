@@ -460,8 +460,13 @@ const launchUrls = new Map<string, string>();
 const journeyRows = parseCsv(
 	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
 );
+// the day's first event, which is the one that dated the launch
 for (const e of journeyRows)
-	if (e.stage === "launched" && e.evidence_url)
+	if (
+		e.stage === "launched" &&
+		e.evidence_url &&
+		!launchUrls.has(`${e.slug} ${e.date}`)
+	)
 		launchUrls.set(`${e.slug} ${e.date}`, e.evidence_url);
 
 const projects: CohortProject[] = [...fingerprint.values()]
@@ -814,8 +819,11 @@ for (const p of projects)
 // record's own, or the row's last activity unless that act is the stop
 // announcement itself.
 const STOP_ACT = /stop|shut|clos/i;
+// a row never live on Stellar has no Stellar sign of life to give
+const NEVER_LIVE = /^(never seen live on Stellar|operates on other chains):/;
 const signOf = (p: CohortProject) =>
 	p.status === "Inactive" &&
+	!NEVER_LIVE.test(statusHistory[p.slug]?.stop?.note ?? "") &&
 	p.lastActivity &&
 	p.lastActivityEvent &&
 	!STOP_ACT.test(p.lastActivityEvent)
