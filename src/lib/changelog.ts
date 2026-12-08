@@ -33,6 +33,16 @@ export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-08",
 		surfaces: ["api"],
+		version: "spec@1.9.177",
+		type: "fixed",
+		summary:
+			"Partner-only cohort data: more day-180 on-chain windows have a verdict, and a repository no longer counts as holding Stellar code on a logo.",
+		detail:
+			"No public operation changed. Ledgers SDF's public ledger files lack were read from SDF's raw ledger files, published beside them. Outside senders were looked up where a window's verdict waited on them; a transaction made only of path payments or order-book offers is never outside use, so those were not read. A repository holds Stellar code on its code, manifests or readme, no longer on a logo or other media file named for Stellar.",
+	},
+	{
+		date: "2026-12-08",
+		surfaces: ["api"],
 		version: "spec@1.9.176",
 		type: "fixed",
 		summary:
