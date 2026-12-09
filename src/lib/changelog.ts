@@ -36,9 +36,9 @@ export const CHANGELOG: ChangelogEntry[] = [
 		version: "spec@1.9.179",
 		type: "added",
 		summary:
-			"Partner-only cohort data: each dated launch now carries a reading at day 30, 90, 180 and 365 after launch, and the retention answer counts them by year.",
+			"Partner-only cohort data: each dated launch now carries a reading at day 30, 90, 180 and 365 after launch. A new list serves them one row per checkpoint, with CSV, and the retention answer counts them by launch year and by checkpoint year.",
 		detail:
-			"No public operation changed. A checkpoint is the day-180 rule read at four windows of the same length, 30 days either side, with SCF never counted as a kind: an award or a payment is the funder's act, not the project's activity. Each entry says which kinds were seen, which kinds could be read at all, and whether a person has to settle it because code or the chain could not be read. SCF submissions decided inside a window are listed apart. The existing day-180 fields are unchanged.",
+			"No public operation changed. A checkpoint is the two-kinds rule read in a window of 30 days either side, with SCF never counted as a kind: an award or a payment is the funder's act, not the project's activity. A developer tool has a kind of its own, used by others: a public repository outside the tool's own organisation that listed the tool's package at a commit a person made inside the window. Each entry says which kinds were seen, which could be read at all, and whether a person has to settle it; its reading follows from those two lists alone, and the build refuses a row where it does not. GET /api/cohort/checkpoints lists every checkpoint as a row and takes needsReview=true for the review list. The table gives a floor and a ceiling for the active share and names the projects it leaves out for want of a dated launch. One existing field moved: day-180 code activity now counts as read only where every repository holding the project's Stellar code could be read, which lowered the confidence of a few records from high to medium.",
 	},
 	{
 		date: "2026-12-09",

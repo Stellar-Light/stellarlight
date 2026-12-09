@@ -11,6 +11,7 @@ import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { GET as restGET } from "@/app/api/cohort/[...rest]/route";
 import { GET as awardsGET } from "@/app/api/cohort/awards/route";
+import { GET as checkpointsGET } from "@/app/api/cohort/checkpoints/route";
 import { GET as contractsGET } from "@/app/api/cohort/contracts/route";
 import { GET as hackathonsGET } from "@/app/api/cohort/hackathons/route";
 import { GET as journeyGET } from "@/app/api/cohort/journey/route";
@@ -27,10 +28,14 @@ import {
 } from "../../../scripts/contract/served-shape";
 import {
 	BANNED_IN_BUNDLE,
+	type Checkpoint,
 	COHORT_DEFINITIONS,
 	COHORT_ENDPOINTS,
 	type CohortBundle,
 	type CohortProject,
+	checkpointProblems,
+	checkpointRows,
+	checkpointsLeftOut,
 	checkpointTable,
 	cohortCsv,
 	cohortRetention,
@@ -64,6 +69,35 @@ vi.mock("node:fs", async (orig) => {
 const KEY = Buffer.alloc(32, 7).toString("base64");
 
 /** The fields the gate, filters and aggregates read; the rest stay absent. */
+const plusDays = (d: string, n: number) =>
+	new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000)
+		.toISOString()
+		.slice(0, 10);
+type CpKind = NonNullable<Checkpoint["kinds"]>[number];
+/** One checkpoint of a launch, its dates following the rule; a null kinds is a window still open. */
+function cp(
+	launch: string,
+	day: Checkpoint["day"],
+	reading: Checkpoint["reading"],
+	kinds: CpKind[] | null = [],
+	kindsRead: CpKind[] | null = ["code", "on-chain", "hackathon"],
+	over: Partial<Checkpoint> = {},
+): Checkpoint {
+	return {
+		day,
+		date: plusDays(launch, day),
+		windowFrom: plusDays(launch, Math.max(day - 30, 1)),
+		windowTo: plusDays(launch, day + 30),
+		reading,
+		kinds,
+		kindsRead: kinds === null ? null : kindsRead,
+		needsReview: false,
+		usedByOthersEvidence: null,
+		scfApplications: kinds === null ? null : [],
+		...over,
+	};
+}
+
 function proj(over: Partial<CohortProject>): CohortProject {
 	const p = {
 		name: null,
@@ -168,6 +202,35 @@ const BUNDLE: CohortBundle = {
 			launchEvidence: "on-chain",
 			launchKnownBasis: "dated",
 			launchKnownDate: "2025-06-01",
+			launchDate: "2025-06-01",
+			checkpoints: [
+				cp(
+					"2025-06-01",
+					30,
+					"active",
+					["code", "used by others"],
+					["code", "hackathon", "used by others"],
+					{
+						usedByOthersEvidence:
+							"https://github.com/someone/app/blob/0123abc/package.json",
+					},
+				),
+				cp(
+					"2025-06-01",
+					90,
+					"one signal kind",
+					["code"],
+					["code", "hackathon"],
+					{
+						needsReview: true,
+						scfApplications: [
+							"awarded: Alpha v2 (SCF #30), decided 2025-09-10",
+						],
+					},
+				),
+				cp("2025-06-01", 180, "active", ["code", "on-chain"]),
+				cp("2025-06-01", 365, "too early", null),
+			],
 			operatingNow: "on-chain",
 			scfAwardKinds: ["build"],
 			scfAwardCount: 1,
@@ -670,6 +733,7 @@ describe("cohort key gate", () => {
 		["/api/cohort/awards", awardsGET],
 		["/api/cohort", startGET],
 		["/api/cohort/monthly", monthlyGET],
+		["/api/cohort/checkpoints", checkpointsGET],
 		["/api/cohort/hackathons", hackathonsGET],
 		["/api/cohort/openapi.json", specGET],
 	] as const;
@@ -1840,6 +1904,7 @@ describe("cohort funnel", () => {
 const COHORT_SPEC_CHECKED = [
 	"/api/cohort",
 	"/api/cohort/monthly",
+	"/api/cohort/checkpoints",
 	"/api/cohort/retention",
 	"/api/cohort/projects",
 	"/api/cohort/contracts",
@@ -1865,12 +1930,13 @@ describe("partner-only operations stay out of the public spec", () => {
 		expect(named.length).toBeGreaterThan(20);
 		expect(named.filter((k) => !(k in COHORT_DEFINITIONS))).toEqual([]);
 	});
-	it("the partner document carries the eight cohort operations", () => {
+	it("the partner document carries the nine cohort operations", () => {
 		expect(partnerOnlyOps(partnerSpec).sort()).toEqual([
 			"getCohortFigures",
 			"getCohortJourney",
 			"getCohortStart",
 			"listCohortAwards",
+			"listCohortCheckpoints",
 			"listCohortHackathons",
 			"listCohortIds",
 			"listCohortMonths",
@@ -1887,6 +1953,7 @@ describe("cohort bodies against the partner document", () => {
 	const gets = {
 		"/api/cohort": startGET,
 		"/api/cohort/monthly": monthlyGET,
+		"/api/cohort/checkpoints": checkpointsGET,
 		"/api/cohort/retention": retentionGET,
 		"/api/cohort/projects": projectsGET,
 		"/api/cohort/contracts": contractsGET,
@@ -1914,80 +1981,335 @@ describe("cohort bodies against the partner document", () => {
 });
 
 describe("checkpoints", () => {
-	const cp = (
-		day: 30 | 90 | 180 | 365,
-		date: string,
-		reading: string,
-		needsReview = false,
-	) =>
-		({
-			day,
-			date,
-			windowFrom: date,
-			windowTo: date,
-			reading,
-			kinds: [],
-			kindsRead: [],
-			needsReview,
-			scfApplications: null,
-		}) as NonNullable<CohortProject["checkpoints"]>[number];
-	it("counts a year's checkpoints by reading, too early apart", () => {
-		const b = {
+	const READ_TO = "2026-12-05";
+	const L = "2026-01-10";
+	const sound = (over: Partial<CohortProject> = {}) =>
+		proj({
+			slug: "s",
+			category: "Protocol/Contract",
+			launchDate: L,
+			checkpoints: [
+				cp(L, 30, "active", ["code", "on-chain"]),
+				cp(L, 90, "one signal kind", ["code"]),
+				cp(L, 180, "no activity seen", []),
+				cp(L, 365, "too early", null),
+			],
+			...over,
+		});
+	const withCp = (i: number, over: Partial<Checkpoint>) => {
+		const p = sound();
+		const cps = [...(p.checkpoints ?? [])];
+		cps[i] = { ...cps[i], ...over };
+		return { ...p, checkpoints: cps };
+	};
+
+	it("a sound row has no problem, and null checkpoints are not checked", () => {
+		expect(checkpointProblems(sound(), READ_TO)).toEqual([]);
+		expect(checkpointProblems(sound({ checkpoints: null }), READ_TO)).toEqual(
+			[],
+		);
+	});
+
+	// each of these passed the first build check (audit, 9 December)
+	it.each([
+		[
+			"every reading set to active",
+			() => ({
+				...sound(),
+				checkpoints:
+					sound().checkpoints?.map((c) => ({
+						...c,
+						reading: "active" as const,
+					})) ?? null,
+			}),
+		],
+		[
+			"a reading changed with its kinds kept",
+			() => withCp(2, { reading: "one signal kind" }),
+		],
+		[
+			"four entries of one day",
+			() => ({
+				...sound(),
+				checkpoints: [0, 1, 2, 3].map(() => cp(L, 180, "no activity seen", [])),
+			}),
+		],
+		[
+			"a closed window marked too early",
+			() =>
+				withCp(2, {
+					reading: "too early",
+					kinds: null,
+					kindsRead: null,
+					scfApplications: null,
+				}),
+		],
+		[
+			"an open window that holds lists",
+			() => withCp(3, { kinds: [], kindsRead: [], scfApplications: [] }),
+		],
+		[
+			"dates a year off",
+			() =>
+				withCp(0, {
+					date: plusDays(L, 395),
+					windowFrom: plusDays(L, 365),
+					windowTo: plusDays(L, 425),
+				}),
+		],
+		[
+			"a kind seen that was not read",
+			() => withCp(1, { kindsRead: ["on-chain", "hackathon"] }),
+		],
+		["needsReview against the lists", () => withCp(1, { needsReview: true })],
+		[
+			"quiet called on code alone",
+			() => withCp(2, { kindsRead: ["code", "hackathon"] }),
+		],
+		[
+			"use by others on a project that is not a tool",
+			() => withCp(2, { kindsRead: ["code", "on-chain", "used by others"] }),
+		],
+		[
+			"use by others seen with no evidence",
+			() => ({
+				...withCp(0, {
+					kinds: ["code", "used by others"],
+					kindsRead: ["code", "used by others"],
+				}),
+				category: "Tooling",
+			}),
+		],
+		["checkpoints with no launch date", () => sound({ launchDate: null })],
+	] as const)("refuses %s", (_name, make) => {
+		expect(checkpointProblems(make(), READ_TO)).not.toEqual([]);
+	});
+
+	it("a tool is settled by code and its use by others, any other project by code and the chain", () => {
+		const lists = {
+			kindsRead: ["code", "hackathon", "used by others"] as CpKind[],
+		};
+		const tool = { ...withCp(2, lists), category: "Tooling" };
+		expect(checkpointProblems(tool, READ_TO)).toEqual([]);
+		// the same quiet reading with code alone read is not a finding: a person settles it
+		const codeOnly = withCp(2, {
+			reading: "could not check",
+			kindsRead: ["code", "hackathon"],
+			needsReview: true,
+		});
+		expect(checkpointProblems(codeOnly, READ_TO)).toEqual([]);
+		expect(
+			checkpointProblems({ ...codeOnly, category: "Tooling" }, READ_TO),
+		).toEqual([]);
+	});
+
+	const table = () => {
+		const A = "2025-03-01";
+		return {
 			...BUNDLE,
-			retentionAsOf: "2026-12-04",
 			projects: [
 				proj({
 					slug: "a",
-					inCohort: true,
 					scfAwarded: true,
+					launchDate: A,
 					checkpoints: [
-						cp(30, "2026-02-01", "active"),
-						cp(365, "2027-01-02", "too early"),
+						cp(A, 30, "active", ["code", "on-chain"]),
+						cp(
+							A,
+							90,
+							"one signal kind",
+							["on-chain"],
+							["on-chain", "hackathon"],
+							{ needsReview: true },
+						),
+						cp(A, 180, "no activity seen", []),
+						cp(A, 365, "active", ["code", "on-chain"]),
 					],
 				}),
 				proj({
 					slug: "b",
-					inCohort: true,
 					scfAwarded: false,
+					launchDate: L,
 					checkpoints: [
-						cp(30, "2026-03-01", "one signal kind", true),
-						cp(30, "2025-03-01", "active"),
+						cp(L, 30, "active", ["code", "on-chain"]),
+						cp(L, 90, "could not check", [], ["hackathon"], {
+							needsReview: true,
+						}),
+						cp(L, 180, "one signal kind", ["code"]),
+						cp(L, 365, "too early", null),
 					],
-				}),
-				proj({
-					slug: "c",
-					inCohort: true,
-					scfAwarded: false,
-					checkpoints: [cp(30, "2026-11-20", "too early")],
 				}),
 				proj({
 					slug: "out",
 					inCohort: false,
-					checkpoints: [cp(30, "2026-02-01", "active")],
+					launchDate: L,
+					checkpoints: [cp(L, 30, "active", ["code", "on-chain"])],
 				}),
-				proj({ slug: "undated", inCohort: true, checkpoints: null }),
+				proj({
+					slug: "in-2026",
+					checkpoints: null,
+					launchWindow: {
+						conclusion: "between",
+						notBefore: "2026-02-01",
+						notBeforeUrl: null,
+						notAfter: "2026-09-01",
+						notAfterUrl: null,
+						basis: "",
+						confidence: "medium",
+					},
+				}),
+				proj({
+					slug: "by-2026",
+					checkpoints: null,
+					launchWindow: {
+						conclusion: "by",
+						notBefore: null,
+						notBeforeUrl: null,
+						notAfter: "2026-05-01",
+						notAfterUrl: null,
+						basis: "",
+						confidence: "medium",
+					},
+				}),
+				proj({ slug: "no-bound", checkpoints: null, launchWindow: null }),
 			],
-		};
-		const t = checkpointTable(b);
-		const row = (year: number, day: number, group: string) =>
-			t.find((r) => r.year === year && r.day === day && r.group === group);
-		expect(row(2026, 30, "all")).toMatchObject({
-			reached: 3,
-			tooEarly: 1,
-			windowClosed: 2,
+		} as CohortBundle;
+	};
+	const row = (
+		t: ReturnType<typeof checkpointTable>,
+		year: number,
+		day: number,
+		group = "all",
+	) => t.find((r) => r.year === year && r.day === day && r.group === group);
+
+	it("by launch year the four days follow one set of launches", () => {
+		const t = checkpointTable(table(), "launch");
+		expect(row(t, 2025, 365)).toMatchObject({
+			windowClosed: 1,
 			active: 1,
-			oneSignalKind: 1,
+			activeShareFloor: 1,
+		});
+		expect(row(t, 2026, 365)).toMatchObject({
+			windowClosed: 0,
+			windowStillOpen: 1,
+			activeShareFloor: null,
+			activeShareCeiling: null,
+		});
+		expect(row(t, 2026, 90)).toMatchObject({
+			windowClosed: 1,
+			couldNotCheck: 1,
 			needsReview: 1,
+			activeShareFloor: 0,
+			activeShareCeiling: 1,
+			smallGroup: true,
 		});
-		expect(row(2026, 30, "SCF-funded")).toMatchObject({
-			reached: 1,
-			active: 1,
+		expect(row(t, 2026, 30, "SCF-funded")).toMatchObject({ windowClosed: 0 });
+		expect(row(t, 2026, 30, "not SCF-funded")).toMatchObject({ active: 1 });
+	});
+
+	it("by checkpoint year a day 365 comes from the year before's launches", () => {
+		const t = checkpointTable(table(), "checkpoint");
+		expect(row(t, 2026, 365)).toMatchObject({ windowClosed: 1, active: 1 });
+		expect(row(t, 2027, 365)).toMatchObject({
+			windowClosed: 0,
+			windowStillOpen: 1,
 		});
-		expect(row(2025, 30, "all")).toMatchObject({ reached: 1, active: 1 });
-		expect(row(2026, 365, "all")).toMatchObject({ reached: 0 });
-		for (const r of t)
-			expect(r.windowClosed).toBe(
-				r.active + r.oneSignalKind + r.noActivitySeen + r.couldNotCheck,
-			);
+		expect(row(t, 2025, 30)).toMatchObject({ windowClosed: 1, active: 1 });
+	});
+
+	it("every row adds up, and nothing outside the cohort or undated enters", () => {
+		const b = table();
+		for (const t of [
+			checkpointTable(b, "launch"),
+			checkpointTable(b, "checkpoint"),
+		])
+			for (const r of t) {
+				expect(r.windowClosed).toBe(
+					r.active + r.oneSignalKind + r.noActivitySeen + r.couldNotCheck,
+				);
+				expect(r.needsReview).toBeLessThanOrEqual(r.windowClosed - r.active);
+			}
+		expect(new Set(checkpointRows(b).map((r) => r.slug))).toEqual(
+			new Set(["a", "b"]),
+		);
+		expect(checkpointsLeftOut(b)).toEqual({
+			withoutDatedLaunch: 3,
+			launchBoundedInsideOneYear: [{ year: 2026, projects: 1 }],
+			launchBoundedOtherwise: 1,
+			noLaunchBound: 1,
+		});
+	});
+
+	const ok = { "x-api-key": "sk_cohort_ok" };
+	const get = async (q = "") =>
+		checkpointsGET(req(`/api/cohort/checkpoints${q}`, ok));
+
+	it("the list serves one row per checkpoint, filters it, and refuses a wrong value", async () => {
+		const all = await (await get()).json();
+		expect(
+			all.checkpoints.map((r: { slug: string; day: number }) => [
+				r.slug,
+				r.day,
+			]),
+		).toEqual([
+			["alpha", 30],
+			["alpha", 90],
+			["alpha", 180],
+			["alpha", 365],
+		]);
+		expect(all.checkpoints[0]).toMatchObject({
+			launchYear: 2025,
+			checkpointYear: 2025,
+			category: "Tooling",
+		});
+		const review = await (await get("?needsReview=true")).json();
+		expect(review.checkpoints.map((r: { day: number }) => r.day)).toEqual([90]);
+		expect(review.meta.counts.total).toBe(1);
+		expect(
+			(await (await get("?checkpointYear=2026")).json()).checkpoints.map(
+				(r: { day: number }) => r.day,
+			),
+		).toEqual([365]);
+		expect(
+			(await (await get("?reading=active&day=180")).json()).meta.counts.total,
+		).toBe(1);
+		for (const q of [
+			"?day=60",
+			"?reading=alive",
+			"?needsReview=maybe",
+			"?launchYear=26",
+			"?year=2026",
+		])
+			expect((await get(q)).status, q).toBe(400);
+	});
+
+	it("the CSV has one line per checkpoint and says read-and-none apart from not read", async () => {
+		const res = await get("?format=csv");
+		expect(res.headers.get("content-type")).toContain("text/csv");
+		const lines = (await res.text()).trim().split("\r\n");
+		expect(lines).toHaveLength(5);
+		expect(lines[0].split(",")).toContain("usedByOthersEvidence");
+		// day 180: an empty list of SCF applications is [], read and none
+		expect(lines[3]).toMatch(/,\[\]$/);
+		// day 365: the window is open, so the lists are empty cells
+		expect(lines[4]).toMatch(/too early,,,false,,$/);
+	});
+
+	it("retention counts them both ways and names what is left out", async () => {
+		const body = await (
+			await retentionGET(req("/api/cohort/retention", ok))
+		).json();
+		expect(Object.keys(body.checkpointTable)).toEqual([
+			"byLaunchYear",
+			"byCheckpointYear",
+			"leftOut",
+		]);
+		expect(body.meta.definitions.checkpointTable).toContain("byLaunchYear");
+		expect(
+			body.checkpointTable.byLaunchYear.find(
+				(r: { year: number; day: number; group: string }) =>
+					r.year === 2025 && r.day === 30 && r.group === "all",
+			),
+		).toMatchObject({ active: 1, windowClosed: 1 });
 	});
 });

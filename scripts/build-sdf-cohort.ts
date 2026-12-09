@@ -32,6 +32,7 @@ import {
 	type CohortHackathonEvent,
 	type CohortId,
 	type CohortProject,
+	checkpointProblems,
 	cohortRetention,
 	type Day180Chain,
 	decryptBundle,
@@ -984,24 +985,30 @@ for (const p of projects) {
 			`${p.slug}: launch basis ${p.launchKnownBasis} with day 180 '${p.day180TwoSignals}'`,
 		);
 }
-// A dated launch, and only that, has its four checkpoints, and day 180 there
-// is the day-180 reading with SCF left out.
+// A dated launch, and only that, has its four checkpoints; each follows its
+// own contract (dates, window, a reading that follows from its two lists);
+// and day 180 there is the day-180 reading with SCF left out.
+const readingsTo = v2.asOfDates.operatingAndDay180ReadingsTo;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(readingsTo ?? ""))
+	throw new Error(`no readings date to check the checkpoints against`);
 for (const p of projects) {
 	if (!p.inCohort) continue;
 	if ((p.launchKnownBasis === "dated") !== (p.checkpoints?.length === 4))
 		throw new Error(
 			`${p.slug}: launch basis ${p.launchKnownBasis} with ${p.checkpoints?.length ?? "no"} checkpoints`,
 		);
+	const bad = checkpointProblems(p, readingsTo);
+	if (bad.length) throw new Error(`checkpoints: ${bad.join("; ")}`);
 	const c180 = p.checkpoints?.find((c) => c.day === 180);
 	const noScf = (p.day180SignalKinds ?? [])
 		.filter((k) => k !== "SCF")
 		.sort()
 		.join();
-	if (
-		c180 &&
-		c180.reading !== "too early" &&
-		[...c180.kinds].sort().join() !== noScf
-	)
+	const seen = c180?.kinds
+		?.filter((k) => k !== "used by others")
+		.sort()
+		.join();
+	if (c180 && c180.reading !== "too early" && seen !== noScf)
 		throw new Error(
 			`${p.slug}: checkpoint 180 kinds ${c180.kinds} differ from day 180 without SCF (${noScf})`,
 		);
