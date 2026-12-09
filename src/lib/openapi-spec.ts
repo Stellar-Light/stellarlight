@@ -16650,10 +16650,15 @@ export const partnerSpec: OpenAPISpec = {
 							"application/json": {
 								schema: {
 									type: "object",
-									required: ["meta", "what", "start", "questions", "headline"],
+									required: ["meta", "what", "answer", "start", "questions", "headline"],
 									properties: {
 										meta: { $ref: "#/components/schemas/CohortMeta" },
 										what: { type: "string" },
+										answer: {
+											type: "string",
+											description:
+												"The one figure to quote, with its range: active at day 180 among SCF-funded projects that launched since Soroban, beside everyone else.",
+										},
 										start: { type: "array", items: { type: "string" } },
 										questions: {
 											type: "array",
