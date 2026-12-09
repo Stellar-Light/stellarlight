@@ -2020,6 +2020,20 @@ const COHORT_PROJECT = {
 			description:
 				"The signal kinds seen in the day 150 to 210 window; [] when none; null outside the cohort.",
 		},
+		liveNow: {
+			type: "object",
+			nullable: true,
+			description:
+				"Live now (meta.definitions.liveNow): the checkpoint rule over one 61-day window ending on the last day every source holds, for every project in the cohort, launch date or not. Same fields as a checkpoint without day and date; never too early. null outside the cohort.",
+			required: CHECKPOINT_ENTRY_REQUIRED.filter(
+				(k) => k !== "day" && k !== "date",
+			),
+			properties: Object.fromEntries(
+				Object.entries(CHECKPOINT_ENTRY).filter(
+					([k]) => k !== "day" && k !== "date",
+				),
+			),
+		},
 		checkpoints: {
 			type: "array",
 			nullable: true,
@@ -18117,6 +18131,71 @@ export const partnerSpec: OpenAPISpec = {
 														},
 														launchBoundedOtherwise: { type: "integer" },
 														noLaunchBound: { type: "integer" },
+													},
+												},
+											},
+										},
+										liveNowTable: {
+											type: "object",
+											description:
+												"Live now counted by reading (meta.definitions.liveNowTable): one row per group and launch year, every project in the cohort read over the same window.",
+											required: ["windowFrom", "windowTo", "rows"],
+											properties: {
+												windowFrom: {
+													type: "string",
+													format: "date",
+													nullable: true,
+												},
+												windowTo: {
+													type: "string",
+													format: "date",
+													nullable: true,
+												},
+												rows: {
+													type: "array",
+													items: {
+														type: "object",
+														required: [
+															"launched",
+															"group",
+															"projects",
+															"active",
+															"activeWithoutOutsideCallers",
+															"oneSignalKind",
+															"noActivitySeen",
+															"couldNotCheck",
+															"needsReview",
+															"activeShareFloor",
+															"activeShareCeiling",
+															"smallGroup",
+														],
+														properties: {
+															launched: {
+																type: "string",
+																description:
+																	"any (every project), a launch year such as 2025, or no dated launch.",
+															},
+															group: {
+																type: "string",
+																enum: [...CHECKPOINT_GROUPS],
+															},
+															projects: { type: "integer" },
+															active: { type: "integer" },
+															activeWithoutOutsideCallers: { type: "integer" },
+															oneSignalKind: { type: "integer" },
+															noActivitySeen: { type: "integer" },
+															couldNotCheck: { type: "integer" },
+															needsReview: { type: "integer" },
+															activeShareFloor: {
+																type: "number",
+																nullable: true,
+															},
+															activeShareCeiling: {
+																type: "number",
+																nullable: true,
+															},
+															smallGroup: { type: "boolean" },
+														},
 													},
 												},
 											},

@@ -42,6 +42,7 @@ import {
 	type JourneyTuple,
 	kindsReadable,
 	launchPeriodOf,
+	liveNowProblems,
 	MONTH_FIELDS,
 	type MonthTuple,
 	outsideCallerOf,
@@ -251,6 +252,7 @@ type V2 = Pick<
 	| "day180TwoSignals"
 	| "day180SignalKinds"
 	| "checkpoints"
+	| "liveNow"
 	| "confidence"
 	| "confidenceScore"
 	| "confidenceBasis"
@@ -639,6 +641,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180TwoSignals: x.day180TwoSignals,
 			day180SignalKinds: x.day180SignalKinds,
 			checkpoints: x.checkpoints ?? null,
+			liveNow: x.liveNow ?? null,
 			confidence: x.confidence,
 			confidenceScore: x.confidenceScore,
 			// A sign of life after a stop lowers confidence; it is a status
@@ -1013,6 +1016,22 @@ for (const p of projects) {
 			`${p.slug}: checkpoint 180 kinds ${c180.kinds} differ from day 180 without SCF (${noScf})`,
 		);
 }
+// Live now: every project in the cohort, and only those, reads the same closed window.
+const nowWindows = new Set<string>();
+for (const p of projects) {
+	if (!p.inCohort !== !p.liveNow)
+		throw new Error(
+			`${p.slug}: inCohort ${p.inCohort} with live now ${!!p.liveNow}`,
+		);
+	const bad = liveNowProblems(p, readingsTo);
+	if (bad.length) throw new Error(`live now: ${bad.join("; ")}`);
+	if (p.liveNow)
+		nowWindows.add(`${p.liveNow.windowFrom} to ${p.liveNow.windowTo}`);
+}
+if (nowWindows.size !== 1)
+	throw new Error(
+		`live now reads ${nowWindows.size} windows: ${[...nowWindows]}`,
+	);
 // The project row and the awards list tell one story about SCF: who is
 // funded, how many awards, each Build award's paid share, the mainnet tranche.
 for (const p of projects) {

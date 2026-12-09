@@ -46,6 +46,8 @@ import {
 	journeyOf,
 	kindsReadable,
 	launchPeriodOf,
+	liveNowProblems,
+	liveNowTable,
 	MONTH_FIELDS,
 	outsideCallerOf,
 	RETENTION_DEFINITIONS,
@@ -2276,6 +2278,111 @@ describe("checkpoints", () => {
 			launchBoundedOtherwise: 1,
 			noLaunchBound: 2,
 		});
+	});
+
+	// live now: one closed 61-day window for every project in the cohort, launch date or not
+	const now = (
+		reading: Checkpoint["reading"],
+		kinds: CpKind[],
+		over: Partial<Checkpoint> = {},
+	) => {
+		const {
+			day: _d,
+			date: _t,
+			...c
+		} = cp("2026-08-06", 90, reading, kinds, undefined, over);
+		return c;
+	};
+	it("live now is a closed 61-day window whose reading follows its lists", () => {
+		const p = (
+			liveNow: CohortProject["liveNow"],
+			category = "Protocol/Contract",
+		) => proj({ slug: "n", category, liveNow });
+		expect(
+			liveNowProblems(p(now("active", ["code", "on-chain"])), READ_TO),
+		).toEqual([]);
+		expect(liveNowProblems(p(null), READ_TO)).toEqual([]);
+		expect(
+			liveNowProblems(
+				p(
+					now("could not check", [], {
+						kindsRead: ["code"],
+						needsReview: true,
+					}),
+				),
+				READ_TO,
+			),
+		).toEqual([]);
+		expect(
+			liveNowProblems(
+				p(now("active", ["code", "on-chain"], { windowFrom: "2026-10-06" })),
+				READ_TO,
+			),
+		).not.toEqual([]);
+		expect(
+			liveNowProblems(p(now("active", ["code", "on-chain"])), "2026-12-03"),
+		).not.toEqual([]);
+		expect(
+			liveNowProblems(p(now("too early", ["code", "on-chain"])), READ_TO),
+		).not.toEqual([]);
+		expect(liveNowProblems(p(now("active", ["code"])), READ_TO)).not.toEqual(
+			[],
+		);
+		expect(
+			liveNowProblems(
+				p(now("no activity seen", [], { kindsRead: ["code"] })),
+				READ_TO,
+			),
+		).not.toEqual([]);
+	});
+
+	it("the live-now table counts every project in the cohort by launch year, undated ones too", () => {
+		const b = {
+			...BUNDLE,
+			projects: [
+				proj({
+					slug: "x",
+					launchDate: "2025-02-01",
+					scfAwarded: true,
+					liveNow: now("active", ["code", "on-chain"]),
+				}),
+				proj({
+					slug: "y",
+					scfAwarded: false,
+					launchDate: null,
+					liveNow: now("could not check", [], {
+						kindsRead: ["code"],
+						needsReview: true,
+					}),
+				}),
+				proj({ slug: "z", inCohort: false, liveNow: null }),
+			],
+		} as CohortBundle;
+		const t = liveNowTable(b);
+		expect([t.windowFrom, t.windowTo]).toEqual(["2026-10-05", "2026-12-04"]);
+		const r = (launched: string, group = "all") =>
+			t.rows.find((x) => x.launched === launched && x.group === group);
+		expect(r("any")).toMatchObject({
+			projects: 2,
+			active: 1,
+			needsReview: 1,
+			activeShareFloor: 0.5,
+			activeShareCeiling: 1,
+			smallGroup: true,
+		});
+		expect(r("2025", "SCF-funded")).toMatchObject({ projects: 1, active: 1 });
+		expect(r("no dated launch")).toMatchObject({
+			projects: 1,
+			couldNotCheck: 1,
+		});
+		expect(r("no dated launch", "SCF-funded")).toMatchObject({
+			projects: 0,
+			activeShareFloor: null,
+		});
+		for (const x of t.rows)
+			expect(x.projects).toBe(
+				x.active + x.oneSignalKind + x.noActivitySeen + x.couldNotCheck,
+			);
 	});
 
 	const ok = { "x-api-key": "sk_cohort_ok" };
