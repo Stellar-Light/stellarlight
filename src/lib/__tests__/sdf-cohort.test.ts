@@ -84,6 +84,7 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		daysAwardToLaunch: null,
 		launchDate: null,
 		launchEvidenceUrl: null,
+		launchExplorerUrl: null,
 		statusBasis: null,
 		lastPaymentBy: null,
 		statusDisputed: false,
