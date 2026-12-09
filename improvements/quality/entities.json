@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-08T19:43:06.750Z",
+ "generatedAt": "2026-12-09T19:37:54.073Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
-   "openFindings": 37,
+   "openFindings": 59,
    "clearedFindings": 171,
    "verifiedFindings": 0
   },
@@ -12,7 +12,7 @@
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 5,
-   "clearedFindings": 256,
+   "clearedFindings": 257,
    "verifiedFindings": 0
   },
   {
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1118,
-  "open": 46,
-  "refreshQueue": 167,
+  "total": 1152,
+  "open": 68,
+  "refreshQueue": 178,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 139,
+   "oldestDays": 140,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,13 +79,13 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 881,
+  "cleared": 882,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 208,
-    "total": 617
+    "open": 241,
+    "total": 651
    },
    "instrument": {
     "open": 22,
@@ -104,7 +104,7 @@
    },
    {
     "mode": "repo-gone",
-    "open": 37,
+    "open": 59,
     "refresh": 0,
     "blocked": 0,
     "cleared": 160,
@@ -114,9 +114,9 @@
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 25,
+    "refresh": 24,
     "blocked": 0,
-    "cleared": 154,
+    "cleared": 155,
     "verified": 0,
     "surface": "directory"
    },
@@ -222,7 +222,7 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 99,
+    "refresh": 103,
     "blocked": 0,
     "cleared": 6,
     "verified": 0,
@@ -312,7 +312,7 @@
    {
     "mode": "supersession-unrecorded",
     "open": 0,
-    "refresh": 35,
+    "refresh": 43,
     "blocked": 0,
     "cleared": 0,
     "verified": 0,
@@ -331,11 +331,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 16
+    "count": 37
    },
    {
     "bucket": "8–30d",
-    "count": 28
+    "count": 29
    },
    {
     "bucket": "31–60d",
@@ -347,6 +347,18 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://kaleonstellar.com",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-09"
+   },
+   {
+    "probe": "https://youtube.com/@5x.crypto",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-09"
+   },
    {
     "probe": "https://x.com/boundless_xyz",
     "surface": "directory",
@@ -382,36 +394,24 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-12-07"
-   },
-   {
-    "probe": "https://x.com/myshopcatlog",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-07"
-   },
-   {
-    "probe": "https://x.com/nectar_xlm",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-07"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 196,
-     "recurred": 163,
-     "ratePct": 83.2
+     "newFindings": 228,
+     "recurred": 187,
+     "ratePct": 82
     },
     "lifetime": {
-     "newFindings": 1118,
-     "recurred": 526,
-     "ratePct": 47
+     "newFindings": 1152,
+     "recurred": 552,
+     "ratePct": 47.9
     }
    },
    "reopened": {
-    "count": 21,
+    "count": 22,
     "shareOfClosures": 0.02,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -419,20 +419,20 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 196,
-     "repeats": 196,
+     "newFindings": 228,
+     "repeats": 228,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1118,
-     "repeats": 1111,
+     "newFindings": 1152,
+     "repeats": 1145,
      "ratePct": 99.4
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 542,
-      "open": 197,
+      "total": 576,
+      "open": 230,
       "firstSeen": "2026-07-22"
      },
      {
@@ -1943,10 +1943,8 @@
    {
     "slug": "simplytokenized",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3888,11 +3886,9 @@
    {
     "slug": "stellarscamreport",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "stellars-finance",
@@ -3989,11 +3985,9 @@
    {
     "slug": "stellar-tools",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "stellar-tip",
@@ -4052,12 +4046,9 @@
    {
     "slug": "stellar-nest",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "stellar-metamask",
@@ -4092,12 +4083,9 @@
    {
     "slug": "stellar-c-sdk",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "stellar-battle",
@@ -4150,12 +4138,9 @@
    {
     "slug": "sstream",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "spydra",
@@ -4304,12 +4289,9 @@
    {
     "slug": "sorobanmath",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "sorobanhooks",
@@ -4342,12 +4324,9 @@
    {
     "slug": "soroban-pre-order-contract",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "soroban-polygon-interop",
@@ -4377,12 +4356,9 @@
    {
     "slug": "soroban-copilot",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "soroban-assistant",
@@ -4419,12 +4395,9 @@
    {
     "slug": "solarkraft",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "solang",
@@ -4484,12 +4457,9 @@
    {
     "slug": "simple-signer",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "silicore",
@@ -4554,20 +4524,15 @@
    {
     "slug": "sendin",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "seevcash",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -4632,12 +4597,9 @@
    {
     "slug": "sanctum",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "rust-soroban-client-library",
@@ -5078,12 +5040,9 @@
    {
     "slug": "open-gamefi-sdk",
     "prominence": 60,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "onekey",
@@ -5220,12 +5179,9 @@
    {
     "slug": "moonlight",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Development"
    },
    {
     "slug": "mojoflower",
@@ -5456,12 +5412,9 @@
    {
     "slug": "kyc-token",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "kunst21",
@@ -5512,12 +5465,9 @@
    {
     "slug": "kmac-state-machine-template",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "kindfi",
@@ -5563,12 +5513,9 @@
    {
     "slug": "js-worker-sdk",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "js-capacitor-passkey-kit",
@@ -6023,12 +5970,9 @@
    {
     "slug": "estrela",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "equitx",
@@ -6177,11 +6121,8 @@
    {
     "slug": "dobprotocol",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -6205,7 +6146,7 @@
     "prominence": 84,
     "factsPresent": 5,
     "missing": [],
-    "status": "Live"
+    "status": "Development"
    },
    {
     "slug": "dfns",
@@ -6351,12 +6292,9 @@
    {
     "slug": "cross-platform-soroban-rpc-sdk",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "cosmicvote",
@@ -6490,10 +6428,8 @@
    {
     "slug": "chimpdao",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -6885,12 +6821,9 @@
    {
     "slug": "astrocore",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "assetdesk",
@@ -6902,12 +6835,9 @@
    {
     "slug": "assemblyscript-soroban-sdk",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "artizen",
@@ -8158,12 +8088,9 @@
    {
     "slug": "constellation",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "nebula",
@@ -8331,12 +8258,9 @@
    {
     "slug": "soroban-react",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "satellite",
@@ -8529,12 +8453,9 @@
    {
     "slug": "5x-crypto",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "hi-fifo",
@@ -8558,12 +8479,9 @@
    {
     "slug": "luminary-s-archive",
     "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ],
-    "status": "Live"
+    "factsPresent": 5,
+    "missing": [],
+    "status": "Inactive"
    },
    {
     "slug": "stellar-global",
@@ -8719,15 +8637,15 @@
     "status": "Pre-Release"
    }
   ],
-  "meanScore": 89,
+  "meanScore": 90,
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 909
+    "count": 907
    },
    {
     "network": "mainnet",
-    "count": 111
+    "count": 113
    },
    {
     "network": "testnet",
@@ -8735,37 +8653,37 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 909,
+   "unknown": 907,
    "applicableUnknown": 193,
-   "notApplicable": 716,
+   "notApplicable": 714,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
-   "human-verified": 313,
-   "onchain-activity": 64,
-   "product-integration": 52,
+   "human-verified": 339,
+   "onchain-activity": 66,
+   "product-integration": 53,
    "repo-activity": 113,
    "package-release": 7
   },
   "strongBasisSplit": {
    "population": 1023,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
-   "livePopulation": 821,
-   "weakLiveOnly": 445,
-   "weakLiveRows": 474,
-   "onchainEligible": 13,
-   "appOnly": 461,
-   "deploymentStrongStatusWeak": 6,
+   "livePopulation": 795,
+   "weakLiveOnly": 416,
+   "weakLiveRows": 445,
+   "onchainEligible": 9,
+   "appOnly": 436,
+   "deploymentStrongStatusWeak": 5,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
    {
-    "basis": "site-liveness",
-    "count": 329
+    "basis": "human-verified",
+    "count": 339
    },
    {
-    "basis": "human-verified",
-    "count": 313
+    "basis": "site-liveness",
+    "count": 326
    },
    {
     "basis": "repo-activity",
@@ -8773,23 +8691,23 @@
    },
    {
     "basis": "source-inherited",
-    "count": 78
+    "count": 77
    },
    {
     "basis": "onchain-activity",
-    "count": 64
+    "count": 66
    },
    {
     "basis": "product-integration",
-    "count": 52
-   },
-   {
-    "basis": "unverified",
-    "count": 39
+    "count": 53
    },
    {
     "basis": "operator-announcement",
-    "count": 28
+    "count": 27
+   },
+   {
+    "basis": "unverified",
+    "count": 15
    },
    {
     "basis": "package-release",
@@ -8797,94 +8715,9 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 504,
+  "weakestTotal": 475,
   "weakestTruncated": true,
   "weakest": [
-   {
-    "slug": "open-gamefi-sdk",
-    "name": "Open GameFi SDK",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 60,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Gaming",
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "5x-crypto",
-    "name": "5x Crypto",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "assemblyscript-soroban-sdk",
-    "name": "AssemblyScript Soroban SDK",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "astrocore",
-    "name": "Astrocore",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
    {
     "slug": "astrolabe",
     "name": "Astrolabe",
@@ -8950,48 +8783,6 @@
     ]
    },
    {
-    "slug": "constellation",
-    "name": "Constellation",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "cross-platform-soroban-rpc-sdk",
-    "name": "Cross platform Soroban RPC SDK",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
     "slug": "deb",
     "name": "DEB",
     "status": "Live",
@@ -9010,49 +8801,6 @@
     "missing": [
      "strongBasis",
      "linked"
-    ]
-   },
-   {
-    "slug": "dobprotocol",
-    "name": "Dobprotocol",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
-    "deploymentApplies": true,
-    "types": [
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "estrela",
-    "name": "Estrela",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "SDK",
-     "Bridge"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
     ]
    },
    {
@@ -9141,27 +8889,6 @@
     ]
    },
    {
-    "slug": "js-worker-sdk",
-    "name": "JS Worker SDK",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
     "slug": "kast",
     "name": "Kast",
     "status": "Live",
@@ -9178,48 +8905,6 @@
     "missing": [
      "strongBasis",
      "typed"
-    ]
-   },
-   {
-    "slug": "kmac-state-machine-template",
-    "name": "KMAC State Machine Template",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "kyc-token",
-    "name": "KYC Token",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
     ]
    },
    {
@@ -9250,48 +8935,6 @@
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
     "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "luminary-s-archive",
-    "name": "Luminary's Archive",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "moonlight",
-    "name": "Moonlight",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
     "deploymentApplies": false,
     "types": [
      "Security"
@@ -9452,48 +9095,6 @@
     ]
    },
    {
-    "slug": "sanctum",
-    "name": "Sanctum",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "sendin",
-    "name": "SendIN",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
     "slug": "sendit",
     "name": "Sendit",
     "status": "Live",
@@ -9512,70 +9113,6 @@
     "missing": [
      "strongBasis",
      "linked"
-    ]
-   },
-   {
-    "slug": "simple-signer",
-    "name": "Simple Signer",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK",
-     "Wallet"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "solarkraft",
-    "name": "Solarkraft",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "soroban-copilot",
-    "name": "Soroban Copilot",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
     ]
    },
    {
@@ -9600,9 +9137,70 @@
     ]
    },
    {
-    "slug": "soroban-pre-order-contract",
-    "name": "Soroban Pre-Order Contract",
+    "slug": "sorobuild",
+    "name": "SoroBuild",
     "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "SDK"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "spatium",
+    "name": "Spatium",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Wallet"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-atlas",
+    "name": "Stellar Atlas",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "stellar-command-insights",
+    "name": "Stellar Command Insights",
+    "status": "Development",
     "statusBasis": "unverified",
     "prominence": 0,
     "deploymentNetwork": "unknown",
@@ -9610,7 +9208,8 @@
     "hasOnchainFootprint": false,
     "deploymentApplies": false,
     "types": [
-     "Payments"
+     "Analytics",
+     "Infrastructure"
     ],
     "score": 60,
     "factsPresent": 3,
@@ -9621,8 +9220,29 @@
     ]
    },
    {
-    "slug": "soroban-react",
-    "name": "Soroban React",
+    "slug": "stellar-global",
+    "name": "Stellar Global",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-qt-sdk",
+    "name": "Stellar Qt SDK",
     "status": "Live",
     "statusBasis": "unverified",
     "prominence": 0,
@@ -9640,12 +9260,308 @@
      "strongBasis",
      "sourced"
     ]
+   },
+   {
+    "slug": "stellarx-ph",
+    "name": "StellarX PH",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stride",
+    "name": "Stride",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "AI",
+     "Gaming",
+     "NFT",
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "synced",
+    "name": "Synced",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "teachmedefi",
+    "name": "TEACHMEDEFI",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "teken",
+    "name": "Teken",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Security"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
+   },
+   {
+    "slug": "the-starship-soroban",
+    "name": "The Starship Soroban",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "tilt-pay",
+    "name": "Tilt Pay",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "timed-transactions-api",
+    "name": "Timed Transactions API",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "tribal",
+    "name": "Tribal",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "trustedplastic",
+    "name": "TrustedPlastic",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": true,
+    "types": [
+     "Social Impact",
+     "RWA"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "uils",
+    "name": "uils",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "wally",
+    "name": "Wally",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "web3-antivirus",
+    "name": "Web3 Antivirus",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Security"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "web3dev",
+    "name": "Web3dev",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 474
+    "count": 445
    },
    {
     "field": "dated",
@@ -9653,7 +9569,7 @@
    },
    {
     "field": "sourced",
-    "count": 35
+    "count": 11
    },
    {
     "field": "typed",
@@ -9688,8 +9604,8 @@
    "knowledgeNotes": {
     "pool": 444,
     "poolMeans": "curated-index rows with repoScore >= 50, the set curation actually targets",
-    "withNotes": 372,
-    "triaged": 31,
+    "withNotes": 373,
+    "triaged": 30,
     "triagedMeans": "examined by the curation pass and recorded as yielding no durable, source-citable fact (internal verdict, never served) — re-examined when the repo gains a registry package or a mainnet deployment",
     "missing": [
      "57blocks/soroban-verification-service",
@@ -9788,19 +9704,19 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1462
+     "count": 1466
     },
     {
      "label": "slowing",
-     "count": 1264
+     "count": 1311
     },
     {
      "label": "active",
-     "count": 980
+     "count": 1030
     },
     {
      "label": "unknown",
-     "count": 319
+     "count": 218
     },
     {
      "label": "archived",
@@ -9810,35 +9726,35 @@
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1423
+     "count": 1473
     },
     {
      "label": "unknown",
-     "count": 769
+     "count": 675
     },
     {
      "label": "Rust",
-     "count": 587
+     "count": 604
     },
     {
      "label": "JavaScript",
-     "count": 421
+     "count": 438
     },
     {
      "label": "Python",
-     "count": 154
+     "count": 157
     },
     {
      "label": "Go",
-     "count": 127
+     "count": 128
     },
     {
      "label": "Solidity",
-     "count": 119
+     "count": 120
     },
     {
      "label": "HTML",
-     "count": 110
+     "count": 111
     },
     {
      "label": "Shell",
@@ -9852,7 +9768,7 @@
    "languageOther": 49
   },
   "withCodeDepth": 11709,
-  "withNotes": 1092,
+  "withNotes": 1093,
   "withMainnet": 157,
   "top": [
    {
@@ -10382,8 +10298,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 80,
@@ -10395,8 +10311,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 86,
@@ -10408,8 +10324,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 58,
@@ -10421,8 +10337,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 32,
@@ -10434,7 +10350,7 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
+    "activity": "active",
     "language": null,
     "projectSlug": null,
     "notes": 0,
@@ -10447,8 +10363,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 70,
@@ -10473,8 +10389,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 0,
@@ -10486,8 +10402,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Circom",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 81,
@@ -10499,8 +10415,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 69,
@@ -10512,8 +10428,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 91,
@@ -10538,8 +10454,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 56,
@@ -10551,8 +10467,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 68,
@@ -10577,7 +10493,7 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
+    "activity": "active",
     "language": null,
     "projectSlug": null,
     "notes": 0,
@@ -10590,8 +10506,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 64,
@@ -10603,8 +10519,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 82,
@@ -10616,8 +10532,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 96,
@@ -10655,8 +10571,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Solidity",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 76,
@@ -10668,8 +10584,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 74,
@@ -10694,8 +10610,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 93,
@@ -10707,8 +10623,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 81,
@@ -10720,8 +10636,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 65,
@@ -10733,8 +10649,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 69,
@@ -10746,8 +10662,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 68,
@@ -10772,8 +10688,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 0,
@@ -10785,8 +10701,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 0,
@@ -10798,8 +10714,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 64,
@@ -10811,8 +10727,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 0,
@@ -10824,8 +10740,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "slowing",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 60,
@@ -10837,8 +10753,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 48,
@@ -10850,7 +10766,7 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
+    "activity": "slowing",
     "language": null,
     "projectSlug": null,
     "notes": 0,
@@ -10863,7 +10779,7 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
+    "activity": "slowing",
     "language": null,
     "projectSlug": null,
     "notes": 0,
@@ -10876,8 +10792,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": 76,
@@ -10889,8 +10805,8 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
     "codeDepth": null,
@@ -10902,8 +10818,8 @@
  "knownLimitations": [
   {
    "area": "project status",
-   "limit": "40% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "407 of 1023 rows (census)",
+   "limit": "39% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
+   "measurement": "403 of 1023 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
@@ -10915,7 +10831,7 @@
   {
    "area": "repo knowledge notes",
    "limit": "Curated, dated repo facts (knowledgeNotes) exist on a minority of indexed repositories.",
-   "measurement": "372 of 444 rows in the curation pool (curated index, repoScore >= 50)",
+   "measurement": "373 of 444 rows in the curation pool (curated index, repoScore >= 50)",
    "instead": "Absence of notes is absence of curation, never evidence about the repo; fall back to codeVerified and activity fields."
   }
  ],
@@ -10932,7 +10848,7 @@
     "id": "s:gone-repos",
     "label": "gone-repos",
     "column": 0,
-    "value": 197
+    "value": 219
    },
    {
     "id": "s:link-health",
@@ -10950,19 +10866,19 @@
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
     "column": 0,
-    "value": 105
+    "value": 109
+   },
+   {
+    "id": "s:supersession-freshness",
+    "label": "supersession-freshness",
+    "column": 0,
+    "value": 43
    },
    {
     "id": "s:raven-routing",
     "label": "raven-routing",
     "column": 0,
     "value": 36
-   },
-   {
-    "id": "s:supersession-freshness",
-    "label": "supersession-freshness",
-    "column": 0,
-    "value": 35
    },
    {
     "id": "s:nightly-drift",
@@ -11046,13 +10962,13 @@
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 261
+    "value": 262
    },
    {
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 208
+    "value": 230
    },
    {
     "id": "f:contract",
@@ -11082,13 +10998,13 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 881
+    "value": 882
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 230
+    "value": 263
    },
    {
     "id": "o:verified",
@@ -11162,7 +11078,7 @@
     "value": 40
    },
    {
-    "source": 5,
+    "source": 6,
     "target": 24,
     "sourceId": "s:raven-routing",
     "targetId": "f:consumer",
@@ -11208,7 +11124,7 @@
     "target": 26,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 256
+    "value": 257
    },
    {
     "source": 7,
@@ -11257,14 +11173,14 @@
     "target": 21,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 105
+    "value": 109
    },
    {
     "source": 21,
     "target": 27,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 173
+    "value": 207
    },
    {
     "source": 2,
@@ -11278,21 +11194,21 @@
     "target": 27,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 36
+    "value": 35
    },
    {
     "source": 1,
     "target": 21,
     "sourceId": "s:gone-repos",
     "targetId": "f:code",
-    "value": 197
+    "value": 219
    },
    {
-    "source": 6,
+    "source": 5,
     "target": 21,
     "sourceId": "s:supersession-freshness",
     "targetId": "f:code",
-    "value": 35
+    "value": 43
    },
    {
     "source": 13,
@@ -11351,13 +11267,13 @@
    {
     "entity": "repo",
     "field": "knowledgeNotes",
-    "missing": 13032,
+    "missing": 13031,
     "of": 14124,
     "share": 92.3,
     "whyItMatters": "Curated dated facts are what let an agent cite a repo claim. Without them only raw scan fields are available.",
     "closedBy": "The repo-intel enrich pass, which writes dated notes with sources.",
     "exampleSource": "repoScore >= 60 only",
-    "examplePoolSize": 30,
+    "examplePoolSize": 29,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
@@ -11368,27 +11284,26 @@
      "Vellar-Wallet/vellar-sdk",
      "ravendevteam/alternet",
      "hyperledger-cacti/cacti",
-     "SimplyTokenized/soroban-smart-contracts",
      "AbdulmalikAlayande/sorokeep",
      "Neko-Protocol/neko-mainnet",
      "official-jumpa/jumpa-web-app",
-     "eq-lab/pipeline"
+     "eq-lab/pipeline",
+     "BLNT-Protocol/blnt-sdk-js"
     ]
    },
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 909,
+    "missing": 907,
     "of": 1023,
-    "share": 88.9,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 909 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 716 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "share": 88.7,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 907 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 714 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
-    "examplePoolSize": 4,
+    "examplePoolSize": 3,
     "exampleCap": 12,
     "exampleTruncated": false,
     "examples": [
-     "dia",
      "wisdomtree",
      "redswan",
      "spacewalk"
@@ -11424,10 +11339,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 474,
+    "missing": 445,
     "of": 1023,
-    "share": 46.3,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 13 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 461 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "share": 43.5,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 436 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -11470,28 +11385,27 @@
    {
     "entity": "project",
     "field": "sourced",
-    "missing": 35,
+    "missing": 11,
     "of": 1023,
-    "share": 3.4,
+    "share": 1.1,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
     "exampleSource": "highest-prominence rows missing a source URL",
-    "examplePoolSize": 35,
+    "examplePoolSize": 11,
     "exampleCap": 12,
-    "exampleTruncated": true,
+    "exampleTruncated": false,
     "examples": [
-     "open-gamefi-sdk",
      "roberto-sanz-criptomonedas",
      "soroban-decompiler",
      "stellar-command-insights",
      "web3dev",
      "teken",
      "stellar-qt-sdk",
-     "stellar-nest",
-     "stellar-c-sdk",
-     "sstream",
-     "sorobanmath",
-     "soroban-pre-order-contract"
+     "mystic",
+     "lumenshade",
+     "ben-wallet",
+     "roberto-sanz",
+     "hi-fifo"
     ]
    },
    {

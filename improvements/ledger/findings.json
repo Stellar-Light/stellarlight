@@ -4082,7 +4082,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-07-23T01:38:08.372Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -4110,7 +4110,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-07-23T02:37:05.018Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -4138,7 +4138,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-07-23T02:37:05.018Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -6315,7 +6315,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-08-28T15:54:52.406Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7046,7 +7046,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-08-31T19:51:18.114Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -7528,9 +7528,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-02T17:42:51.016Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-17T10:38:59.203Z"
  },
@@ -7556,9 +7556,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-02T17:42:51.016Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-18T10:16:00.055Z"
  },
@@ -7584,7 +7584,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -7598,7 +7598,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -7612,7 +7612,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -7626,7 +7626,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7640,7 +7640,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7654,7 +7654,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7668,7 +7668,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-scorer",
@@ -7682,7 +7682,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7696,7 +7696,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7710,7 +7710,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7724,7 +7724,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7738,7 +7738,7 @@
   "failureMode": "routing-miss",
   "severity": "medium",
   "firstSeen": "2026-09-05T05:08:19.275Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-09-14T17:22:49.184Z",
   "blockedOn": "raven-catalog-lag",
@@ -7752,9 +7752,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-05T09:35:27.531Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-10-26T11:46:58.557Z"
  },
@@ -7794,9 +7794,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-06T09:52:07.185Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-11-05T13:42:59.314Z"
  },
@@ -7948,9 +7948,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8269,9 +8269,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8408,9 +8408,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8449,9 +8449,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8812,9 +8812,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8881,9 +8881,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -8922,11 +8922,11 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-10-27T11:15:32.745Z",
-  "status": "cleared",
-  "evidenceAt": "2026-11-01T12:15:23.834Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world",
-  "clearedAt": "2026-11-01T12:15:23.834Z"
+  "reopenedAt": "2026-12-09T19:37:47.439Z"
  },
  {
   "id": "link-health:https-paygocrypto-io",
@@ -9202,9 +9202,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -9257,9 +9257,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-09-06T17:38:09.840Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -9298,9 +9298,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-07T10:58:33.072Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-17T10:38:59.203Z"
  },
@@ -9326,9 +9326,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-09T10:20:31.289Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-10-01T12:02:37.203Z"
  },
@@ -9340,9 +9340,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-09T10:20:31.289Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-10-07T12:13:49.464Z"
  },
@@ -9354,9 +9354,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-09T10:20:31.289Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-17T10:38:59.203Z"
  },
@@ -9382,9 +9382,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-10T10:15:50.109Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-17T10:38:59.203Z"
  },
@@ -9396,9 +9396,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-10T10:15:50.109Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-09-17T10:38:59.203Z"
  },
@@ -9410,9 +9410,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-10T10:15:50.109Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-12-03T05:48:07.800Z"
  },
@@ -9508,9 +9508,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-15T10:42:08.103Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9703,9 +9703,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-17T10:38:59.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9716,9 +9716,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-17T10:38:59.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9729,9 +9729,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-17T10:38:59.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-11-18T14:44:09.064Z"
  },
@@ -9743,9 +9743,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-17T10:38:59.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9770,9 +9770,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-18T10:16:00.055Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9783,9 +9783,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-18T10:16:00.055Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9810,9 +9810,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-19T09:56:27.692Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9823,9 +9823,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-19T09:56:27.692Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9878,9 +9878,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-22T10:34:53.700Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -9891,9 +9891,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-22T10:34:53.700Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10002,9 +10002,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -10015,9 +10015,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -10028,9 +10028,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -10041,9 +10041,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10054,9 +10054,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10067,9 +10067,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10080,9 +10080,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-24T10:45:08.452Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10107,9 +10107,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-25T10:46:57.233Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10120,9 +10120,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-25T10:46:57.233Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10133,9 +10133,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-25T10:46:57.233Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10146,9 +10146,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-25T10:46:57.233Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10229,9 +10229,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-26T10:29:24.546Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10242,9 +10242,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-26T10:29:24.546Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10283,9 +10283,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-27T10:59:51.525Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10310,9 +10310,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-09-28T12:14:16.247Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10435,9 +10435,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10448,9 +10448,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10461,9 +10461,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10474,9 +10474,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10487,9 +10487,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10500,9 +10500,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10513,9 +10513,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10526,9 +10526,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-01T12:02:37.203Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10567,9 +10567,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-02T11:34:15.977Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10580,9 +10580,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-02T11:34:15.977Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10593,9 +10593,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-04T11:31:15.282Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -10816,9 +10816,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-04T11:31:15.282Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10829,9 +10829,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-05T12:54:29.797Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10842,9 +10842,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-05T12:54:29.797Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -10869,9 +10869,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-07T12:13:49.464Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -10882,9 +10882,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-07T12:13:49.464Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -10895,9 +10895,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-07T12:13:49.464Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -10922,9 +10922,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-07T12:13:49.464Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -10935,9 +10935,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-07T12:13:49.464Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11270,9 +11270,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-08T12:27:42.433Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11325,9 +11325,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-11T11:49:37.854Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -11352,9 +11352,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-11T11:49:37.854Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -11449,9 +11449,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-11T11:49:37.854Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11462,9 +11462,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-11T11:49:37.854Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11573,9 +11573,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-12T13:45:45.158Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11586,9 +11586,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -11599,9 +11599,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -11612,9 +11612,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -11625,9 +11625,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -11638,9 +11638,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11651,9 +11651,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-14T10:51:30.015Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11930,9 +11930,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-16T10:20:02.137Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -11985,9 +11985,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-10-19T11:30:03.218Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -12012,9 +12012,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-19T11:30:03.218Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12025,9 +12025,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-19T11:30:03.218Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12122,9 +12122,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-10-21T10:49:45.201Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12135,9 +12135,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-21T10:49:45.201Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12148,9 +12148,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-21T10:49:45.201Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12161,9 +12161,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-21T10:49:45.201Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12188,9 +12188,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-25T10:23:53.635Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12201,9 +12201,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-25T10:23:53.635Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12214,9 +12214,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-25T10:23:53.635Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-11-05T13:42:59.314Z"
  },
@@ -12228,9 +12228,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-25T10:23:53.635Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12241,9 +12241,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-25T10:23:53.635Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12324,9 +12324,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-26T11:46:58.557Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12351,9 +12351,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-10-27T11:15:32.745Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12560,9 +12560,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12573,9 +12573,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12586,9 +12586,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12641,9 +12641,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -12654,9 +12654,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12667,9 +12667,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12680,9 +12680,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12693,9 +12693,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-11-18T14:44:09.064Z"
  },
@@ -12707,9 +12707,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-01T12:15:23.834Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world",
   "reopenedAt": "2026-11-18T14:44:09.064Z"
  },
@@ -12721,9 +12721,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-02T14:05:41.690Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12734,9 +12734,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-03T13:15:51.009Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12747,9 +12747,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-03T13:15:51.009Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12816,9 +12816,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12829,9 +12829,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12842,9 +12842,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12855,9 +12855,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -12882,9 +12882,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12895,9 +12895,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12922,7 +12922,7 @@
   "failureMode": "stamp-contradicted",
   "severity": "high",
   "firstSeen": "2026-11-05T13:42:59.314Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-03T09:27:16.472Z",
   "kind": "world"
@@ -12935,9 +12935,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -12948,9 +12948,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -12961,9 +12961,9 @@
   "failureMode": "golden-fail",
   "severity": "high",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:15:52Z",
+  "evidenceAt": "2026-12-09T19:30:40Z",
   "kind": "instrument"
  },
  {
@@ -12974,9 +12974,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -12987,9 +12987,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -13000,9 +13000,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-08T12:27:28.794Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -13041,9 +13041,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13054,9 +13054,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13067,9 +13067,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13080,9 +13080,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13093,9 +13093,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13106,9 +13106,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13119,9 +13119,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -13132,9 +13132,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -13159,9 +13159,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -13172,9 +13172,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-11T13:11:37.491Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -13269,9 +13269,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-12T14:14:08.134Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -13282,9 +13282,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-12T14:14:08.134Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -13295,7 +13295,7 @@
   "failureMode": "stamp-contradicted",
   "severity": "high",
   "firstSeen": "2026-11-12T14:14:08.134Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-03T09:27:16.472Z",
   "kind": "world"
@@ -14148,9 +14148,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-14T12:40:37.912Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14161,9 +14161,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-14T12:40:37.912Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14202,9 +14202,9 @@
   "failureMode": "battery-coverage-weak",
   "severity": "low",
   "firstSeen": "2026-11-14T12:40:37.912Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:21:46.887Z",
+  "evidenceAt": "2026-12-09T19:36:25.674Z",
   "kind": "instrument"
  },
  {
@@ -14229,9 +14229,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-11-15T13:07:51.528Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -14242,9 +14242,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-16T14:11:06.916Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14255,9 +14255,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-16T14:11:06.916Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14296,9 +14296,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-16T14:11:06.916Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14323,9 +14323,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-18T14:44:09.064Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14336,9 +14336,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-18T14:44:09.064Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14349,9 +14349,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14362,9 +14362,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14389,9 +14389,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14402,9 +14402,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14415,9 +14415,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14428,9 +14428,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14441,9 +14441,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14454,9 +14454,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-19T14:52:08.239Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14523,9 +14523,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-21T13:52:48.517Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14550,9 +14550,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-21T13:52:48.517Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -14563,9 +14563,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-11-21T13:52:48.517Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world",
   "reopenedAt": "2026-11-25T16:17:31.409Z"
  },
@@ -14577,9 +14577,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-22T13:46:13.968Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14590,9 +14590,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-22T13:46:13.968Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14603,9 +14603,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-22T13:46:13.968Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14714,9 +14714,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-24T16:40:15.217Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -14741,9 +14741,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14754,9 +14754,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14767,9 +14767,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14780,9 +14780,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14793,9 +14793,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14806,9 +14806,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14819,9 +14819,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14832,9 +14832,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14845,9 +14845,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14858,9 +14858,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14871,9 +14871,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14884,9 +14884,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -14925,9 +14925,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -14938,9 +14938,9 @@
   "failureMode": "api-drift",
   "severity": "high",
   "firstSeen": "2026-11-25T16:17:31.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:15:17.497Z",
+  "evidenceAt": "2026-12-09T19:30:08.759Z",
   "kind": "instrument"
  },
  {
@@ -14951,9 +14951,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-26T15:58:58.222Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14964,9 +14964,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-11-26T15:58:58.222Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -14977,9 +14977,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-26T15:58:58.222Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15004,9 +15004,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-11-27T15:48:49.389Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15031,9 +15031,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-11-27T15:48:49.389Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15100,9 +15100,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-11-30T17:37:47.930Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15113,9 +15113,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15141,9 +15141,10 @@
   "severity": "medium",
   "firstSeen": "2026-12-02T00:36:54.214Z",
   "lastSeen": "2026-12-08T17:23:04.468Z",
-  "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
-  "kind": "world"
+  "status": "cleared",
+  "evidenceAt": "2026-12-09T19:37:47.439Z",
+  "kind": "world",
+  "clearedAt": "2026-12-09T19:37:47.439Z"
  },
  {
   "id": "nightly-note-freshness:note-predates-archival-stellarchain-soroban-audi",
@@ -15153,9 +15154,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15166,9 +15167,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15179,9 +15180,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15192,7 +15193,7 @@
   "failureMode": "sdk-major-unlisted",
   "severity": "low",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-07T19:37:34.846Z",
   "kind": "world"
@@ -15205,7 +15206,7 @@
   "failureMode": "sdk-major-unlisted",
   "severity": "low",
   "firstSeen": "2026-12-02T00:36:54.214Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-07T19:37:34.846Z",
   "kind": "world"
@@ -15218,9 +15219,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15231,9 +15232,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15244,9 +15245,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15257,9 +15258,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15270,9 +15271,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15283,9 +15284,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15296,9 +15297,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15309,9 +15310,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15322,9 +15323,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15335,9 +15336,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15348,9 +15349,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15361,9 +15362,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15374,9 +15375,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15387,9 +15388,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15400,9 +15401,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15413,9 +15414,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15426,9 +15427,9 @@
   "failureMode": "supersession-unrecorded",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-02T05:00:30.635Z",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
   "kind": "world"
  },
  {
@@ -15453,9 +15454,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-03T05:48:07.800Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15466,9 +15467,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15479,9 +15480,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15492,9 +15493,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15506,9 +15507,10 @@
   "severity": "medium",
   "firstSeen": "2026-12-04T06:33:44.409Z",
   "lastSeen": "2026-12-08T17:23:04.468Z",
-  "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
-  "kind": "world"
+  "status": "cleared",
+  "evidenceAt": "2026-12-09T19:37:47.439Z",
+  "kind": "world",
+  "clearedAt": "2026-12-09T19:37:47.439Z"
  },
  {
   "id": "link-health:https-flextable-co",
@@ -15518,9 +15520,9 @@
   "failureMode": "link-not-the-product",
   "severity": "medium",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15531,9 +15533,9 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  },
  {
@@ -15544,9 +15546,9 @@
   "failureMode": "completeness-residual",
   "severity": "medium",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:16:31.075Z",
+  "evidenceAt": "2026-12-09T19:31:15.627Z",
   "kind": "instrument"
  },
  {
@@ -15557,7 +15559,7 @@
   "failureMode": "stamp-revived",
   "severity": "medium",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-03T09:27:16.472Z",
   "kind": "world"
@@ -15570,7 +15572,7 @@
   "failureMode": "stamp-contradicted",
   "severity": "high",
   "firstSeen": "2026-12-04T06:33:44.409Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-03T09:27:16.472Z",
   "kind": "world"
@@ -15583,9 +15585,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-12-05T14:53:30.280Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15596,9 +15598,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-12-06T14:53:02.878Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15609,7 +15611,7 @@
   "failureMode": "raven-consumer-miss",
   "severity": "high",
   "firstSeen": "2026-12-07T17:46:11.934Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
   "evidenceAt": "2026-12-06T17:51:37.798Z",
   "kind": "instrument"
@@ -15622,9 +15624,9 @@
   "failureMode": "repo-gone",
   "severity": "high",
   "firstSeen": "2026-12-08T17:23:04.468Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-07T20:08:52.177Z",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
   "kind": "world"
  },
  {
@@ -15635,9 +15637,9 @@
   "failureMode": "broken-link",
   "severity": "medium",
   "firstSeen": "2026-12-08T17:23:04.468Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T13:27:52.102Z",
+  "evidenceAt": "2026-12-09T15:06:12.228Z",
   "kind": "world"
  },
  {
@@ -15648,9 +15650,451 @@
   "failureMode": "note-stale",
   "severity": "low",
   "firstSeen": "2026-12-08T17:23:04.468Z",
-  "lastSeen": "2026-12-08T17:23:04.468Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
   "status": "open",
-  "evidenceAt": "2026-12-08T17:22:29.288Z",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:robson20019-wave-anchor",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "Robson20019/wave-anchor",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:cbiux-samehere",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "Cbiux/samehere",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:lucascariddi-partypay-stellar-daap",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "LucasCariddi/PartyPay-stellar-daap",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:laakal-stellar-builders",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "laakal/stellar-builders",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:laakal-stellar-builders-sandbox",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "laakal/stellar-builders-sandbox",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:soumen0818-autopilot",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "soumen0818/autopilot",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:xxhugheadxx-stellar-contract-verification",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "XxHugheadxX/stellar-contract-verification",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:anx7t-veriflow-windbreakers",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "anx7t/VeriFlow_Windbreakers",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:ranaufalmuha-lindi",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "ranaufalmuha/lindi",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:cemayyildiz-kitewell",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "CemAyyildiz/Kitewell",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:vantuann205-xlmpredict",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "vantuann205/XLMPREDICT",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:armlynobinguar-soroban-ide-runner",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "armlynobinguar/soroban-ide-runner",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:armlynobinguar-pluglytics",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "armlynobinguar/PlugLytics",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:armlynobinguar-agos-app",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "armlynobinguar/agos-app",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:armlynobinguar-tugma",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "armlynobinguar/tugma",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:armlynobinguar-rampart",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "armlynobinguar/Rampart",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:r0bops-link2pay-app",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "r0bops/link2pay-app",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:foreveranka-stellargate",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "Foreveranka/StellarGate",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:rtavera3-pluglytics",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "RTavera3/PlugLytics",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:mericcintosun-baret-stellar",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "mericcintosun/Baret-Stellar",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:marcemriel12-rgb-stockchain",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "marcemriel12-rgb/StockChain",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "gone-repos:boredooms-sentinel-ts-rust-sdk",
+  "source": "gone-repos",
+  "surface": "code",
+  "probe": "Boredooms/Sentinel_Ts_Rust_Sdk",
+  "failureMode": "repo-gone",
+  "severity": "high",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:00:14.106Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-ui",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun-ui",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-admin-ui",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun-admin-ui",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-sc-staking",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun-sc-staking",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:soneso-as-soroban-sdk",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "Soneso/as-soroban-sdk",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-deployer",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun_deployer",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-dapp",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun_dapp",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-sumsub",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun-sumsub",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "supersession-freshness:alternun-development-alternun-deployment-scripts",
+  "source": "supersession-freshness",
+  "surface": "code",
+  "probe": "alternun-development/alternun-deployment-scripts",
+  "failureMode": "supersession-unrecorded",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-08T19:47:37.381Z",
+  "kind": "world"
+ },
+ {
+  "id": "nightly-note-freshness:note-repo-gone-cabscrypto-stellar-bazaar-x402",
+  "source": "nightly-note-freshness",
+  "surface": "code",
+  "probe": "note-repo-gone:CaBsCrypto/stellar-bazaar-x402",
+  "failureMode": "note-stale",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
+  "kind": "world"
+ },
+ {
+  "id": "nightly-note-freshness:note-repo-gone-cabscrypto-ficha-onchain",
+  "source": "nightly-note-freshness",
+  "surface": "code",
+  "probe": "note-repo-gone:CaBsCrypto/ficha-onchain",
+  "failureMode": "note-stale",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
+  "kind": "world"
+ },
+ {
+  "id": "nightly-note-freshness:note-repo-gone-rendbit-landingpage",
+  "source": "nightly-note-freshness",
+  "surface": "code",
+  "probe": "note-repo-gone:Rendbit/landingpage",
+  "failureMode": "note-stale",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
+  "kind": "world"
+ },
+ {
+  "id": "nightly-note-freshness:note-repo-gone-troqpay-agent-plugin",
+  "source": "nightly-note-freshness",
+  "surface": "code",
+  "probe": "note-repo-gone:troqpay/agent-plugin",
+  "failureMode": "note-stale",
+  "severity": "low",
+  "firstSeen": "2026-12-09T19:37:47.439Z",
+  "lastSeen": "2026-12-09T19:37:47.439Z",
+  "status": "open",
+  "evidenceAt": "2026-12-09T19:37:13.211Z",
   "kind": "world"
  }
 ]

@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-08T17:22:29.288Z",
+	"generatedAt": "2026-12-09T19:37:13.211Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-08 (published 2026-12-08)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-09 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -159,7 +159,7 @@
 		},
 		{
 			"probe": "note-stale:lightsail-network/java-stellar-sdk-android-spi:maven:network.lightsail:stellar-sdk-android-spi",
-			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.0.0 (published 2026-10-28)",
+			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -174,7 +174,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/stellar-disbursement-platform-frontend:docker:stellar/stellar-disbursement-platform-frontend",
-			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-12-08 (published 2026-12-08)",
+			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-12-09 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -194,7 +194,7 @@
 		},
 		{
 			"probe": "note-stale:lightsail-network/java-stellar-sdk:maven:network.lightsail:stellar-sdk",
-			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.0.0 (published 2026-10-28)",
+			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -224,7 +224,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/smart-account-kit:npm:smart-account-kit",
-			"note": "note (asOf 2026-09-13) cites 0.8.0; registry latest is 0.11.0 (published 2026-11-27)",
+			"note": "note (asOf 2026-09-13) cites 0.8.0; registry latest is 0.11.1 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -324,7 +324,7 @@
 		},
 		{
 			"probe": "note-stale:nirvana-labs/nirvana-typescript:npm:@nirvana-labs/nirvana",
-			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.5.0 (published 2026-12-07)",
+			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.5.1 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -418,6 +418,16 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-repo-gone:CaBsCrypto/stellar-bazaar-x402",
+			"note": "public note asOf 2026-09-14; github.com/CaBsCrypto/stellar-bazaar-x402 is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:CaBsCrypto/ficha-onchain",
+			"note": "public note asOf 2026-09-14; github.com/CaBsCrypto/ficha-onchain is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
 			"probe": "note-repo-gone:57blocks/agentsmith-x402",
 			"note": "public note asOf 2026-09-14; github.com/57blocks/agentsmith-x402 is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
@@ -468,6 +478,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-repo-gone:Rendbit/landingpage",
+			"note": "public note asOf 2026-09-14; github.com/Rendbit/landingpage is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
 			"probe": "note-repo-gone:axis-markets/stellarexpert-data-source",
 			"note": "public note asOf 2026-09-14; github.com/axis-markets/stellarexpert-data-source is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
@@ -505,6 +520,11 @@
 		{
 			"probe": "note-repo-gone:Beans-BV/beans-gitflow",
 			"note": "public note asOf 2026-09-14; github.com/Beans-BV/beans-gitflow is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:troqpay/agent-plugin",
+			"note": "public note asOf 2026-09-14; github.com/troqpay/agent-plugin is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		}
 	]
