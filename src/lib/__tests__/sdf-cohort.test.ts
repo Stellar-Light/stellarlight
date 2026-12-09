@@ -80,7 +80,7 @@ function cp(
 	day: Checkpoint["day"],
 	reading: Checkpoint["reading"],
 	kinds: CpKind[] | null = [],
-	kindsRead: CpKind[] | null = ["code", "on-chain", "hackathon"],
+	kindsRead: CpKind[] | null = ["code", "on-chain"],
 	over: Partial<Checkpoint> = {},
 ): Checkpoint {
 	return {
@@ -93,6 +93,7 @@ function cp(
 		kindsRead: kinds === null ? null : kindsRead,
 		needsReview: false,
 		usedByOthersEvidence: null,
+		usedByOthersSource: null,
 		scfApplications: kinds === null ? null : [],
 		...over,
 	};
@@ -209,25 +210,17 @@ const BUNDLE: CohortBundle = {
 					30,
 					"active",
 					["code", "used by others"],
-					["code", "hackathon", "used by others"],
+					["code", "used by others"],
 					{
 						usedByOthersEvidence:
 							"https://github.com/someone/app/blob/0123abc/package.json",
+						usedByOthersSource: "packages",
 					},
 				),
-				cp(
-					"2025-06-01",
-					90,
-					"one signal kind",
-					["code"],
-					["code", "hackathon"],
-					{
-						needsReview: true,
-						scfApplications: [
-							"awarded: Alpha v2 (SCF #30), decided 2025-09-10",
-						],
-					},
-				),
+				cp("2025-06-01", 90, "one signal kind", ["code"], ["code"], {
+					needsReview: true,
+					scfApplications: ["awarded: Alpha v2 (SCF #30), decided 2025-09-10"],
+				}),
 				cp("2025-06-01", 180, "active", ["code", "on-chain"]),
 				cp("2025-06-01", 365, "too early", null),
 			],
@@ -2059,16 +2052,41 @@ describe("checkpoints", () => {
 		],
 		[
 			"a kind seen that was not read",
-			() => withCp(1, { kindsRead: ["on-chain", "hackathon"] }),
+			() => withCp(1, { kindsRead: ["on-chain"] }),
 		],
 		["needsReview against the lists", () => withCp(1, { needsReview: true })],
-		[
-			"quiet called on code alone",
-			() => withCp(2, { kindsRead: ["code", "hackathon"] }),
-		],
+		["quiet called on code alone", () => withCp(2, { kindsRead: ["code"] })],
 		[
 			"use by others on a project that is not a tool",
 			() => withCp(2, { kindsRead: ["code", "on-chain", "used by others"] }),
+		],
+		[
+			"hackathon read where no entry was seen",
+			() => withCp(2, { kindsRead: ["code", "hackathon", "on-chain"] }),
+		],
+		["kinds out of order", () => withCp(0, { kinds: ["on-chain", "code"] })],
+		[
+			"a kind no checkpoint knows",
+			() =>
+				withCp(1, {
+					kinds: ["SCF" as CpKind],
+					kindsRead: ["SCF" as CpKind, "code", "on-chain"],
+				}),
+		],
+		[
+			"an open window that holds evidence",
+			() => withCp(3, { usedByOthersSource: "packages" }),
+		],
+		[
+			"packages used by others on a project that is not a tool",
+			() =>
+				withCp(1, {
+					reading: "active",
+					kinds: ["code", "used by others"],
+					kindsRead: ["code", "on-chain", "used by others"],
+					usedByOthersEvidence: "https://github.com/x/y/blob/1/package.json",
+					usedByOthersSource: "packages",
+				}),
 		],
 		[
 			"use by others seen with no evidence",
@@ -2087,20 +2105,32 @@ describe("checkpoints", () => {
 
 	it("a tool is settled by code and its use by others, any other project by code and the chain", () => {
 		const lists = {
-			kindsRead: ["code", "hackathon", "used by others"] as CpKind[],
+			kindsRead: ["code", "used by others"] as CpKind[],
 		};
 		const tool = { ...withCp(2, lists), category: "Tooling" };
 		expect(checkpointProblems(tool, READ_TO)).toEqual([]);
 		// the same quiet reading with code alone read is not a finding: a person settles it
 		const codeOnly = withCp(2, {
 			reading: "could not check",
-			kindsRead: ["code", "hackathon"],
+			kindsRead: ["code"],
 			needsReview: true,
 		});
 		expect(checkpointProblems(codeOnly, READ_TO)).toEqual([]);
 		expect(
 			checkpointProblems({ ...codeOnly, category: "Tooling" }, READ_TO),
 		).toEqual([]);
+	});
+
+	it("any project's chain used by an account outside the team is used by others, from outside callers", () => {
+		const outside = withCp(1, {
+			reading: "active",
+			kinds: ["code", "used by others"],
+			kindsRead: ["code", "on-chain", "used by others"],
+			usedByOthersEvidence:
+				"an account outside the team sent or signed a transaction behind its contract events in 2026-04",
+			usedByOthersSource: "outside callers",
+		});
+		expect(checkpointProblems(outside, READ_TO)).toEqual([]);
 	});
 
 	const table = () => {
@@ -2114,14 +2144,9 @@ describe("checkpoints", () => {
 					launchDate: A,
 					checkpoints: [
 						cp(A, 30, "active", ["code", "on-chain"]),
-						cp(
-							A,
-							90,
-							"one signal kind",
-							["on-chain"],
-							["on-chain", "hackathon"],
-							{ needsReview: true },
-						),
+						cp(A, 90, "one signal kind", ["on-chain"], ["on-chain"], {
+							needsReview: true,
+						}),
 						cp(A, 180, "no activity seen", []),
 						cp(A, 365, "active", ["code", "on-chain"]),
 					],
@@ -2132,7 +2157,7 @@ describe("checkpoints", () => {
 					launchDate: L,
 					checkpoints: [
 						cp(L, 30, "active", ["code", "on-chain"]),
-						cp(L, 90, "could not check", [], ["hackathon"], {
+						cp(L, 90, "could not check", [], [], {
 							needsReview: true,
 						}),
 						cp(L, 180, "one signal kind", ["code"]),
@@ -2172,6 +2197,19 @@ describe("checkpoints", () => {
 					},
 				}),
 				proj({ slug: "no-bound", checkpoints: null, launchWindow: null }),
+				proj({
+					slug: "cannot-say",
+					checkpoints: null,
+					launchWindow: {
+						conclusion: "cannot-say",
+						notBefore: null,
+						notBeforeUrl: null,
+						notAfter: null,
+						notAfterUrl: null,
+						basis: "",
+						confidence: "low",
+					},
+				}),
 			],
 		} as CohortBundle;
 	};
@@ -2233,10 +2271,10 @@ describe("checkpoints", () => {
 			new Set(["a", "b"]),
 		);
 		expect(checkpointsLeftOut(b)).toEqual({
-			withoutDatedLaunch: 3,
+			withoutDatedLaunch: 4,
 			launchBoundedInsideOneYear: [{ year: 2026, projects: 1 }],
 			launchBoundedOtherwise: 1,
-			noLaunchBound: 1,
+			noLaunchBound: 2,
 		});
 	});
 
@@ -2275,6 +2313,8 @@ describe("checkpoints", () => {
 		).toBe(1);
 		for (const q of [
 			"?day=60",
+			"?day=3e1",
+			"?day=30.0",
 			"?reading=alive",
 			"?needsReview=maybe",
 			"?launchYear=26",
@@ -2292,7 +2332,7 @@ describe("checkpoints", () => {
 		// day 180: an empty list of SCF applications is [], read and none
 		expect(lines[3]).toMatch(/,\[\]$/);
 		// day 365: the window is open, so the lists are empty cells
-		expect(lines[4]).toMatch(/too early,,,false,,$/);
+		expect(lines[4]).toMatch(/too early,,,false,,,$/);
 	});
 
 	it("retention counts them both ways and names what is left out", async () => {

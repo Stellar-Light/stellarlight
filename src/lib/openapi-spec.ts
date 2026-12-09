@@ -128,6 +128,7 @@ import {
 	READABLE_KINDS,
 	SIGNAL_KINDS,
 	TRUE_FALSE_UNKNOWN,
+	USED_BY_OTHERS_SOURCES,
 	WINDOW_CONCLUSIONS,
 } from "./sdf-cohort";
 import {
@@ -1661,6 +1662,7 @@ const CHECKPOINT_ENTRY_REQUIRED = [
 	"kindsRead",
 	"needsReview",
 	"usedByOthersEvidence",
+	"usedByOthersSource",
 	"scfApplications",
 ];
 const CHECKPOINT_ENTRY = {
@@ -1701,7 +1703,14 @@ const CHECKPOINT_ENTRY = {
 		type: "string",
 		nullable: true,
 		description:
-			"Where used by others was seen (tools only): the manifest of a public repository outside the tool's own organisation, at a commit a person made inside the window. null otherwise. meta.definitions.checkpoints says what this read cannot see.",
+			"What shows used by others where it was seen: for a tool's packages, the manifest of a public repository outside the tool's own organisation at a commit a person made inside the window; for outside callers, the months and a transaction an account outside the team sent or signed. null otherwise. meta.definitions.checkpoints says what this read cannot see.",
+	},
+	usedByOthersSource: {
+		type: "string",
+		nullable: true,
+		enum: [...USED_BY_OTHERS_SOURCES, null],
+		description:
+			"Where used by others was seen: packages (a tool's package in other teams' code) or outside callers (an account outside the team using the project on chain, read from the same transactions as on-chain). null where it was not seen.",
 	},
 	scfApplications: {
 		type: "array",
@@ -18508,6 +18517,7 @@ export const partnerSpec: OpenAPISpec = {
 					"windowClosed",
 					"windowStillOpen",
 					"active",
+					"activeWithoutOutsideCallers",
 					"oneSignalKind",
 					"noActivitySeen",
 					"couldNotCheck",
@@ -18530,6 +18540,11 @@ export const partnerSpec: OpenAPISpec = {
 						description: "Checkpoints not yet readable (reading too early).",
 					},
 					active: { type: "integer" },
+					activeWithoutOutsideCallers: {
+						type: "integer",
+						description:
+							"The active rows that stay active without an outside caller as a kind: outside callers are read from the same transactions as on-chain, so this is the count where every kind comes from a separate source.",
+					},
 					oneSignalKind: { type: "integer" },
 					noActivitySeen: { type: "integer" },
 					couldNotCheck: { type: "integer" },

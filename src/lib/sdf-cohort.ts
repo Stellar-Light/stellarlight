@@ -65,6 +65,8 @@ export const CHECKPOINT_GROUPS = [
 	"SCF-funded",
 	"not SCF-funded",
 ] as const;
+/** Where a use by others was seen: a tool's package in other teams' code, or an account outside the team on chain. */
+export const USED_BY_OTHERS_SOURCES = ["packages", "outside callers"] as const;
 export const CHECKPOINT_READINGS = [
 	"active",
 	"one signal kind",
@@ -85,8 +87,10 @@ export interface Checkpoint {
 	kindsRead: (typeof CHECKPOINT_KINDS)[number][] | null;
 	/** Not active and a kind the project needs was not read: a person settles it. */
 	needsReview: boolean;
-	/** A tool's use by others: another repository's manifest at a commit inside the window. */
+	/** What shows the use by others: another repository's manifest at a commit inside the window, or an outside caller's transaction. */
 	usedByOthersEvidence: string | null;
+	/** Where that use was seen; null where none was. */
+	usedByOthersSource: (typeof USED_BY_OTHERS_SOURCES)[number] | null;
 	/** SCF submissions decided in the window, awarded or not; never a kind. [] when none, null while open. */
 	scfApplications: string[] | null;
 }
@@ -1114,9 +1118,9 @@ export const COHORT_DEFINITIONS = {
 	day180TwoSignals:
 		"SDF's plan definition, the headline: active at day 180 needs at least two independent signal kinds in the window (day 150 to day 210 after a dated launch), and commits are never enough alone. Kinds we can read: on-chain (contract events, counted events or account operations, new trustlines), code (commits, releases and package versions are one kind, the repository, counted only in repositories and packages that hold Stellar code (a Stellar library in a manifest, code that handles Stellar itself such as Soroban, StrKey or XDR, or a repository or package named for Stellar that holds source code; a readme, a path or a logo is not code): the monthly table counts every public repository, and day180Signals says what was left out), SCF (an award decided in the window, or a tranche paid inside it; a submission not awarded is not a signal), hackathon (an entry of this product itself, not the team's other entries, at an event that ended inside the window, whenever the event started: the team was still building it then). On chain any sender counts; the kind is left out only where every transaction in the window was looked up and all were the team's own, and day180Signals says so. one signal kind: not active by this definition. For a bar of three kinds, count day180SignalKinds. Social posts, news and reported users are not read; composability is not dated. no activity seen, could not check, too early and no launch date are read as in day180.",
 	checkpoints:
-		"Live at day 30, 90, 180 and 365 after a dated launch, one entry per checkpoint; null with no dated launch. Each reads a window of 30 days either side of the checkpoint (windowFrom to windowTo, 61 days; day 30 reads day 1 to day 60 and never the launch day, so 60 days; the day-30 and day-90 windows share day 60). The rule is SDF's two independent kinds (meta.definitions.day180TwoSignals) with two differences. SCF is never a kind here, because an award or a payment is the funder's act and not the project's activity. And a tool (category Tooling) has a kind of its own, used by others: a public GitHub repository outside the tool's own organisation whose manifest listed the tool's package at the newest commit a person made inside the window (usedByOthersEvidence links that file at that commit; forks and bot commits do not count, and neither do downloads, because publishing a version brings downloads with no user behind them). The users are found through GitHub's code search, which covers the default branch of public repositories active in the last year. So a use is stated wherever one is seen, and an absence only for a window that began within the twelve months before the search; in an older window used by others is in kindsRead only where it was seen, and a user that has since dropped the package or left GitHub is not seen at all. kinds holds what was seen, kindsRead what a source could read in that window at all: a kind missing from kindsRead was not looked at, which is not quiet. reading follows from those two lists and nothing else: active with two or more kinds seen, one signal kind with one, and with none either no activity seen, where every kind the project needs was read, or could not check, where one was not. A project needs code and the chain; a tool needs code and either its use by others or its chain. needsReview is true on any reading but active where a needed kind was not read: a floor a person has to settle, never a finding that the project was quiet. Closed-source products are most of them: with no public code they show one kind at most, however heavily used (usage on the same row counts their callers). too early: the window had not closed on the readings' date (meta.asOfDates.operatingAndDay180ReadingsTo); kinds, kindsRead and scfApplications are then null. scfApplications lists the SCF submissions decided inside the window, awarded or not ([] when none): a sign the team was still building, kept apart and never counted. Code is read by exact day in every window, in repositories that hold Stellar code; where a project has none, or one of them could not be read, code is not in kindsRead. Contract events are read by exact day at day 180. At day 30, 90 and 365 they come from /api/cohort/monthly: a month wholly inside the window as served there, and a month the window cuts only where the first and last event day seen place an event inside the window; where a cut month's events or account operations cannot be placed, the chain is not in kindsRead. New trustlines are counted by month at every checkpoint: a month the window cuts counts only where the asset's first trustline day places one inside, and where it cannot be placed trustlines are no read of that window. Social posts, news and reported users are not read, so a project whose second sign was one of those reads as one signal kind: against SDF's rule, which counts them, every active share here is a floor. A checkpoint is activity in its own window, not survival up to it: a project can read active at day 180 after one kind at day 90. At day 180 kinds equals day180SignalKinds without SCF (and without used by others). GET /api/cohort/checkpoints lists every checkpoint as one row; /api/cohort/retention counts them in checkpointTable.",
+		"Live at day 30, 90, 180 and 365 after a dated launch, one entry per checkpoint; null with no dated launch. Each reads a window of 30 days either side of the checkpoint (windowFrom to windowTo, 61 days; day 30 reads day 1 to day 60 and never the launch day, so 60 days; the day-30 and day-90 windows share day 60). The rule is SDF's two independent kinds (meta.definitions.day180TwoSignals), with these differences. SCF is never a kind here, because an award or a payment is the funder's act and not the project's activity. Used by others is a kind, seen in one of two ways (usedByOthersSource, with usedByOthersEvidence). packages: for a tool (category Tooling), a public GitHub repository outside the tool's own organisation whose manifest listed the tool's package at the newest commit a person made inside the window (the evidence links that file at that commit; forks and bot commits do not count, and neither do downloads, because publishing a version brings downloads with no user behind them). The users are found through GitHub's code search, which covers the default branch of public repositories active in the last year. So a use is stated wherever one is seen, and an absence only for a window that began within the twelve months before the search; in an older window used by others is in kindsRead only where it was seen, and a user that has since dropped the package or left GitHub is not seen at all. outside callers: for any project, an account outside the team sent or signed a transaction behind its contract events in the window (at day 180 the window's own count of such events; at the other days a month wholly inside the window where the monthly table found one, with the transaction). It is read from the same transactions as on-chain, so it is not a separate source: checkpointTable counts activeWithoutOutsideCallers beside active. It is stated only where seen, never as an absence. Hackathon is in kindsRead only where an entry was seen, because the entries table lacks the entry lists of about half its events. kinds holds what was seen, kindsRead what a source could read in that window at all: a kind missing from kindsRead was not looked at, which is not quiet. reading follows from those two lists and nothing else: active with two or more kinds seen, one signal kind with one, and with none either no activity seen, where every kind the project needs was read, or could not check, where one was not. A project needs code and the chain; a tool needs code and either its use by others or its chain. needsReview is true on any reading but active where a needed kind was not read: a floor a person has to settle, never a finding that the project was quiet. Closed-source products are most of those rows: with no public code, code is never read for them (usage on the same row counts their callers). too early: the window had not closed on the readings' date (meta.asOfDates.operatingAndDay180ReadingsTo); kinds, kindsRead and scfApplications are then null. scfApplications lists the SCF submissions decided inside the window, awarded or not ([] when none): a sign the team was still building, kept apart and never counted. Code is read by exact day in every window, in repositories that hold Stellar code (in a repository that holds much else, only commits under its Stellar folder); where a project has none, or one of them could not be read, code is not in kindsRead. Contract events are read by exact day in every window. At day 180 they are read as for day180TwoSignals. At day 30, 90 and 365 they are counted per contract per day from SDF's public ledger files: path payments and order-book offers do not count, a month where every transaction behind the events was looked up and was the team's own does not count, and an asset's own contract counts only in a month wholly inside the window where an outside caller was found for it. Where the window began before 2024-02-20, or those files lack a day of it, or the project's contracts had emitted no event by the window's end (a contract that never emits cannot show quiet), events come from /api/cohort/monthly as before: a month wholly inside the window, and a month the window cuts only where the first and last event day seen place an event inside it, and where a cut month's events cannot be placed the chain is not in kindsRead. Account operations are read by month (/api/cohort/monthly): a month wholly inside the window counts, and an operation in a month the window cuts cannot be placed, so the chain is then not in kindsRead. New trustlines are counted by month at every checkpoint: a month the window cuts counts only where the asset's first trustline day places one inside; where it cannot be placed, or the asset was not read, or was read before the window closed, trustlines are no read of that window. Social posts, news and reported users are not read, so a project whose second sign was one of those reads as one signal kind: against SDF's rule, which counts them, every active share here is a floor. A checkpoint is activity in its own window, not survival up to it: a project can read active at day 180 after one kind at day 90. At day 180 kinds equals day180SignalKinds without SCF (and without used by others). GET /api/cohort/checkpoints lists every checkpoint as one row; /api/cohort/retention counts them in checkpointTable.",
 	checkpointTable:
-		"Checkpoints counted by reading (meta.definitions.checkpoints), twice over. byLaunchYear: one row per launch year, checkpoint day and group, so the four days of one year follow one set of launches (the later days over fewer of them while windows are still open): the view for when projects are lost. byCheckpointYear: one row per calendar year the checkpoint date falls in, so the four days of a year come from different launches (day 365 mostly from the year before's): the view for what fell due in a year, never a curve. Groups: all, SCF-funded (funded at any time, also after the checkpoint), not SCF-funded. windowClosed is active + oneSignalKind + noActivitySeen + couldNotCheck; windowStillOpen counts the checkpoints not yet readable. needsReview counts the closed rows a person has to settle. activeShareFloor is active / windowClosed, and activeShareCeiling counts every row needing review as active: quote both with the counts, null where no window has closed. The ceiling is the most that code, the chain and use by others could show once every row is settled; it is not a ceiling against a rule that also counts posts and news. smallGroup marks a row with fewer than 20 closed windows, where one project moves the share by more than 5 points. Each checkpoint is read on its own, so a later day can count more active projects than an earlier one. leftOut counts the cohort's projects with no dated launch, which have no checkpoints and are in no row: launchBoundedInsideOneYear by that year (the launch is proved to fall inside it, the day is not known), launchBoundedOtherwise, and noLaunchBound.",
+		"Checkpoints counted by reading (meta.definitions.checkpoints), twice over. byLaunchYear: one row per launch year, checkpoint day and group, so the four days of one year follow one set of launches (the later days over fewer of them while windows are still open): the view for when projects are lost. byCheckpointYear: one row per calendar year the checkpoint date falls in, so the four days of a year come from different launches (day 365 mostly from the year before's): the view for what fell due in a year, never a curve. Groups: all, SCF-funded (funded at any time, also after the checkpoint), not SCF-funded. windowClosed is active + oneSignalKind + noActivitySeen + couldNotCheck; windowStillOpen counts the checkpoints not yet readable. activeWithoutOutsideCallers counts the active rows that stay active without an outside caller as a kind: quote it beside active, because an outside caller is read from the same transactions as on-chain. needsReview counts the closed rows a person has to settle. activeShareFloor is active / windowClosed, and activeShareCeiling counts every row needing review as active: quote both with the counts, null where no window has closed. The ceiling is the most that code, the chain and use by others could show once every row is settled; it is not a ceiling against a rule that also counts posts and news. smallGroup marks a row with fewer than 20 closed windows, where one project moves the share by more than 5 points. Each checkpoint is read on its own, so a later day can count more active projects than an earlier one. leftOut counts the cohort's projects with no dated launch, which have no checkpoints and are in no row: launchBoundedInsideOneYear by that year (the launch is proved to fall inside it, the day is not known), launchBoundedOtherwise, and noLaunchBound (no launch window and no SCF paid-by date, or a window that bounds nothing: cannot-say, or not-launched, a date it had not launched by).",
 	checkpointRows:
 		'GET /api/cohort/checkpoints: one row per cohort project and checkpoint (meta.definitions.checkpoints), with the project\'s name, category, SCF funding and launch date beside it, launchYear and checkpointYear to group by. ?needsReview=true is the list a person has to settle. ?format=csv returns every matching row for a spreadsheet: kinds, kindsRead and scfApplications are joined with "; " in their cell ([] when read and none, empty while the window is open).',
 	day180:
@@ -2143,21 +2147,60 @@ export function checkpointProblems(
 			out.push(
 				`${at}: reading '${c.reading}' with its window ${open ? "still open" : "closed"}`,
 			);
+		if (typeof c.needsReview !== "boolean")
+			out.push(`${at}: needsReview is not a boolean`);
 		if (c.reading === "too early") {
-			if (c.kinds || c.kindsRead || c.scfApplications || c.needsReview)
+			if (
+				c.kinds !== null ||
+				c.kindsRead !== null ||
+				c.scfApplications !== null ||
+				c.needsReview !== false ||
+				c.usedByOthersEvidence !== null ||
+				c.usedByOthersSource !== null
+			)
 				out.push(`${at}: an open window holds a reading`);
 			continue;
 		}
-		if (!c.kinds || !c.kindsRead || !c.scfApplications) {
+		if (
+			!Array.isArray(c.kinds) ||
+			!Array.isArray(c.kindsRead) ||
+			!Array.isArray(c.scfApplications)
+		) {
 			out.push(`${at}: a closed window with a list missing`);
 			continue;
 		}
+		for (const [name, ks] of [
+			["kinds", c.kinds],
+			["kindsRead", c.kindsRead],
+		] as const)
+			if (
+				ks.some((k) => !CHECKPOINT_KINDS.includes(k)) ||
+				ks.join() !== [...new Set(ks)].sort().join()
+			)
+				out.push(`${at}: ${name} not unique, known and sorted`);
+		if (c.scfApplications.some((x) => typeof x !== "string" || !x))
+			out.push(`${at}: an SCF application that is not a string`);
 		if (c.kinds.some((k) => !c.kindsRead?.includes(k)))
 			out.push(`${at}: a kind seen that was not read`);
-		if (!tool && c.kindsRead.includes("used by others"))
-			out.push(`${at}: use by others read on a project that is not a tool`);
-		if (c.kinds.includes("used by others") !== !!c.usedByOthersEvidence)
+		// hackathon and a project's use by others on chain are stated only where seen, never as an absence
+		if (c.kindsRead.includes("hackathon") && !c.kinds.includes("hackathon"))
+			out.push(`${at}: hackathon read where none was seen`);
+		const used = c.kinds.includes("used by others");
+		if (
+			used !== !!c.usedByOthersSource ||
+			used !==
+				(typeof c.usedByOthersEvidence === "string" &&
+					!!c.usedByOthersEvidence) ||
+			(c.usedByOthersSource !== null &&
+				!USED_BY_OTHERS_SOURCES.includes(c.usedByOthersSource))
+		)
 			out.push(`${at}: use by others and its evidence do not agree`);
+		if (!tool && c.kindsRead.includes("used by others") && !used)
+			out.push(`${at}: use by others read on a project that is not a tool`);
+		if (!tool && c.usedByOthersSource === "packages")
+			out.push(
+				`${at}: packages used by others on a project that is not a tool`,
+			);
 		const enough = checkpointEnough(c, tool);
 		const want =
 			c.kinds.length >= 2
@@ -2196,6 +2239,7 @@ export function checkpointRows(b: CohortBundle) {
 					kindsRead: c.kindsRead,
 					needsReview: c.needsReview,
 					usedByOthersEvidence: c.usedByOthersEvidence,
+					usedByOthersSource: c.usedByOthersSource,
 					scfApplications: c.scfApplications,
 				}))
 			: [],
@@ -2218,6 +2262,7 @@ export const CHECKPOINT_FIELDS = [
 	"kindsRead",
 	"needsReview",
 	"usedByOthersEvidence",
+	"usedByOthersSource",
 	"scfApplications",
 ] as const;
 
@@ -2252,6 +2297,13 @@ export function checkpointTable(
 					const windowClosed = cps.length - n("too early");
 					const active = n("active");
 					const needsReview = cps.filter((c) => c.needsReview).length;
+					// active only because an outside caller on chain was its second kind: the same transactions as on-chain
+					const activeWithoutOutsideCallers = cps.filter(
+						(c) =>
+							c.reading === "active" &&
+							(c.usedByOthersSource !== "outside callers" ||
+								(c.kinds?.length ?? 0) > 2),
+					).length;
 					return {
 						year: y,
 						day,
@@ -2259,6 +2311,7 @@ export function checkpointTable(
 						windowClosed,
 						windowStillOpen: n("too early"),
 						active,
+						activeWithoutOutsideCallers,
 						oneSignalKind: n("one signal kind"),
 						noActivitySeen: n("no activity seen"),
 						couldNotCheck: n("could not check"),
@@ -2275,9 +2328,17 @@ export function checkpointTable(
 /** The cohort's projects with no dated launch: in no checkpoint row. */
 export function checkpointsLeftOut(b: CohortBundle) {
 	const rest = b.projects.filter((p) => p.inCohort && !p.checkpoints);
+	// cannot-say bounds nothing, and not-launched is a date it had not launched by: neither bounds a launch
+	// SCF's paid-by date is an upper bound too (launchKnown)
+	const bounded = (p: CohortProject) =>
+		(!!p.launchWindow &&
+			!["cannot-say", "not-launched"].includes(p.launchWindow.conclusion) &&
+			!!(p.launchWindow.notBefore || p.launchWindow.notAfter)) ||
+		(p.launchKnownBasis === "scf-mainnet-paid-by" && !!p.launchKnownDate);
 	const oneYear = (p: CohortProject) => {
+		if (!bounded(p)) return null;
 		const [a, z] = [p.launchWindow?.notBefore, p.launchWindow?.notAfter];
-		return a && z && a.slice(0, 4) === z.slice(0, 4)
+		return a && z && a <= z && a.slice(0, 4) === z.slice(0, 4)
 			? Number(a.slice(0, 4))
 			: null;
 	};
@@ -2291,9 +2352,9 @@ export function checkpointsLeftOut(b: CohortBundle) {
 				projects: rest.filter((p) => oneYear(p) === y).length,
 			})),
 		launchBoundedOtherwise: rest.filter(
-			(p) => oneYear(p) === null && p.launchWindow,
+			(p) => oneYear(p) === null && bounded(p),
 		).length,
-		noLaunchBound: rest.filter((p) => !p.launchWindow).length,
+		noLaunchBound: rest.filter((p) => !bounded(p)).length,
 	};
 }
 

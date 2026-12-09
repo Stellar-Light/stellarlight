@@ -67,7 +67,10 @@ export async function GET(req: NextRequest) {
 	}
 	const dayRaw = sp.get("day")?.trim();
 	const day = dayRaw ? Number(dayRaw) : undefined;
-	if (dayRaw && !CHECKPOINT_DAYS.some((d) => d === day))
+	if (
+		dayRaw &&
+		(!/^\d+$/.test(dayRaw) || !CHECKPOINT_DAYS.some((d) => d === day))
+	)
 		return cohortBadRequest(`Invalid day '${dayRaw}'.`, {
 			validValues: CHECKPOINT_DAYS,
 		});
