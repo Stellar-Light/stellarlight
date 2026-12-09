@@ -6794,6 +6794,207 @@ export const SEEDS: Array<{
 		statusAsOf: "2026-12-04",
 		statusSourceUrl: "https://communityfund.stellar.org/project/blink-4xa",
 		statusBasis: "operator-announcement",
+	}, // ── Unlisted products with a verified mainnet contract, 2026-12-08 packet ──
+	// Owner-approved 2026-12-08. Each was a verified mainnet contract the
+	// cohort data held as unattached; reading its repository showed a real
+	// product with its own site or team organisation that the directory did
+	// not list. Absence checked by name, former names and domain against
+	// /api/projects/resolve and a scan of every row, Drafts included. Status:
+	// Live only when the site serves AND the contract had events in the 90
+	// days to 2026-12-04; otherwise the product's own words (pilot, beta,
+	// waitlist) or Development. links.github only for an organisation.
+	{
+		// Contract CBOM2KGQ..., created 2025-12-09, last event 2026-04-07.
+		// Development: no contract events in the 90 days to 2026-12-04.
+		slug: "ohloss",
+		name: "Ohloss",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Gaming", "Yield"],
+		supportedNetworks: [],
+		shortDescription:
+			"Ohloss is a faction game on Stellar: players deposit into a Blend fee vault to earn faction points, wager those points in registered games, and every four-day epoch the winning faction shares the vault's yield, paid in USDC. Only the yield is at stake, never the deposit, and game builders earn a fee each time players wager in their game.",
+		links: { website: "https://ohloss.com/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CBOM2KGQDK4TMTIULH2UJWNLWEIXG47IM2RND4UDGM7KK5EQUQDFOVAY",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CBRNUVLG..., created 2025-10-03, last event none seen.
+		// Development: its v1 factory emits no events, so the events rule cannot judge it; Development until its activity is read another way.
+		slug: "smol",
+		name: "Smol",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["AI"],
+		supportedNetworks: [],
+		shortDescription:
+			"Smol is an app for generating AI songs with cover art, building mixtapes and collecting tracks onchain with a Stellar passkey wallet. Its factory contract mints a token for each track and seeds a Comet AMM pool for it against KALE, with a mint fee of 100 KALE per token.",
+		links: { website: "https://smol.xyz/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CBRNUVLGFM5OYWAGZVGU7CTMP2UJLKZCLFY2ANUCK5UGKND6BBAA5PLA",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CAC5JYQ2..., created 2026-07-26, last event 2026-08-30.
+		// Pre-Release: its own pages call it a pilot, beta or waitlist.
+		slug: "lumenia",
+		name: "Lumenia",
+		category: "User-Facing App",
+		status: "Pre-Release",
+		types: ["Payments"],
+		supportedNetworks: ["stellar", "near"],
+		shortDescription:
+			"Lumenia sends dollars by link: the recipient needs no wallet, seed phrase or app, claiming creates their account and they pay no gas, and money nobody claims goes back to the sender. On Stellar it runs as a capped mainnet pilot for approved wallets, with practice money on testnet by default; a NEAR rail was built at a NEAR hackathon.",
+		links: {
+			website: "https://getlumenia.com/",
+			github: "https://github.com/getlumenia/lumenia",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://github.com/getlumenia/lumenia/blob/main/README.md",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CCGG5P7H..., created 2026-03-29, last event 2026-03-29.
+		// Development: no contract events in the 90 days to 2026-12-04.
+		slug: "kchng",
+		name: "KCHNG",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Social Impact", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"KCHNG is a time and labour backed community currency on Stellar for kchng.org, a community work exchange for eco-villages, cooperatives and community spaces: 30 minutes of verified work earns 1,000 KCHNG, about one shared meal, idle balances decay through on-chain demurrage, and elected verifiers approve the work.",
+		links: {
+			website: "https://kchng.org/",
+			github: "https://github.com/sammensuriet/KCHNG",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CCGG5P7HU4TQNYOW6DK37JIDPZCAQ5ECBDENHEOULG72BZCD4BR7MKX6",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CB5TCVEB..., created 2026-08-14, last event 2026-08-14.
+		// Pre-Release: its own pages call it a pilot, beta or waitlist.
+		slug: "micopay",
+		name: "MicoPay",
+		category: "User-Facing App",
+		status: "Pre-Release",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"MicoPay lets people in Mexico City exchange USDC for cash pesos with a provider nearby: each provider sets its own fee, shown before the user accepts, and an escrow on Stellar holds the money until the cash is in hand. The app is a beta on testnet with no real money; MicoPay Bridge, an experimental HTLC swap between Stellar and XRPL, runs on mainnet.",
+		links: {
+			website: "https://micopay.com.mx/",
+			github: "https://github.com/Micopay",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl: "https://micopay.com.mx/",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CBRAD5MD..., created 2026-09-07, last event none seen.
+		// Development: no contract events in the 90 days to 2026-12-04.
+		slug: "meridian-yield",
+		name: "Meridian",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Yield"],
+		supportedNetworks: [],
+		shortDescription:
+			"Meridian is a USDC savings app on Stellar for savers in West Africa and other emerging markets: it shows USDC yields across Blend and DeFindex, builds deposit transactions the user's own wallet signs, and routes deposits through its MeridianVault contract into Blend's USDC pool. No independent security audit has been completed.",
+		links: {
+			website: "https://usemeridian.vercel.app/",
+			github: "https://github.com/drydocs/meridian",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CBRAD5MD7CCXNXRLRGTRKG4NNZKR3N643VUEBNJGWB2L6KLZDLFWMXHQ",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CBUFSKNQ..., created 2026-05-22, last event none seen.
+		// Development: highrable.work could not be loaded from two networks (a TLS error); its Vercel deployment serves the product.
+		slug: "highrable",
+		name: "Highrable",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Highrable is a freelance marketplace on Stellar: clients and freelancers agree work in milestones, payment is held in a Soroban escrow contract until delivery is approved, and reputation is recorded on chain, with wallet sign-in and passkey smart accounts.",
+		links: {
+			website: "https://highrable.vercel.app/",
+			github: "https://github.com/Highrable/Highrable-Stellar",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CBUFSKNQ7PRNP27KKQ3BDDQHP5HYOU36O73P3JGHWUWOZLD37TFCNALL",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CCOZ2JGQ..., created 2026-08-31, last event 2026-10-11.
+		// Pre-Release: Live by the events rule, but its site offers a waitlist beside the app and its README calls the testnet version the live product.
+		slug: "spield",
+		name: "Spield",
+		category: "Protocol/Contract",
+		status: "Pre-Release",
+		types: ["Yield"],
+		supportedNetworks: [],
+		shortDescription:
+			"Spield is a fixed income protocol on Stellar: it routes deposited USDC into Blend and splits the position into a Principal token, redeemable for a fixed amount at maturity, and a Yield token that carries the floating yield until then, so a saver can lock an exact payout on an exact date or trade future yield.",
+		links: { website: "https://www.spield.live/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl: "https://www.spield.live/",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CB3PT4TU..., created 2026-02-12, last event 2026-03-10.
+		// Development: the tied contract is its first JOULE token, quiet since 2026-03-10; the product page lists a newer token not read here; joule.lumenbro.com serves an expired certificate.
+		slug: "lumenjoule",
+		name: "LumenJoule",
+		category: "Asset",
+		status: "Development",
+		types: ["AI", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"LumenJoule is a prepaid AI compute credit on Stellar from LumenBro: one LumenJoule stands for 1,000 Joules of estimated AI inference energy, priced daily by an on-chain oracle from GPU market data, bought with USDC through a Soroswap pool and spent on AI inference through the x402 payment protocol. Its first version was the JOULE token.",
+		links: { website: "https://joule-site.vercel.app/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CB3PT4TU4LAGEWTCPBIPQVD3S2V5NOMQVUNFYGYBDO64YVKYYJJGVXNF",
+		statusBasis: "human-verified",
+	},
+	{
+		// Contract CANQLUVT..., created 2026-11-11, last event 2026-12-01.
+		// Live: its site serves and the contract had events in the 90 days to 2026-12-04.
+		slug: "tinkazo",
+		name: "Tinkazo",
+		category: "User-Facing App",
+		status: "Live",
+		types: ["Gaming"],
+		supportedNetworks: [],
+		shortDescription:
+			"Tinkazo runs prize draws anyone can check, for events, classes and promotions: the organizer's list is sealed on Stellar before the random number exists, a Soroban contract verifies drand's signature on that number, and the winner is revealed on a big screen. Entering is free.",
+		links: { website: "https://tinkazo.app/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-08",
+		statusSourceUrl:
+			"https://stellar.expert/explorer/public/contract/CANQLUVTYYZWHT2L75VDW27CWU2LKWB6EBK2AHSMHGIDRC5XSF2EVL3K",
+		statusBasis: "human-verified",
 	},
 ];
 
