@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-09",
+		surfaces: ["api"],
+		version: "spec@1.9.178",
+		type: "fixed",
+		summary:
+			"Partner-only cohort data: a repository holds Stellar code only when its code shows it, so a readme, a path, a logo or a docs site no longer counts as day-180 code activity.",
+		detail:
+			"No public operation changed. A repository or package holds Stellar code when a manifest depends on a Stellar library, when its code handles Stellar itself (Soroban, StrKey, XDR, the network passphrase, an account or contract address), or when it is named for Stellar and holds source code. The same test decides which first release or package dates a developer tool's launch, and a package version published before its repository's first commit no longer dates one. The code kind's definition now says this.",
+	},
+	{
 		date: "2026-12-08",
 		surfaces: ["api"],
 		version: "spec@1.9.177",
