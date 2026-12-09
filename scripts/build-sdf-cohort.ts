@@ -457,6 +457,7 @@ for (const x of idRows)
 
 // The page a launch date can be checked on: its own journey event's.
 const launchUrls = new Map<string, string>();
+const launchViews = new Map<string, string>();
 const journeyRows = parseCsv(
 	readFileSync(join(COHORT, "project_journey_v2.csv"), "utf8"),
 );
@@ -466,8 +467,19 @@ for (const e of journeyRows)
 		e.stage === "launched" &&
 		e.evidence_url &&
 		!launchUrls.has(`${e.slug} ${e.date}`)
-	)
+	) {
 		launchUrls.set(`${e.slug} ${e.date}`, e.evidence_url);
+		// the same event, as a page a person can read: its contract or asset on
+		// stellar.expert's explorer (the evidence link is a ledger file or JSON)
+		const id = /^(C[A-Z2-7]{55}|[A-Za-z0-9]{1,12}-G[A-Z2-7]{55})\b/.exec(
+			e.detail,
+		)?.[1];
+		if (id)
+			launchViews.set(
+				`${e.slug} ${e.date}`,
+				`https://stellar.expert/explorer/public/${id.startsWith("C") ? "contract" : "asset"}/${id}`,
+			);
+	}
 
 const projects: CohortProject[] = [...fingerprint.values()]
 	.map((f): CohortProject => {
@@ -595,6 +607,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			plannedMainnetBy: str(c.planned_mainnet_by),
 			planReading: str(c.plan_reading),
 			launchEvidenceUrl: launchUrls.get(`${f.slug} ${f.launch_date}`) ?? null,
+			launchExplorerUrl: launchViews.get(`${f.slug} ${f.launch_date}`) ?? null,
 			launchKnownDate: x.launchKnownDate,
 			launchKnownBasis: x.launchKnownBasis,
 			launchWindow: x.launchWindow,

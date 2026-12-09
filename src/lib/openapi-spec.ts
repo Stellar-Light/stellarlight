@@ -1830,6 +1830,9 @@ const COHORT_PROJECT = {
 		launchEvidenceUrl: cs(
 			"The page or record the launch date can be checked on; null when the source has none.",
 		),
+		launchExplorerUrl: cs(
+			"The contract or asset that dated an on-chain launch, on stellar.expert's explorer: a page a person can read, where launchEvidenceUrl is a ledger file or a Horizon record. null when the launch is not dated on chain.",
+		),
 		launchKnownDate: cd(
 			"The launch date used for launch ages: launchDate, else mainnetPaidBy, else (scf-mainnet-paid-undated) the first day our read of SCF's page showed the mainnet tranche paid, which the payment was made on or before. mainnetPaidBy also when our dated launch is later than it (evidenceNotes says so).",
 		),

@@ -212,6 +212,8 @@ export interface CohortProject {
 	planReading: string | null;
 	/** Where the launch date can be checked; null when the source has no page. */
 	launchEvidenceUrl: string | null;
+	/** The on-chain launch as a page a person can read (stellar.expert). */
+	launchExplorerUrl: string | null;
 	launchKnownDate: string | null;
 	launchKnownBasis: (typeof LAUNCH_KNOWN_BASES)[number] | null;
 	/** For a project without a dated launch: the bounds we can prove. */
@@ -763,6 +765,7 @@ export const SIMPLE_FIELDS = [
 	"launchKnownDate",
 	"launchKnownBasis",
 	"launchEvidenceUrl",
+	"launchExplorerUrl",
 	"day180TwoSignals",
 	"operatingNow",
 	"lastActivity",
@@ -825,7 +828,7 @@ export function cohortStart(b: CohortBundle) {
 			},
 			{
 				ask: "When did a project launch, and where is the proof?",
-				get: "/api/cohort/projects?slug=blend&fields=slug,launchDate,launchBasis,launchEvidenceUrl,launchKnownDate,launchKnownBasis,launchWindow",
+				get: "/api/cohort/projects?slug=blend&fields=slug,launchDate,launchBasis,launchEvidenceUrl,launchExplorerUrl,launchKnownDate,launchKnownBasis,launchWindow",
 				read: "launchDate is a day with its page. Without one, launchWindow has the bounds we can prove.",
 			},
 			{

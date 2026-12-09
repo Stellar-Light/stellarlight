@@ -36,9 +36,9 @@ export const CHANGELOG: ChangelogEntry[] = [
 		version: "spec@1.9.177",
 		type: "fixed",
 		summary:
-			"Partner-only cohort data: more day-180 on-chain windows have a verdict, and a repository no longer counts as holding Stellar code on a logo.",
+			"Partner-only cohort data: more day-180 on-chain windows have a verdict, a repository no longer counts as holding Stellar code on a logo, and an on-chain launch links to a page a person can read.",
 		detail:
-			"No public operation changed. Ledgers SDF's public ledger files lack were read from SDF's raw ledger files, published beside them. Outside senders were looked up where a window's verdict waited on them; a transaction made only of path payments or order-book offers is never outside use, so those were not read. A repository holds Stellar code on its code, manifests or readme, no longer on a logo or other media file named for Stellar.",
+			"No public operation changed. Ledgers SDF's public ledger files lack were read from SDF's raw ledger files, published beside them. Outside senders were looked up where a window's verdict waited on them; a transaction made only of path payments or order-book offers is never outside use, so those were not read. A repository holds Stellar code on its code, manifests or readme, no longer on a logo or other media file named for Stellar. New field launchExplorerUrl: the contract or asset that dated an on-chain launch, on stellar.expert's explorer, beside launchEvidenceUrl (often a ledger file). A mainnet contract tied to no project now says why (a hackathon entry, a course project, a developer's own project, a product not in the directory, example code), and one found to be a project's own, by its deployed functions and the source its code names, is attached to it.",
 	},
 	{
 		date: "2026-12-08",
