@@ -101,6 +101,10 @@ import { NOT_CARRIED_REASONS } from "./scf-round-counts";
 import {
 	AWARD_TYPES,
 	BUILDER_SUPPORT,
+	CHECKPOINT_DAYS,
+	CHECKPOINT_GROUPS,
+	CHECKPOINT_KINDS,
+	CHECKPOINT_READINGS,
 	COHORT_DEFINITIONS,
 	COHORT_ENDPOINTS,
 	COHORT_ENTRY_BASES,
@@ -1944,6 +1948,60 @@ const COHORT_PROJECT = {
 			items: { type: "string", enum: [...SIGNAL_KINDS] },
 			description:
 				"The signal kinds seen in the day 150 to 210 window; [] when none; null outside the cohort.",
+		},
+		checkpoints: {
+			type: "array",
+			nullable: true,
+			description:
+				"Live at day 30, 90, 180 and 365 after a dated launch, one entry each (meta.definitions.checkpoints): the day-180 rule at four windows of 30 days either side, SCF never a kind. null with no dated launch or outside the cohort.",
+			items: {
+				type: "object",
+				required: [
+					"day",
+					"date",
+					"windowFrom",
+					"windowTo",
+					"reading",
+					"kinds",
+					"kindsRead",
+					"needsReview",
+					"scfApplications",
+				],
+				properties: {
+					day: { type: "integer", enum: [...CHECKPOINT_DAYS] },
+					date: {
+						type: "string",
+						format: "date",
+						description: "The launch date plus day.",
+					},
+					windowFrom: { type: "string", format: "date" },
+					windowTo: { type: "string", format: "date" },
+					reading: { type: "string", enum: [...CHECKPOINT_READINGS] },
+					kinds: {
+						type: "array",
+						items: { type: "string", enum: [...CHECKPOINT_KINDS] },
+						description: "The kinds seen in the window; [] when none.",
+					},
+					kindsRead: {
+						type: "array",
+						items: { type: "string", enum: [...CHECKPOINT_KINDS] },
+						description:
+							"The kinds a source could read in the window at all; a kind missing here was not looked at, which is not quiet.",
+					},
+					needsReview: {
+						type: "boolean",
+						description:
+							"true where fewer than two kinds were seen and code or on-chain could not be read: a floor a person has to settle.",
+					},
+					scfApplications: {
+						type: "array",
+						nullable: true,
+						items: { type: "string" },
+						description:
+							"SCF submissions decided inside the window, awarded or not; never counted as a kind. null when none.",
+					},
+				},
+			},
 		},
 		confidence: {
 			type: "string",
@@ -16650,7 +16708,14 @@ export const partnerSpec: OpenAPISpec = {
 							"application/json": {
 								schema: {
 									type: "object",
-									required: ["meta", "what", "answer", "start", "questions", "headline"],
+									required: [
+										"meta",
+										"what",
+										"answer",
+										"start",
+										"questions",
+										"headline",
+									],
 									properties: {
 										meta: { $ref: "#/components/schemas/CohortMeta" },
 										what: { type: "string" },
@@ -17844,6 +17909,14 @@ export const partnerSpec: OpenAPISpec = {
 												},
 											],
 										},
+										checkpoints: {
+											type: "array",
+											description:
+												"Dated launches whose checkpoint date falls in a calendar year, by reading (meta.definitions.checkpointTable): one row per year, checkpoint day and group.",
+											items: {
+												$ref: "#/components/schemas/CohortCheckpointRow",
+											},
+										},
 										cohort: { $ref: "#/components/schemas/CohortCounts" },
 										scf: {
 											allOf: [
@@ -18229,6 +18302,37 @@ export const partnerSpec: OpenAPISpec = {
 		schemas: {
 			...(spec.components.schemas as Record<string, unknown>),
 			CohortProject: COHORT_PROJECT,
+			CohortCheckpointRow: {
+				type: "object",
+				description:
+					"One year, checkpoint day and group of the checkpoint counts (meta.definitions.checkpointTable). The share active runs from active / windowClosed to (active + needsReview) / windowClosed.",
+				required: [
+					"year",
+					"day",
+					"group",
+					"reached",
+					"tooEarly",
+					"windowClosed",
+					"active",
+					"oneSignalKind",
+					"noActivitySeen",
+					"couldNotCheck",
+					"needsReview",
+				],
+				properties: {
+					year: { type: "integer" },
+					day: { type: "integer", enum: [...CHECKPOINT_DAYS] },
+					group: { type: "string", enum: [...CHECKPOINT_GROUPS] },
+					reached: { type: "integer" },
+					tooEarly: { type: "integer" },
+					windowClosed: { type: "integer" },
+					active: { type: "integer" },
+					oneSignalKind: { type: "integer" },
+					noActivitySeen: { type: "integer" },
+					couldNotCheck: { type: "integer" },
+					needsReview: { type: "integer" },
+				},
+			},
 			CohortCounts: {
 				type: "object",
 				description:

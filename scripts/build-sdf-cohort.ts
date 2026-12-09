@@ -249,6 +249,7 @@ type V2 = Pick<
 	| "lastCommit"
 	| "day180TwoSignals"
 	| "day180SignalKinds"
+	| "checkpoints"
 	| "confidence"
 	| "confidenceScore"
 	| "confidenceBasis"
@@ -636,6 +637,7 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180Onchain: str(c.day180_onchain),
 			day180TwoSignals: x.day180TwoSignals,
 			day180SignalKinds: x.day180SignalKinds,
+			checkpoints: x.checkpoints ?? null,
 			confidence: x.confidence,
 			confidenceScore: x.confidenceScore,
 			// A sign of life after a stop lowers confidence; it is a status
@@ -980,6 +982,28 @@ for (const p of projects) {
 	if ((p.launchKnownBasis === "dated") !== read)
 		throw new Error(
 			`${p.slug}: launch basis ${p.launchKnownBasis} with day 180 '${p.day180TwoSignals}'`,
+		);
+}
+// A dated launch, and only that, has its four checkpoints, and day 180 there
+// is the day-180 reading with SCF left out.
+for (const p of projects) {
+	if (!p.inCohort) continue;
+	if ((p.launchKnownBasis === "dated") !== (p.checkpoints?.length === 4))
+		throw new Error(
+			`${p.slug}: launch basis ${p.launchKnownBasis} with ${p.checkpoints?.length ?? "no"} checkpoints`,
+		);
+	const c180 = p.checkpoints?.find((c) => c.day === 180);
+	const noScf = (p.day180SignalKinds ?? [])
+		.filter((k) => k !== "SCF")
+		.sort()
+		.join();
+	if (
+		c180 &&
+		c180.reading !== "too early" &&
+		[...c180.kinds].sort().join() !== noScf
+	)
+		throw new Error(
+			`${p.slug}: checkpoint 180 kinds ${c180.kinds} differ from day 180 without SCF (${noScf})`,
 		);
 }
 // The project row and the awards list tell one story about SCF: who is

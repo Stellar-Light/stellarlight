@@ -31,6 +31,7 @@ import {
 	COHORT_ENDPOINTS,
 	type CohortBundle,
 	type CohortProject,
+	checkpointTable,
 	cohortCsv,
 	cohortRetention,
 	cohortStart,
@@ -122,6 +123,7 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		builderSupport: [],
 		day180TwoSignals: null,
 		day180SignalKinds: null,
+		checkpoints: null,
 		confidence: null,
 		confidenceScore: null,
 		confidenceBasis: null,
@@ -1909,4 +1911,83 @@ describe("cohort bodies against the partner document", () => {
 			).toEqual([]);
 		},
 	);
+});
+
+describe("checkpoints", () => {
+	const cp = (
+		day: 30 | 90 | 180 | 365,
+		date: string,
+		reading: string,
+		needsReview = false,
+	) =>
+		({
+			day,
+			date,
+			windowFrom: date,
+			windowTo: date,
+			reading,
+			kinds: [],
+			kindsRead: [],
+			needsReview,
+			scfApplications: null,
+		}) as NonNullable<CohortProject["checkpoints"]>[number];
+	it("counts a year's checkpoints by reading, too early apart", () => {
+		const b = {
+			...BUNDLE,
+			retentionAsOf: "2026-12-04",
+			projects: [
+				proj({
+					slug: "a",
+					inCohort: true,
+					scfAwarded: true,
+					checkpoints: [
+						cp(30, "2026-02-01", "active"),
+						cp(365, "2027-01-02", "too early"),
+					],
+				}),
+				proj({
+					slug: "b",
+					inCohort: true,
+					scfAwarded: false,
+					checkpoints: [
+						cp(30, "2026-03-01", "one signal kind", true),
+						cp(30, "2025-03-01", "active"),
+					],
+				}),
+				proj({
+					slug: "c",
+					inCohort: true,
+					scfAwarded: false,
+					checkpoints: [cp(30, "2026-11-20", "too early")],
+				}),
+				proj({
+					slug: "out",
+					inCohort: false,
+					checkpoints: [cp(30, "2026-02-01", "active")],
+				}),
+				proj({ slug: "undated", inCohort: true, checkpoints: null }),
+			],
+		};
+		const t = checkpointTable(b);
+		const row = (year: number, day: number, group: string) =>
+			t.find((r) => r.year === year && r.day === day && r.group === group);
+		expect(row(2026, 30, "all")).toMatchObject({
+			reached: 3,
+			tooEarly: 1,
+			windowClosed: 2,
+			active: 1,
+			oneSignalKind: 1,
+			needsReview: 1,
+		});
+		expect(row(2026, 30, "SCF-funded")).toMatchObject({
+			reached: 1,
+			active: 1,
+		});
+		expect(row(2025, 30, "all")).toMatchObject({ reached: 1, active: 1 });
+		expect(row(2026, 365, "all")).toMatchObject({ reached: 0 });
+		for (const r of t)
+			expect(r.windowClosed).toBe(
+				r.active + r.oneSignalKind + r.noActivitySeen + r.couldNotCheck,
+			);
+	});
 });

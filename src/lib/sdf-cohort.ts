@@ -52,6 +52,36 @@ export const DAY180_TWO_SIGNAL_READINGS = [
 	"no launch date",
 ] as const;
 export const SIGNAL_KINDS = ["on-chain", "code", "SCF", "hackathon"] as const;
+/** Live at day N after launch: the day-180 rule at four windows, SCF never a kind. */
+export const CHECKPOINT_DAYS = [30, 90, 180, 365] as const;
+export const CHECKPOINT_KINDS = ["on-chain", "code", "hackathon"] as const;
+export const CHECKPOINT_GROUPS = [
+	"all",
+	"SCF-funded",
+	"not SCF-funded",
+] as const;
+export const CHECKPOINT_READINGS = [
+	"active",
+	"one signal kind",
+	"no activity seen",
+	"could not check",
+	"too early",
+] as const;
+export interface Checkpoint {
+	day: (typeof CHECKPOINT_DAYS)[number];
+	/** Launch date plus day. */
+	date: string;
+	windowFrom: string;
+	windowTo: string;
+	reading: (typeof CHECKPOINT_READINGS)[number];
+	kinds: (typeof CHECKPOINT_KINDS)[number][];
+	/** The kinds a source could read in the window at all. */
+	kindsRead: (typeof CHECKPOINT_KINDS)[number][];
+	/** Fewer than two kinds seen and code or on-chain unread: a person settles it. */
+	needsReview: boolean;
+	/** SCF submissions decided in the window, awarded or not; never a kind. */
+	scfApplications: string[] | null;
+}
 export const CONFIDENCE_LEVELS = ["high", "medium", "low"] as const;
 /** How exact a last date is: the day, or only its month (the date is the 1st). */
 export const DATE_PRECISION = ["day", "month"] as const;
@@ -237,6 +267,8 @@ export interface CohortProject {
 	day180Onchain: string | null;
 	day180TwoSignals: (typeof DAY180_TWO_SIGNAL_READINGS)[number] | null;
 	day180SignalKinds: (typeof SIGNAL_KINDS)[number][] | null;
+	/** Day 30, 90, 180 and 365; null with no dated launch. */
+	checkpoints: Checkpoint[] | null;
 	confidence: (typeof CONFIDENCE_LEVELS)[number] | null;
 	confidenceScore: number | null;
 	confidenceBasis: string | null;
@@ -1024,6 +1056,8 @@ export const RETENTION_DEFINITIONS = [
 	"deliveryByRound",
 	"sorobanEra",
 	"retentionTable",
+	"checkpoints",
+	"checkpointTable",
 ] as const;
 
 export const COHORT_CANNOT_SEE = [
@@ -1064,6 +1098,10 @@ export const COHORT_DEFINITIONS = {
 		"The launch we can see is more than 30 days older than the first SCF award: an existing product funded later, not a launch the grant produced. true from a dated launch, or from a launch window whose upper bound (notAfter) is more than 30 days before the award. false when the launch, or the window's lower bound, is later than that. null when the project holds no SCF award or its launch is not known well enough to say (no launch found, or known only from SCF's payment). Figures that mix both are split by it (byLaunchTiming).",
 	day180TwoSignals:
 		"SDF's plan definition, the headline: active at day 180 needs at least two independent signal kinds in the window (day 150 to day 210 after a dated launch), and commits are never enough alone. Kinds we can read: on-chain (contract events, counted events or account operations, new trustlines), code (commits, releases and package versions are one kind, the repository, counted only in repositories and packages that hold Stellar code (a Stellar library in a manifest, code that handles Stellar itself such as Soroban, StrKey or XDR, or a repository or package named for Stellar that holds source code; a readme, a path or a logo is not code): the monthly table counts every public repository, and day180Signals says what was left out), SCF (an award decided in the window, or a tranche paid inside it; a submission not awarded is not a signal), hackathon (an entry of this product itself, not the team's other entries, at an event that ended inside the window, whenever the event started: the team was still building it then). On chain any sender counts; the kind is left out only where every transaction in the window was looked up and all were the team's own, and day180Signals says so. one signal kind: not active by this definition. For a bar of three kinds, count day180SignalKinds. Social posts, news and reported users are not read; composability is not dated. no activity seen, could not check, too early and no launch date are read as in day180.",
+	checkpoints:
+		"Live at day 30, 90, 180 and 365 after a dated launch, one entry per checkpoint; null with no dated launch. It is the day-180 rule (meta.definitions.day180TwoSignals) read at four windows of the same length, 30 days either side of the checkpoint (windowFrom to windowTo; day 30 reads day 1 to day 60, never the launch day itself), with one difference: SCF is never a kind here, because an award or a payment is the funder's act and not the project's activity. So kinds holds on-chain, code and hackathon only, and reading is active with two or more of them, one signal kind with one, no activity seen with none, could not check where no source covers the window, too early where the window has not closed on the readings' date (meta.asOfDates.operatingAndDay180ReadingsTo). At day 180 kinds equals day180SignalKinds without SCF. kindsRead names the kinds a source could read in that window at all: a kind missing there was not looked at, which is not quiet. needsReview is true where fewer than two kinds were seen and code or on-chain could not be read, so the reading is a floor a person has to settle, not a finding that the project was quiet; closed-source products and tools with nothing on chain are most of them. scfApplications lists the SCF submissions decided inside the window, awarded or not: a sign the team was still building, kept apart and never counted. Contract events by exact day exist for the day-180 window only; at day 30, 90 and 365 the chain is read from whole months of /api/cohort/monthly inside the window, new trustlines and TVL, so a checkpoint there can miss chain activity that day 180 would have caught. A project can read active at a later checkpoint after a quiet one: a checkpoint is activity in its window, not survival up to it. /api/cohort/retention counts them in checkpoints (meta.definitions.checkpointTable).",
+	checkpointTable:
+		"One row per calendar year, checkpoint day and group (all, SCF-funded, not SCF-funded): the cohort's dated launches whose checkpoint date falls in that year, counted by reading (meta.definitions.checkpoints). reached is all of them; tooEarly those whose window has not closed; windowClosed the rest, which is active + oneSignalKind + noActivitySeen + couldNotCheck. needsReview counts the rows inside windowClosed that are not active and where code or on-chain could not be read. The share active is therefore a range: at least active / windowClosed, at most (active + needsReview) / windowClosed. Each checkpoint of a year is read from a different set of launches (day 365 from the year before's, day 30 from this year's), so the four rows of a year are not one group followed through time. Launches known only by a bound have no checkpoint date and are in no row. Counts under about 100 move by several points on a single project: quote the range and the counts.",
 	day180:
 		"Ours, shown beside SDF's plan definition: one signal is enough. The window is day 150 to day 210 after launch. activity seen: at least one signal showed activity in the window. no activity seen: a signal source held a value for the window and none showed activity (read it with day180SignalsChecked). could not check: nothing we hold has a value for that window, or the only value is a zero from contracts that had emitted no event by the window's end, which cannot tell use from quiet (in day180Reading the value carries the reason in brackets). too early: day 210 is after the readings' date. A project that launched on chain is only called quiet by its contract events or its asset's trustlines.",
 	operatingNow:
@@ -2047,6 +2085,45 @@ export function retentionTable(b: CohortBundle) {
 }
 
 /** Every aggregate the retention endpoint and the dashboard show. */
+/** Dated launches whose checkpoint date falls in a year, by reading. */
+export function checkpointTable(b: CohortBundle) {
+	const year = Number(b.retentionAsOf.slice(0, 4));
+	const rows = b.projects.filter((p) => p.inCohort && p.checkpoints);
+	const inGroup: Record<
+		(typeof CHECKPOINT_GROUPS)[number],
+		(p: CohortProject) => boolean
+	> = {
+		all: () => true,
+		"SCF-funded": (p) => p.scfAwarded,
+		"not SCF-funded": (p) => !p.scfAwarded,
+	};
+	return [year - 1, year].flatMap((y) =>
+		CHECKPOINT_DAYS.flatMap((day) =>
+			CHECKPOINT_GROUPS.map((group) => {
+				const cps = rows
+					.filter(inGroup[group])
+					.flatMap((p) => p.checkpoints ?? [])
+					.filter((c) => c.day === day && c.date.startsWith(`${y}-`));
+				const n = (r: Checkpoint["reading"]) =>
+					cps.filter((c) => c.reading === r).length;
+				return {
+					year: y,
+					day,
+					group,
+					reached: cps.length,
+					tooEarly: n("too early"),
+					windowClosed: cps.length - n("too early"),
+					active: n("active"),
+					oneSignalKind: n("one signal kind"),
+					noActivitySeen: n("no activity seen"),
+					couldNotCheck: n("could not check"),
+					needsReview: cps.filter((c) => c.needsReview).length,
+				};
+			}),
+		),
+	);
+}
+
 export function cohortRetention(b: CohortBundle) {
 	const cohort = b.projects.filter((p) => p.inCohort);
 	const scf = cohort.filter((p) => p.scfAwarded);
@@ -2165,6 +2242,7 @@ export function cohortRetention(b: CohortBundle) {
 	const notes = cohort.filter((p) => p.evidenceNotes.length);
 
 	return {
+		checkpoints: checkpointTable(b),
 		cohort: {
 			projects: cohort.length,
 			scfFunded: scf.length,

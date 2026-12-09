@@ -33,6 +33,16 @@ export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-09",
 		surfaces: ["api"],
+		version: "spec@1.9.179",
+		type: "added",
+		summary:
+			"Partner-only cohort data: each dated launch now carries a reading at day 30, 90, 180 and 365 after launch, and the retention answer counts them by year.",
+		detail:
+			"No public operation changed. A checkpoint is the day-180 rule read at four windows of the same length, 30 days either side, with SCF never counted as a kind: an award or a payment is the funder's act, not the project's activity. Each entry says which kinds were seen, which kinds could be read at all, and whether a person has to settle it because code or the chain could not be read. SCF submissions decided inside a window are listed apart. The existing day-180 fields are unchanged.",
+	},
+	{
+		date: "2026-12-09",
+		surfaces: ["api"],
 		version: "spec@1.9.178",
 		type: "fixed",
 		summary:
