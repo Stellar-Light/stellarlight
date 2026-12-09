@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T19:37:54.073Z",
+ "generatedAt": "2026-12-09T22:43:15.354Z",
  "surfaces": [
   {
    "surface": "code",
@@ -9652,9 +9652,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 6001,
+    "pool": 6000,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 157
+    "joined": 158
    }
   },
   "curatedShape": {
@@ -9769,7 +9769,7 @@
   },
   "withCodeDepth": 11709,
   "withNotes": 1093,
-  "withMainnet": 157,
+  "withMainnet": 158,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10523,7 +10523,7 @@
     "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 82,
+    "codeDepth": 87,
     "deployable": true,
     "mainnetJoined": false
    },
@@ -11315,7 +11315,7 @@
     "missing": 350,
     "of": 397,
     "share": 88.2,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5604 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 5603 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 350,
