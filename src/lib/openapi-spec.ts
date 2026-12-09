@@ -16650,10 +16650,15 @@ export const partnerSpec: OpenAPISpec = {
 							"application/json": {
 								schema: {
 									type: "object",
-									required: ["meta", "what", "start", "questions", "headline"],
+									required: ["meta", "what", "answer", "start", "questions", "headline"],
 									properties: {
 										meta: { $ref: "#/components/schemas/CohortMeta" },
 										what: { type: "string" },
+										answer: {
+											type: "string",
+											description:
+												"The one figure to quote, with its range: active at day 180 among SCF-funded projects that launched since Soroban, beside everyone else.",
+										},
 										start: { type: "array", items: { type: "string" } },
 										questions: {
 											type: "array",
@@ -18263,6 +18268,11 @@ export const partnerSpec: OpenAPISpec = {
 					byWindowOnly: { type: "integer" },
 					reachedDay180: { type: "integer" },
 					withReading: { type: "integer" },
+					backlog: {
+						type: "integer",
+						description:
+							"SDF's plan's Soroban-era backlog: launched minus withReading, the launches with no day-180 reading yet.",
+					},
 					active: { type: "integer" },
 					oneSignalKind: { type: "integer" },
 					noActivitySeen: { type: "integer" },
@@ -18293,6 +18303,20 @@ export const partnerSpec: OpenAPISpec = {
 						type: "integer",
 						description:
 							"Of launched, rows another cohort row's team or issuer made (sameTeamAs): count teams by leaving them out.",
+					},
+					scfAwardedUsd: {
+						type: "object",
+						description:
+							"SCF money awarded (scfTotalAwardedUsd) to the group's launches, in all and by day-180 reading. A floor: an award with no amount adds nothing.",
+						properties: {
+							launched: { type: "number" },
+							active: { type: "number" },
+							oneSignalKind: { type: "number" },
+							noActivitySeen: { type: "number" },
+							couldNotCheck: { type: "number" },
+							tooEarly: { type: "number" },
+							noLaunchDay: { type: "number" },
+						},
 					},
 				},
 			},
@@ -18806,6 +18830,11 @@ export const partnerSpec: OpenAPISpec = {
 						additionalProperties: { type: "string" },
 					},
 					builtAt: { type: "string", format: "date-time" },
+					apiVersion: {
+						type: "string",
+						description:
+							"The API version this answer was built with. Counts are comparable across answers only on the same version; the changelog says what changed between two.",
+					},
 					sources: { type: "array", items: { type: "string" } },
 					cannotSee: {
 						type: "array",

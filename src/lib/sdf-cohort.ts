@@ -24,6 +24,7 @@ import { apiError, rateLimited } from "./api-error";
 import { clampLimit, clampOffset } from "./http-params";
 import type { ProjectStatus } from "./project-status";
 import { partnerOf, rateLimit, rateLimitHeaders } from "./rate-limit";
+import { API_VERSION } from "./version";
 
 export const COHORT_FILE = "data/cohort/cohort.json.gz.enc";
 /** The first day we read SCF's project pages: no paid share is seen earlier. */
@@ -781,20 +782,32 @@ export const SIMPLE_FIELDS = [
 export function cohortStart(b: CohortBundle) {
 	const r = cohortRetention(b);
 	const [scf, rest] = r.sorobanEra.groups;
+	const pct = (x: number | null) =>
+		x === null ? "no share" : `${Math.round(x * 100)}%`;
+	const overlap =
+		(scf.activeShareFloor ?? 0) <= (rest.activeShareCeiling ?? 1) &&
+		(rest.activeShareFloor ?? 0) <= (scf.activeShareCeiling ?? 1);
 	return {
-		what: "Stellar Light's data on Stellar projects for SDF: which launched and when, which were still active 180 days later, what SCF awarded and paid, which are live or stopped, their mainnet contracts and their hackathon entries. One dated snapshot (meta.asOf), not a live feed.",
+		what: "Stellar Light's data on Stellar projects for SDF: which launched and when, which were still active 180 days later, what SCF awarded and paid, which are live or stopped, their mainnet contracts and their hackathon entries. One dated snapshot (meta.asOf), not a live feed. Stellar Light is itself funded by SCF (its own row is slug stellar-light), and the directory's Live or Inactive status, which Stellar Light keeps, decides which projects are in the cohort.",
+		answer: `The answer to quote: of the SCF-funded projects that launched since Soroban and are past day 180, ${scf.active} of ${scf.reachedDay180} were active at day 180 (${pct(scf.activeShareFloor)}), and up to ${pct(scf.activeShareCeiling)} if every project we could not settle passed. Everyone else: ${rest.active} of ${rest.reachedDay180} (${pct(rest.activeShareFloor)} to ${pct(rest.activeShareCeiling)}). Give the range, never the upper end alone.${overlap ? " The two ranges overlap, so no difference between the groups can be claimed." : ""} Other active counts in this data (all eras, one signal kind, launched after the first award, one confidence level) are other cuts with other denominators: name the cut whenever you quote one.`,
 		start: [
 			"Send the key as Authorization: Bearer <key> or x-api-key. A partner key has 1,200 requests a minute per endpoint (the X-RateLimit headers on every 200 answer say what is left).",
 			"For a few projects use JSON with ?slug= and ?fields=. For everything use ?format=csv: it returns every matching row at once and takes the same filters (limit and offset do not apply).",
 			"A slug joins every endpoint. It is the project's id in the Stellar Light directory: https://stellarlight.xyz/project/<slug>. With a name and no slug, ask GET /api/projects/resolve?q=<name> first (same key): it answers the current slug, also for a project that was renamed or merged.",
 			'null or an empty cell means we could not see it. 0 and [] mean we looked and there was none (a CSV cell holds [] for an empty list). In CSV, a list of words is joined with "; " in its cell (a few evidence notes hold "; " themselves, so split lists from the JSON), and a cell that begins with =, +, - or @ gets a leading apostrophe so a spreadsheet does not run it as a formula; the JSON holds it as written. Every answer names its build in the X-Cohort-Built-At header (meta.builtAt in JSON), and a CSV file in its name. Never count null as no.',
 			"Every date and link a row rests on is in its journey. gaps on each project row says in words what is missing for it.",
+			"To chart launches by day, use launchDate (dated launches only). launchKnownDate is a launch day only when launchKnownBasis is dated; for every other basis it is an upper bound (the launch was no later), and many of those share the day a page was read, so never chart them as launch days.",
 		],
 		questions: [
 			{
 				ask: "How many projects launched since Soroban, and how many were active 180 days later?",
 				get: "/api/cohort/retention",
 				read: "sorobanEra.groups for the totals, sorobanEra.table for the breakdown with the projects behind each row. For a figure to present, give the floor and the range with the count behind it: active of reachedDay180 is the floor (activeShareFloor), active plus couldStillPass the ceiling (activeShareCeiling); activeOfBoth of bothReadable is the share where both code and on-chain activity could be read: a smaller group with its own denominator, so it can sit outside the floor-to-ceiling range of the whole row; quote it only as that group's rate, with its count. To compare SCF-funded projects with the rest, use activeNotCountingScf (an SCF award decided or a tranche paid in the window counts as a signal kind, and only funded projects have them), and call a difference only where the two ranges do not overlap. Do not compare active shares across confidence levels: high confidence needs a confirmed day-180 reading, so that cut repeats the answer. With fewer than 20 projects past day 180 in a row (smallGroup true on the row), give counts, not a percentage.",
+			},
+			{
+				ask: "What is the Soroban-era backlog, and how much SCF money sits behind each day-180 reading?",
+				get: "/api/cohort/retention",
+				read: "sorobanEra.groups: backlog is the launches since Soroban with no day-180 reading yet (no launch day, too early, or could not check). scfAwardedUsd gives the SCF money awarded to the group's launches, in all and by reading. Each sum is a floor: an award with no amount (Public Goods) adds nothing.",
 			},
 			{
 				ask: "The same, by round, award size, project type or launch period, in a spreadsheet",
@@ -930,6 +943,8 @@ export function cohortMeta(
 		launchAgesCountedTo: b.retentionAsOf,
 		asOfDates: b.asOfDates,
 		builtAt: b.builtAt,
+		// the rules a count rests on change only with this; the changelog says how
+		apiVersion: API_VERSION,
 		...(full && { sources: b.sources }),
 		// absent, not empty: an empty list would say there is nothing unseen
 		...((full || cannotSee.length > 0) && {
@@ -1040,7 +1055,7 @@ export const COHORT_DEFINITIONS = {
 	launchDate:
 		"Ours, with SDF's plan's final-tranche fallback in launchKnown. The earlier of two kinds of evidence: on chain (the project's own contract created on mainnet, proved in the ledger; its own asset first held) and announced (the team, SDF or SCF says in a dated public page that it is live on Stellar; a date known only to the month or quarter is that period's last day, and launchBasis says so). Only when there is neither, product: an app's first store release where the listing shows Stellar, and, for developer tools only, the first package or GitHub release from a repository that held Stellar code by then. Any other release is in the journey and is not a launch. launchEvidence names the kind that gave the date. launchEvidenceUrl is where the date can be checked. A planned date from an SCF proposal is never a launch. Where SDF's plan asks a developer tool for a public release with at least one downstream mainnet user, we count any first release or package and do not test for a user (usedByProjects is the nearest reading).",
 	launchKnown:
-		"A dated launch, or SCF's own record that it paid the mainnet tranche of a Build award (SDF's plan's fallback). For a launch known only from SCF's payment, the date is the first web archive capture showing it paid (an upper bound: the launch was no later), or, when no capture bounds it, the first day our own read of SCF's page showed it paid. When our dated launch is later than SCF's paid-by bound, the bound is used and evidenceNotes says so. When our own launch-window read shows the project had not launched, at medium or high confidence, SCF's payment does not count as its launch. launchKnownBasis: dated (a day); scf-mainnet-paid-by and scf-mainnet-paid-undated (SCF's payment only); bounded (a proved upper bound only: launchKnownDate is that bound, and launchWindow has the pages).",
+		"A dated launch, or SCF's own record that it paid the mainnet tranche of a Build award (SDF's plan's fallback). For a launch known only from SCF's payment, the date is the first web archive capture showing it paid (an upper bound: the launch was no later), or, when no capture bounds it, the first day our own read of SCF's page showed it paid. When our dated launch is later than SCF's paid-by bound, the bound is used and evidenceNotes says so. When our own launch-window read shows the project had not launched, at medium or high confidence, SCF's payment does not count as its launch. launchKnownBasis: dated (a day); scf-mainnet-paid-by and scf-mainnet-paid-undated (SCF's payment only); bounded (a proved upper bound only: launchKnownDate is that bound, and launchWindow has the pages). launchKnownDate is a launch day only when launchKnownBasis is dated; otherwise it is an upper bound, and many share the day a page was read: chart launches by launchDate, never by launchKnownDate.",
 	launchWindow:
 		"For a project with no launch day: what can still be proved. between: it launched after notBefore and by notAfter. by: it launched no later than notAfter. before-soroban: proved live on Stellar before 2024-02-20. not-launched: a page or a record shows it had not launched on the date given. cannot-say: nothing found either way, which is not the same as not launched. Each bound has its page. null when the launch has its own day, or when no search was made for the row.",
 	launchPeriod:
@@ -1048,7 +1063,7 @@ export const COHORT_DEFINITIONS = {
 	launchBeforeFirstAward:
 		"The launch we can see is more than 30 days older than the first SCF award: an existing product funded later, not a launch the grant produced. true from a dated launch, or from a launch window whose upper bound (notAfter) is more than 30 days before the award. false when the launch, or the window's lower bound, is later than that. null when the project holds no SCF award or its launch is not known well enough to say (no launch found, or known only from SCF's payment). Figures that mix both are split by it (byLaunchTiming).",
 	day180TwoSignals:
-		"SDF's plan definition, the headline: active at day 180 needs at least two independent signal kinds in the window (day 150 to day 210 after a dated launch), and commits are never enough alone. Kinds we can read: on-chain (contract events, counted events or account operations, new trustlines), code (commits, releases and package versions are one kind, the repository, counted only in repositories and packages that hold Stellar code: the monthly table counts every public repository, and day180Signals says what was left out), SCF (an award decided in the window, or a tranche paid inside it; a submission not awarded is not a signal), hackathon (an entry of this product itself, not the team's other entries, at an event that ended inside the window, whenever the event started: the team was still building it then). On chain any sender counts; the kind is left out only where every transaction in the window was looked up and all were the team's own, and day180Signals says so. one signal kind: not active by this definition. For a bar of three kinds, count day180SignalKinds. Social posts, news and reported users are not read; composability is not dated. no activity seen, could not check, too early and no launch date are read as in day180.",
+		"SDF's plan definition, the headline: active at day 180 needs at least two independent signal kinds in the window (day 150 to day 210 after a dated launch), and commits are never enough alone. Kinds we can read: on-chain (contract events, counted events or account operations, new trustlines), code (commits, releases and package versions are one kind, the repository, counted only in repositories and packages that hold Stellar code (a Stellar library in a manifest, code that handles Stellar itself such as Soroban, StrKey or XDR, or a repository or package named for Stellar that holds source code; a readme, a path or a logo is not code): the monthly table counts every public repository, and day180Signals says what was left out), SCF (an award decided in the window, or a tranche paid inside it; a submission not awarded is not a signal), hackathon (an entry of this product itself, not the team's other entries, at an event that ended inside the window, whenever the event started: the team was still building it then). On chain any sender counts; the kind is left out only where every transaction in the window was looked up and all were the team's own, and day180Signals says so. one signal kind: not active by this definition. For a bar of three kinds, count day180SignalKinds. Social posts, news and reported users are not read; composability is not dated. no activity seen, could not check, too early and no launch date are read as in day180.",
 	day180:
 		"Ours, shown beside SDF's plan definition: one signal is enough. The window is day 150 to day 210 after launch. activity seen: at least one signal showed activity in the window. no activity seen: a signal source held a value for the window and none showed activity (read it with day180SignalsChecked). could not check: nothing we hold has a value for that window, or the only value is a zero from contracts that had emitted no event by the window's end, which cannot tell use from quiet (in day180Reading the value carries the reason in brackets). too early: day 210 is after the readings' date. A project that launched on chain is only called quiet by its contract events or its asset's trustlines.",
 	operatingNow:
@@ -1097,7 +1112,7 @@ export const COHORT_DEFINITIONS = {
 	retentionTable:
 		"sorobanEra.table, and GET /api/cohort/retention?format=csv: launches since Soroban's mainnet cut by launch half-year, project type, confidence, builder support (SCF award or hackathon prize on record, against none: on the group All projects this is the plan's two origins as far as our records go), launch timing, first award round, type and size, and days from award to launch, for SCF-funded, everyone else, and all projects together (group). A project is in one row of each cut; slugs names the projects in the row and activeSlugs the ones active at day 180 (slugs=false leaves both lists out). bothReadable: past day 180 with data for both code and on-chain activity. activeOfBoth: how many of those were active, a rate for that smaller group only, which can sit outside the row's floor and ceiling. Read the floor and ceiling first: active over reachedDay180 is a floor, because a project we can see only through its code almost never shows a second kind; couldStillPass counts those not shown active where a kind could not be read (day180TwoSignals could not check, or one signal kind with fewer than two of code and on-chain in day180KindsReadable), so the true share is between active and active plus couldStillPass, over reachedDay180. The three shares are worked out on each row: activeShareOfBoth, activeShareFloor and activeShareCeiling, as fractions of 1, null where nothing is in the denominator. activeNotCountingScf leaves out SCF awards and tranches as a signal, which everyone else cannot have: use it to compare the two groups. eventsBarMet of eventsBarChecked is SDF's 1,000-event test. outsideCallerInWindow, outsideCallerEdgeMonthOnly, outsideCallerNoneInWindow and outsideCallerCouldNotCheck count the rows past day 180 by day180OutsideCaller (only rows with a chain block have one), and eventsBarNotMetOutsideCallerInWindow counts the rows under the bar (not met) that still had an outside caller inside the window. With fewer than 20 projects past day 180 in a row (smallGroup true), use the counts and not a percentage.",
 	sorobanEra:
-		"SDF's plan's recommended scope: projects that launched on or after 2024-02-20, the day Soroban went live on mainnet (launchPeriod since-soroban). dated: a launch with its own day, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. byWindowOnly: proved to have launched between two dates after that day. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). The other four counts are the rest of the group by launchPeriod, so the five periods add up to it.",
+		"SDF's plan's recommended scope: projects that launched on or after 2024-02-20, the day Soroban went live on mainnet (launchPeriod since-soroban). dated: a launch with its own day, the only kind that can be placed at day 180. bySCFPaymentOnly: SCF paid the mainnet tranche, so it launched, on a day we do not know. byWindowOnly: proved to have launched between two dates after that day. reachedDay180: day 210 has passed. withReading: at least one signal source covered the window. active: at least two independent signal kinds (day180TwoSignals). The other four counts are the rest of the group by launchPeriod, so the five periods add up to it. backlog (SDF's plan's Soroban-era backlog): launched minus withReading, the launches with no day-180 reading yet (no launch day, too early, or could not check). scfAwardedUsd: the SCF money awarded (scfTotalAwardedUsd) to the group's launches, in all and by day-180 reading; noLaunchDay is the launches with no day of their own. An award that shows no amount (Public Goods) adds nothing, so each sum is a floor.",
 	evidenceNotes:
 		"Where our own data contradicts the recorded status or reading (for example a row recorded Inactive whose contracts outside callers still use), or a ledger-checked record adds context. Statuses are never moved here; the row keeps its recorded status.",
 	statusVerdictDate:
@@ -1119,7 +1134,7 @@ export const COHORT_DEFINITIONS = {
 	scfTotalAwardedUsd:
 		"The sum of the amounts on the project's SCF submissions (amountUsd on its award rows), null where a submission shows none (Public Goods awards show no amount). SCF's own page total can differ from it: scfPaidSplit reads budgets-differ there.",
 	scfTotalPaidUsd:
-		"The paid total on SCF's own project page, summed over the pages the project's awards sit on.",
+		"The paid total on SCF's own project page, summed over the pages the project's awards sit on. It is SCF's figure as SCF's page shows it, and it can be more than scfTotalAwardedUsd: where SCF's page shows more paid than its own awarded total, where SCF's page award total is higher than the sum of the submissions (scfPaidSplit budgets-differ), or where a project has more than one SCF page. For the money SCF committed, use scfTotalAwardedUsd; read paid above awarded as SCF's record, not a sum of ours.",
 	scfPaidAtLeastAwarded:
 		"Paid in full, to within one dollar (SCF's pages round: 89,499.99 paid of 89,500 is paid): true when the paid total is at least the awarded total both here (scfTotalPaidUsd against scfTotalAwardedUsd) and on SCF's own page totals (every page the awards sit on, as pagePaidAtLeastAwarded on the award rows). Where only one of the two can be read, that one. null when the two disagree, which happens where SCF's page total differs from the sum of the submissions (scfPaidSplit budgets-differ), or when neither can be read. Where the paid figure does not split into tranches (mainnetTranchePaid null), true still says the money was paid out; it does not say which deliverable it was paid for.",
 	journeySummary:
@@ -1736,6 +1751,12 @@ function sorobanEra(group: string, rows: CohortProject[]) {
 	);
 	const share = (n: number) =>
 		reached ? Math.round((n / reached) * 1000) / 1000 : null;
+	// ponytail: an award with no amount (Public Goods) adds 0, so each sum is a floor
+	const usd = (f: (p: CohortProject) => boolean) =>
+		era.filter(f).reduce((s, p) => s + (p.scfTotalAwardedUsd ?? 0), 0);
+	const reading = (r: string) => (p: CohortProject) =>
+		p.launchKnownBasis === "dated" && p.day180TwoSignals === r;
+	const withReading = d.active + d.oneSignalKind + d.noActivitySeen;
 	return {
 		group,
 		launched: era.length,
@@ -1746,7 +1767,8 @@ function sorobanEra(group: string, rows: CohortProject[]) {
 		),
 		byWindowOnly: count(era, (p) => p.launchKnownBasis === "bounded"),
 		reachedDay180: dated.length - d.tooEarly,
-		withReading: d.active + d.oneSignalKind + d.noActivitySeen,
+		withReading,
+		backlog: era.length - withReading,
 		active: d.active,
 		oneSignalKind: d.oneSignalKind,
 		noActivitySeen: d.noActivitySeen,
@@ -1761,6 +1783,15 @@ function sorobanEra(group: string, rows: CohortProject[]) {
 		notLaunched: period("not-launched").length,
 		launchUnknown: period("unknown").length,
 		launchedSameTeamAsAnother: count(era, (p) => !!p.sameTeamAs),
+		scfAwardedUsd: {
+			launched: usd(() => true),
+			active: usd(reading("active")),
+			oneSignalKind: usd(reading("one signal kind")),
+			noActivitySeen: usd(reading("no activity seen")),
+			couldNotCheck: usd(reading("could not check")),
+			tooEarly: usd(reading("too early")),
+			noLaunchDay: usd((p) => p.launchKnownBasis !== "dated"),
+		},
 	};
 }
 
