@@ -3803,6 +3803,40 @@ export const GITHUB_LINK_FIX: Record<string, string> = {
 	// and renesis (an individual's account whose profile names Renesis; its
 	// two repos are unrelated forks, no Renesis org exists, and renesis.fi
 	// links no GitHub).
+	// ── 2026-12-09: rows whose code no repository we held could read. Each repo
+	// is tied to the row by the project's own site, docs, npm page or SCF
+	// submission, or by an org with the project's verified domain, and a file
+	// holding Stellar code was opened in it. Multi-chain monorepos are left
+	// out here (their Stellar folder is a small part of the repo).
+	// vaquita-fi is a personal account with no name; vaquita-labs is the org
+	// whose site is vaquita.fi, and vaquita-labs/stellar holds the Soroban code.
+	vaquita: "https://github.com/vaquita-labs/stellar",
+	// The listed repo is a one-day proof of concept on a personal account
+	// (2026-04-28). reapprotocol.com links npm @reapp-sdk/core, whose README
+	// links reapp-protocol/reapp-protocol-contracts, which redirects here. The
+	// ackrate repos are archived (last push 2026-10).
+	reapp: "https://github.com/ackrate/ackrate-protocol-contracts",
+	// M0's docs page "MGUSD on Stellar" links it as the token's minter contract.
+	mgusd: "https://github.com/m0-platform/mgusd-minter-gateway",
+	"circle-cctp-cross-chain-transfer-protocol":
+		"https://github.com/circlefin/stellar-cctp",
+	// kalien.xyz's footer links it (a personal account).
+	kalien: "https://github.com/kalepail/kalien",
+	// orionhq.run links github.com/lightgatehq in its header and footer.
+	orion: "https://github.com/lightgatehq",
+	spiko: "https://github.com/spiko-tech/stellar-contracts",
+	// The SCF submission's repo (SamirStream/stellar-demo) names this as its home.
+	"the-signal": "https://github.com/TheSignalHub/escrow-stellar",
+	upshift:
+		"https://github.com/upshift-protocol/stellar-upshift-vault-contracts",
+	// The org's verified domain is xbid.ai.
+	"xbid-ai": "https://github.com/xbid-ai",
+	azza: "https://github.com/Blocverse01/azza-stellar-modules",
+	// Linked from BIM Exchange's own SCF submission; the exchange itself is closed.
+	"bim-exchange": "https://github.com/lpvelo/BIM-Stellar",
+	// docs.crediolabs.ai links the untangledfinance org (shared with Untangled
+	// Finance), so the link names Credio's own repo, not the org.
+	"crediolabs-ai": "https://github.com/untangledfinance/oz-policy-builder",
 };
 
 /** Rebrands — name, website, and description move together so both the old
@@ -8902,6 +8936,39 @@ export const GITHUB_REPOS_ADD: Record<
 		{ owner: "BLNT-Protocol", name: "blnt-backfill-contract" },
 		{ owner: "BLNT-Protocol", name: "blnt-lockup-backfill-contract" },
 	],
+	// ── 2026-12-09: the repos behind the GITHUB_LINK_FIX block of the same
+	// date, and rows whose link was right but held no repo.
+	vaquita: [{ owner: "vaquita-labs", name: "stellar" }],
+	mgusd: [{ owner: "m0-platform", name: "mgusd-minter-gateway" }],
+	"circle-cctp-cross-chain-transfer-protocol": [
+		{ owner: "circlefin", name: "stellar-cctp" },
+	],
+	kalien: [{ owner: "kalepail", name: "kalien" }],
+	orion: [{ owner: "lightgatehq", name: "lidapters" }],
+	spiko: [{ owner: "spiko-tech", name: "stellar-contracts" }],
+	"the-signal": [{ owner: "TheSignalHub", name: "escrow-stellar" }],
+	upshift: [
+		{ owner: "upshift-protocol", name: "stellar-upshift-vault-contracts" },
+	],
+	"xbid-ai": [
+		{ owner: "xbid-ai", name: "xbid-ai" },
+		{ owner: "xbid-ai", name: "xbid-ai-escrow" },
+	],
+	azza: [{ owner: "Blocverse01", name: "azza-stellar-modules" }],
+	"bim-exchange": [{ owner: "lpvelo", name: "BIM-Stellar" }],
+	"crediolabs-ai": [{ owner: "untangledfinance", name: "oz-policy-builder" }],
+	"coala-pay": [{ owner: "pellartech", name: "coala-pay-weather-oracle" }],
+	"k3-labs": [
+		{ owner: "k3-labs", name: "stellar-data-contract" },
+		{ owner: "k3-labs", name: "stellar-increment-contract" },
+	],
+	"spectra-finance": [
+		{ owner: "perspectivefi", name: "spectra-core-stellar-public" },
+		{ owner: "perspectivefi", name: "spectra-oracles-stellar-public" },
+		{ owner: "perspectivefi", name: "spectra-stellar-bridge-public" },
+	],
+	// the org is titled "VestingLabs (TokenOps)" and @tokenops/sdk names it; archived
+	tokenops: [{ owner: "VestingLabs", name: "stellar_vesting" }],
 };
 
 /** The whole github group (orgLogin and repos), exact, for rows whose stored
@@ -8945,6 +9012,15 @@ export const GITHUB_REPOS_SET: Record<
 	// never name the same row.
 	sora: { orgLogin: null, repos: [] },
 	hermes: { orgLogin: null, repos: [] },
+	// 2026-12-09 (GITHUB_LINK_FIX reapp says why): the org moved to ackrate;
+	// the first proof of concept stays beside it.
+	reapp: {
+		orgLogin: "ackrate",
+		repos: [
+			{ owner: "ackrate", name: "ackrate-protocol-contracts" },
+			{ owner: "mks044", name: "reapp-poc" },
+		],
+	},
 };
 
 export const TYPES_ADD: Record<string, string[]> = {
