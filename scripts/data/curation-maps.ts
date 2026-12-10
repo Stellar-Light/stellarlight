@@ -8962,11 +8962,6 @@ export const GITHUB_REPOS_ADD: Record<
 		{ owner: "k3-labs", name: "stellar-data-contract" },
 		{ owner: "k3-labs", name: "stellar-increment-contract" },
 	],
-	"spectra-finance": [
-		{ owner: "perspectivefi", name: "spectra-core-stellar-public" },
-		{ owner: "perspectivefi", name: "spectra-oracles-stellar-public" },
-		{ owner: "perspectivefi", name: "spectra-stellar-bridge-public" },
-	],
 	// the org is titled "VestingLabs (TokenOps)" and @tokenops/sdk names it; archived
 	tokenops: [{ owner: "VestingLabs", name: "stellar_vesting" }],
 };
