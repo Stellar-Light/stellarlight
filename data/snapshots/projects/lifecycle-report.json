@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-09T18:58:28.951Z",
+	"generatedAt": "2026-12-10T20:53:36.692Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-09",
+	"latestSnapshot": "2026-12-10",
 	"historyStart": "2026-10-02",
-	"snapshots": 68,
+	"snapshots": 69,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -22,19 +22,19 @@
 		},
 		"scf": {
 			"listed": 729,
-			"launched": 630,
-			"markedLive": 547,
+			"launched": 628,
+			"markedLive": 545,
 			"liveOnStrongEvidence": 232,
-			"observedActive": 205,
-			"noActivityData": 235
+			"observedActive": 204,
+			"noActivityData": 234
 		},
 		"nonScf": {
 			"listed": 294,
-			"launched": 262,
-			"markedLive": 248,
+			"launched": 264,
+			"markedLive": 250,
 			"liveOnStrongEvidence": 147,
-			"observedActive": 85,
-			"noActivityData": 159
+			"observedActive": 86,
+			"noActivityData": 160
 		}
 	},
 	"cohorts": {
@@ -60,11 +60,11 @@
 			{
 				"cohort": "rounds 31-45",
 				"listed": 305,
-				"launched": 261,
-				"markedLive": 257,
+				"launched": 259,
+				"markedLive": 255,
 				"liveOnStrongEvidence": 108,
-				"observedActive": 115,
-				"noActivityData": 101
+				"observedActive": 114,
+				"noActivityData": 100
 			},
 			{
 				"cohort": "round unknown",
@@ -89,11 +89,11 @@
 			{
 				"cohort": "2026",
 				"listed": 199,
-				"launched": 171,
-				"markedLive": 163,
+				"launched": 173,
+				"markedLive": 165,
 				"liveOnStrongEvidence": 109,
-				"observedActive": 57,
-				"noActivityData": 104
+				"observedActive": 58,
+				"noActivityData": 105
 			}
 		]
 	},
