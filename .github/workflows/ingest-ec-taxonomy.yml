@@ -1,14 +1,24 @@
 name: Ingest EC taxonomy (staged)
 
 # Electric Capital crypto-ecosystems → repos index (metadata-only, tiered).
-# MANUAL DISPATCH ONLY until the staged first ingest completes — no cron.
-# Sequencing (task #116): run execute waves only once SCAN_PAT exists, so the
-# scan pipeline can keep up with the new coverage. Dry-run first, inspect the
-# wave report, then execute. Resume with skip=<offset> on BUDGET-STOPPED.
+# Monthly on the schedule, which executes. The staged first ingest finished
+# 2026-12-10; before it, the index went four months without a run (issue 2027).
+# A dispatch is a dry run unless execute=true: dry-run first, inspect the wave
+# report, then execute. Resume with skip=<offset> on BUDGET-STOPPED.
+# A scheduled run takes the whole new list (limit 5000): the repos GitHub no
+# longer serves, and renames of indexed repos, are never stored, so they stay
+# at the head of the list (about 1,475 after the first ingest).
+# ponytail: that head grows a little each month; if it nears 5000, a run reads
+# only dead names, creates nothing and stays green. Watch "remaining after this
+# run" in the log; skip known-gone names if it ever does.
 # After every execute wave the live answer-key probes gate the result: if
 # canonical references get displaced by the new rows, the run goes red.
 
 on:
+  schedule:
+    # the 2nd, 01:07 UTC: off the top of the hour, between the two-hourly code
+    # scans (:17) that share the GitHub token, and after the monthly full scan on the 1st
+    - cron: "7 1 2 * *"
   workflow_dispatch:
     inputs:
       execute:
@@ -55,12 +65,16 @@ jobs:
         with: { node-version: "24", cache: "pnpm" }
       - run: pnpm install --frozen-lockfile
       - name: Ingest wave
+        env:
+          # a scheduled run has no inputs: the whole new list, from the start
+          LIMIT: ${{ inputs.limit || '5000' }}
+          SKIP: ${{ inputs.skip || '0' }}
         run: >
           pnpm exec tsx scripts/ingest-ec-taxonomy.ts
-          --limit=${{ inputs.limit }} --skip=${{ inputs.skip }}
-          ${{ inputs.execute && '--execute' || '' }}
+          --limit="$LIMIT" --skip="$SKIP"
+          ${{ (github.event_name == 'schedule' || inputs.execute) && '--execute' || '' }}
           ${{ inputs.backfill_tiers && '--backfill-tiers' || '' }}
           ${{ inputs.sync_removals && '--sync-removals' || '' }}
       - name: Post-ingest answer-key probes (live)
-        if: inputs.execute
+        if: github.event_name == 'schedule' || inputs.execute
         run: pnpm exec tsx scripts/eval/repo-search-live-probes.ts

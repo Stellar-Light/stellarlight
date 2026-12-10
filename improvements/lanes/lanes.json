@@ -317,7 +317,7 @@
 		{
 			"id": "ingest-ec-taxonomy",
 			"workflow": "ingest-ec-taxonomy.yml",
-			"cadence": "dispatch",
+			"cadence": "cron 7 1 2 * *",
 			"executeInput": "execute",
 			"writeSet": "repos rows ingested from Electric Capital's crypto-ecosystems taxonomy (source: ec-taxonomy)",
 			"since": null

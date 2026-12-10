@@ -27,8 +27,6 @@ const DEBT = new Set<string>([
 	"curator-wallet-availability.yml:limit",
 	"db-space.yml:prune_days",
 	"gone-repos.yml:limit",
-	"ingest-ec-taxonomy.yml:limit",
-	"ingest-ec-taxonomy.yml:skip",
 	"repair-lane.yml:budget_usd",
 	"repair-lane.yml:model",
 	"repair-lane.yml:row",
