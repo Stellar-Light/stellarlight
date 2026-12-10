@@ -1717,7 +1717,7 @@ const CHECKPOINT_ENTRY = {
 		nullable: true,
 		items: { type: "string" },
 		description:
-			"SCF submissions decided inside the window, awarded or not; never counted as a kind. [] when none, null while the window is still open.",
+			"SCF submissions decided inside the window, awarded or not, and those of a round not yet decided whose submission deadline falls inside it; never counted as a kind. [] when none, null while the window is still open.",
 	},
 };
 
