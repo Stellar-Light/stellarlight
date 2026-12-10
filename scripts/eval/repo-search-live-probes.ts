@@ -25,10 +25,12 @@ const PROBES: Array<{ q: string; anyOf: string[] }> = [
 	{ q: "javascript sdk", anyOf: ["stellar/js-stellar-sdk"] },
 	{ q: "oracle", anyOf: ["reflector-network/reflector-contract"] },
 	{ q: "anchor platform", anyOf: ["stellar/anchor-platform"] },
-	// Canonical wallet-tooling set.
+	// Canonical wallet-tooling set. passkey-kit moved to stellar/passkey-kit (2026-07-30); the archived
+	// original stays acceptable while it floats.
 	{
 		q: "wallet kit",
 		anyOf: [
+			"stellar/passkey-kit",
 			"kalepail/passkey-kit",
 			"stellar/freighter",
 			"creit-tech/xbull-wallet",
@@ -40,7 +42,10 @@ const PROBES: Array<{ q: string; anyOf: string[] }> = [
 	{ q: "stellar wallets kit", anyOf: ["creit-tech/stellar-wallets-kit"] },
 	{ q: "soroswap", anyOf: ["soroswap/core", "soroswap/aggregator"] },
 	{ q: "blend lending protocol", anyOf: ["blend-capital/blend-contracts"] },
-	{ q: "passkey smart wallet", anyOf: ["kalepail/passkey-kit"] },
+	{
+		q: "passkey smart wallet",
+		anyOf: ["stellar/passkey-kit", "kalepail/passkey-kit"],
+	},
 	// Horizon split out of the monorepo (2026-09-01): the living repo is the
 	// primary answer; the archived monorepo stays acceptable while it floats.
 	{ q: "horizon api server", anyOf: ["stellar/go", "stellar/stellar-horizon"] },
