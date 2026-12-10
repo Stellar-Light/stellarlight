@@ -1823,6 +1823,19 @@
 			"pr": null,
 			"costUsd": 0,
 			"note": "agent run failed: "
+		},
+		{
+			"task": "claims",
+			"unit": "aggregate-feedback",
+			"items": [
+				"aggregate-feedback"
+			],
+			"date": "2026-12-10",
+			"run": "48436009277",
+			"outcome": "error",
+			"pr": null,
+			"costUsd": 0,
+			"note": "agent run failed: "
 		}
 	]
 }
