@@ -32,6 +32,7 @@ import {
 	type CohortHackathonEvent,
 	type CohortId,
 	type CohortProject,
+	checkpointProblems,
 	cohortRetention,
 	type Day180Chain,
 	decryptBundle,
@@ -41,6 +42,7 @@ import {
 	type JourneyTuple,
 	kindsReadable,
 	launchPeriodOf,
+	liveNowProblems,
 	MONTH_FIELDS,
 	type MonthTuple,
 	outsideCallerOf,
@@ -249,6 +251,8 @@ type V2 = Pick<
 	| "lastCommit"
 	| "day180TwoSignals"
 	| "day180SignalKinds"
+	| "checkpoints"
+	| "liveNow"
 	| "confidence"
 	| "confidenceScore"
 	| "confidenceBasis"
@@ -636,6 +640,8 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			day180Onchain: str(c.day180_onchain),
 			day180TwoSignals: x.day180TwoSignals,
 			day180SignalKinds: x.day180SignalKinds,
+			checkpoints: x.checkpoints ?? null,
+			liveNow: x.liveNow ?? null,
 			confidence: x.confidence,
 			confidenceScore: x.confidenceScore,
 			// A sign of life after a stop lowers confidence; it is a status
@@ -982,6 +988,50 @@ for (const p of projects) {
 			`${p.slug}: launch basis ${p.launchKnownBasis} with day 180 '${p.day180TwoSignals}'`,
 		);
 }
+// A dated launch, and only that, has its four checkpoints; each follows its
+// own contract (dates, window, a reading that follows from its two lists);
+// and day 180 there is the day-180 reading with SCF left out.
+const readingsTo = v2.asOfDates.operatingAndDay180ReadingsTo;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(readingsTo ?? ""))
+	throw new Error(`no readings date to check the checkpoints against`);
+for (const p of projects) {
+	if (!p.inCohort) continue;
+	if ((p.launchKnownBasis === "dated") !== (p.checkpoints?.length === 4))
+		throw new Error(
+			`${p.slug}: launch basis ${p.launchKnownBasis} with ${p.checkpoints?.length ?? "no"} checkpoints`,
+		);
+	const bad = checkpointProblems(p, readingsTo);
+	if (bad.length) throw new Error(`checkpoints: ${bad.join("; ")}`);
+	const c180 = p.checkpoints?.find((c) => c.day === 180);
+	const noScf = (p.day180SignalKinds ?? [])
+		.filter((k) => k !== "SCF")
+		.sort()
+		.join();
+	const seen = c180?.kinds
+		?.filter((k) => k !== "used by others")
+		.sort()
+		.join();
+	if (c180 && c180.reading !== "too early" && seen !== noScf)
+		throw new Error(
+			`${p.slug}: checkpoint 180 kinds ${c180.kinds} differ from day 180 without SCF (${noScf})`,
+		);
+}
+// Live now: every project in the cohort, and only those, reads the same closed window.
+const nowWindows = new Set<string>();
+for (const p of projects) {
+	if (!p.inCohort !== !p.liveNow)
+		throw new Error(
+			`${p.slug}: inCohort ${p.inCohort} with live now ${!!p.liveNow}`,
+		);
+	const bad = liveNowProblems(p, readingsTo);
+	if (bad.length) throw new Error(`live now: ${bad.join("; ")}`);
+	if (p.liveNow)
+		nowWindows.add(`${p.liveNow.windowFrom} to ${p.liveNow.windowTo}`);
+}
+if (nowWindows.size !== 1)
+	throw new Error(
+		`live now reads ${nowWindows.size} windows: ${[...nowWindows]}`,
+	);
 // The project row and the awards list tell one story about SCF: who is
 // funded, how many awards, each Build award's paid share, the mainnet tranche.
 for (const p of projects) {

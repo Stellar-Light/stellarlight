@@ -33,6 +33,16 @@ export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-09",
 		surfaces: ["api"],
+		version: "spec@1.9.179",
+		type: "added",
+		summary:
+			"Partner-only cohort data: each dated launch now carries a reading at day 30, 90, 180 and 365 after launch, and every project in the cohort a live-now reading over its last 61 days. A new list serves the checkpoints one row each, with CSV, and the retention answer counts them by launch year and by checkpoint year, and live now by launch year.",
+		detail:
+			"No public operation changed. A checkpoint is the two-kinds rule read in a window of 30 days either side, with SCF never counted as a kind: an award or a payment is the funder's act, not the project's activity. Used by others is a kind, seen two ways (usedByOthersSource): for a developer tool, a public repository outside the tool's own organisation that listed the tool's package at a commit a person made inside the window; for any project, an account outside the team using it on chain. The second comes from the same transactions as on-chain, so the table also counts activeWithoutOutsideCallers. At day 30, 90 and 365 contract events are counted by exact day from SDF's public ledger files. Each entry says which kinds were seen, which could be read at all, and whether a person has to settle it; its reading follows from those two lists alone, and the build refuses a row where it does not. GET /api/cohort/checkpoints lists every checkpoint as a row and takes needsReview=true for the review list. The table gives a floor and a ceiling for the active share and names the projects it leaves out for want of a dated launch. One existing field moved: day-180 code activity now counts as read only where every repository holding the project's Stellar code could be read, which lowered the confidence of a few records from high to medium. Live now (liveNow on each cohort project, liveNowTable on /api/cohort/retention) reads the same rule over one 61-day window ending on the last day every source holds, for every project in the cohort, launch date or not: the older projects and those whose launch day is not known are read too.",
+	},
+	{
+		date: "2026-12-09",
+		surfaces: ["api"],
 		version: "spec@1.9.178",
 		type: "fixed",
 		summary:

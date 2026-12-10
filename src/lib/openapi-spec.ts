@@ -101,6 +101,10 @@ import { NOT_CARRIED_REASONS } from "./scf-round-counts";
 import {
 	AWARD_TYPES,
 	BUILDER_SUPPORT,
+	CHECKPOINT_DAYS,
+	CHECKPOINT_GROUPS,
+	CHECKPOINT_KINDS,
+	CHECKPOINT_READINGS,
 	COHORT_DEFINITIONS,
 	COHORT_ENDPOINTS,
 	COHORT_ENTRY_BASES,
@@ -124,6 +128,7 @@ import {
 	READABLE_KINDS,
 	SIGNAL_KINDS,
 	TRUE_FALSE_UNKNOWN,
+	USED_BY_OTHERS_SOURCES,
 	WINDOW_CONCLUSIONS,
 } from "./sdf-cohort";
 import {
@@ -1646,6 +1651,76 @@ const ci = (description: string) => ({
 	nullable: true,
 	description,
 });
+/** One checkpoint of a project: on the project row, and beside the project's own fields in /api/cohort/checkpoints. */
+const CHECKPOINT_ENTRY_REQUIRED = [
+	"day",
+	"date",
+	"windowFrom",
+	"windowTo",
+	"reading",
+	"kinds",
+	"kindsRead",
+	"needsReview",
+	"usedByOthersEvidence",
+	"usedByOthersSource",
+	"scfApplications",
+];
+const CHECKPOINT_ENTRY = {
+	day: { type: "integer", enum: [...CHECKPOINT_DAYS] },
+	date: {
+		type: "string",
+		format: "date",
+		description: "The launch date plus day.",
+	},
+	windowFrom: { type: "string", format: "date" },
+	windowTo: { type: "string", format: "date" },
+	reading: {
+		type: "string",
+		enum: [...CHECKPOINT_READINGS],
+		description:
+			"Follows from kinds and kindsRead alone: active with two or more kinds seen, one signal kind with one, no activity seen with none where every kind the project needs was read, could not check with none where one was not, too early while the window is open.",
+	},
+	kinds: {
+		type: "array",
+		nullable: true,
+		items: { type: "string", enum: [...CHECKPOINT_KINDS] },
+		description:
+			"The kinds seen in the window; [] when none, null while the window is still open.",
+	},
+	kindsRead: {
+		type: "array",
+		nullable: true,
+		items: { type: "string", enum: [...CHECKPOINT_KINDS] },
+		description:
+			"The kinds a source could read in the window at all; a kind missing here was not looked at, which is not quiet. null while the window is still open.",
+	},
+	needsReview: {
+		type: "boolean",
+		description:
+			"true on any reading but active where a kind the project needs was not read (code and the chain; for a tool, code and either its use by others or its chain): a floor a person has to settle.",
+	},
+	usedByOthersEvidence: {
+		type: "string",
+		nullable: true,
+		description:
+			"What shows used by others where it was seen: for a tool's packages, the manifest of a public repository outside the tool's own organisation at a commit a person made inside the window; for outside callers, the months and a transaction an account outside the team sent or signed. null otherwise. meta.definitions.checkpoints says what this read cannot see.",
+	},
+	usedByOthersSource: {
+		type: "string",
+		nullable: true,
+		enum: [...USED_BY_OTHERS_SOURCES, null],
+		description:
+			"Where used by others was seen: packages (a tool's package in other teams' code) or outside callers (an account outside the team using the project on chain, read from the same transactions as on-chain). null where it was not seen.",
+	},
+	scfApplications: {
+		type: "array",
+		nullable: true,
+		items: { type: "string" },
+		description:
+			"SCF submissions decided inside the window, awarded or not, and those of a round not yet decided whose submission deadline falls inside it; never counted as a kind. [] when none, null while the window is still open.",
+	},
+};
+
 const COHORT_PROJECT = {
 	type: "object",
 	description:
@@ -1944,6 +2019,31 @@ const COHORT_PROJECT = {
 			items: { type: "string", enum: [...SIGNAL_KINDS] },
 			description:
 				"The signal kinds seen in the day 150 to 210 window; [] when none; null outside the cohort.",
+		},
+		liveNow: {
+			type: "object",
+			nullable: true,
+			description:
+				"Live now (meta.definitions.liveNow): the checkpoint rule over one 61-day window ending on the last day every source holds, for every project in the cohort, launch date or not. Same fields as a checkpoint without day and date; never too early. null outside the cohort.",
+			required: CHECKPOINT_ENTRY_REQUIRED.filter(
+				(k) => k !== "day" && k !== "date",
+			),
+			properties: Object.fromEntries(
+				Object.entries(CHECKPOINT_ENTRY).filter(
+					([k]) => k !== "day" && k !== "date",
+				),
+			),
+		},
+		checkpoints: {
+			type: "array",
+			nullable: true,
+			description:
+				"Live at day 30, 90, 180 and 365 after a dated launch, one entry each (meta.definitions.checkpoints): two kinds of activity in a window of 30 days either side, SCF never a kind, and for a tool its use by others. null with no dated launch.",
+			items: {
+				type: "object",
+				required: CHECKPOINT_ENTRY_REQUIRED,
+				properties: CHECKPOINT_ENTRY,
+			},
 		},
 		confidence: {
 			type: "string",
@@ -16650,7 +16750,14 @@ export const partnerSpec: OpenAPISpec = {
 							"application/json": {
 								schema: {
 									type: "object",
-									required: ["meta", "what", "answer", "start", "questions", "headline"],
+									required: [
+										"meta",
+										"what",
+										"answer",
+										"start",
+										"questions",
+										"headline",
+									],
 									properties: {
 										meta: { $ref: "#/components/schemas/CohortMeta" },
 										what: { type: "string" },
@@ -16725,6 +16832,141 @@ export const partnerSpec: OpenAPISpec = {
 					"400": COHORT_400,
 					"401": COHORT_401,
 					"429": COHORT_429,
+					"503": COHORT_503,
+				},
+			},
+		},
+		"/api/cohort/checkpoints": {
+			get: {
+				operationId: "listCohortCheckpoints",
+				tags: ["Partner-only"],
+				summary: "One row per project and checkpoint",
+				description:
+					"Needs a key on the cohort allowlist (401 without one). Whether each dated launch was live at day 30, 90, 180 and 365: the reading, the kinds seen and read, and whether a person has to settle it. The list behind checkpointTable on /api/cohort/retention; needsReview=true is the review list.",
+				"x-partner-only": true,
+				security: COHORT_SECURITY,
+				parameters: [
+					COHORT_SLUGS,
+					{
+						name: "launchYear",
+						in: "query",
+						description: "Launches of this year, e.g. 2026.",
+						schema: { type: "integer" },
+					},
+					{
+						name: "checkpointYear",
+						in: "query",
+						description: "Checkpoints whose date falls in this year.",
+						schema: { type: "integer" },
+					},
+					{
+						name: "day",
+						in: "query",
+						description: "One checkpoint day.",
+						schema: { type: "integer", enum: [...CHECKPOINT_DAYS] },
+					},
+					{
+						name: "reading",
+						in: "query",
+						description: "One reading.",
+						schema: { type: "string", enum: [...CHECKPOINT_READINGS] },
+					},
+					{
+						name: "needsReview",
+						in: "query",
+						description:
+							"true: the checkpoints a person has to settle. false: those a program settled.",
+						schema: { type: "boolean" },
+					},
+					{
+						name: "limit",
+						in: "query",
+						description: "Rows per page (default 1000, max 5000).",
+						schema: { type: "integer", default: 1000, maximum: 5000 },
+					},
+					{
+						name: "offset",
+						in: "query",
+						description: "Rows to skip.",
+						schema: { type: "integer", default: 0, minimum: 0 },
+					},
+					COHORT_FORMAT,
+				],
+				responses: {
+					"200": {
+						description:
+							"Rows by project, then checkpoint day, with meta.counts.",
+						content: {
+							"application/json": {
+								schema: {
+									type: "object",
+									required: ["meta", "checkpoints"],
+									properties: {
+										meta: {
+											allOf: [
+												{ $ref: "#/components/schemas/CohortMeta" },
+												{
+													type: "object",
+													properties: {
+														filters: {
+															type: "object",
+															description:
+																"Echo of the request parameters; absent = not applied.",
+															properties: {
+																slug: {
+																	type: "array",
+																	items: { type: "string" },
+																},
+																launchYear: { type: "integer" },
+																checkpointYear: { type: "integer" },
+																day: { type: "integer" },
+																reading: { type: "string" },
+																needsReview: { type: "boolean" },
+																limit: { type: "integer" },
+																offset: { type: "integer" },
+															},
+														},
+														unknownSlugs: COHORT_UNKNOWN_SLUGS,
+														counts: {
+															type: "object",
+															description:
+																"total = rows matching every filter before limit and offset; returned = rows in this page.",
+															properties: {
+																returned: { type: "integer" },
+																total: { type: "integer" },
+																nextOffset: {
+																	type: "integer",
+																	nullable: true,
+																	description:
+																		"The offset of the next page, null on the last one.",
+																},
+															},
+														},
+														order: { type: "string" },
+														definitions: {
+															type: "object",
+															properties: {
+																checkpoints: { type: "string" },
+																checkpointRows: { type: "string" },
+															},
+														},
+													},
+												},
+											],
+										},
+										checkpoints: {
+											type: "array",
+											items: { $ref: "#/components/schemas/CohortCheckpoint" },
+										},
+									},
+								},
+							},
+						},
+					},
+					"400": COHORT_400,
+					"401": COHORT_401,
+					"429": COHORT_429,
+					"404": COHORT_404,
 					"503": COHORT_503,
 				},
 			},
@@ -17844,6 +18086,120 @@ export const partnerSpec: OpenAPISpec = {
 												},
 											],
 										},
+										checkpointTable: {
+											type: "object",
+											description:
+												"Checkpoints counted by reading (meta.definitions.checkpointTable): by launch year, where the four days of a year follow one set of launches, and by the calendar year the checkpoint date falls in, where they do not.",
+											required: ["byLaunchYear", "byCheckpointYear", "leftOut"],
+											properties: {
+												byLaunchYear: {
+													type: "array",
+													items: {
+														$ref: "#/components/schemas/CohortCheckpointRow",
+													},
+												},
+												byCheckpointYear: {
+													type: "array",
+													items: {
+														$ref: "#/components/schemas/CohortCheckpointRow",
+													},
+												},
+												leftOut: {
+													type: "object",
+													description:
+														"The cohort's projects with no dated launch: they have no checkpoints and are in no row.",
+													required: [
+														"withoutDatedLaunch",
+														"launchBoundedInsideOneYear",
+														"launchBoundedOtherwise",
+														"noLaunchBound",
+													],
+													properties: {
+														withoutDatedLaunch: { type: "integer" },
+														launchBoundedInsideOneYear: {
+															type: "array",
+															description:
+																"Launches proved to fall inside one calendar year, with no day known.",
+															items: {
+																type: "object",
+																required: ["year", "projects"],
+																properties: {
+																	year: { type: "integer" },
+																	projects: { type: "integer" },
+																},
+															},
+														},
+														launchBoundedOtherwise: { type: "integer" },
+														noLaunchBound: { type: "integer" },
+													},
+												},
+											},
+										},
+										liveNowTable: {
+											type: "object",
+											description:
+												"Live now counted by reading (meta.definitions.liveNowTable): one row per group and launch year, every project in the cohort read over the same window.",
+											required: ["windowFrom", "windowTo", "rows"],
+											properties: {
+												windowFrom: {
+													type: "string",
+													format: "date",
+													nullable: true,
+												},
+												windowTo: {
+													type: "string",
+													format: "date",
+													nullable: true,
+												},
+												rows: {
+													type: "array",
+													items: {
+														type: "object",
+														required: [
+															"launched",
+															"group",
+															"projects",
+															"active",
+															"activeWithoutOutsideCallers",
+															"oneSignalKind",
+															"noActivitySeen",
+															"couldNotCheck",
+															"needsReview",
+															"activeShareFloor",
+															"activeShareCeiling",
+															"smallGroup",
+														],
+														properties: {
+															launched: {
+																type: "string",
+																description:
+																	"any (every project), a launch year such as 2025, or no dated launch.",
+															},
+															group: {
+																type: "string",
+																enum: [...CHECKPOINT_GROUPS],
+															},
+															projects: { type: "integer" },
+															active: { type: "integer" },
+															activeWithoutOutsideCallers: { type: "integer" },
+															oneSignalKind: { type: "integer" },
+															noActivitySeen: { type: "integer" },
+															couldNotCheck: { type: "integer" },
+															needsReview: { type: "integer" },
+															activeShareFloor: {
+																type: "number",
+																nullable: true,
+															},
+															activeShareCeiling: {
+																type: "number",
+																nullable: true,
+															},
+															smallGroup: { type: "boolean" },
+														},
+													},
+												},
+											},
+										},
 										cohort: { $ref: "#/components/schemas/CohortCounts" },
 										scf: {
 											allOf: [
@@ -18229,6 +18585,103 @@ export const partnerSpec: OpenAPISpec = {
 		schemas: {
 			...(spec.components.schemas as Record<string, unknown>),
 			CohortProject: COHORT_PROJECT,
+			CohortCheckpointRow: {
+				type: "object",
+				description:
+					"One year, checkpoint day and group of the checkpoint counts (meta.definitions.checkpointTable). year is the launch year in byLaunchYear and the checkpoint date's year in byCheckpointYear.",
+				required: [
+					"year",
+					"day",
+					"group",
+					"windowClosed",
+					"windowStillOpen",
+					"active",
+					"activeWithoutOutsideCallers",
+					"oneSignalKind",
+					"noActivitySeen",
+					"couldNotCheck",
+					"needsReview",
+					"activeShareFloor",
+					"activeShareCeiling",
+					"smallGroup",
+				],
+				properties: {
+					year: { type: "integer" },
+					day: { type: "integer", enum: [...CHECKPOINT_DAYS] },
+					group: { type: "string", enum: [...CHECKPOINT_GROUPS] },
+					windowClosed: {
+						type: "integer",
+						description:
+							"Checkpoints whose window has closed: active + oneSignalKind + noActivitySeen + couldNotCheck.",
+					},
+					windowStillOpen: {
+						type: "integer",
+						description: "Checkpoints not yet readable (reading too early).",
+					},
+					active: { type: "integer" },
+					activeWithoutOutsideCallers: {
+						type: "integer",
+						description:
+							"The active rows that stay active without an outside caller as a kind: outside callers are read from the same transactions as on-chain, so this is the count where every kind comes from a separate source.",
+					},
+					oneSignalKind: { type: "integer" },
+					noActivitySeen: { type: "integer" },
+					couldNotCheck: { type: "integer" },
+					needsReview: {
+						type: "integer",
+						description: "Closed rows a person has to settle.",
+					},
+					activeShareFloor: {
+						type: "number",
+						nullable: true,
+						description:
+							"active / windowClosed; null where no window has closed.",
+					},
+					activeShareCeiling: {
+						type: "number",
+						nullable: true,
+						description:
+							"(active + needsReview) / windowClosed: every row needing review counted as active.",
+					},
+					smallGroup: {
+						type: "boolean",
+						description:
+							"Fewer than 20 closed windows: one project moves the share by more than 5 points.",
+					},
+				},
+			},
+			CohortCheckpoint: {
+				type: "object",
+				description:
+					"One cohort project at one checkpoint (meta.definitions.checkpointRows): the checkpoint entry of the project row with the project's own fields beside it.",
+				required: [
+					"slug",
+					"name",
+					"category",
+					"scfAwarded",
+					"launchDate",
+					"launchYear",
+					"checkpointYear",
+					...CHECKPOINT_ENTRY_REQUIRED,
+				],
+				properties: {
+					slug: { type: "string" },
+					name: { type: "string", nullable: true },
+					category: { type: "string", nullable: true },
+					scfAwarded: {
+						type: "boolean",
+						description:
+							"Funded by SCF at any time, also after the checkpoint.",
+					},
+					launchDate: { type: "string", format: "date" },
+					launchYear: { type: "integer" },
+					checkpointYear: {
+						type: "integer",
+						description: "The year the checkpoint date falls in.",
+					},
+					...CHECKPOINT_ENTRY,
+				},
+			},
 			CohortCounts: {
 				type: "object",
 				description:
