@@ -4203,6 +4203,12 @@ export const LOGO_SET: Record<
 		file: "public/projects/logos/arkafund.png",
 		note: "Arka.fund's own arrow mark, cut square from the wordmark its site serves (arka.fund/logo-arkafund.png) on the site's own background (#0f172a); the site has no favicon or X account; the stored file was Dogstar's mark",
 	},
+	// Owner-flagged 2026-12-11: Freighter was renamed Varial on 2026-10-29 (see
+	// REBRANDS) but still showed Freighter's purple key.
+	freighter: {
+		file: "public/projects/logos/varial.png",
+		note: "Varial's own square app icon, rendered from the varial-icon.svg its site serves (varialwallet.com/images/varial-icon.svg); replaces Freighter's key after the 2026-10-29 rename",
+	},
 	// Seeded 2026-11-24: the ORG_LOGO blnt.trade's stellar.toml names (PNG,
 	// served 200 that day).
 	blnt: {
