@@ -175,4 +175,55 @@ describe("builderCodeActivity attribution", () => {
 		expect(out.get("alice")?.commits90d).toBe(50);
 		expect(out.get("bob")?.commits90d ?? 0).toBe(0);
 	});
+
+	it("gives a repo to every builder in the call who committed to it, not one", async () => {
+		// 2026-12-11: read alone, one builder contributed to offer-hub and
+		// kindfi; in the 200-row listing both were gone, because the repo's
+		// one slot went to another builder on the page (its owner, a builder
+		// who declared it, or whoever contributed first).
+		const builders: BuilderLike[] = [
+			{ github_username: "owner1" },
+			{
+				github_username: "declarer",
+				projects: [{ repos: [{ full_name: "org/app" }] }],
+			},
+			{
+				github_username: "first",
+				contributions: [
+					{ fullName: "org/app", commits12m: 5 },
+					{ fullName: "owner1/tool", commits12m: 2 },
+				],
+			},
+			{
+				github_username: "second",
+				contributions: [{ fullName: "org/app", commits12m: 7 }],
+			},
+		];
+		const payload = fakePayload({
+			repos: [
+				repo("org/app", { commits90d: 40, projectSlug: "app" }),
+				repo("owner1/tool", { commits90d: 9, projectSlug: "tool" }),
+			],
+			projects: [
+				{ slug: "app", name: "App", github: {} },
+				{ slug: "tool", name: "Tool", github: {} },
+			],
+		});
+		const out = await builderCodeActivity(payload, builders);
+		for (const login of ["declarer", "first", "second"])
+			expect([...(out.get(login)?.contributesTo.keys() ?? [])]).toContain(
+				"app",
+			);
+		expect(out.get("first")?.contributedCommits12m).toBe(7);
+		expect(out.get("second")?.contributedCommits12m).toBe(7);
+		expect(out.get("declarer")?.repos[0]?.via).toBe("declared");
+		// the owner still builds their own repo; the contributor only contributes
+		expect([...(out.get("owner1")?.projects.keys() ?? [])]).toEqual(["tool"]);
+		expect(out.get("owner1")?.commits90d).toBe(9);
+		expect([...(out.get("first")?.contributesTo.keys() ?? [])].sort()).toEqual([
+			"app",
+			"tool",
+		]);
+		expect(out.get("first")?.projects.size).toBe(0);
+	});
 });
