@@ -116,6 +116,8 @@ import {
 	EVENTS_BAR,
 	HACKATHON_TABLES,
 	ID_KINDS,
+	ID_SEARCH_METHODS,
+	ID_SEARCH_STATES,
 	ID_TIERS,
 	JOURNEY_STAGES,
 	LAUNCH_EVIDENCE,
@@ -127,6 +129,7 @@ import {
 	PUBLISHED,
 	READABLE_KINDS,
 	SIGNAL_KINDS,
+	TEAM_ADDRESS_REASONS,
 	TRUE_FALSE_UNKNOWN,
 	USED_BY_OTHERS_SOURCES,
 	WINDOW_CONCLUSIONS,
@@ -2256,6 +2259,51 @@ const COHORT_PROJECT = {
 				},
 			},
 		},
+		contractsWeaker: {
+			type: "integer",
+			description:
+				"Contracts tied at the weaker tier: named on its own pages or sharing its deployer only (meta.definitions.contractsWeaker; each one in GET /api/cohort/contracts?tier=weaker). Never part of contracts or the launch date.",
+		},
+		teamAddressesToExclude: {
+			type: "array",
+			description:
+				"Every address the on-chain readings leave out as the team's, with why (meta.definitions.teamAddressesToExclude). Holds every deployersToExclude address. [] means none we hold.",
+			items: {
+				type: "object",
+				properties: {
+					address: { type: "string" },
+					reasons: {
+						type: "array",
+						items: { type: "string", enum: [...TEAM_ADDRESS_REASONS] },
+					},
+					evidence: {
+						type: "string",
+						description: "What shows it is the team's, one clause per reason.",
+					},
+				},
+			},
+		},
+		idSearch: {
+			type: "string",
+			enum: [...ID_SEARCH_STATES],
+			description:
+				"Whether we searched for its own on-chain ids (meta.definitions.idSearch): found, checked, none found (looked and found none), or not yet checked (an empty onchainIds then says nothing).",
+		},
+		idSearchMethods: {
+			type: "array",
+			description:
+				"The searches behind idSearch, each with its day. [] when none ran, or for a found project whose ids came from the contract map.",
+			items: {
+				type: "object",
+				properties: {
+					how: { type: "string", enum: [...ID_SEARCH_METHODS] },
+					on: { type: "string", format: "date" },
+				},
+			},
+		},
+		idSearchNote: cs(
+			"Why none was found, when we know; for found, how many of its own were found after onchainIds was built and are not in it yet. null otherwise.",
+		),
 		usage: {
 			type: "array",
 			nullable: true,
