@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-10T20:53:36.692Z",
+	"generatedAt": "2026-12-11T21:58:31.227Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-10",
+	"latestSnapshot": "2026-12-11",
 	"historyStart": "2026-10-02",
-	"snapshots": 69,
+	"snapshots": 70,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
