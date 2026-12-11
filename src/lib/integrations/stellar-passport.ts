@@ -4,6 +4,7 @@
  * This module provides functions to interact with the Stellar Passport API
  * for fetching and syncing builder profiles.
  */
+import { xHandleOf } from "@/lib/hackathon-build-links";
 
 export interface PassportBuilder {
 	github_username: string | null;
@@ -168,6 +169,17 @@ export function isPublicBuilder(b: { visibility?: string | null }): boolean {
 }
 
 /**
+ * The bare X handle from what Passport holds. People type a handle, an
+ * @handle or a whole profile link there (2026-12-11: 18 links and 8 @handles
+ * in 200 filled fields, one of which the profile page turned into a dead
+ * link). Anything that is not a profile link is kept as typed.
+ */
+export function passportXHandle(raw: string | null | undefined): string {
+	const typed = (raw ?? "").trim();
+	return xHandleOf(typed) ?? typed.replace(/^@/, "");
+}
+
+/**
  * Transforms Passport builder data to Payload CMS format
  */
 export function transformBuilderForPayload(builder: PassportBuilder) {
@@ -179,7 +191,7 @@ export function transformBuilderForPayload(builder: PassportBuilder) {
 		role_title: builder.role_title || "",
 		location: builder.location || "",
 		website_url: builder.website_url || "",
-		twitter_handle: builder.twitter_handle || "",
+		twitter_handle: passportXHandle(builder.twitter_handle),
 		telegram_handle: builder.telegram_handle || "",
 		discord_handle: builder.discord_handle || "",
 		stellar_address: builder.stellar_address || "",
