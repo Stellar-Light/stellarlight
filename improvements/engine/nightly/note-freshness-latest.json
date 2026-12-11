@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-10T21:34:05.859Z",
+	"generatedAt": "2026-12-11T22:37:15.797Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -19,7 +19,7 @@
 		},
 		{
 			"probe": "note-stale:coinfabrik/scout-soroban:crates:cargo-scout-audit",
-			"note": "note (asOf 2026-09-02) cites 0.3.16; registry latest is 0.3.17 (published 2026-09-25)",
+			"note": "note (asOf 2026-09-02) cites 0.3.16; registry latest is 0.3.19 (published 2026-12-11)",
 			"surface": "code"
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-10 (published 2026-12-10)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-11 (published 2026-12-11)",
 			"surface": "code"
 		},
 		{
@@ -149,7 +149,7 @@
 		},
 		{
 			"probe": "note-stale:soneso/kmp-stellar-sdk:maven:com.soneso.stellar:stellar-sdk",
-			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.19.0 (published 2026-11-26)",
+			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.20.0 (published 2026-12-11)",
 			"surface": "code"
 		},
 		{
@@ -304,7 +304,7 @@
 		},
 		{
 			"probe": "note-stale:Soneso/stellar_wallet_flutter_sdk:pub:stellar_wallet_flutter_sdk",
-			"note": "note (asOf 2026-09-14) cites 1.1.4; registry latest is 1.1.10 (published 2026-11-27)",
+			"note": "note (asOf 2026-09-14) cites 1.1.4; registry latest is 1.1.11 (published 2026-12-11)",
 			"surface": "code"
 		},
 		{
@@ -324,7 +324,7 @@
 		},
 		{
 			"probe": "note-stale:nirvana-labs/nirvana-typescript:npm:@nirvana-labs/nirvana",
-			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.5.1 (published 2026-12-09)",
+			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.6.0 (published 2026-12-10)",
 			"surface": "code"
 		},
 		{
@@ -400,6 +400,11 @@
 		{
 			"probe": "note-predates-archival:MetaMask/snap-stellar-wallet",
 			"note": "public note asOf 2026-09-14; repo archived 2026-10-09 — the note describes a live repo",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:Zerie5/lulpay-campaign-contract",
+			"note": "public note asOf 2026-09-14; github.com/Zerie5/lulpay-campaign-contract is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{
