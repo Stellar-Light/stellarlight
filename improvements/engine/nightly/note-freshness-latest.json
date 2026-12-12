@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-11T22:37:15.797Z",
+	"generatedAt": "2026-12-12T21:14:42.467Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -148,18 +148,8 @@
 			"surface": "code"
 		},
 		{
-			"probe": "note-stale:soneso/kmp-stellar-sdk:maven:com.soneso.stellar:stellar-sdk",
-			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.20.0 (published 2026-12-11)",
-			"surface": "code"
-		},
-		{
 			"probe": "note-stale:soneso/stellar_flutter_sdk:pub:stellar_flutter_sdk",
 			"note": "note (asOf 2026-09-01) cites 3.6.0; registry latest is 3.14.0 (published 2026-12-10)",
-			"surface": "code"
-		},
-		{
-			"probe": "note-stale:lightsail-network/java-stellar-sdk-android-spi:maven:network.lightsail:stellar-sdk-android-spi",
-			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -190,11 +180,6 @@
 		{
 			"probe": "note-stale:horizontalsystems/stellar-web-sdk:npm:stellar-web-sdk",
 			"note": "note (asOf 2026-09-07) cites 0.2.0; registry latest is 0.2.1 (published 2026-09-16)",
-			"surface": "code"
-		},
-		{
-			"probe": "note-stale:lightsail-network/java-stellar-sdk:maven:network.lightsail:stellar-sdk",
-			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -239,7 +224,7 @@
 		},
 		{
 			"probe": "note-stale:Scopuly/x402-stellar-guard:npm:@scopuly/x402-stellar-guard",
-			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.2.1 (published 2026-12-02)",
+			"note": "note (asOf 2026-09-14) cites 0.1.0; registry latest is 0.3.0 (published 2026-12-12)",
 			"surface": "code"
 		},
 		{

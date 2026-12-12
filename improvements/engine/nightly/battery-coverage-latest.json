@@ -1,11 +1,5 @@
 {
-	"generatedAt": "2026-12-11T22:36:35.466Z",
+	"generatedAt": "2026-12-12T21:14:01.595Z",
 	"detector": "battery-coverage",
-	"failures": [
-		{
-			"probe": "battery:q-consumer-apps-spend-save-send",
-			"note": "top 0.50 < 0.6 via projects/confidence for \"Which consumer apps or cards let people spend, save, or send money on Stellar, a\" (retail-consumer); best: digitpay-finance",
-			"surface": "corpus"
-		}
-	]
+	"failures": []
 }

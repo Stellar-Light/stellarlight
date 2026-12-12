@@ -1,57 +1,57 @@
 {
-	"generatedAt": "2026-12-11T22:38:01.184Z",
-	"total": 1172,
+	"generatedAt": "2026-12-12T21:15:27.159Z",
+	"total": 1176,
 	"open": 82,
-	"refreshQueue": 182,
+	"refreshQueue": 179,
 	"blockedUpstream": 17,
 	"lagPastGrace": {
 		"count": 11,
 		"graceDays": 20,
-		"oldestDays": 142,
+		"oldestDays": 143,
 		"probes": [
 			{
 				"id": "raven-routing:reflector-oracle-on-stellar",
-				"days": 142
+				"days": 143
 			},
 			{
 				"id": "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
-				"days": 142
+				"days": 143
 			},
 			{
 				"id": "raven-routing:how-does-the-blend-lending-pool-calculate-intere",
-				"days": 105
+				"days": 106
 			},
 			{
 				"id": "raven-routing:who-gives-out-grants-for-building-on-stellar",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:show-me-some-example-stellar-projects-i-can-copy",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:which-stellar-wallets-support-soroban-contracts",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:which-stellar-projects-had-a-smart-contract-audi",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:how-does-blend-calculate-interest-accrual",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:which-anchors-actually-implement-sep-24",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:how-much-has-the-stellar-community-fund-awarded-",
-				"days": 98
+				"days": 99
 			},
 			{
 				"id": "raven-routing:which-verticals-on-stellar-have-the-least-compet",
-				"days": 98
+				"days": 99
 			}
 		]
 	},
@@ -59,34 +59,34 @@
 		"raven-scorer": 6,
 		"raven-catalog-lag": 11
 	},
-	"closed": 891,
+	"closed": 898,
 	"verified": 7,
-	"cleared": 884,
+	"cleared": 891,
 	"clearedByReprobe": 216,
-	"clearedOnSilence": 668,
+	"clearedOnSilence": 675,
 	"closingRate": 0.19,
 	"silenceShare": 0.57,
 	"recurrence": {
-		"reopened": 22,
+		"reopened": 20,
 		"reopenedShareOfClosures": 0.02,
 		"regressedFromVerified": 0,
 		"recurredAfterSilence": {
 			"last30d": {
-				"newFindings": 237,
-				"recurred": 204,
-				"ratePct": 86.1
+				"newFindings": 232,
+				"recurred": 200,
+				"ratePct": 86.2
 			},
 			"lifetime": {
-				"newFindings": 1172,
-				"recurred": 572,
-				"ratePct": 48.8
+				"newFindings": 1176,
+				"recurred": 576,
+				"ratePct": 49
 			}
 		}
 	},
-	"oldestOpenDays": 36,
+	"oldestOpenDays": 143,
 	"inWave": 0,
-	"highOpen": 79,
-	"staleHighOpen": 2,
+	"highOpen": 80,
+	"staleHighOpen": 4,
 	"bySurface": [
 		{
 			"surface": "code",
@@ -96,11 +96,11 @@
 		{
 			"surface": "directory",
 			"open": 5,
-			"total": 295
+			"total": 299
 		},
 		{
 			"surface": "retrieval",
-			"open": 1,
+			"open": 2,
 			"total": 350
 		},
 		{
@@ -114,14 +114,14 @@
 			"total": 39
 		},
 		{
-			"surface": "corpus",
-			"open": 1,
-			"total": 29
-		},
-		{
 			"surface": "scf",
 			"open": 0,
 			"total": 16
+		},
+		{
+			"surface": "corpus",
+			"open": 0,
+			"total": 29
 		}
 	],
 	"unverifiedOpen": 17,
@@ -129,10 +129,17 @@
 		{
 			"source": "raven-routing",
 			"open": 17,
-			"days": 88
+			"days": 89
 		}
 	],
 	"topOpen": [
+		{
+			"id": "golden-eval:capability-custody-identity",
+			"surface": "retrieval",
+			"source": "golden-eval",
+			"probe": "capability-custody-identity",
+			"severity": "high"
+		},
 		{
 			"id": "packet-recheck:one-click-http-404",
 			"surface": "directory",
@@ -180,13 +187,6 @@
 			"surface": "code",
 			"source": "gone-repos",
 			"probe": "Dione-b/Stellar-Notify",
-			"severity": "high"
-		},
-		{
-			"id": "gone-repos:fabiansanchezd-aval",
-			"surface": "code",
-			"source": "gone-repos",
-			"probe": "FabianSanchezD/aval",
 			"severity": "high"
 		}
 	]
