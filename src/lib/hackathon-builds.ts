@@ -699,8 +699,8 @@ async function readStoredBuilds(): Promise<IndexedBuild[] | null> {
  * submissions across pages; a resubmission gets a new id with the same name
  * and the same repo link in the same event). Two submissions that share a
  * name and link different repos are two builds: on 2026-12-11 the name alone
- * dropped four (StellarMind, Query402, Solvent and StellarProof were each
- * entered twice, by different people). Team lists are not stored, so two
+ * dropped 34 of the 1,528 stored (27 names, six different projects called
+ * Veil in one event among them). Team lists are not stored, so two
  * same-name submissions with no repo link still count once. A submission
  * entered in two events keeps both rows, each with its own placement
  * (sls-092: keying on the id alone dropped Blend's 1st place). */
