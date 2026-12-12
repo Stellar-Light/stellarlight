@@ -28,6 +28,7 @@ import {
 	LINK_BASES,
 	type LinkBasis,
 	type LinkedProject,
+	repoFullNameOf,
 } from "@/lib/hackathon-build-links";
 import { BUILD_SEMANTIC_FLOOR } from "@/lib/hackathon-build-semantic";
 import { heldSecurity } from "@/lib/held-repos";
@@ -692,10 +693,15 @@ async function readStoredBuilds(): Promise<IndexedBuild[] | null> {
 	}
 }
 
-/** Dedupe by event+buidl id AND by event+name (DoraHacks repeats submissions
- * across pages; a resubmission gets a new id with the same name in the same
- * event). A submission entered in two events keeps both rows, each with its
- * own placement (sls-092: keying on the id alone dropped Blend's 1st place). */
+/** Dedupe by event+buidl id AND by event+name+repo (DoraHacks repeats
+ * submissions across pages; a resubmission gets a new id with the same name
+ * and the same repo link in the same event). Two submissions that share a
+ * name and link different repos are two builds: on 2026-12-11 the name alone
+ * dropped four (StellarMind, Query402, Solvent and StellarProof were each
+ * entered twice, by different people). Team lists are not stored, so two
+ * same-name submissions with no repo link still count once. A submission
+ * entered in two events keeps both rows, each with its own placement
+ * (sls-092: keying on the id alone dropped Blend's 1st place). */
 export function dedupeBuilds(rows: IndexedBuild[]): IndexedBuild[] {
 	const seenId = new Set<string>();
 	const seenKey = new Set<string>();
@@ -707,7 +713,7 @@ export function dedupeBuilds(rows: IndexedBuild[]): IndexedBuild[] {
 		// "Nomad Vault").
 		const key = CURATED_BUILD_ID.test(b.id)
 			? null
-			: `${b.hackathon.slug}::${b.name.trim().toLowerCase()}`;
+			: `${b.hackathon.slug}::${b.name.trim().toLowerCase()}::${repoFullNameOf(b.githubUrl) ?? ""}`;
 		if (seenId.has(id) || (key !== null && seenKey.has(key))) continue;
 		seenId.add(id);
 		if (key !== null) seenKey.add(key);

@@ -1592,6 +1592,29 @@ describe("a submission entered in two events", () => {
 		expect(dedupeBuilds([rows[1], again])).toHaveLength(1);
 	});
 
+	// Audit 2026-12-11: two people each entered a StellarMind in one event,
+	// from their own repos, and the name rule served one of the two.
+	it("keeps same-name submissions that link different repos; the same repo, or no repo on either, is one", () => {
+		const sub = (id: string, githubUrl: string | null): IndexedBuild => ({
+			...build("StellarMind", "Agents pay agents.", false, id),
+			githubUrl,
+		});
+		expect(
+			dedupeBuilds([
+				sub("dorahacks-buidl-42141", "https://github.com/one/stellarmind"),
+				sub("dorahacks-buidl-42681", "https://github.com/Two/StellarMind"),
+				// A resubmission of the first: a new id, the same repo.
+				sub("dorahacks-buidl-42999", "https://github.com/One/stellarmind.git"),
+			]).map((b) => b.id),
+		).toEqual(["dorahacks-buidl-42141", "dorahacks-buidl-42681"]);
+		expect(
+			dedupeBuilds([
+				sub("dorahacks-buidl-1", null),
+				sub("dorahacks-buidl-2", null),
+			]),
+		).toHaveLength(1);
+	});
+
 	it("an event filter serves that event's own row", () => {
 		const hit = searchHackathonBuilds(rows, "", {
 			hackathons: ["stellar-hacks-blend"],

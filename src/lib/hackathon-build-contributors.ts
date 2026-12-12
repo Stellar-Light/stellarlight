@@ -76,15 +76,17 @@ export interface ContributorBuildRow {
 	placement?: string | null;
 	isWinner?: boolean | null;
 	url: string;
+	/** owner/name of the repo the submission links, lowercased. */
+	repoFullName?: string | null;
 	contributors?: string[] | null;
 	contributorsReadAt?: string | null;
 }
 
 /** Each login's builds from the stored rows: newest event first, then by
  * name (the order is not a rank). A row counts only once its contributors
- * were read. One entry per event, keyed as the builds index keys a build: a
- * DoraHacks resubmission under a new id with the same name in the same event
- * is one build there and one here. */
+ * were read. One entry per event, keyed as the builds index keys a build
+ * (dedupeBuilds): a DoraHacks resubmission under a new id with the same name
+ * and the same repo in the same event is one build there and one here. */
 export function contributorBuildsByLogin(
 	rows: ContributorBuildRow[],
 	logins: string[],
@@ -100,7 +102,7 @@ export function contributorBuildsByLogin(
 		if (!r.contributorsReadAt || !r.contributors?.length) continue;
 		const key = CURATED_BUILD_ID.test(r.buildId)
 			? `${r.hackathonSlug}::${r.buildId}`
-			: `${r.hackathonSlug}::${r.name.trim().toLowerCase()}`;
+			: `${r.hackathonSlug}::${r.name.trim().toLowerCase()}::${r.repoFullName ?? ""}`;
 		// The same off-DoraHacks win every reader applies (winner-overlay.ts).
 		const won = r.isWinner ? null : overlayWinnerOf(r.buildId, r.hackathonSlug);
 		for (const login of new Set(r.contributors)) {
@@ -156,7 +158,8 @@ export async function readContributorBuilds(
 		},
 		pagination: false,
 		depth: 0,
-		// No repo fields: the held-repo read hook has nothing to withhold.
+		// repoFullName is read to key a build, never served: the held-repo
+		// read hook blanks it for a repo held since the last security sweep.
 		select: {
 			buildId: true,
 			name: true,
@@ -166,6 +169,7 @@ export async function readContributorBuilds(
 			placement: true,
 			isWinner: true,
 			url: true,
+			repoFullName: true,
 			contributors: true,
 			contributorsReadAt: true,
 		},

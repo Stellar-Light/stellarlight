@@ -247,11 +247,16 @@ describe("contributorBuildsByLogin", () => {
 		).toBe(0);
 	});
 
-	it("keys builds as the index does: a resubmission is one, two events are two, two curated repos are two", () => {
+	it("keys builds as the index does: a resubmission is one, two events are two, two curated repos are two, two repos under one name are two", () => {
 		const got = contributorBuildsByLogin(
 			[
 				row({ buildId: "dorahacks-buidl-3", name: "Pay" }),
 				row({ buildId: "dorahacks-buidl-4", name: "pay ", isWinner: true }),
+				row({
+					buildId: "dorahacks-buidl-5",
+					name: "Pay",
+					repoFullName: "x/pay",
+				}),
 				row({
 					buildId: "dorahacks-buidl-3",
 					name: "Pay",
@@ -269,6 +274,8 @@ describe("contributorBuildsByLogin", () => {
 			"hackmeridian-2026:curated-hackmeridian-2026-nomad-vault-2",
 			// the placed entry of the resubmission wins its key
 			"hackmeridian-2026:dorahacks-buidl-4",
+			// the same name from another repo is another build
+			"hackmeridian-2026:dorahacks-buidl-5",
 			"other:dorahacks-buidl-3",
 		]);
 	});

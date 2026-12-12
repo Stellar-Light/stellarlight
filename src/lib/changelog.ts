@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-11",
+		surfaces: ["api"],
+		version: "spec@1.9.180",
+		type: "fixed",
+		summary:
+			"The hackathon builds index no longer drops a submission because another one in the same event has the same name: two same-name submissions are one build only when they link the same repo. On 11 Dec 2026 the name alone left out at least four builds (StellarMind, QUERY402, SOLVENT and StellarProof, each entered twice in one event, from different repos by different people), and 12 `hackathonBuilds` entries on builder rows named ids that searchHackathonBuilds did not serve.",
+		detail:
+			"A DoraHacks resubmission (a new id with the same name and the same repo link in the same event) still counts once. So do two same-name submissions with no repo link: team lists are not stored, so nothing tells those apart. A same-name pair where only one links a repo is now two builds. Every count read from the index moves with it (searchHackathonBuilds, analyzeHackathonSubmissions, getHackathon and compareHackathons). How many stored submissions the old rule left out in all is not known from the public API: the four above are the ones builder rows pointed at. No field, enum or parameter changed.",
+	},
+	{
 		date: "2026-12-09",
 		surfaces: ["api"],
 		version: "spec@1.9.179",
