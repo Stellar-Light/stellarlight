@@ -7,7 +7,7 @@
  *     --scf <dir with live_rows.json, scf_membership.json, scf_rounds.json and
  *            paid_split_differences.json> \
  *     --extras <dir with ids.json, status_history.json, hackathon_events.json, hackathon_entries.json, awards.json,
- *               months.json and day180_chain.json>
+ *               months.json, day180_chain.json and team_and_id_search.json>
  *
  * Read only: nothing is fetched and no database is touched. Statuses come
  * from one read of the live directory (live_rows.json) and paid shares from
@@ -38,6 +38,8 @@ import {
 	decryptBundle,
 	encryptBundle,
 	type HackathonEntry,
+	ID_SEARCH_METHODS,
+	ID_SEARCH_STATES,
 	JOURNEY_STAGES,
 	type JourneyTuple,
 	kindsReadable,
@@ -52,6 +54,7 @@ import {
 	type ScfPage,
 	type StatusChange,
 	servedText,
+	TEAM_ADDRESS_REASONS,
 } from "../src/lib/sdf-cohort";
 
 const arg = (name: string) => {
@@ -455,9 +458,25 @@ const sizeOf = (usd: number | null) =>
 					? "$100K to $150K"
 					: "$150K and over";
 const mentioned = new Map<string, number>();
+const weaker = new Map<string, number>();
 for (const x of idRows)
-	if (x.slug && x.tier === "mentioned")
-		mentioned.set(x.slug, (mentioned.get(x.slug) ?? 0) + 1);
+	if (x.slug && (x.tier === "mentioned" || x.tier === "weaker")) {
+		const m = x.tier === "mentioned" ? mentioned : weaker;
+		m.set(x.slug, (m.get(x.slug) ?? 0) + 1);
+	}
+// Every address the readings leave out as the team's, and whether we looked
+// for ids at all (found / checked, none found / not yet checked).
+const teamAndSearch = extra<{
+	teamAddresses: Record<string, CohortProject["teamAddressesToExclude"]>;
+	idSearch: Record<
+		string,
+		{
+			state: CohortProject["idSearch"];
+			methods: CohortProject["idSearchMethods"];
+			note: string | null;
+		}
+	>;
+}>("team_and_id_search.json");
 
 // The page a launch date can be checked on: its own journey event's.
 const launchUrls = new Map<string, string>();
@@ -533,6 +552,9 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			accounts: ownIds(f.slug, "account"),
 			assets: ownIds(f.slug, "asset"),
 		};
+		const search = teamAndSearch.idSearch[f.slug];
+		if (!search)
+			throw new Error(`${f.slug}: no id search (rerun team_and_id_search.py)`);
 		// the earliest entry that became this project. Another entry by the same
 		// team (basis team) is not this project's first hackathon.
 		const firstHackathon =
@@ -723,12 +745,67 @@ const projects: CohortProject[] = [...fingerprint.values()]
 			],
 			contractsMentioned: mentioned.get(f.slug) ?? 0,
 			onchainIds: held,
+			contractsWeaker: weaker.get(f.slug) ?? 0,
+			teamAddressesToExclude: teamAndSearch.teamAddresses[f.slug] ?? [],
+			idSearch: search.state,
+			idSearchMethods: search.methods,
+			idSearchNote: search.note,
 			usage: x.usage,
 			evidenceNotes: x.evidenceNotes,
 			gaps: list(f.gaps) ?? [],
 		};
 	})
 	.sort((a, b) => a.slug.localeCompare(b.slug));
+
+// The team list and the id search agree with the ids served: a stale
+// team_and_id_search.json (built before ids.json changed) stops the build.
+for (const p of projects) {
+	const own =
+		p.onchainIds.contracts.length +
+		p.onchainIds.accounts.length +
+		p.onchainIds.assets.length;
+	if (!ID_SEARCH_STATES.includes(p.idSearch))
+		throw new Error(`${p.slug}: unknown id search state ${p.idSearch}`);
+	// found: own ids served, or a note naming ids found since ids.json was built
+	if (p.idSearch === "found" ? !own && !p.idSearchNote : own > 0)
+		throw new Error(
+			`${p.slug}: idSearch ${p.idSearch} with ${own} own ids served (rerun team_and_id_search.py after ids.py)`,
+		);
+	if (
+		(p.idSearch === "not yet checked" && p.idSearchMethods.length > 0) ||
+		(p.idSearch === "checked, none found" && !p.idSearchMethods.length) ||
+		p.idSearchMethods.some(
+			(m) =>
+				!ID_SEARCH_METHODS.includes(m.how) || !/^\d{4}-\d{2}-\d{2}$/.test(m.on),
+		)
+	)
+		throw new Error(`${p.slug}: idSearchMethods do not fit ${p.idSearch}`);
+	const team = new Map(p.teamAddressesToExclude.map((t) => [t.address, t]));
+	for (const t of p.teamAddressesToExclude)
+		if (
+			!/^[GC][A-Z2-7]{55}$/.test(t.address) ||
+			!t.reasons.length ||
+			t.reasons.some((r) => !TEAM_ADDRESS_REASONS.includes(r)) ||
+			!t.evidence ||
+			p.onchainIds.contracts.includes(t.address)
+		)
+			throw new Error(`${p.slug}: team address ${t.address} malformed`);
+	if (team.size !== p.teamAddressesToExclude.length)
+		throw new Error(`${p.slug}: a team address listed twice`);
+	// deployersToExclude and the own accounts are part of the full list
+	for (const a of p.onchainIds.deployersToExclude)
+		if (!team.get(a)?.reasons.includes("deployer"))
+			throw new Error(`${p.slug}: deployer ${a} missing from teamAddressesToExclude`);
+	for (const a of p.onchainIds.accounts)
+		if (!team.has(a))
+			throw new Error(`${p.slug}: own account ${a} missing from teamAddressesToExclude`);
+}
+for (const s of [
+	...Object.keys(teamAndSearch.teamAddresses),
+	...Object.keys(teamAndSearch.idSearch),
+])
+	if (!projects.some((p) => p.slug === s))
+		throw new Error(`team_and_id_search.json names ${s}, not a project`);
 
 // the known amounts add up to the submissions' total wherever none is blank
 for (const p of projects)

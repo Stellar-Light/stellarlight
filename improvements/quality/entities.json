@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T22:38:23.781Z",
+ "generatedAt": "2026-12-12T00:45:37.003Z",
  "surfaces": [
   {
    "surface": "code",
@@ -476,14 +476,1049 @@
   }
  },
  "projects": {
-  "read": 1023,
-  "population": 1168,
-  "servedPopulation": 1023,
+  "read": 1133,
+  "population": 1276,
+  "servedPopulation": 1133,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 1023,
+  "sampled": 1133,
   "scatter": [
+   {
+    "slug": "zynta",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "zenith-protocols",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "yieldxyz",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "xycloo-labs",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "wirex",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "whalehub",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "webacy",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "warren",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "visa",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "varial",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "us-bank",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "tzero",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "tradable",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "tokenway",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "txbfi",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "thaw-digital",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "sub-rosa",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-vietnam",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-trkiye",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-south-africa",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-scaffold",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-philippines",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-peru",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-nigeria",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-mexico",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-kenya",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-indonesia",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-india",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-index",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-costa-rica",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-colombia",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-chile",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-brazil",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-bolivia",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-argentina",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-ambassador-program",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "state-street",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "starmaker-latam",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stake-capital",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "soneso",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "socit-gnrale",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "smol",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "sly",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "shaheen-money",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "script3",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "rwa-foundation",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "re7-labs",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "pwc",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "principal",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "predicate",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "pontoro",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "paypal",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "paxos",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "paltalabs",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "optiswap",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "new-world-savings",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "nuvant-technologies",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "nirium",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "near-intents",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "myosin",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "movantis",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "metrik",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "mastercard",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "marketnode",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "manatee-wallet",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "m1x-global",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "lumx",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "lumoscore",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "interstellar-lightyear",
+    "prominence": 0,
+    "factsPresent": 2,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "layerzero",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "kenanga",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "kaiko",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "janus-henderson",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "interstellar-exchange",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "inferara",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "kolan",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "houdini",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "hitz-protocol",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "guava",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "geekpay",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "gaian",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "fystack",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "franklin-templeton",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "fireblocks",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "ethena",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "dfs-ventures",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "defa",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "cyphras",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "cv-labs",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "curve-finance",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "creit-tech",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "cosmos-pay",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "catalyx",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "boss-money",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "borderless-payments",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "borderlessxyz",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "blockscience",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "blnt-protocol",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "blink-labs",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "assay",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "ascend",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "anchorage-digital",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "amundi",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "allunity",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "allium",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "agentsmith",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "57blocks",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "21x",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
    {
     "slug": "blink-wallet",
     "prominence": 0,
@@ -500,7 +1535,7 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "blnt",
@@ -517,6 +1552,15 @@
     "status": "Development"
    },
    {
+    "slug": "seidar",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
     "slug": "kedgeway",
     "prominence": 0,
     "factsPresent": 5,
@@ -530,7 +1574,7 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "fermah-pay",
@@ -539,7 +1583,7 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "canary-protocol",
@@ -548,17 +1592,16 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "zkella",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "linked"
+     "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "principal-protocol",
@@ -584,17 +1627,16 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "astrolabe",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "linked"
+     "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "cara7",
@@ -603,7 +1645,7 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Pre-Release"
+    "status": "Live"
    },
    {
     "slug": "agentsmith-x402",
@@ -621,7 +1663,7 @@
     "missing": [
      "strongBasis"
     ],
-    "status": "Development"
+    "status": "Live"
    },
    {
     "slug": "pollar",
@@ -629,6 +1671,16 @@
     "factsPresent": 5,
     "missing": [],
     "status": "Pre-Release"
+   },
+   {
+    "slug": "koul",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
    },
    {
     "slug": "metamask",
@@ -649,30 +1701,27 @@
    {
     "slug": "kast",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "typed"
+     "strongBasis"
     ],
     "status": "Live"
    },
    {
     "slug": "stellar-atlas",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "typed"
+     "strongBasis"
     ],
     "status": "Live"
    },
    {
     "slug": "tilt-pay",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "typed"
+     "strongBasis"
     ],
     "status": "Live"
    },
@@ -732,10 +1781,9 @@
    {
     "slug": "lendoor",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "typed"
+     "strongBasis"
     ],
     "status": "Live"
    },
@@ -3297,10 +4345,9 @@
    {
     "slug": "web3-antivirus",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "linked"
+     "strongBasis"
     ],
     "status": "Live"
    },
@@ -4272,10 +5319,9 @@
    {
     "slug": "sorobuild",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
-     "linked"
+     "strongBasis"
     ],
     "status": "Live"
    },
@@ -5289,10 +6335,8 @@
    {
     "slug": "lumenaut",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "linked"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Inactive"
    },
    {
@@ -8637,11 +9681,11 @@
     "status": "Pre-Release"
    }
   ],
-  "meanScore": 90,
+  "meanScore": 88,
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 907
+    "count": 1017
    },
    {
     "network": "mainnet",
@@ -8653,9 +9697,9 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 907,
-   "applicableUnknown": 193,
-   "notApplicable": 714,
+   "unknown": 1017,
+   "applicableUnknown": 220,
+   "notApplicable": 797,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
@@ -8666,13 +9710,13 @@
    "package-release": 7
   },
   "strongBasisSplit": {
-   "population": 1023,
+   "population": 1133,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
-   "livePopulation": 795,
-   "weakLiveOnly": 416,
-   "weakLiveRows": 445,
+   "livePopulation": 914,
+   "weakLiveOnly": 535,
+   "weakLiveRows": 555,
    "onchainEligible": 9,
-   "appOnly": 436,
+   "appOnly": 546,
    "deploymentStrongStatusWeak": 5,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
@@ -8683,15 +9727,15 @@
    },
    {
     "basis": "site-liveness",
-    "count": 326
+    "count": 328
+   },
+   {
+    "basis": "source-inherited",
+    "count": 185
    },
    {
     "basis": "repo-activity",
     "count": 113
-   },
-   {
-    "basis": "source-inherited",
-    "count": 77
    },
    {
     "basis": "onchain-activity",
@@ -8715,29 +9759,365 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 475,
+  "weakestTotal": 584,
   "weakestTruncated": true,
   "weakest": [
    {
-    "slug": "astrolabe",
-    "name": "Astrolabe",
-    "status": "Development",
-    "statusBasis": "operator-announcement",
+    "slug": "interstellar-lightyear",
+    "name": "Interstellar (Lightyear)",
+    "status": "Live",
+    "statusBasis": "source-inherited",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
     "hasOnchainFootprint": false,
     "deploymentApplies": false,
-    "types": [
-     "Explorer",
-     "Indexer"
-    ],
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "starmaker-latam",
+    "name": "StarMaker LATAM",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-argentina",
+    "name": "Stellar Argentina",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-bolivia",
+    "name": "Stellar Bolivia",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-brazil",
+    "name": "Stellar Brazil",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-chile",
+    "name": "Stellar Chile",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-colombia",
+    "name": "Stellar Colombia",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-costa-rica",
+    "name": "Stellar Costa Rica",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-india",
+    "name": "Stellar India",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-indonesia",
+    "name": "Stellar Indonesia",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-kenya",
+    "name": "Stellar Kenya",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-mexico",
+    "name": "Stellar Mexico",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-nigeria",
+    "name": "Stellar Nigeria",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-peru",
+    "name": "Stellar Peru",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-south-africa",
+    "name": "Stellar South Africa",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "stellar-trkiye",
+    "name": "Stellar Türkiye",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 40,
+    "factsPresent": 2,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed",
+     "linked"
+    ]
+   },
+   {
+    "slug": "57blocks",
+    "name": "57Blocks",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
     "score": 60,
     "factsPresent": 3,
     "factsTotal": 5,
     "missing": [
      "strongBasis",
-     "linked"
+     "typed"
+    ]
+   },
+   {
+    "slug": "anchorage-digital",
+    "name": "Anchorage Digital",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
     ]
    },
    {
@@ -8762,6 +10142,44 @@
     ]
    },
    {
+    "slug": "blockscience",
+    "name": "BlockScience",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "boss-money",
+    "name": "BOSS Money",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
     "slug": "bravepay",
     "name": "BravePay",
     "status": "Live",
@@ -8783,6 +10201,44 @@
     ]
    },
    {
+    "slug": "creit-tech",
+    "name": "Creit Tech",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "curve-finance",
+    "name": "Curve Finance",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
     "slug": "deb",
     "name": "DEB",
     "status": "Live",
@@ -8801,6 +10257,25 @@
     "missing": [
      "strongBasis",
      "linked"
+    ]
+   },
+   {
+    "slug": "ethena",
+    "name": "Ethena",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
     ]
    },
    {
@@ -8836,7 +10311,7 @@
     "hasOnchainFootprint": false,
     "deploymentApplies": false,
     "types": [
-     "Payments"
+     "Education"
     ],
     "score": 60,
     "factsPresent": 3,
@@ -8889,8 +10364,46 @@
     ]
    },
    {
-    "slug": "kast",
-    "name": "Kast",
+    "slug": "hitz-protocol",
+    "name": "HITZ Protocol",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "houdini",
+    "name": "Houdini",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "koul",
+    "name": "Koul",
     "status": "Live",
     "statusBasis": "site-liveness",
     "prominence": 0,
@@ -8908,10 +10421,10 @@
     ]
    },
    {
-    "slug": "lendoor",
-    "name": "Lendoor",
+    "slug": "layerzero",
+    "name": "LayerZero",
     "status": "Live",
-    "statusBasis": "site-liveness",
+    "statusBasis": "source-inherited",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -8948,6 +10461,44 @@
     ]
    },
    {
+    "slug": "lumoscore",
+    "name": "LumosCore",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "metrik",
+    "name": "Metrik",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
     "slug": "mystic",
     "name": "Mystic",
     "status": "Development",
@@ -8958,7 +10509,6 @@
     "hasOnchainFootprint": false,
     "deploymentApplies": true,
     "types": [
-     "RWA",
      "Lending"
     ],
     "score": 60,
@@ -8970,217 +10520,8 @@
     ]
    },
    {
-    "slug": "pigfi",
-    "name": "PigFi",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ]
-   },
-   {
-    "slug": "planet-pay",
-    "name": "Planet Pay",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "principal-protocol",
-    "name": "Principal Protocol",
-    "status": "Development",
-    "statusBasis": "operator-announcement",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "Yield",
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "relax",
-    "name": "Relax",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "roberto-sanz",
-    "name": "Roberto Sanz",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "roberto-sanz-criptomonedas",
-    "name": "Roberto Sanz Criptomonedas",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "sendit",
-    "name": "Sendit",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "soroban-decompiler",
-    "name": "Soroban Decompiler",
-    "status": "Development",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "sorobuild",
-    "name": "SoroBuild",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "spatium",
-    "name": "Spatium",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Wallet"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-atlas",
-    "name": "Stellar Atlas",
+    "slug": "near-intents",
+    "name": "NEAR Intents",
     "status": "Live",
     "statusBasis": "source-inherited",
     "prominence": 0,
@@ -9198,203 +10539,10 @@
     ]
    },
    {
-    "slug": "stellar-command-insights",
-    "name": "Stellar Command Insights",
-    "status": "Development",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Analytics",
-     "Infrastructure"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "stellar-global",
-    "name": "Stellar Global",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-qt-sdk",
-    "name": "Stellar Qt SDK",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "SDK"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "stellarx-ph",
-    "name": "StellarX PH",
+    "slug": "optiswap",
+    "name": "OptiSwap",
     "status": "Live",
     "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stride",
-    "name": "Stride",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "AI",
-     "Gaming",
-     "NFT",
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "synced",
-    "name": "Synced",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "teachmedefi",
-    "name": "TEACHMEDEFI",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "teken",
-    "name": "Teken",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
-   },
-   {
-    "slug": "the-starship-soroban",
-    "name": "The Starship Soroban",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "tilt-pay",
-    "name": "Tilt Pay",
-    "status": "Live",
-    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -9407,161 +10555,13 @@
     "missing": [
      "strongBasis",
      "typed"
-    ]
-   },
-   {
-    "slug": "timed-transactions-api",
-    "name": "Timed Transactions API",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "tribal",
-    "name": "Tribal",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "trustedplastic",
-    "name": "TrustedPlastic",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": true,
-    "types": [
-     "Social Impact",
-     "RWA"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "uils",
-    "name": "uils",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "wally",
-    "name": "Wally",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Payments"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "web3-antivirus",
-    "name": "Web3 Antivirus",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ]
-   },
-   {
-    "slug": "web3dev",
-    "name": "Web3dev",
-    "status": "Live",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Education"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
     ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 445
+    "count": 555
    },
    {
     "field": "dated",
@@ -9573,11 +10573,11 @@
    },
    {
     "field": "typed",
-    "count": 5
+    "count": 47
    },
    {
     "field": "linked",
-    "count": 55
+    "count": 68
    }
   ]
  },
@@ -9599,7 +10599,7 @@
    "tail": {
     "repos": 14747,
     "means": "Electric Capital taxonomy rows, indexed for completeness, scanned opportunistically — low coverage here is intended",
-    "withCodeDepth": 8944
+    "withCodeDepth": 9268
    },
    "knowledgeNotes": {
     "pool": 444,
@@ -9652,9 +10652,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 6688,
+    "pool": 6922,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 190
+    "joined": 200
    }
   },
   "curatedShape": {
@@ -9704,11 +10704,11 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1471
+     "count": 1472
     },
     {
      "label": "slowing",
-     "count": 1320
+     "count": 1319
     },
     {
      "label": "active",
@@ -9767,9 +10767,9 @@
    ],
    "languageOther": 49
   },
-  "withCodeDepth": 12703,
+  "withCodeDepth": 13027,
   "withNotes": 1093,
-  "withMainnet": 190,
+  "withMainnet": 200,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10818,14 +11818,14 @@
  "knownLimitations": [
   {
    "area": "project status",
-   "limit": "39% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "403 of 1023 rows (census)",
+   "limit": "45% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
+   "measurement": "513 of 1133 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
    "area": "project types",
    "limit": "Some rows carry no type, so an exact ?type= enumeration cannot see them even when the project belongs to that vertical.",
-   "measurement": "5 of 1023 sampled rows untyped",
+   "measurement": "47 of 1133 sampled rows untyped",
    "instead": "For discovery, combine ?type= with a q= search; an empty typed result is a statement about our tagging, not about the ecosystem."
   },
   {
@@ -11294,10 +12294,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 907,
-    "of": 1023,
-    "share": 88.7,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 907 unknown rows, 193 are on-chain product types where the question applies and an agent will ask it; the other 714 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "missing": 1017,
+    "of": 1133,
+    "share": 89.8,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 1017 unknown rows, 220 are on-chain product types where the question applies and an agent will ask it; the other 797 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 3,
@@ -11315,7 +12315,7 @@
     "missing": 350,
     "of": 397,
     "share": 88.2,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 6291 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 6525 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 350,
@@ -11339,10 +12339,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 445,
-    "of": 1023,
-    "share": 43.5,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 436 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "missing": 555,
+    "of": 1133,
+    "share": 49,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 546 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -11358,13 +12358,13 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 6155,
+    "missing": 5831,
     "of": 18858,
-    "share": 32.6,
+    "share": 30.9,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 6155,
+    "examplePoolSize": 5831,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
@@ -11373,21 +12373,48 @@
      "zzigak/NFTree",
      "zzantares/angular-stellar-issue-128",
      "Zyrex2005/Sorobean-APP",
-     "Zyrex2005/level4-Steller",
      "ZyloX19/Mobile-Apps",
      "zykscode/Pieman",
      "Zygaross/Three-Cauldron",
      "Zxhammm/Expense-Tracker",
      "Zxenith/Transcrypt_Backend",
-     "zxcvbs1/odisea-rent-a-car"
+     "zxcvbs1/odisea-rent-a-car",
+     "zxcraven/ScholarStream"
+    ]
+   },
+   {
+    "entity": "project",
+    "field": "typed",
+    "missing": 47,
+    "of": 1133,
+    "share": 4.1,
+    "whyItMatters": "An untyped row is invisible to exact ?type= enumeration and to the gaps axis, even when it belongs to that vertical.",
+    "closedBy": "Add the type via the curation TYPE_ADD pass, with the row's own description as evidence.",
+    "exampleSource": "highest-prominence rows carrying no type",
+    "examplePoolSize": 47,
+    "exampleCap": 12,
+    "exampleTruncated": true,
+    "examples": [
+     "zenith-protocols",
+     "xycloo-labs",
+     "whalehub",
+     "varial",
+     "sub-rosa",
+     "stellar-trkiye",
+     "stellar-south-africa",
+     "stellar-scaffold",
+     "stellar-peru",
+     "stellar-nigeria",
+     "stellar-mexico",
+     "stellar-kenya"
     ]
    },
    {
     "entity": "project",
     "field": "sourced",
     "missing": 11,
-    "of": 1023,
-    "share": 1.1,
+    "of": 1133,
+    "share": 1,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
     "exampleSource": "highest-prominence rows missing a source URL",
@@ -11406,26 +12433,6 @@
      "ben-wallet",
      "roberto-sanz",
      "hi-fifo"
-    ]
-   },
-   {
-    "entity": "project",
-    "field": "typed",
-    "missing": 5,
-    "of": 1023,
-    "share": 0.5,
-    "whyItMatters": "An untyped row is invisible to exact ?type= enumeration and to the gaps axis, even when it belongs to that vertical.",
-    "closedBy": "Add the type via the curation TYPE_ADD pass, with the row's own description as evidence.",
-    "exampleSource": "highest-prominence rows carrying no type",
-    "examplePoolSize": 5,
-    "exampleCap": 12,
-    "exampleTruncated": false,
-    "examples": [
-     "kast",
-     "stellar-atlas",
-     "tilt-pay",
-     "pigfi",
-     "lendoor"
     ]
    }
   ]

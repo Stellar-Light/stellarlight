@@ -186,6 +186,31 @@ export const OUTSIDE_CALLER_READINGS = [
 	"none in the window",
 	"could not check",
 ] as const;
+/** Why an address is left out of usage as the project's own
+ * (meta.definitions.teamAddressesToExclude). */
+export const TEAM_ADDRESS_REASONS = [
+	"deployer",
+	"admin",
+	"price-feed caller",
+	"admin-only caller",
+	"team wallet",
+	"own account",
+] as const;
+/** Whether we searched for a project's own on-chain ids, three states:
+ * found, looked and found none, or not looked yet (meta.definitions.idSearch). */
+export const ID_SEARCH_STATES = [
+	"found",
+	"checked, none found",
+	"not yet checked",
+] as const;
+export const ID_SEARCH_METHODS = ["repository scan", "read by hand"] as const;
+
+export interface TeamAddress {
+	address: string;
+	reasons: (typeof TEAM_ADDRESS_REASONS)[number][];
+	/** What shows it is the team's, one clause per reason. */
+	evidence: string;
+}
 
 export interface BuildAward {
 	/** SCF round number. */
@@ -369,6 +394,18 @@ export interface CohortProject {
 		accounts: string[];
 		assets: string[];
 	};
+	/** Weaker contracts (GET /api/cohort/contracts?tier=weaker): named on its
+	 * own pages or sharing its deployer only; never part of contracts or the
+	 * launch date. */
+	contractsWeaker: number;
+	/** Every address the on-chain readings leave out as the team's, with why;
+	 * [] means none we hold. Its own contracts are in onchainIds. */
+	teamAddressesToExclude: TeamAddress[];
+	idSearch: (typeof ID_SEARCH_STATES)[number];
+	/** The searches behind idSearch and their day; [] when none ran, or for
+	 * a found project whose ids came from the contract map. */
+	idSearchMethods: { how: (typeof ID_SEARCH_METHODS)[number]; on: string }[];
+	idSearchNote: string | null;
 	usage: UsageReading[] | null;
 	evidenceNotes: string[];
 	gaps: string[];
@@ -880,6 +917,11 @@ export function cohortStart(b: CohortBundle) {
 				read: "tier on each id: proved and labelled are its own; weaker and mentioned are leads to check; deployer-to-exclude are accounts to leave out of usage.",
 			},
 			{
+				ask: "Which addresses do you leave out as the team's, and did you look for ids at all?",
+				get: "/api/cohort/projects?slug=blend&fields=teamAddressesToExclude,idSearch,idSearchMethods,idSearchNote,contractsWeaker",
+				read: "teamAddressesToExclude lists every address left out of usage, each with its reasons and evidence. idSearch is found, checked, none found, or not yet checked, so an empty onchainIds can be read as looked and none or as not looked yet.",
+			},
+			{
 				ask: "I have contract or account ids. Whose are they?",
 				get: "/api/cohort/contracts?id=CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
 				read: "Up to 200 ids with commas. Each known id comes back with its project and how it is tied; meta.notInOurMap lists the ones we do not hold, which says nothing about whether they exist.",
@@ -1152,7 +1194,13 @@ export const COHORT_DEFINITIONS = {
 	usage:
 		"Distinct accounts outside the team that called the project's contracts or paid into its accounts, per tier of ids as our contract list held them on the read day (strong, labelled), in the 30 and 90 days to readAt, with the events its contracts emitted in 30, 60 and 90 days (every caller counted). The team excluded: deployers, addresses a contract's storage names as admin or operator, every address our map ties to the project, and addresses that only call admin or price-feed functions; 12 infrastructure addresses calling more than 8 projects are never users. strong covers the proved ids and the contracts held on our own directory's record or on two labels that agree, which the id list serves as labelled; where all of a project's contracts are of that kind, read its strong row as labelled. lowerBound: a sample or a read cap, so the count is a floor. null: not measured.",
 	onchainIds:
-		"The ids our on-chain map ties to the project: its contracts (proved or labelled), deployer accounts to leave out of usage, its own accounts and its own assets. An empty list means none in our map, not none on chain.",
+		"The ids our on-chain map ties to the project: its contracts (proved or labelled), deployer accounts to leave out of usage, its own accounts and its own assets. An empty list means none in our map, not none on chain: idSearch says whether we looked.",
+	teamAddressesToExclude:
+		"Every address the on-chain readings (usage, day180Chain, the monthly outside caller) leave out as the project's team, one row per address with every reason that applies and the evidence for each. Team means an account tied to the project itself. deployer: it created one of the project's contracts (deployersToExclude are these); the proof is a create_contract operation of its own. admin: a contract's storage names it under an admin-like key, and the team made that contract. An account that only made a pool, a vault or an account through the project's open factory, or is only the admin of one made there, is an outside operator: it is not listed here and its use counts as outside use. Where a tie cannot be proved either way, such as a contract made through a deployer contract that is not shown to be the project's own, the address stays listed and out of use counts, and its evidence says the tie is unproved. An account another project of this directory holds as its own says so. price-feed caller: every call we saw it make was an oracle price update. admin-only caller: every call we saw it make was an admin function on the project's own contracts. team wallet: read by hand, the evidence says how. own account: an account our map ties to the project, or the issuer of its asset. The project's own contracts are left out too and are listed in onchainIds. On top of this list, each window also leaves out an account whose every call in that window was an admin or price-feed function, and a transaction whose senders are all team accounts. 12 infrastructure addresses that call more than 8 projects are never users of any. The caller of an operation is the account that authorised it, or its source account when the source authorised it. The transaction's own source is never the caller when it only submits and pays for operations another account authorised: so a relayer that submits a price feed's updates is neither a user nor listed here. [] means none we hold. A team account no record names counts as outside.",
+	idSearch:
+		"Whether we searched for the project's own on-chain ids. found: it holds own ids (onchainIds), or idSearchNote says how many of its own were found after onchainIds was built and are not in it yet. checked, none found: a search in idSearchMethods ran and found no id of its own; idSearchNote says why, when we know. not yet checked: no search ran, so an empty onchainIds says nothing. idSearchMethods: repository scan reads the project's public repositories for contract ids named in them and checks each on mainnet; it finds contract ids only, so it cannot find an account-only product (a wallet, an anchor, a payments service). read by hand is a person reading its site, docs, code and the ledger for any id. Each comes with its day. A found project can have none listed: its ids came from our contract map, which joins the directory, Stellar Index's registry and the ledger.",
+	contractsWeaker:
+		"How many contracts are tied to the project at the weaker tier: named on its own pages or sharing its deployer only (GET /api/cohort/contracts?slug=&tier=weaker gives each with its evidence and creation day). Never counted in contracts, onchainIds or the launch date. A weaker contract created before the launch would move the launch earlier if it were proved its own.",
 	idTiers:
 		"How strongly an id is tied to its project. proved: something a reader can check ties it: the deployed code is defined in, or names, the project's own repository; it was deployed by the account that deployed such a contract and runs the project's code too; it is listed for the protocol in Stellar Index's registry; or, for an account and the assets it issues, its home domain is the project's site or the site's stellar.toml declares it. labelled: somebody says so and the code does not show it: a third party's address label, the project's own documentation listing it as its deployed contract, or our own directory's record; evidence says which, and says when our record is the only source. A label under a domain ties the id to whoever owns the domain: where the listed row is one product of a larger company, its labelled accounts are the company's. weaker: named on the project's own pages without more, or deployed by the account that deployed one of its contracts, and nothing more. mentioned: a live mainnet contract the project's own repository names, not shown to be its own: it can be a contract the project calls. unattached: a verified mainnet contract in our contract list that belongs to no listed project; note says whose repository it is. Only proved and labelled ids feed contracts, launch dates, day 180 and usage. kind asset-contract is the built-in token contract of an asset tied to the project (its tier is the asset's, or the tie's own where the asset itself is not listed): the id that asset moves under in contract events. It is never counted among the project's contracts, whatever a page calls it: what each contract runs was read from the ledger. deployer-to-exclude: the account that created one of the project's proved contracts, to leave out of use counts. Where the directory lists a company and the asset it issues as two rows (Circle and USDC), the issuer account and its assets are tied to both, at labelled, and note names the row that shares it: the same on-chain use then counts on each of those rows, so do not add the two. No contract is proved for two rows.",
 	contractsMentioned:

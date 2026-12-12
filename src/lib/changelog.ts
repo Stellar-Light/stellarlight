@@ -31,9 +31,9 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
-		date: "2026-12-11",
+		date: "2026-12-12",
 		surfaces: ["api"],
-		version: "spec@1.9.180",
+		version: "spec@1.9.181",
 		type: "fixed",
 		summary:
 			"A builder profile whose GitHub login no longer exists is not served. Six of the 584 profiles `/api/builders` listed on 11 Dec 2026 had a `githubUsername` GitHub's users API answers 404 for, so every link on them was dead. They leave the list, the count (584 to 578), search, the profile pages and the home page.",
@@ -41,9 +41,9 @@ export const CHANGELOG: ChangelogEntry[] = [
 			"The six logins are a checked list in code, each with the day GitHub answered 404. Stellar Passport still holds the profiles and the daily sync rewrites their rows, so nothing is deleted and no row is edited: the one rule every reader applies for a public profile now also leaves these out. Three of the six still own repos in the index; a search for one of those logins returned the profile, and would otherwise return a row built from the repos, so that path is closed for a listed login too. A login comes off the list when GitHub answers for it again. A renamed account answers 404 on its old login just the same, and the new login has to come from Passport.",
 	},
 	{
-		date: "2026-12-11",
+		date: "2026-12-12",
 		surfaces: ["api", "skill"],
-		version: "spec@1.9.180",
+		version: "spec@1.9.181",
 		type: "changed",
 		summary:
 			"A builder row lists a hackathon build only for a person who entered. `hackathonBuilds` held every stored build whose repo listed the login as a contributor; on 11 Dec 2026 that was 359 entries on 137 rows, and for 143 of them every commit by the person came after the event closed. An entry now needs proof, named in `basis`: `repo-owner` (the submission links a repo under the login's own GitHub account) or `commit-by-event-end` (the login has a commit on the build repo's default branch dated on or before the day the event ended). The value `contributor` is no longer served. The builder profile page and the builders list follow the same rule.",
@@ -51,14 +51,24 @@ export const CHANGELOG: ChangelogEntry[] = [
 			"The hackathon sync lane now reads, once per build row, which of the repo's stored contributors had a commit by the event's end day (GitHub's committer date, UTC day; one REST call per contributor) and stores it on the row. Until a row has been read, only its repo's owner is listed for it, and a login with no proved entry that is a contributor to such a row serves `hackathonBuilds` null (could not check), never []. A re-read of public data on 11 Dec 2026 sorted the 359 entries: 107 where the login owns the linked repo, 107 more with a commit by the event's end day, 143 with none and 2 whose repo is gone from GitHub. So 107 entries on 70 rows are served before the lane's first run and 67 rows serve null; once every row is read, about 214 entries on 111 rows. A contributor who joined the repo after the event is left out. [] = no stored build is the login's entry. `contributorCount` still counts every human contributor, later ones included. Not seen: a teammate who never committed, since DoraHacks team lists are not stored. No parameter or operation description changed.",
 	},
 	{
-		date: "2026-12-11",
+		date: "2026-12-12",
 		surfaces: ["api"],
-		version: "spec@1.9.180",
+		version: "spec@1.9.181",
 		type: "fixed",
 		summary:
 			"The hackathon builds index no longer drops a submission because another one in the same event has the same name: two same-name submissions are one build only when they link the same repo. On 11 Dec 2026 the name alone left out 34 submissions under 27 names, each linking a repo the kept one does not (six different projects are called Veil in one event), and 12 `hackathonBuilds` entries on builder rows named ids that searchHackathonBuilds did not serve.",
 		detail:
 			"A DoraHacks resubmission (a new id with the same name and the same repo link in the same event) still counts once. So do two same-name submissions with no repo link: team lists are not stored, so nothing tells those apart. A same-name pair where only one links a repo is now two builds. Every count read from the index moves with it (searchHackathonBuilds, analyzeHackathonSubmissions, getHackathon and compareHackathons). Replayed over the 1,528 stored submissions of 11 Dec 2026: the served list goes from 1,487 entries (1,460 submissions) to 1,521 entries (1,493 submissions), and 7 stored rows still count as a resubmission of another. 26 of the 27 names span different GitHub accounts; one is two repos under one account, now two builds. No field, enum or parameter changed.",
+	},
+	{
+		date: "2026-12-11",
+		surfaces: ["api"],
+		version: "spec@1.9.180",
+		type: "added",
+		summary:
+			"Partner-only cohort data: every project row now lists the addresses our on-chain readings leave out as the team's, each with its reasons and evidence, says whether we searched for its ids (found, checked and none found, or not yet checked) and how and when, and counts its weaker contracts.",
+		detail:
+			"teamAddressesToExclude holds every address left out of usage and the day-180 count: deployers, admins a contract's storage names, price-feed and admin-only callers, team wallets and its own accounts. An account that only used a project's open factory, or only runs a pool or vault made there, is an outside operator and is not listed. An address whose tie could not be proved stays listed and says so. deployersToExclude is part of the list. idSearch, idSearchMethods and idSearchNote tell an empty onchainIds that means looked and found none from one that means not looked yet. contractsWeaker counts the contracts GET /api/cohort/contracts?tier=weaker lists for the project, which never count toward its launch.",
 	},
 	{
 		date: "2026-12-09",

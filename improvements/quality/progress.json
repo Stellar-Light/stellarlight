@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T00:33:10.015Z",
+ "generatedAt": "2026-12-12T00:45:37.625Z",
  "source": "QUALITY.md",
  "note": "Phase state is derived from QUALITY.md's own phase list, a phase cannot be marked done here without being done there. 'In progress' and 'not started' render as plainly as 'done'.",
  "phases": [
@@ -65,10 +65,10 @@
   "P4": {
    "bar": "weak bases under 50% of Live rows",
    "origin": 86,
-   "current": 52.3,
+   "current": 58.5,
    "target": 50,
    "unit": "% of Live rows on a weak basis",
-   "pct": 0.9353598881900768,
+   "pct": 0.7629467541940189,
    "note": "Origin is the share when the phase opened (842/979). The ratchet may only fall."
   },
   "P5": {

@@ -181,6 +181,11 @@ function proj(over: Partial<CohortProject>): CohortProject {
 		statusHistory: [],
 		hackathons: [],
 		contractsMentioned: 0,
+		contractsWeaker: 0,
+		teamAddressesToExclude: [],
+		idSearch: "not yet checked",
+		idSearchMethods: [],
+		idSearchNote: null,
 		...over,
 	} as CohortProject;
 	return { ...p, launchPeriod: p.inCohort ? launchPeriodOf(p) : null };
@@ -270,6 +275,21 @@ const BUNDLE: CohortBundle = {
 			launchEvidenceUrl: "https://api.stellarindex.io/v1/contracts/CABC",
 			contracts: 1,
 			contractsMentioned: 1,
+			contractsWeaker: 2,
+			teamAddressesToExclude: [
+				{
+					address: "GDEP",
+					reasons: ["deployer", "admin"],
+					evidence: "created CABC; named under an admin-like key in the storage of CABC",
+				},
+				{
+					address: "GFEED",
+					reasons: ["price-feed caller"],
+					evidence: "every call seen was a price-feed function: write_prices (96)",
+				},
+			],
+			idSearch: "found",
+			idSearchMethods: [{ how: "repository scan", on: "2026-11-22" }],
 			statusHistory: [
 				{
 					date: "2026-10-04",
@@ -320,6 +340,12 @@ const BUNDLE: CohortBundle = {
 			status: "Live",
 			scfAwarded: false,
 			statusDisputed: true,
+			idSearch: "checked, none found",
+			idSearchMethods: [
+				{ how: "repository scan", on: "2026-11-22" },
+				{ how: "read by hand", on: "2026-12-09" },
+			],
+			idSearchNote: "an off-chain service",
 		}),
 	],
 	journey: {
@@ -986,6 +1012,54 @@ describe("cohort projects", () => {
 			"slug,status",
 			"alpha,Live",
 		]);
+	});
+	it("names every team address with its reasons, and tells not looked from looked and found none", async () => {
+		const rows = (
+			await (
+				await projectsGET(
+					req(
+						"/api/cohort/projects?fields=teamAddressesToExclude,idSearch,idSearchMethods,idSearchNote,contractsWeaker,onchainIds",
+						ok,
+					),
+				)
+			).json()
+		).projects as CohortProject[];
+		const by = Object.fromEntries(rows.map((p) => [p.slug, p]));
+		// the full list holds deployersToExclude, which stays as it was
+		expect(by.alpha.onchainIds.deployersToExclude).toEqual(["GDEP"]);
+		expect(
+			by.alpha.teamAddressesToExclude.map((t) => [t.address, t.reasons]),
+		).toEqual([
+			["GDEP", ["deployer", "admin"]],
+			["GFEED", ["price-feed caller"]],
+		]);
+		expect(by.alpha.contractsWeaker).toBe(2);
+		// three states: an empty onchainIds is not the same answer twice
+		expect(
+			rows.map((p) => [p.slug, p.idSearch, p.idSearchMethods.length]),
+		).toEqual([
+			["alpha", "found", 1],
+			["beta", "not yet checked", 0],
+			["gamma", "not yet checked", 0],
+			["delta", "checked, none found", 2],
+		]);
+		expect(by.delta.onchainIds.contracts).toEqual([]);
+		expect(by.delta.idSearchNote).toBe("an off-chain service");
+		for (const k of ["teamAddressesToExclude", "idSearch", "contractsWeaker"])
+			expect(COHORT_DEFINITIONS[k as keyof typeof COHORT_DEFINITIONS]).toBeTruthy();
+		// a spreadsheet can filter on the state; the list rides as JSON
+		const csv = await (
+			await projectsGET(
+				req(
+					"/api/cohort/projects?format=csv&slug=alpha&fields=idSearch,teamAddressesToExclude",
+					ok,
+				),
+			)
+		).text();
+		const [head, line] = csv.split("\r\n");
+		expect(head).toBe("slug,idSearch,teamAddressesToExclude");
+		expect(line.startsWith("alpha,found,")).toBe(true);
+		expect(line).toContain('""reasons"":[""deployer"",""admin""]');
 	});
 });
 
