@@ -41,6 +41,7 @@ const matches = (d: Doc, w: Where | undefined): boolean =>
 			return (op.in as unknown[]).some((x) =>
 				x instanceof RegExp ? x.test(v) : String(x) === v,
 			);
+		if ("not_in" in op) return !(op.not_in as unknown[]).includes(v);
 		throw new Error(`unsupported where on ${k}: ${JSON.stringify(c)}`);
 	});
 vi.mock("@/lib/payload-client", () => ({
@@ -105,6 +106,39 @@ describe("only public builder profiles are served", () => {
 		expect(as(null)).toEqual(PUBLIC_BUILDERS);
 		expect(as({ collection: "partner-accounts" })).toEqual(PUBLIC_BUILDERS);
 		expect(as({ collection: "users" })).toBe(true);
+	});
+
+	// 2026-12-11: six served profiles had a GitHub login that answered 404.
+	it("does not serve a profile whose GitHub login is gone, on any reader", async () => {
+		const gone = profile("Zaygal", "public");
+		const { mirror, passport } = state;
+		const { default: BuildersPage } = await import(
+			"@/app/(frontend)/builders/page"
+		);
+		const { generateMetadata } = await import(
+			"@/app/(frontend)/builders/[username]/page"
+		);
+		const { default: TopBuildersSection } = await import(
+			"@/components/top-builders-section"
+		);
+		// the mirror, then Passport read directly (an empty mirror falls back)
+		state.mirror = [...mirror, gone];
+		state.passport = [];
+		const listed = renderToStaticMarkup(await BuildersPage());
+		const meta = await generateMetadata({
+			params: Promise.resolve({ username: "zaygal" }),
+		});
+		state.mirror = [];
+		state.passport = [...passport, gone];
+		const fallback = renderToStaticMarkup(await BuildersPage());
+		const top = renderToStaticMarkup(await TopBuildersSection());
+		state.mirror = mirror;
+		state.passport = passport;
+		expect(listed).toContain("/builders/pubdev");
+		expect(listed).toContain("1 profile.");
+		for (const html of [listed, fallback, top])
+			expect(html).not.toContain("Zaygal");
+		expect(meta.title).toBe("Builder Not Found");
 	});
 
 	it("the home page's Top Builders shows public profiles only", async () => {

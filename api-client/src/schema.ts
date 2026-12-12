@@ -2600,7 +2600,7 @@ export interface components {
         };
         /** @description A builder profile row from /api/builders. Profile text (bio/roleTitle) is builder-claimed, NOT verified experience; when the request had a q/skill filter, `match` and `codeEvidence` carry the match provenance. Nullable profile fields are null (or empty-string) when unset; never a negative claim. */
         Builder: {
-            /** @description Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug. */
+            /** @description Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug. A profile whose login GitHub no longer has (its users API answers 404 for it) is not served, as a profile or as a row built from the repos the login owned. */
             githubUsername?: string;
             /** @description Display name; falls back to githubUsername when unset. */
             displayName?: string;

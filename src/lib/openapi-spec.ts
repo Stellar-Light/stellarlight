@@ -15747,7 +15747,7 @@ export const spec: OpenAPISpec = {
 					githubUsername: {
 						type: "string",
 						description:
-							"Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug.",
+							"Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug. A profile whose login GitHub no longer has (its users API answers 404 for it) is not served, as a profile or as a row built from the repos the login owned.",
 					},
 					displayName: {
 						type: "string",

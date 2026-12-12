@@ -4,6 +4,11 @@
  * This module provides functions to interact with the Stellar Passport API
  * for fetching and syncing builder profiles.
  */
+import type { Where } from "payload";
+import {
+	GONE_BUILDER_LOGINS,
+	isGoneBuilderLogin,
+} from "@/data/gone-builder-logins";
 import { xHandleOf } from "@/lib/hackathon-build-links";
 
 export interface PassportBuilder {
@@ -155,17 +160,43 @@ export async function fetchBuilder(
 }
 
 /**
- * The one rule for serving a builder profile: public only. The field allows
- * public and private (collections/Builders.ts), so a filter that only drops
- * some other value lists, counts and searches private profiles. A stored row
- * with no value is not served; the sync below never writes one.
+ * The one rule for serving a builder profile: public only, and not under a
+ * GitHub login known to be gone (src/data/gone-builder-logins.ts). The
+ * visibility field allows public and private (collections/Builders.ts), so a
+ * filter that only drops some other value lists, counts and searches private
+ * profiles. A stored row with no value is not served; the sync below never
+ * writes one. The gone logins sit under `and`, so a caller that adds its own
+ * github_username condition keeps them; each is named as stored and in
+ * lower case, the two ways a row can hold it.
  */
-export const PUBLIC_BUILDERS = { visibility: { equals: "public" } } as const;
+export const PUBLIC_BUILDERS: Where = {
+	visibility: { equals: "public" },
+	and: [
+		{
+			github_username: {
+				not_in: [
+					...new Set(
+						Object.keys(GONE_BUILDER_LOGINS).flatMap((l) => [
+							l,
+							l.toLowerCase(),
+						]),
+					),
+				],
+			},
+		},
+	],
+};
 
 /** The same rule for a profile read straight from Passport, whose missing
- * value the sync below stores as public. */
-export function isPublicBuilder(b: { visibility?: string | null }): boolean {
-	return (b.visibility || "public") === "public";
+ * visibility the sync below stores as public. */
+export function isPublicBuilder(b: {
+	visibility?: string | null;
+	github_username?: string | null;
+}): boolean {
+	return (
+		(b.visibility || "public") === "public" &&
+		!isGoneBuilderLogin(b.github_username)
+	);
 }
 
 /**

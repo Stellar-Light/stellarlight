@@ -32,6 +32,16 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-11",
+		surfaces: ["api"],
+		version: "spec@1.9.180",
+		type: "fixed",
+		summary:
+			"A builder profile whose GitHub login no longer exists is not served. Six of the 584 profiles `/api/builders` listed on 11 Dec 2026 had a `githubUsername` GitHub's users API answers 404 for, so every link on them was dead. They leave the list, the count (584 to 578), search, the profile pages and the home page.",
+		detail:
+			"The six logins are a checked list in code, each with the day GitHub answered 404. Stellar Passport still holds the profiles and the daily sync rewrites their rows, so nothing is deleted and no row is edited: the one rule every reader applies for a public profile now also leaves these out. Three of the six still own repos in the index; a search for one of those logins returned the profile, and would otherwise return a row built from the repos, so that path is closed for a listed login too. A login comes off the list when GitHub answers for it again. A renamed account answers 404 on its old login just the same, and the new login has to come from Passport.",
+	},
+	{
+		date: "2026-12-11",
 		surfaces: ["api", "skill"],
 		version: "spec@1.9.180",
 		type: "changed",

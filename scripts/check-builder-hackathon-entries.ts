@@ -13,12 +13,15 @@
  * (src/lib/hackathon-build-contributors.ts): does the login own the repo the
  * submission links, or have a commit on its default branch dated on or
  * before the day the event ended? It also counts entries naming a build id
- * that /api/hackathons/builds does not serve.
+ * that /api/hackathons/builds does not serve, and asks GitHub again about
+ * each login withheld as gone (src/data/gone-builder-logins.ts).
  *
- * Exit 1 when an entry fails either check, 0 otherwise. An entry that could
- * not be checked (its repo is gone) is counted and never called a pass.
+ * Exit 1 when an entry fails either check, a gone login is still served, or
+ * GitHub has one of them again; 0 otherwise. An entry that could not be
+ * checked (its repo is gone) is counted and never called a pass.
  */
 import { execFileSync } from "node:child_process";
+import { GONE_BUILDER_LOGINS } from "../src/data/gone-builder-logins";
 import { eventEndDay } from "../src/lib/hackathon-build-contributors";
 import { repoFullNameOf } from "../src/lib/hackathon-build-links";
 
@@ -73,6 +76,22 @@ function committedBy(repo: string, login: string, day: string): number | null {
 		// 409 = an empty repository: read, and no one has committed.
 		return /HTTP 409/.test(String((e as { stderr?: unknown }).stderr))
 			? 0
+			: null;
+	}
+}
+
+/** true = GitHub has the account, false = it answers 404, null = could not
+ * ask. */
+function githubHasUser(login: string): boolean | null {
+	try {
+		execFileSync("gh", ["api", `users/${login}`, "--jq", ".login"], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "pipe"],
+		});
+		return true;
+	} catch (e) {
+		return /HTTP 404/.test(String((e as { stderr?: unknown }).stderr))
+			? false
 			: null;
 	}
 }
@@ -177,7 +196,22 @@ async function main() {
 				.join(", ")}`,
 		);
 	if (LIST) for (const line of failing) console.log(line);
-	if (tally.later || unservedEntries) process.exitCode = 1;
+
+	// The logins withheld as gone: still 404 on GitHub, and no longer served?
+	const servedLogins = new Set(
+		builders.map((b) => b.githubUsername.toLowerCase()),
+	);
+	const goneLogins = Object.keys(GONE_BUILDER_LOGINS);
+	const has = goneLogins.map((l) => [l, githubHasUser(l)] as const);
+	const back = has.filter(([, h]) => h === true).map(([l]) => l);
+	const stillServed = goneLogins.filter((l) =>
+		servedLogins.has(l.toLowerCase()),
+	);
+	console.log(
+		`logins withheld as gone: ${goneLogins.length}; GitHub answers 404 for ${has.filter(([, h]) => h === false).length}, has ${back.length} again${back.length ? ` (take off the list: ${back.join(", ")})` : ""}, could not ask about ${has.filter(([, h]) => h === null).length}; still served by /api/builders: ${stillServed.length}${stillServed.length ? ` (${stillServed.join(", ")})` : ""}`,
+	);
+	if (tally.later || unservedEntries || back.length || stillServed.length)
+		process.exitCode = 1;
 }
 
 main().catch((e) => {

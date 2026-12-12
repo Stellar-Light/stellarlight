@@ -17,6 +17,7 @@ import {
 	handleForName,
 	nameCandidatesFor,
 } from "@/data/builder-name-overrides";
+import { isGoneBuilderLogin } from "@/data/gone-builder-logins";
 import { apiError } from "@/lib/api-error";
 import { logApiHit } from "@/lib/api-usage";
 import {
@@ -650,7 +651,15 @@ async function handle(req: NextRequest) {
 					? q
 					: handleForName(q)
 				: null;
-			if (q && !location && totalMatching === 0 && derivedHandle) {
+			// A login GitHub no longer has is not rebuilt from the repos it
+			// used to own (src/data/gone-builder-logins.ts).
+			if (
+				q &&
+				!location &&
+				totalMatching === 0 &&
+				derivedHandle &&
+				!isGoneBuilderLogin(derivedHandle)
+			) {
 				// Exact and case-insensitive (loginIn): q="kale" never becomes owner
 				// kalepail. Every repo the login owns, not a newest-first window: the
 				// top 5 by repoScore below needs all of them.
