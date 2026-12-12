@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-11",
+		surfaces: ["api"],
+		version: "spec@1.9.180",
+		type: "added",
+		summary:
+			"Partner-only cohort data: every project row now lists the addresses our on-chain readings leave out as the team's, each with its reasons and evidence, says whether we searched for its ids (found, checked and none found, or not yet checked) and how and when, and counts its weaker contracts.",
+		detail:
+			"teamAddressesToExclude holds every address left out of usage and the day-180 count: deployers, admins a contract's storage names, price-feed and admin-only callers, team wallets and its own accounts. An account that only used a project's open factory, or only runs a pool or vault made there, is an outside operator and is not listed. An address whose tie could not be proved stays listed and says so. deployersToExclude is part of the list. idSearch, idSearchMethods and idSearchNote tell an empty onchainIds that means looked and found none from one that means not looked yet. contractsWeaker counts the contracts GET /api/cohort/contracts?tier=weaker lists for the project, which never count toward its launch.",
+	},
+	{
 		date: "2026-12-09",
 		surfaces: ["api"],
 		version: "spec@1.9.179",
