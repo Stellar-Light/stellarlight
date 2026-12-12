@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+	fetchCommitsBy,
 	fetchRepoActivity,
 	fetchRepoContributors,
 	type Gh,
@@ -142,6 +143,41 @@ describe("fetchRepoContributors", () => {
 	});
 });
 
+describe("fetchCommitsBy", () => {
+	it("names the logins with a commit by the given time, one call each", async () => {
+		const gh = vi.fn(async (url: string) =>
+			url.includes("author=early")
+				? json(200, [
+						{ commit: { committer: { date: "2026-04-10T11:46:20Z" } } },
+					])
+				: json(200, []),
+		);
+		expect(
+			await fetchCommitsBy(
+				gh as Gh,
+				"a/b",
+				["early", "late"],
+				"2026-04-13T23:59:59Z",
+			),
+		).toEqual({
+			state: "read",
+			commits: { early: "2026-04-10T11:46:20Z", late: null },
+		});
+		expect(gh.mock.calls.map((c) => c[0])).toEqual([
+			"/repos/a/b/commits?author=early&until=2026-04-13T23%3A59%3A59Z&per_page=1",
+			"/repos/a/b/commits?author=late&until=2026-04-13T23%3A59%3A59Z&per_page=1",
+		]);
+	});
+
+	it("says missing on 404, read-empty for an empty repo, and concludes nothing otherwise", async () => {
+		const ask = (status: number) =>
+			fetchCommitsBy(async () => json(status, {}), "a/b", ["x"], "2026-01-01");
+		expect(await ask(404)).toEqual({ state: "missing" });
+		expect(await ask(409)).toEqual({ state: "read", commits: { x: null } });
+		expect((await ask(403)).state).toBe("error");
+	});
+});
+
 describe("fetchRepoActivity: fork facts", () => {
 	it("names a fork's parent and both default branches, and nothing on a non-fork", async () => {
 		const post = vi.fn(async () =>
@@ -185,18 +221,34 @@ describe("fetchRepoActivity: fork facts", () => {
 	});
 });
 
+/** A stored row whose every contributor committed by the day the event
+ * ended, unless `over` says otherwise. */
 const row = (
 	over: Partial<ContributorBuildRow> & { buildId: string },
-): ContributorBuildRow => ({
-	name: "Build",
-	hackathonTitle: "HackMeridian 2026",
-	hackathonSlug: "hackmeridian-2026",
-	endedAt: "2026-10-26T12:00:00.000Z",
-	url: "https://example.org/build",
-	contributors: ["josuebrenes", "ana"],
-	contributorsReadAt: "2026-11-24T00:00:00.000Z",
-	...over,
-});
+): ContributorBuildRow => {
+	const r = {
+		name: "Build",
+		hackathonTitle: "HackMeridian 2026",
+		hackathonSlug: "hackmeridian-2026",
+		endedAt: "2026-10-26T12:00:00.000Z",
+		url: "https://example.org/build",
+		repoFullName: "team/build",
+		contributors: ["josuebrenes", "ana"],
+		contributorsReadAt: "2026-11-24T00:00:00.000Z",
+		...over,
+	};
+	return {
+		commitsByEventEnd: {
+			repo: r.repoFullName,
+			until: r.endedAt?.slice(0, 10),
+			readAt: "2026-12-12T00:00:00.000Z",
+			commits: Object.fromEntries(
+				(r.contributors ?? []).map((l) => [l, "2025-01-01T00:00:00Z"]),
+			),
+		},
+		...r,
+	};
+};
 
 describe("contributorBuildsByLogin", () => {
 	it("gives each login its builds, newest event first, with the basis and the read", () => {
@@ -215,7 +267,7 @@ describe("contributorBuildsByLogin", () => {
 			],
 			["JosueBrenes", "nobody"],
 		);
-		expect(got.get("nobody")).toBeUndefined();
+		expect(got.get("nobody")).toEqual([]);
 		expect(got.get("josuebrenes")).toEqual([
 			{
 				id: "curated-hackmeridian-2026-nomad",
@@ -226,7 +278,7 @@ describe("contributorBuildsByLogin", () => {
 				placement: null,
 				isWinner: false,
 				url: "https://example.org/build",
-				basis: "contributor",
+				basis: "commit-by-event-end",
 				contributorCount: 2,
 				contributorsReadAt: "2026-11-24T00:00:00.000Z",
 			},
@@ -243,8 +295,91 @@ describe("contributorBuildsByLogin", () => {
 			contributorBuildsByLogin(
 				[row({ buildId: "dorahacks-buidl-2", contributorsReadAt: null })],
 				["ana"],
-			).size,
-		).toBe(0);
+			).get("ana"),
+		).toEqual([]);
+	});
+
+	// 2026-12-11: 143 of the 359 entries served were people whose every
+	// commit in the build's repo came after the event closed.
+	it("lists a build only for an entrant: the repo's owner, or a commit by the day the event ended", () => {
+		const got = contributorBuildsByLogin(
+			[
+				row({
+					buildId: "dorahacks-buidl-9",
+					repoFullName: "ana/build",
+					endedAt: "2026-04-13",
+					contributors: ["ana", "early", "late"],
+					commitsByEventEnd: {
+						repo: "ana/build",
+						until: "2026-04-13",
+						readAt: "2026-12-12T00:00:00.000Z",
+						commits: { early: "2026-04-10T11:46:20Z", late: null },
+					},
+				}),
+			],
+			["Ana", "early", "late"],
+		);
+		expect(got.get("ana")?.map((b) => b.basis)).toEqual(["repo-owner"]);
+		expect(got.get("early")?.map((b) => b.basis)).toEqual([
+			"commit-by-event-end",
+		]);
+		// Joined the repo after the event: checked, and not an entry.
+		expect(got.get("late")).toEqual([]);
+	});
+
+	it("says could not check, never none, while a repo's commit dates are not read", () => {
+		const unread = row({
+			buildId: "dorahacks-buidl-10",
+			repoFullName: "ana/build",
+			contributors: ["ana", "bo"],
+			commitsByEventEnd: null,
+		});
+		const got = contributorBuildsByLogin([unread], ["ana", "bo"]);
+		expect(got.get("ana")?.map((b) => b.basis)).toEqual(["repo-owner"]);
+		expect(got.get("bo")).toBeNull();
+		// A proof read for another repo or another end day is not this row's.
+		for (const stale of [{ repo: "old/build" }, { until: "2026-10-27" }])
+			expect(
+				contributorBuildsByLogin(
+					[
+						row({
+							buildId: "dorahacks-buidl-11",
+							contributors: ["bo"],
+							commitsByEventEnd: {
+								repo: "team/build",
+								until: "2026-10-26",
+								readAt: "2026-12-12T00:00:00.000Z",
+								commits: { bo: "2026-10-25T00:00:00Z" },
+								...stale,
+							},
+						}),
+					],
+					["bo"],
+				).get("bo"),
+			).toBeNull();
+		// A contributor listed after the commits were read is not asked yet.
+		expect(
+			contributorBuildsByLogin(
+				[
+					row({
+						buildId: "dorahacks-buidl-12",
+						contributors: ["bo", "new"],
+						commitsByEventEnd: {
+							repo: "team/build",
+							until: "2026-10-26",
+							readAt: "2026-12-12T00:00:00.000Z",
+							commits: { bo: null },
+						},
+					}),
+				],
+				["bo", "new"],
+			),
+		).toEqual(
+			new Map([
+				["bo", []],
+				["new", null],
+			]),
+		);
 	});
 
 	it("keys builds as the index does: a resubmission is one, two events are two, two curated repos are two, two repos under one name are two", () => {

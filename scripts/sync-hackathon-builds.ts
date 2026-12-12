@@ -44,9 +44,13 @@
  *      its parent does not hold), once a month per repo, at most
  *      CONTRIBUTORS_MAX_REPOS repos a run; /api/builders joins a builder's
  *      login to them
+ *   9. commits by the event's end: which stored contributors had a commit on
+ *      the repo's default branch by the day the event ended, each asked
+ *      once, one REST call per contributor, COMMITS_MAX_CALLS calls a run;
+ *      /api/builders lists a build as a contributor's entry only with one
  *
  * Stored curated rows with a repo (scripts/import-curated-builds.ts writes
- * their own fields) run steps 3 to 8 too, with no DoraHacks page or page
+ * their own fields) run steps 3 to 9 too, with no DoraHacks page or page
  * rule and with the link rules reading the repo's own name, and get only
  * the fields those steps derive (src/lib/curated-import.ts
  * SYNC_DERIVED_FIELDS): one field, one writer.
@@ -78,6 +82,10 @@ import {
 	typeScores,
 	unit,
 } from "../src/lib/hackathon-build-categories";
+import {
+	commitsProofOf,
+	eventEndDay,
+} from "../src/lib/hackathon-build-contributors";
 import {
 	buildEmbeddingText,
 	embeddingTextHash,
@@ -125,6 +133,7 @@ import { rebuildFlight } from "./eval/scf-official";
 import { exitAfterFlush } from "./lib/exit-after-flush";
 import {
 	createGh,
+	fetchCommitsBy,
 	fetchRepoActivity,
 	fetchRepoContributors,
 	fetchRepoStack,
@@ -145,6 +154,11 @@ const CONTRIBUTORS_MAX_AGE_MS = 30 * 86_400_000;
  * stack step may spend 400 of them, so the first backfill (about 1,300 repos)
  * spreads over five runs. A dry run reads a sample. */
 const CONTRIBUTORS_MAX_REPOS = EXECUTE ? 300 : 25;
+/** One REST call per stored contributor, this many a run at most. Runs last
+ * of the GitHub steps, on what the hour's 1,000 calls have left: a rate
+ * limit stops it cleanly and the rest wait for the next run. A dry run
+ * reads a sample. */
+const COMMITS_MAX_CALLS = EXECUTE ? 400 : 25;
 const req = createRequire(import.meta.url);
 // biome-ignore lint/suspicious/noExplicitAny: dynamic require, no types
 const { MongoClient } = req("mongodb") as any;
@@ -293,6 +307,7 @@ const FIELDS = [
 	"categories",
 	"repoArchived",
 	"contributors",
+	"commitsByEventEnd",
 ] as const;
 
 async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>) {
@@ -1008,6 +1023,102 @@ async function main() {
 		);
 	}
 
+	// ── 9. commits by the event's end ────────────────────────────────────
+	// A contributor who joined a repo after its event closed did not enter
+	// it, so /api/builders needs a commit by the event's end day before it
+	// lists the build as theirs. Each stored contributor is asked once (a
+	// commit dated in the past does not move), and again only when the row's
+	// repo link or end date changes. What is stored names everyone asked,
+	// null for no commit in time, so a login not asked yet is never read as
+	// one who came later. A repo that cannot be read keeps what is stored.
+	type CommitsDue = {
+		repo: string;
+		until: string;
+		ask: Set<string>;
+		rows: Row[];
+	};
+	const storedProof = (r: Row) =>
+		commitsProofOf({
+			...r,
+			commitsByEventEnd: stored.get(r.entryKey)?.commitsByEventEnd,
+		});
+	const commitsDue = new Map<string, CommitsDue>();
+	for (const r of byPriority) {
+		const logins = r.contributors ?? stored.get(r.entryKey)?.contributors;
+		const until = eventEndDay(r.endedAt);
+		// An event still running is left: a commit can yet land by its end.
+		if (!r.repoFullName || !until || until >= now.slice(0, 10) || !logins)
+			continue;
+		const proof = storedProof(r);
+		const ask = logins.filter((l) => !proof || !(l in proof.commits));
+		if (!ask.length) continue;
+		const key = `${r.repoFullName}|${until}`;
+		const g = commitsDue.get(key) ?? {
+			repo: r.repoFullName,
+			until,
+			ask: new Set<string>(),
+			rows: [],
+		};
+		for (const l of ask) g.ask.add(l);
+		g.rows.push(r);
+		commitsDue.set(key, g);
+	}
+	const commitsRun = {
+		read: 0,
+		missing: 0,
+		failed: 0,
+		asked: 0,
+		inTime: 0,
+		rateLimited: false,
+	};
+	// A repo with more contributors than the run has calls left is asked in
+	// parts over several runs.
+	const commitsBatch: Array<{ g: CommitsDue; ask: string[] }> = [];
+	for (const g of commitsDue.values()) {
+		const ask = [...g.ask].slice(0, COMMITS_MAX_CALLS - commitsRun.asked);
+		if (!ask.length) break;
+		commitsBatch.push({ g, ask });
+		commitsRun.asked += ask.length;
+	}
+	if (!commitsDue.size) {
+		console.log("\ncommits by event end: none due");
+	} else if (!ghToken) {
+		console.log(
+			`\ncommits by event end: ${commitsDue.size} repos due, not read (GITHUB_TOKEN is not set)`,
+		);
+	} else {
+		const gh = createGh(ghToken);
+		await pool(commitsBatch, 4, async ({ g, ask }) => {
+			if (commitsRun.rateLimited) return;
+			try {
+				const c = await fetchCommitsBy(gh, g.repo, ask, `${g.until}T23:59:59Z`);
+				if (c.state === "read") {
+					for (const r of g.rows)
+						r.commitsByEventEnd = {
+							repo: g.repo,
+							until: g.until,
+							readAt: now,
+							commits: { ...storedProof(r)?.commits, ...c.commits },
+						};
+					commitsRun.inTime += Object.values(c.commits).filter(Boolean).length;
+				}
+				if (c.state === "error") {
+					commitsRun.failed++;
+					console.error(`  ✗ ${g.repo}: ${c.note}`);
+				} else commitsRun[c.state]++;
+			} catch (e) {
+				if (e instanceof RateLimitError) commitsRun.rateLimited = true;
+				else {
+					commitsRun.failed++;
+					console.error(`  ✗ ${g.repo}: ${(e as Error).message}`);
+				}
+			}
+		});
+		console.log(
+			`\ncommits by event end: ${commitsDue.size} repos due, ${commitsBatch.length} this run (${commitsRun.asked} contributors to ask): ${commitsRun.read} read, ${commitsRun.missing} not found, ${commitsRun.failed} could not be read (stored values kept); ${commitsRun.inTime} contributors had a commit by the day their event ended${commitsRun.rateLimited ? "; GitHub rate limit reached, the rest wait for the next run" : ""}`,
+		);
+	}
+
 	// ── 7. categories ────────────────────────────────────────────────────
 	// Measured before it is trusted: every typed directory project is sorted
 	// from its neighbours without itself, over the k/cut grid, and categories
@@ -1347,6 +1458,16 @@ async function main() {
 	) {
 		console.error(
 			`✗ ${contribRun.failed} of ${contribBatch.length} repos' contributors could not be read. Rows were written; the contributors need a re-run.`,
+		);
+		process.exitCode = 2;
+	}
+	if (
+		commitsBatch.length >= 20 &&
+		commitsRun.failed > commitsBatch.length / 2 &&
+		!process.exitCode
+	) {
+		console.error(
+			`✗ ${commitsRun.failed} of ${commitsBatch.length} repos' commits by event end could not be read. Rows were written; the commits need a re-run.`,
 		);
 		process.exitCode = 2;
 	}

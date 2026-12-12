@@ -32,6 +32,16 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-11",
+		surfaces: ["api", "skill"],
+		version: "spec@1.9.180",
+		type: "changed",
+		summary:
+			"A builder row lists a hackathon build only for a person who entered. `hackathonBuilds` held every stored build whose repo listed the login as a contributor; on 11 Dec 2026 that was 359 entries on 137 rows, and for 143 of them every commit by the person came after the event closed. An entry now needs proof, named in `basis`: `repo-owner` (the submission links a repo under the login's own GitHub account) or `commit-by-event-end` (the login has a commit on the build repo's default branch dated on or before the day the event ended). The value `contributor` is no longer served. The builder profile page and the builders list follow the same rule.",
+		detail:
+			"The hackathon sync lane now reads, once per build row, which of the repo's stored contributors had a commit by the event's end day (GitHub's committer date, UTC day; one REST call per contributor) and stores it on the row. Until a row has been read, only its repo's owner is listed for it, and a login with no proved entry that is a contributor to such a row serves `hackathonBuilds` null (could not check), never []. A re-read of public data on 11 Dec 2026 sorted the 359 entries: 107 where the login owns the linked repo, 107 more with a commit by the event's end day, 143 with none and 2 whose repo is gone from GitHub. So 107 entries on 70 rows are served before the lane's first run and 67 rows serve null; once every row is read, about 214 entries on 111 rows. A contributor who joined the repo after the event is left out. [] = no stored build is the login's entry. `contributorCount` still counts every human contributor, later ones included. Not seen: a teammate who never committed, since DoraHacks team lists are not stored. No parameter or operation description changed.",
+	},
+	{
+		date: "2026-12-11",
 		surfaces: ["api"],
 		version: "spec@1.9.180",
 		type: "fixed",

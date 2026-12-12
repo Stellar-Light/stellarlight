@@ -768,10 +768,12 @@ async function handle(req: NextRequest) {
 				// say which read could not compute it
 				warnings.push(degradedWarning("builders on-Stellar activity", e));
 			}
-			// The stored hackathon builds whose repo lists each returned login
-			// as a contributor (the sync lane's contributors step). Page-scoped
-			// and query-independent like onStellar: [] once the read ran, null
-			// on every row when it failed.
+			// The stored hackathon builds each returned login entered: it owns
+			// the repo the submission links, or committed there by the day the
+			// event ended (the sync lane's contributors and commits steps).
+			// Page-scoped and query-independent like onStellar. The join answers
+			// for every login: a list, or null when an entry cannot be ruled
+			// out yet. null on every row when the read failed.
 			try {
 				const hb = await withReadTimeout(
 					readContributorBuilds(
@@ -781,7 +783,7 @@ async function handle(req: NextRequest) {
 					DEFAULT_READ_TIMEOUT_MS,
 				);
 				for (const b of builders)
-					b.hackathonBuilds = hb.get(b.githubUsername.toLowerCase()) ?? [];
+					b.hackathonBuilds = hb.get(b.githubUsername.toLowerCase()) ?? null;
 			} catch (e) {
 				warnings.push(degradedWarning("builders hackathon builds", e));
 			}

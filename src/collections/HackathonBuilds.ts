@@ -363,6 +363,17 @@ export const HackathonBuilds: CollectionConfig = {
 			},
 		},
 		{
+			// One writer: the sync lane's commits step. Read by the
+			// /api/builders join, which lists a build for a contributor only
+			// with a commit named here (or for the repo's owner).
+			name: "commitsByEventEnd",
+			type: "json",
+			admin: {
+				description:
+					"For each stored contributor the lane has asked about, the date of their latest commit on the repo's default branch on or before the day the event ended (endedAt as a UTC day; GitHub's committer date), or null for none: { repo, until, readAt, commits: { login: date or null } }. null = they joined the repo after the event; a contributor commits does not name is not asked yet. Each is asked once, and again when the repo link or the end date changes. Empty = not read yet.",
+			},
+		},
+		{
 			name: "securityHeld",
 			type: "checkbox",
 			defaultValue: false,
