@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T21:15:39.793Z",
+ "generatedAt": "2026-12-12T23:19:24.774Z",
  "surfaces": [
   {
    "surface": "code",
@@ -476,14 +476,132 @@
   }
  },
  "projects": {
-  "read": 1110,
-  "population": 1276,
-  "servedPopulation": 1110,
+  "read": 1123,
+  "population": 1289,
+  "servedPopulation": 1123,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 1110,
+  "sampled": 1123,
   "scatter": [
+   {
+    "slug": "vnx",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "turnstay",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-harness",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "shift-markets",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "rift",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "puntored",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "owlting",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "okhi",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "kuvarsend",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "jia",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "bullring-finance",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "alloy",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "aku-fintech",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
    {
     "slug": "zynta",
     "prominence": 0,
@@ -9447,7 +9565,7 @@
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 994
+    "count": 1007
    },
    {
     "network": "mainnet",
@@ -9459,9 +9577,9 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 994,
-   "applicableUnknown": 219,
-   "notApplicable": 775,
+   "unknown": 1007,
+   "applicableUnknown": 222,
+   "notApplicable": 785,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
@@ -9472,13 +9590,13 @@
    "package-release": 7
   },
   "strongBasisSplit": {
-   "population": 1110,
+   "population": 1123,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
-   "livePopulation": 891,
-   "weakLiveOnly": 512,
-   "weakLiveRows": 532,
+   "livePopulation": 904,
+   "weakLiveOnly": 525,
+   "weakLiveRows": 545,
    "onchainEligible": 9,
-   "appOnly": 523,
+   "appOnly": 536,
    "deploymentStrongStatusWeak": 5,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
@@ -9497,7 +9615,7 @@
    },
    {
     "basis": "source-inherited",
-    "count": 83
+    "count": 96
    },
    {
     "basis": "onchain-activity",
@@ -9521,7 +9639,7 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 561,
+  "weakestTotal": 574,
   "weakestTruncated": true,
   "weakest": [
    {
@@ -10021,6 +10139,25 @@
     ]
    },
    {
+    "slug": "okhi",
+    "name": "OkHi",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
     "slug": "optiswap",
     "name": "OptiSwap",
     "status": "Live",
@@ -10298,33 +10435,12 @@
      "strongBasis",
      "typed"
     ]
-   },
-   {
-    "slug": "soroban-decompiler",
-    "name": "Soroban Decompiler",
-    "status": "Development",
-    "statusBasis": "unverified",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [
-     "Security"
-    ],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "sourced"
-    ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 532
+    "count": 545
    },
    {
     "field": "dated",
@@ -10336,7 +10452,7 @@
    },
    {
     "field": "typed",
-    "count": 32
+    "count": 33
    },
    {
     "field": "linked",
@@ -10471,11 +10587,11 @@
     },
     {
      "label": "slowing",
-     "count": 1316
+     "count": 1317
     },
     {
      "label": "active",
-     "count": 1015
+     "count": 1014
     },
     {
      "label": "unknown",
@@ -11581,14 +11697,14 @@
  "knownLimitations": [
   {
    "area": "project status",
-   "limit": "44% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "490 of 1110 rows (census)",
+   "limit": "45% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
+   "measurement": "503 of 1123 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
    "area": "project types",
    "limit": "Some rows carry no type, so an exact ?type= enumeration cannot see them even when the project belongs to that vertical.",
-   "measurement": "32 of 1110 sampled rows untyped",
+   "measurement": "33 of 1123 sampled rows untyped",
    "instead": "For discovery, combine ?type= with a q= search; an empty typed result is a statement about our tagging, not about the ecosystem."
   },
   {
@@ -12050,10 +12166,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 994,
-    "of": 1110,
-    "share": 89.5,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 994 unknown rows, 219 are on-chain product types where the question applies and an agent will ask it; the other 775 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "missing": 1007,
+    "of": 1123,
+    "share": 89.7,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 1007 unknown rows, 222 are on-chain product types where the question applies and an agent will ask it; the other 785 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 3,
@@ -12095,10 +12211,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 532,
-    "of": 1110,
-    "share": 47.9,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 523 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "missing": 545,
+    "of": 1123,
+    "share": 48.5,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 536 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -12141,16 +12257,17 @@
    {
     "entity": "project",
     "field": "typed",
-    "missing": 32,
-    "of": 1110,
+    "missing": 33,
+    "of": 1123,
     "share": 2.9,
     "whyItMatters": "An untyped row is invisible to exact ?type= enumeration and to the gaps axis, even when it belongs to that vertical.",
     "closedBy": "Add the type via the curation TYPE_ADD pass, with the row's own description as evidence.",
     "exampleSource": "highest-prominence rows carrying no type",
-    "examplePoolSize": 32,
+    "examplePoolSize": 33,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
+     "okhi",
      "zenith-protocols",
      "xycloo-labs",
      "whalehub",
@@ -12161,15 +12278,14 @@
      "starmaker-latam",
      "stake-capital",
      "soneso",
-     "script3",
-     "re7-labs"
+     "script3"
     ]
    },
    {
     "entity": "project",
     "field": "sourced",
     "missing": 11,
-    "of": 1110,
+    "of": 1123,
     "share": 1,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",
