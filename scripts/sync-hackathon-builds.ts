@@ -1050,7 +1050,12 @@ async function main() {
 		if (!r.repoFullName || !until || until >= now.slice(0, 10) || !logins)
 			continue;
 		const proof = storedProof(r);
-		const ask = logins.filter((l) => !proof || !(l in proof.commits));
+		// The repo's owner is listed by ownership (BUILDER_BUILD_BASES) and
+		// is not asked: 914 of the 4,675 stored contributors on 2026-12-11.
+		const owner = r.repoFullName.split("/")[0];
+		const ask = logins.filter(
+			(l) => l !== owner && (!proof || !(l in proof.commits)),
+		);
 		if (!ask.length) continue;
 		const key = `${r.repoFullName}|${until}`;
 		const g = commitsDue.get(key) ?? {
