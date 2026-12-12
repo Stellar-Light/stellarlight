@@ -668,6 +668,8 @@ async function readStoredBuilds(): Promise<IndexedBuild[] | null> {
 					entryEvidence: false,
 					// Read where served (readBuildContracts), not cached.
 					contracts: false,
+					// One date per contributor; only readContributorBuilds reads it.
+					commitsByEventEnd: false,
 				},
 			}),
 			8_000,
