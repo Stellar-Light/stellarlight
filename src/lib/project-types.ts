@@ -67,6 +67,9 @@ export const PROJECT_TYPES = [
 	// Zenex trades XLM-USD perpetuals against a pool and sat in DEX for want
 	// of a member, so a venue count read a derivatives market as a spot venue.
 	"Derivatives",
+	// Decentralized identity and verifiable credentials (2026-12-13): ACTA,
+	// idOS, Chaincerts and others sat in Security for want of a member.
+	"Identity",
 ] as const;
 
 export type ProjectType = (typeof PROJECT_TYPES)[number];
@@ -170,4 +173,6 @@ export const TYPE_DEFINITIONS: Record<ProjectType, string> = {
 		"Vaults, strategies or structured products that earn yield on deposited assets.",
 	Derivatives:
 		"Perpetuals, futures, options, or rate or FX swaps: contracts on a price, not spot exchange.",
+	Identity:
+		"Decentralized identity, verifiable credentials or reusable KYC: who someone is, proven on chain.",
 };

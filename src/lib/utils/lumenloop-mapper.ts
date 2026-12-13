@@ -230,6 +230,7 @@ function mapTypes(tags: string[]): Project["types"] {
 		| "Security"
 		| "NFT"
 		| "RWA"
+		| "Identity"
 	> = {
 		wallet: "Wallet",
 		"software wallet": "Wallet",
@@ -259,6 +260,8 @@ function mapTypes(tags: string[]): Project["types"] {
 		learn: "Education",
 		security: "Security",
 		audit: "Security",
+		identity: "Identity",
+		"digital identity": "Identity",
 		nft: "NFT",
 		rwa: "RWA",
 		"real world assets": "RWA",

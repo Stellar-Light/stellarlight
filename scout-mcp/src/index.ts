@@ -666,6 +666,7 @@ server.registerTool(
 					"Oracle",
 					"Yield",
 					"Derivatives",
+					"Identity",
 				])
 				.optional()
 				.describe(
