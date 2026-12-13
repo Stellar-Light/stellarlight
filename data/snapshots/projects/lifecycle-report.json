@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-12T20:44:30.574Z",
+	"generatedAt": "2026-12-13T19:56:57.108Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-12",
+	"latestSnapshot": "2026-12-13",
 	"historyStart": "2026-10-02",
-	"snapshots": 71,
+	"snapshots": 72,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -13,12 +13,12 @@
 	},
 	"groups": {
 		"all": {
-			"listed": 1110,
-			"launched": 988,
-			"markedLive": 891,
+			"listed": 1123,
+			"launched": 1001,
+			"markedLive": 904,
 			"liveOnStrongEvidence": 379,
 			"observedActive": 290,
-			"noActivityData": 489
+			"noActivityData": 502
 		},
 		"scf": {
 			"listed": 729,
@@ -29,12 +29,12 @@
 			"noActivityData": 242
 		},
 		"nonScf": {
-			"listed": 381,
-			"launched": 351,
-			"markedLive": 337,
+			"listed": 394,
+			"launched": 364,
+			"markedLive": 350,
 			"liveOnStrongEvidence": 147,
 			"observedActive": 86,
-			"noActivityData": 247
+			"noActivityData": 260
 		}
 	},
 	"cohorts": {
@@ -88,12 +88,12 @@
 			},
 			{
 				"cohort": "2026",
-				"listed": 286,
-				"launched": 260,
-				"markedLive": 252,
+				"listed": 299,
+				"launched": 273,
+				"markedLive": 265,
 				"liveOnStrongEvidence": 109,
 				"observedActive": 58,
-				"noActivityData": 192
+				"noActivityData": 205
 			}
 		]
 	},
@@ -103,7 +103,9 @@
 			"21x",
 			"57blocks",
 			"agentsmith",
+			"aku-fintech",
 			"allium",
+			"alloy",
 			"allunity",
 			"amundi",
 			"anchorage-digital",
@@ -117,6 +119,7 @@
 			"borderless-payments",
 			"borderlessxyz",
 			"boss-money",
+			"bullring-finance",
 			"canary-protocol",
 			"cara7",
 			"catalyx",
@@ -142,12 +145,14 @@
 			"interstellar-exchange",
 			"interstellar-lightyear",
 			"janus-henderson",
+			"jia",
 			"kaiko",
 			"kast",
 			"kedgeway",
 			"kenanga",
 			"kolan",
 			"koul",
+			"kuvarsend",
 			"layerzero",
 			"lomi",
 			"lumoscore",
@@ -163,19 +168,24 @@
 			"new-world-savings",
 			"nirium",
 			"nuvant-technologies",
+			"okhi",
 			"onboard",
 			"optiswap",
+			"owlting",
 			"paltalabs",
 			"paxos",
 			"pods",
 			"pontoro",
 			"predicate",
 			"principal",
+			"puntored",
 			"re7-labs",
+			"rift",
 			"rwa-foundation",
 			"script3",
 			"seidar",
 			"shaheen-money",
+			"shift-markets",
 			"sly",
 			"smol",
 			"soneso",
@@ -183,6 +193,7 @@
 			"starmaker-latam",
 			"stellar-ambassador-program",
 			"stellar-atlas",
+			"stellar-harness",
 			"stellar-index",
 			"stellar-scaffold",
 			"strata",
@@ -190,9 +201,11 @@
 			"thaw-digital",
 			"tokenway",
 			"tradable",
+			"turnstay",
 			"txbfi",
 			"tzero",
 			"varial",
+			"vnx",
 			"vrf-soroban",
 			"warren",
 			"webacy",
