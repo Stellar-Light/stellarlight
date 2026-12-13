@@ -51,7 +51,11 @@ describe("the builds index stays small enough to cache", () => {
 		const idx = await buildHackathonBuildsIndex();
 		expect(idx).toHaveLength(HACKPROOF_BUILDS.length);
 		expect(idx.some((b) => "contracts" in b)).toBe(false);
-		expect(reads[0]?.select).toMatchObject({ contracts: false });
+		// Nor the per-contributor commit dates only /api/builders reads.
+		expect(reads[0]?.select).toMatchObject({
+			contracts: false,
+			commitsByEventEnd: false,
+		});
 		const { indexBytes } = await import("@/lib/builds-index-size");
 		// Recorded beside the index, for /api/status to read without loading it.
 		const { lastBuildsIndexSize } = await import("@/lib/hackathon-builds");

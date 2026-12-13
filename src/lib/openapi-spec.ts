@@ -15795,7 +15795,7 @@ export const spec: OpenAPISpec = {
 					githubUsername: {
 						type: "string",
 						description:
-							"Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug.",
+							"Natural key; also the stellarlight.xyz/builders/{githubUsername} page slug. A profile whose login GitHub no longer has (its users API answers 404 for it) is not served, as a profile or as a row built from the repos the login owned.",
 					},
 					displayName: {
 						type: "string",
@@ -15992,7 +15992,7 @@ export const spec: OpenAPISpec = {
 						type: "array",
 						nullable: true,
 						description:
-							"Stored hackathon builds (the /api/hackathons/builds rows, one per event entered) whose GitHub repo lists this login as a contributor: a human account with commits on the repo's default branch when it was read (GitHub's contributors API; for a fork, the commits its parent does not hold; bots and AI agent accounts left out). QUERY-INDEPENDENT, on every row, newest event first; the order is not a rank. A contributor is not necessarily a team member who entered: commits made after the event count, and a teammate who never committed is missed. It cannot see a build with no repo link, a repo that was never readable (deleted or private), or this person's work under another GitHub account; a build whose repo is held for malware credits no one. [] = none of the read lists names this login; null = the read failed (meta.warnings names it), never 'none'.",
+							"Stored hackathon builds (the /api/hackathons/builds rows, one per event entered) this login entered, each with its proof in basis: the submission links a repo under the login's own GitHub account, or the login is a human contributor to the build's repo (GitHub's contributors API; for a fork, the commits its parent does not hold; bots and AI agent accounts left out) with a commit on its default branch dated on or before the day the event ended. QUERY-INDEPENDENT, on every row, newest event first; the order is not a rank. A contributor whose commits all came after the event is not listed: they joined the repo later and did not enter. It cannot see a teammate who never committed, a build with no repo link, a repo that was never readable (deleted or private), or this person's work under another GitHub account; a build whose repo is held for malware credits no one. [] = no stored build is this login's entry; null = could not check, never 'none': the read failed (meta.warnings names it), or no entry is proved and the login is a contributor to a build repo whose commit dates have not been read yet. A list with entries can still miss one on a repo not read yet.",
 						items: {
 							type: "object",
 							properties: {
@@ -16021,12 +16021,12 @@ export const spec: OpenAPISpec = {
 									type: "string",
 									enum: [...BUILDER_BUILD_BASES],
 									description:
-										"Why the build is on this row: the login is in the repo's contributor list.",
+										"What proves the entry. repo-owner: the repo the submission links sits under this login's own GitHub account. commit-by-event-end: the login has a commit on that repo's default branch dated on or before the day the event ended (GitHub's committer date, UTC day).",
 								},
 								contributorCount: {
 									type: "integer",
 									description:
-										"Human contributors the repo listed when read: context for how central this person was (1 of 2 is not 1 of 200).",
+										"Human contributors the repo listed when read, those who joined after the event included: context for how central this person was (1 of 2 is not 1 of 200).",
 								},
 								contributorsReadAt: {
 									type: "string",

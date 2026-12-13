@@ -81,6 +81,7 @@ const matches = (d: Doc, w: Where | undefined): boolean =>
 			);
 		if ("like" in op)
 			return v.toLowerCase().includes(String(op.like).toLowerCase());
+		if ("not_in" in op) return !(op.not_in as unknown[]).includes(v);
 		throw new Error(`unsupported where on ${k}: ${JSON.stringify(c)}`);
 	});
 const project = (d: Doc, select?: Record<string, unknown>) =>
@@ -212,5 +213,24 @@ describe("GET /api/builders lists the full eligible set (#1915)", () => {
 		expect(miss.meta.advisory?.summary).toContain(
 			`The directory has ${ELIGIBLE} builder profiles`,
 		);
+	});
+
+	// 2026-12-11: six served profiles had a GitHub login that answered 404,
+	// and three of them still owned indexed repos.
+	it("does not serve a login known gone: not its profile, not a row from the repos it owned", async () => {
+		builders.push({ ...builders[1], id: "gone", github_username: "Zaygal" });
+		for (const owner of ["Zaygal", "noprofile1"])
+			repos.push({ ...repos[0], id: owner, owner, fullName: `${owner}/app` });
+		const listed = await get("limit=1");
+		const asked = await get("q=zaygal");
+		// an owner with no profile is still served from its repos
+		const derived = await get("q=noprofile1");
+		builders.pop();
+		repos.splice(-2);
+		expect(listed.meta.counts.total).toBe(ELIGIBLE);
+		expect(asked.builders).toEqual([]);
+		expect(derived.builders.map((b) => b.githubUsername)).toEqual([
+			"noprofile1",
+		]);
 	});
 });

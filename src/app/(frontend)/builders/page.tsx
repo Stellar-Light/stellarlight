@@ -93,10 +93,12 @@ export default async function BuildersPage() {
 			console.error("builders repo activity failed:", error);
 		}
 	}
-	// Hackathon builds, matched by the profile page's own rule (a build whose
-	// GitHub link is one of their repos, or their account), so the card and
-	// the profile count alike. Known only once the code read ran: the match
-	// rests on the repos it found. null = not read, never "none".
+	// Hackathon builds under their own account (a build whose GitHub link is
+	// a repo they own, or their account). The profile page also lists a build
+	// they committed to by the day its event ended; the card does not read
+	// that, so it can count fewer, never more. Known only once the code read
+	// ran: the match rests on the repos it found. null = not read, never
+	// "none".
 	let hackathonBuilds: IndexedBuild[] | null = null;
 	if (activityRead)
 		try {
@@ -168,10 +170,15 @@ export default async function BuildersPage() {
 		// ponytail: one pass over the index per builder (419 x 1,460 link
 		// parses a render, every 5 minutes); key the builds by repo if either
 		// number grows tenfold
+		// Owned repos only: a repo they declared or committed to later is
+		// not their entry.
 		const entered = hackathonBuilds
-			? buildsForRepos(hackathonBuilds, a?.repos.map((r) => r.fullName) ?? [], [
-					handle,
-				])
+			? buildsForRepos(
+					hackathonBuilds,
+					a?.repos.filter((r) => r.via === "owner").map((r) => r.fullName) ??
+						[],
+					[handle],
+				)
 			: null;
 		return {
 			handle,

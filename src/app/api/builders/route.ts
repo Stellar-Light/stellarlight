@@ -17,6 +17,7 @@ import {
 	handleForName,
 	nameCandidatesFor,
 } from "@/data/builder-name-overrides";
+import { isGoneBuilderLogin } from "@/data/gone-builder-logins";
 import { apiError } from "@/lib/api-error";
 import { logApiHit } from "@/lib/api-usage";
 import {
@@ -650,7 +651,15 @@ async function handle(req: NextRequest) {
 					? q
 					: handleForName(q)
 				: null;
-			if (q && !location && totalMatching === 0 && derivedHandle) {
+			// A login GitHub no longer has is not rebuilt from the repos it
+			// used to own (src/data/gone-builder-logins.ts).
+			if (
+				q &&
+				!location &&
+				totalMatching === 0 &&
+				derivedHandle &&
+				!isGoneBuilderLogin(derivedHandle)
+			) {
 				// Exact and case-insensitive (loginIn): q="kale" never becomes owner
 				// kalepail. Every repo the login owns, not a newest-first window: the
 				// top 5 by repoScore below needs all of them.
@@ -768,10 +777,12 @@ async function handle(req: NextRequest) {
 				// say which read could not compute it
 				warnings.push(degradedWarning("builders on-Stellar activity", e));
 			}
-			// The stored hackathon builds whose repo lists each returned login
-			// as a contributor (the sync lane's contributors step). Page-scoped
-			// and query-independent like onStellar: [] once the read ran, null
-			// on every row when it failed.
+			// The stored hackathon builds each returned login entered: it owns
+			// the repo the submission links, or committed there by the day the
+			// event ended (the sync lane's contributors and commits steps).
+			// Page-scoped and query-independent like onStellar. The join answers
+			// for every login: a list, or null when an entry cannot be ruled
+			// out yet. null on every row when the read failed.
 			try {
 				const hb = await withReadTimeout(
 					readContributorBuilds(
@@ -781,7 +792,7 @@ async function handle(req: NextRequest) {
 					DEFAULT_READ_TIMEOUT_MS,
 				);
 				for (const b of builders)
-					b.hackathonBuilds = hb.get(b.githubUsername.toLowerCase()) ?? [];
+					b.hackathonBuilds = hb.get(b.githubUsername.toLowerCase()) ?? null;
 			} catch (e) {
 				warnings.push(degradedWarning("builders hackathon builds", e));
 			}

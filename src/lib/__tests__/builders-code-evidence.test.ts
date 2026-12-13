@@ -109,6 +109,7 @@ const matches = (d: Doc, w: Where | undefined): boolean =>
 			);
 		if ("like" in op)
 			return v.toLowerCase().includes(String(op.like).toLowerCase());
+		if ("not_in" in op) return !(op.not_in as unknown[]).includes(v);
 		throw new Error(`unsupported where on ${k}: ${JSON.stringify(c)}`);
 	});
 const state = { failCodeEvidence: false };

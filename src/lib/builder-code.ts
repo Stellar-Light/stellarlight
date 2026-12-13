@@ -107,39 +107,43 @@ export async function builderCodeActivity(
 	// keyed by lowercase name for matching; the QUERY uses names as stored, because
 	// Payload's `in` is exact-match and "moonlight-protocol/provider-platform"
 	// never matched Moonlight-Protocol/provider-platform
-	const declared = new Map<
-		string,
-		{
-			login: string;
-			via: "declared" | "contributor";
-			myCommits12m?: number;
-			asStored: string;
-		}
-	>();
+	//
+	// A list per repo, one claim per login. One slot per repo gave a repo
+	// that two builders in the same call both committed to (or that one of
+	// them owns) to a single person, so the 200-row listing served fewer
+	// links than the same builder read alone (2026-12-11: offer-hub and
+	// kindfi were missing from one row, 66 contributed commits against 916).
+	type Claim = {
+		login: string;
+		via: "declared" | "contributor";
+		myCommits12m?: number;
+		asStored: string;
+	};
+	const declared = new Map<string, Claim[]>();
+	// The first claim a login makes on a repo stands: declared before contributed.
+	const claim = (c: Claim) => {
+		const k = c.asStored.toLowerCase();
+		const list = declared.get(k) ?? [];
+		if (!list.some((x) => x.login === c.login)) list.push(c);
+		declared.set(k, list);
+	};
 	for (const b of builders) {
 		const login = String(b.github_username ?? "").toLowerCase();
 		if (!login) continue;
 		for (const pr of b.projects ?? []) {
 			for (const rp of pr?.repos ?? []) {
 				if (rp?.full_name)
-					declared.set(String(rp.full_name).toLowerCase(), {
-						login,
-						via: "declared",
-						asStored: String(rp.full_name),
-					});
+					claim({ login, via: "declared", asStored: String(rp.full_name) });
 			}
 		}
 		for (const c of b.contributions ?? []) {
-			if (c?.fullName) {
-				const k = String(c.fullName).toLowerCase();
-				if (!declared.has(k))
-					declared.set(k, {
-						login,
-						via: "contributor",
-						myCommits12m: c.commits12m ?? undefined,
-						asStored: String(c.fullName),
-					});
-			}
+			if (c?.fullName)
+				claim({
+					login,
+					via: "contributor",
+					myCommits12m: c.commits12m ?? undefined,
+					asStored: String(c.fullName),
+				});
 		}
 	}
 
@@ -157,7 +161,11 @@ export async function builderCodeActivity(
 							? [
 									{
 										fullName: {
-											in: [...declared.values()].map((d) => d.asStored),
+											in: [
+												...new Set(
+													[...declared.values()].flat().map((d) => d.asStored),
+												),
+											],
 										},
 									},
 								]
@@ -187,15 +195,23 @@ export async function builderCodeActivity(
 	const langCount = new Map<string, Map<string, number>>();
 
 	const projectSlugs = new Set<string>();
-	for (const r of repos.docs as any[]) {
+	// Everyone a repo belongs under: its owner when they are in this call,
+	// then each other builder who declared it or committed to it.
+	const held = (repos.docs as any[]).flatMap((r) => {
 		const owner = String(r.owner ?? "").toLowerCase();
+		const claims = (
+			declared.get(String(r.fullName ?? "").toLowerCase()) ?? []
+		).filter((c) => c.login !== owner);
+		return [
+			...(lower.has(owner) ? [{ r, login: owner, d: undefined }] : []),
+			...claims.map((d) => ({ r, login: d.login, d })),
+		];
+	});
+	for (const { r, login, d } of held) {
 		const full = String(r.fullName ?? "");
-		const d = declared.get(full.toLowerCase());
-		const login = lower.has(owner) ? owner : d?.login;
-		if (!login) continue;
 		const e = get(login);
 		const commits90d = Number(r.activitySignals?.commits90d ?? 0);
-		const owns = lower.has(owner);
+		const owns = !d;
 		e.repos.push({
 			fullName: full,
 			url: r.url || `https://github.com/${full}`,
@@ -227,10 +243,7 @@ export async function builderCodeActivity(
 			e.lastCommitAt = r.lastCommitAt;
 		if (r.projectSlug) {
 			// contributing to (or naming) a project's repo is not building that project
-			(lower.has(owner) ? e.projects : e.contributesTo).set(
-				String(r.projectSlug),
-				"",
-			);
+			(owns ? e.projects : e.contributesTo).set(String(r.projectSlug), "");
 			projectSlugs.add(String(r.projectSlug));
 		}
 	}

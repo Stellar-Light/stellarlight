@@ -511,6 +511,53 @@ export async function fetchRepoContributors(
 	return { state: "read", logins: humanLogins(list) };
 }
 
+/** Which logins had a commit on a repo's default branch by a given time.
+ *  read     every login was asked; `commits` names each one: the date of
+ *           their latest such commit, or null for none.
+ *  missing  the repo answered 404: deleted, renamed away, or private.
+ *  error    anything else; nothing may be concluded, retry later. */
+export type RepoCommitsBy =
+	| { state: "read"; commits: Record<string, string | null> }
+	| { state: "missing" }
+	| { state: "error"; note: string };
+
+/**
+ * Which of `logins` have a commit on the repo's default branch dated on or
+ * before `until` (an ISO time). GitHub filters `until` on the committer
+ * date and `author` on the account it links the commit to, as the
+ * contributors API does. On a fork the branch holds its parent's history
+ * too. A RateLimitError from `gh` propagates so the caller can stop its run
+ * cleanly.
+ * ponytail: one REST call per login; a repo's commit history by GraphQL
+ * (50 repos a call) if the backfill has to be faster.
+ */
+export async function fetchCommitsBy(
+	gh: Gh,
+	full: string,
+	logins: string[],
+	until: string,
+): Promise<RepoCommitsBy> {
+	const [owner, name] = full.split("/");
+	if (!owner || !name) return { state: "error", note: "not owner/name" };
+	// 409 below = an empty repository: read, and no one has committed.
+	const commits: Record<string, string | null> = Object.fromEntries(
+		logins.map((l) => [l, null]),
+	);
+	for (const login of logins) {
+		const res = await gh(
+			`/repos/${owner}/${name}/commits?author=${encodeURIComponent(login)}&until=${encodeURIComponent(until)}&per_page=1`,
+		);
+		if (res.status === 404) return { state: "missing" };
+		if (res.status === 409) break;
+		if (!res.ok) return { state: "error", note: `commits ${res.status}` };
+		const body = (await res.json()) as Array<{
+			commit?: { committer?: { date?: string } | null };
+		}>;
+		if (body.length) commits[login] = body[0].commit?.committer?.date ?? until;
+	}
+	return { state: "read", commits };
+}
+
 /** THE shared, guarded path selection. Identical for probe/scanner/eval. */
 export function selectDepthPaths(
 	tree: TreeEntry[],

@@ -1966,6 +1966,18 @@ export interface HackathonBuild {
 	 */
 	contributorsReadAt?: string | null;
 	/**
+	 * For each stored contributor the lane has asked about, the date of their latest commit on the repo's default branch on or before the day the event ended (endedAt as a UTC day; GitHub's committer date), or null for none: { repo, until, readAt, commits: { login: date or null } }. null = they joined the repo after the event; a contributor commits does not name is not asked yet. Each is asked once, and again when the repo link or the end date changes. Empty = not read yet.
+	 */
+	commitsByEventEnd?:
+		| {
+				[k: string]: unknown;
+		  }
+		| unknown[]
+		| string
+		| number
+		| boolean
+		| null;
+	/**
 	 * The repo this build links carried malware when last checked: its link is withheld from every read. Set and cleared by the repo-security lane.
 	 */
 	securityHeld?: boolean | null;
@@ -4424,6 +4436,7 @@ export interface HackathonBuildsSelect<T extends boolean = true> {
 	activityCheckedAt?: T;
 	contributors?: T;
 	contributorsReadAt?: T;
+	commitsByEventEnd?: T;
 	securityHeld?: T;
 	securityHold?: T;
 	firstSeenAt?: T;

@@ -77,9 +77,12 @@ export interface BuilderRow {
 	 * builders saw an empty ecosystem. null only when the join could not run.
 	 */
 	onStellar: BuilderOnStellar | null;
-	/** Stored hackathon builds whose repo lists this login as a contributor,
-	 * newest event first; [] = none of the read lists names them; null = the
-	 * read failed. Query-independent, on every row. */
+	/** Stored hackathon builds this login entered (it owns the repo the
+	 * submission links, or committed there by the day the event ended),
+	 * newest event first; [] = no stored build is its entry; null = could not
+	 * check: the read failed, or none is proved and a build repo it
+	 * contributed to has no commit dates read yet. Query-independent, on
+	 * every row. */
 	hackathonBuilds: BuilderHackathonBuild[] | null;
 }
 

@@ -170,24 +170,31 @@ export default async function BuilderProfilePage({
 			const login = String(builder.github_username);
 			const key = (b: { id: string; hackathon: { slug: string } }) =>
 				`${b.hackathon.slug}::${b.id}`;
-			// Builds whose repo is one of theirs, and builds whose repo lists
-			// them as a contributor (the sync lane's contributors step).
+			// Builds they entered: the submission links their account or a repo
+			// they own, or they committed to its repo by the day the event
+			// ended (readContributorBuilds). A repo they only declared or
+			// committed to later is not an entry.
 			const mine = new Set(
-				buildsForRepos(idx, code?.repos.map((r) => r.fullName) ?? [], [
-					login,
-				]).map(key),
+				buildsForRepos(
+					idx,
+					code?.repos.filter((r) => r.via === "owner").map((r) => r.fullName) ??
+						[],
+					[login],
+				).map(key),
 			);
-			for (const b of (await readContributorBuilds(payload, [login])).get(
+			const entered = (await readContributorBuilds(payload, [login])).get(
 				login.toLowerCase(),
-			) ?? [])
-				mine.add(`${b.hackathonSlug}::${b.id}`);
+			);
+			for (const b of entered ?? []) mine.add(`${b.hackathonSlug}::${b.id}`);
 			hackBuilds = idx
 				.filter((b) => mine.has(key(b)))
 				.map((b) => ({ ...b, ...prizeLabels(categories, b) }))
 				.sort((a, b) =>
 					(b.hackathon.endedAt ?? "").localeCompare(a.hackathon.endedAt ?? ""),
 				);
-			buildsRead = codeRead;
+			// null = a build repo they contributed to has no commit dates read
+			// yet: the page cannot say "none".
+			buildsRead = codeRead && entered != null;
 		} catch {}
 	}
 	// "Code activity, SCF grants and hackathon submissions": what could not
@@ -587,8 +594,9 @@ export default async function BuilderProfilePage({
 							<CardHeader>
 								<CardTitle className="text-base">Hackathon projects</CardTitle>
 								<p className="text-xs text-muted-foreground">
-									Hackathon builds whose repository is one of theirs or lists
-									them as a contributor, each with where it comes from.
+									Hackathon builds whose repository is under their account, or
+									that they committed to by the day the event ended, each with
+									where it comes from.
 								</p>
 							</CardHeader>
 							<CardContent className="space-y-2">
