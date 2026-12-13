@@ -1,12 +1,12 @@
 {
  "lane": "operator-toml",
- "generatedAt": "2026-12-12T23:19:29.319Z",
+ "generatedAt": "2026-12-13T23:02:33.435Z",
  "stage": 1,
  "cleanWeeks": 2,
  "stageEntryThresholdWeeks": 2,
  "lastRun": {
-  "id": 48214877961,
-  "at": "2026-12-09T02:39:51Z",
+  "id": 49163713017,
+  "at": "2026-12-13T21:05:11Z",
   "event": "workflow_dispatch",
   "conclusion": "success"
  },
@@ -14,6 +14,14 @@
  "stamps": [
   {
    "slug": "agtrail",
+   "network": "mainnet"
+  },
+  {
+   "slug": "franklin-templeton",
+   "network": "mainnet"
+  },
+  {
+   "slug": "lumexo",
    "network": "mainnet"
   },
   {
@@ -26,6 +34,10 @@
   },
   {
    "slug": "velo",
+   "network": "mainnet"
+  },
+  {
+   "slug": "vnx",
    "network": "mainnet"
   }
  ],
