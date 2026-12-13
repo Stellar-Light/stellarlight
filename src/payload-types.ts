@@ -345,6 +345,7 @@ export interface Project {
 				| "Oracle"
 				| "Yield"
 				| "Derivatives"
+				| "Identity"
 		  )[]
 		| null;
 	/**

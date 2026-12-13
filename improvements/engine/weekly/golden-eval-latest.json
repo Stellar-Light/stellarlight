@@ -215,7 +215,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "ApiCharge"
+      "sample": "Fermah Pay"
     },
     {
       "id": "ecosystem-defi-yield",
@@ -261,7 +261,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8361495733261108,
+      "topScore": 0.8361245393753052,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -639,7 +639,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7952777743339539,
+      "topScore": 0.7954822182655334,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -665,7 +665,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Stellar Weekly Roundup: Week of Dec 4, 2026"
+      "sample": "soroban-meter – Track Soroban contract resource costs & catc"
     },
     {
       "id": "recent-mainnet-upgrade",
@@ -711,7 +711,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7373288869857788,
+      "topScore": 0.737722635269165,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -869,9 +869,11 @@
       "id": "capability-custody-identity",
       "category": "capability-ranking",
       "mode": "projects",
-      "status": "PASS",
-      "matched": true,
-      "missingRegexes": [],
+      "status": "FAIL",
+      "matched": false,
+      "missingRegexes": [
+        "cobo|bitgo|dfns|mpcvault|fordefi"
+      ],
       "forbiddenHits": [],
       "topScore": null,
       "urlOk": null,
@@ -899,7 +901,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Python Stellar SDK"
+      "sample": "PG Atlas"
     },
     {
       "id": "soroban-hosterror-decode",
@@ -958,5 +960,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-11T22:30:17Z"
+  "generatedAt": "2026-12-12T21:07:38Z"
 }

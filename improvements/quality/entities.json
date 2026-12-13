@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-12T00:45:37.003Z",
+ "generatedAt": "2026-12-12T23:19:24.774Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
    "openFindings": 73,
-   "clearedFindings": 173,
+   "clearedFindings": 176,
    "verifiedFindings": 0
   },
   {
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 5,
-   "clearedFindings": 257,
+   "clearedFindings": 261,
    "verifiedFindings": 0
   },
   {
    "surface": "retrieval",
    "means": "search and ranking across projects, repos, research",
-   "openFindings": 1,
-   "clearedFindings": 349,
+   "openFindings": 2,
+   "clearedFindings": 348,
    "verifiedFindings": 0
   },
   {
@@ -37,25 +37,25 @@
    "verifiedFindings": 0
   },
   {
-   "surface": "corpus",
-   "means": "indexed research/audit documents and their chunking",
-   "openFindings": 1,
-   "clearedFindings": 28,
-   "verifiedFindings": 0
-  },
-  {
    "surface": "scf",
    "means": "SCF round and award data",
    "openFindings": 0,
    "clearedFindings": 16,
    "verifiedFindings": 0
+  },
+  {
+   "surface": "corpus",
+   "means": "indexed research/audit documents and their chunking",
+   "openFindings": 0,
+   "clearedFindings": 29,
+   "verifiedFindings": 0
   }
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1172,
+  "total": 1176,
   "open": 82,
-  "refreshQueue": 182,
+  "refreshQueue": 179,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 142,
+   "oldestDays": 143,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,13 +79,13 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 884,
+  "cleared": 891,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 259,
-    "total": 671
+    "open": 256,
+    "total": 675
    },
    "instrument": {
     "open": 22,
@@ -114,9 +114,9 @@
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 26,
+    "refresh": 29,
     "blocked": 0,
-    "cleared": 155,
+    "cleared": 156,
     "verified": 0,
     "surface": "directory"
    },
@@ -158,10 +158,10 @@
    },
    {
     "mode": "battery-coverage-weak",
-    "open": 1,
+    "open": 0,
     "refresh": 0,
     "blocked": 0,
-    "cleared": 28,
+    "cleared": 29,
     "verified": 0,
     "surface": "corpus"
    },
@@ -184,22 +184,22 @@
     "surface": "consumer"
    },
    {
-    "mode": "golden-fail",
-    "open": 1,
-    "refresh": 0,
-    "blocked": 0,
-    "cleared": 7,
-    "verified": 0,
-    "surface": "retrieval"
-   },
-   {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 104,
+    "refresh": 101,
     "blocked": 0,
-    "cleared": 8,
+    "cleared": 11,
     "verified": 0,
     "surface": "code"
+   },
+   {
+    "mode": "golden-fail",
+    "open": 2,
+    "refresh": 0,
+    "blocked": 0,
+    "cleared": 6,
+    "verified": 0,
+    "surface": "retrieval"
    },
    {
     "mode": "missing-field",
@@ -256,6 +256,15 @@
     "surface": "contract"
    },
    {
+    "mode": "link-not-the-product",
+    "open": 0,
+    "refresh": 4,
+    "blocked": 0,
+    "cleared": 4,
+    "verified": 0,
+    "surface": "directory"
+   },
+   {
     "mode": "stamp-revived",
     "open": 1,
     "refresh": 0,
@@ -301,15 +310,6 @@
     "surface": "code"
    },
    {
-    "mode": "link-not-the-product",
-    "open": 0,
-    "refresh": 7,
-    "blocked": 0,
-    "cleared": 1,
-    "verified": 0,
-    "surface": "directory"
-   },
-   {
     "mode": "supersession-unrecorded",
     "open": 0,
     "refresh": 43,
@@ -335,83 +335,83 @@
    },
    {
     "bucket": "8–30d",
-    "count": 42
+    "count": 40
    },
    {
     "bucket": "31–60d",
-    "count": 2
+    "count": 3
    },
    {
     "bucket": ">60d",
-    "count": 0
+    "count": 1
    }
   ],
   "recentlyCleared": [
    {
-    "probe": "https://x.com/boundless_xyz",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "probe": "note-stale:soneso/kmp-stellar-sdk:maven:com.soneso.stellar:stellar-sdk",
+    "surface": "code",
+    "failureMode": "note-stale",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/catalyst_bm",
+    "probe": "https://moonpay.com/stellar",
     "surface": "directory",
     "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/contentdaoapp",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "probe": "note-stale:lightsail-network/java-stellar-sdk-android-spi:maven:network.lightsail:stellar-sdk-android-spi",
+    "surface": "code",
+    "failureMode": "note-stale",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/createplayearn",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "probe": "note-stale:lightsail-network/java-stellar-sdk:maven:network.lightsail:stellar-sdk",
+    "surface": "code",
+    "failureMode": "note-stale",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/decentriolabs",
+    "probe": "https://earnstallions.xyz",
     "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "failureMode": "link-not-the-product",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/janusfreight",
+    "probe": "https://ourblink.cash",
     "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "failureMode": "link-not-the-product",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/myshopcatlog",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "probe": "battery:q-consumer-apps-spend-save-send",
+    "surface": "corpus",
+    "failureMode": "battery-coverage-weak",
+    "clearedAt": "2026-12-12"
    },
    {
-    "probe": "https://x.com/nectar_xlm",
+    "probe": "https://nekoprotocol.xyz",
     "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-11"
+    "failureMode": "link-not-the-product",
+    "clearedAt": "2026-12-12"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 237,
-     "recurred": 204,
-     "ratePct": 86.1
+     "newFindings": 232,
+     "recurred": 200,
+     "ratePct": 86.2
     },
     "lifetime": {
-     "newFindings": 1172,
-     "recurred": 572,
-     "ratePct": 48.8
+     "newFindings": 1176,
+     "recurred": 576,
+     "ratePct": 49
     }
    },
    "reopened": {
-    "count": 22,
+    "count": 20,
     "shareOfClosures": 0.02,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -419,26 +419,26 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 237,
-     "repeats": 237,
+     "newFindings": 232,
+     "repeats": 232,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1172,
-     "repeats": 1165,
+     "newFindings": 1176,
+     "repeats": 1169,
      "ratePct": 99.4
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 595,
+      "total": 599,
       "open": 247,
       "firstSeen": "2026-07-22"
      },
      {
       "class": "identity",
       "total": 333,
-      "open": 18,
+      "open": 19,
       "firstSeen": "2026-07-22"
      },
      {
@@ -462,13 +462,13 @@
      {
       "class": "meta-eval",
       "total": 30,
-      "open": 1,
+      "open": 0,
       "firstSeen": "2026-07-23"
      },
      {
       "class": "unclassified",
       "total": 16,
-      "open": 13,
+      "open": 10,
       "firstSeen": "2026-10-26"
      }
     ]
@@ -476,14 +476,132 @@
   }
  },
  "projects": {
-  "read": 1133,
-  "population": 1276,
-  "servedPopulation": 1133,
+  "read": 1123,
+  "population": 1289,
+  "servedPopulation": 1123,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 1133,
+  "sampled": 1123,
   "scatter": [
+   {
+    "slug": "vnx",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "turnstay",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "stellar-harness",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "shift-markets",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "rift",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "puntored",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "owlting",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "okhi",
+    "prominence": 0,
+    "factsPresent": 3,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "kuvarsend",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "jia",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "bullring-finance",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "alloy",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
+   {
+    "slug": "aku-fintech",
+    "prominence": 0,
+    "factsPresent": 4,
+    "missing": [
+     "strongBasis"
+    ],
+    "status": "Live"
+   },
    {
     "slug": "zynta",
     "prominence": 0,
@@ -560,30 +678,12 @@
     "status": "Live"
    },
    {
-    "slug": "visa",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
-    "status": "Live"
-   },
-   {
     "slug": "varial",
     "prominence": 0,
     "factsPresent": 3,
     "missing": [
      "strongBasis",
      "typed"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "us-bank",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
     ],
     "status": "Live"
    },
@@ -643,120 +743,12 @@
     "status": "Live"
    },
    {
-    "slug": "stellar-vietnam",
-    "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-trkiye",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-south-africa",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
     "slug": "stellar-scaffold",
     "prominence": 0,
     "factsPresent": 3,
     "missing": [
      "strongBasis",
      "typed"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-philippines",
-    "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-peru",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-nigeria",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-mexico",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-kenya",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-indonesia",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-india",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
     ],
     "status": "Live"
    },
@@ -770,87 +762,12 @@
     "status": "Live"
    },
    {
-    "slug": "stellar-costa-rica",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-colombia",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-chile",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-brazil",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-bolivia",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "stellar-argentina",
-    "prominence": 0,
-    "factsPresent": 2,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ],
-    "status": "Live"
-   },
-   {
     "slug": "stellar-ambassador-program",
     "prominence": 0,
     "factsPresent": 3,
     "missing": [
      "strongBasis",
      "typed"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "state-street",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
     ],
     "status": "Live"
    },
@@ -877,16 +794,6 @@
    },
    {
     "slug": "soneso",
-    "prominence": 0,
-    "factsPresent": 3,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "socit-gnrale",
     "prominence": 0,
     "factsPresent": 3,
     "missing": [
@@ -952,15 +859,6 @@
     "status": "Live"
    },
    {
-    "slug": "pwc",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
-    "status": "Live"
-   },
-   {
     "slug": "principal",
     "prominence": 0,
     "factsPresent": 3,
@@ -981,15 +879,6 @@
    },
    {
     "slug": "pontoro",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "paypal",
     "prominence": 0,
     "factsPresent": 4,
     "missing": [
@@ -1089,15 +978,6 @@
     "missing": [
      "strongBasis",
      "typed"
-    ],
-    "status": "Live"
-   },
-   {
-    "slug": "mastercard",
-    "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
     ],
     "status": "Live"
    },
@@ -9681,11 +9561,11 @@
     "status": "Pre-Release"
    }
   ],
-  "meanScore": 88,
+  "meanScore": 89,
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 1017
+    "count": 1007
    },
    {
     "network": "mainnet",
@@ -9697,9 +9577,9 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 1017,
-   "applicableUnknown": 220,
-   "notApplicable": 797,
+   "unknown": 1007,
+   "applicableUnknown": 222,
+   "notApplicable": 785,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
@@ -9710,32 +9590,32 @@
    "package-release": 7
   },
   "strongBasisSplit": {
-   "population": 1133,
+   "population": 1123,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
-   "livePopulation": 914,
-   "weakLiveOnly": 535,
-   "weakLiveRows": 555,
+   "livePopulation": 904,
+   "weakLiveOnly": 525,
+   "weakLiveRows": 545,
    "onchainEligible": 9,
-   "appOnly": 546,
+   "appOnly": 536,
    "deploymentStrongStatusWeak": 5,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
    {
+    "basis": "site-liveness",
+    "count": 407
+   },
+   {
     "basis": "human-verified",
     "count": 339
    },
    {
-    "basis": "site-liveness",
-    "count": 328
+    "basis": "repo-activity",
+    "count": 113
    },
    {
     "basis": "source-inherited",
-    "count": 185
-   },
-   {
-    "basis": "repo-activity",
-    "count": 113
+    "count": 96
    },
    {
     "basis": "onchain-activity",
@@ -9759,7 +9639,7 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 584,
+  "weakestTotal": 574,
   "weakestTruncated": true,
   "weakest": [
    {
@@ -9803,290 +9683,10 @@
     ]
    },
    {
-    "slug": "stellar-argentina",
-    "name": "Stellar Argentina",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-bolivia",
-    "name": "Stellar Bolivia",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-brazil",
-    "name": "Stellar Brazil",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-chile",
-    "name": "Stellar Chile",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-colombia",
-    "name": "Stellar Colombia",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-costa-rica",
-    "name": "Stellar Costa Rica",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-india",
-    "name": "Stellar India",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-indonesia",
-    "name": "Stellar Indonesia",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-kenya",
-    "name": "Stellar Kenya",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-mexico",
-    "name": "Stellar Mexico",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-nigeria",
-    "name": "Stellar Nigeria",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-peru",
-    "name": "Stellar Peru",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-south-africa",
-    "name": "Stellar South Africa",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
-    "slug": "stellar-trkiye",
-    "name": "Stellar Türkiye",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 40,
-    "factsPresent": 2,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed",
-     "linked"
-    ]
-   },
-   {
     "slug": "57blocks",
     "name": "57Blocks",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10105,7 +9705,7 @@
     "slug": "anchorage-digital",
     "name": "Anchorage Digital",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10145,7 +9745,7 @@
     "slug": "blockscience",
     "name": "BlockScience",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10164,7 +9764,7 @@
     "slug": "boss-money",
     "name": "BOSS Money",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10204,7 +9804,7 @@
     "slug": "creit-tech",
     "name": "Creit Tech",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10223,7 +9823,7 @@
     "slug": "curve-finance",
     "name": "Curve Finance",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10263,7 +9863,7 @@
     "slug": "ethena",
     "name": "Ethena",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10367,7 +9967,7 @@
     "slug": "hitz-protocol",
     "name": "HITZ Protocol",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10424,7 +10024,7 @@
     "slug": "layerzero",
     "name": "LayerZero",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10464,7 +10064,7 @@
     "slug": "lumoscore",
     "name": "LumosCore",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10483,7 +10083,7 @@
     "slug": "metrik",
     "name": "Metrik",
     "status": "Live",
-    "statusBasis": "source-inherited",
+    "statusBasis": "site-liveness",
     "prominence": 0,
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
@@ -10523,6 +10123,25 @@
     "slug": "near-intents",
     "name": "NEAR Intents",
     "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "okhi",
+    "name": "OkHi",
+    "status": "Live",
     "statusBasis": "source-inherited",
     "prominence": 0,
     "deploymentNetwork": "unknown",
@@ -10556,12 +10175,272 @@
      "strongBasis",
      "typed"
     ]
+   },
+   {
+    "slug": "paltalabs",
+    "name": "PaltaLabs",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "paxos",
+    "name": "Paxos",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "pigfi",
+    "name": "PigFi",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "planet-pay",
+    "name": "Planet Pay",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "principal",
+    "name": "Principal",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "principal-protocol",
+    "name": "Principal Protocol",
+    "status": "Development",
+    "statusBasis": "operator-announcement",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": true,
+    "types": [
+     "Yield",
+     "RWA"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "re7-labs",
+    "name": "Re7 Labs",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "relax",
+    "name": "Relax",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "SDK"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "roberto-sanz",
+    "name": "Roberto Sanz",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
+   },
+   {
+    "slug": "roberto-sanz-criptomonedas",
+    "name": "Roberto Sanz Criptomonedas",
+    "status": "Live",
+    "statusBasis": "unverified",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Education"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "sourced"
+    ]
+   },
+   {
+    "slug": "script3",
+    "name": "Script3",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
+   },
+   {
+    "slug": "sendit",
+    "name": "Sendit",
+    "status": "Live",
+    "statusBasis": "source-inherited",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments"
+    ],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "linked"
+    ]
+   },
+   {
+    "slug": "soneso",
+    "name": "Soneso",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [],
+    "score": 60,
+    "factsPresent": 3,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis",
+     "typed"
+    ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 555
+    "count": 545
    },
    {
     "field": "dated",
@@ -10573,11 +10452,11 @@
    },
    {
     "field": "typed",
-    "count": 47
+    "count": 33
    },
    {
     "field": "linked",
-    "count": 68
+    "count": 52
    }
   ]
  },
@@ -10599,7 +10478,7 @@
    "tail": {
     "repos": 14747,
     "means": "Electric Capital taxonomy rows, indexed for completeness, scanned opportunistically — low coverage here is intended",
-    "withCodeDepth": 9268
+    "withCodeDepth": 9761
    },
    "knowledgeNotes": {
     "pool": 444,
@@ -10652,9 +10531,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 6922,
+    "pool": 7301,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 200
+    "joined": 217
    }
   },
   "curatedShape": {
@@ -10704,15 +10583,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1472
+     "count": 1476
     },
     {
      "label": "slowing",
-     "count": 1319
+     "count": 1317
     },
     {
      "label": "active",
-     "count": 1016
+     "count": 1014
     },
     {
      "label": "unknown",
@@ -10767,9 +10646,9 @@
    ],
    "languageOther": 49
   },
-  "withCodeDepth": 13027,
+  "withCodeDepth": 13520,
   "withNotes": 1093,
-  "withMainnet": 200,
+  "withMainnet": 217,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11819,13 +11698,13 @@
   {
    "area": "project status",
    "limit": "45% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "513 of 1133 rows (census)",
+   "measurement": "503 of 1123 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
    "area": "project types",
    "limit": "Some rows carry no type, so an exact ?type= enumeration cannot see them even when the project belongs to that vertical.",
-   "measurement": "47 of 1133 sampled rows untyped",
+   "measurement": "33 of 1123 sampled rows untyped",
    "instead": "For discovery, combine ?type= with a q= search; an empty typed result is a statement about our tagging, not about the ecosystem."
   },
   {
@@ -11854,7 +11733,7 @@
     "id": "s:link-health",
     "label": "link-health",
     "column": 0,
-    "value": 189
+    "value": 193
    },
    {
     "id": "s:engine-d-demand",
@@ -11962,13 +11841,13 @@
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 262
+    "value": 266
    },
    {
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 246
+    "value": 249
    },
    {
     "id": "f:contract",
@@ -11998,13 +11877,13 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 884
+    "value": 891
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 281
+    "value": 278
    },
    {
     "id": "o:verified",
@@ -12026,7 +11905,14 @@
     "target": 26,
     "sourceId": "f:retrieval",
     "targetId": "o:cleared",
-    "value": 349
+    "value": 348
+   },
+   {
+    "source": 19,
+    "target": 27,
+    "sourceId": "f:retrieval",
+    "targetId": "o:open",
+    "value": 2
    },
    {
     "source": 3,
@@ -12110,7 +11996,7 @@
     "target": 26,
     "sourceId": "f:code",
     "targetId": "o:cleared",
-    "value": 173
+    "value": 176
    },
    {
     "source": 3,
@@ -12124,7 +12010,7 @@
     "target": 26,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 257
+    "value": 261
    },
    {
     "source": 7,
@@ -12145,7 +12031,7 @@
     "target": 26,
     "sourceId": "f:corpus",
     "targetId": "o:cleared",
-    "value": 28
+    "value": 29
    },
    {
     "source": 16,
@@ -12180,14 +12066,14 @@
     "target": 27,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 222
+    "value": 219
    },
    {
     "source": 2,
     "target": 20,
     "sourceId": "s:link-health",
     "targetId": "f:directory",
-    "value": 189
+    "value": 193
    },
    {
     "source": 20,
@@ -12230,20 +12116,6 @@
     "sourceId": "s:raven-loop",
     "targetId": "f:consumer",
     "value": 3
-   },
-   {
-    "source": 19,
-    "target": 27,
-    "sourceId": "f:retrieval",
-    "targetId": "o:open",
-    "value": 1
-   },
-   {
-    "source": 23,
-    "target": 27,
-    "sourceId": "f:corpus",
-    "targetId": "o:open",
-    "value": 1
    },
    {
     "source": 22,
@@ -12294,10 +12166,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 1017,
-    "of": 1133,
-    "share": 89.8,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 1017 unknown rows, 220 are on-chain product types where the question applies and an agent will ask it; the other 797 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "missing": 1007,
+    "of": 1123,
+    "share": 89.7,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 1007 unknown rows, 222 are on-chain product types where the question applies and an agent will ask it; the other 785 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 3,
@@ -12315,7 +12187,7 @@
     "missing": 350,
     "of": 397,
     "share": 88.2,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 6525 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 6904 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 350,
@@ -12339,10 +12211,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 555,
-    "of": 1133,
-    "share": 49,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 546 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "missing": 545,
+    "of": 1123,
+    "share": 48.5,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 9 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 536 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -12358,13 +12230,13 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 5831,
+    "missing": 5338,
     "of": 18858,
-    "share": 30.9,
+    "share": 28.3,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 5831,
+    "examplePoolSize": 5338,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
@@ -12372,48 +12244,48 @@
      "zzim2x/brave-network",
      "zzigak/NFTree",
      "zzantares/angular-stellar-issue-128",
-     "Zyrex2005/Sorobean-APP",
      "ZyloX19/Mobile-Apps",
      "zykscode/Pieman",
      "Zygaross/Three-Cauldron",
      "Zxhammm/Expense-Tracker",
      "Zxenith/Transcrypt_Backend",
      "zxcvbs1/odisea-rent-a-car",
-     "zxcraven/ScholarStream"
+     "zurira/SustenGo",
+     "Zur1moka/eco-point-soroban"
     ]
    },
    {
     "entity": "project",
     "field": "typed",
-    "missing": 47,
-    "of": 1133,
-    "share": 4.1,
+    "missing": 33,
+    "of": 1123,
+    "share": 2.9,
     "whyItMatters": "An untyped row is invisible to exact ?type= enumeration and to the gaps axis, even when it belongs to that vertical.",
     "closedBy": "Add the type via the curation TYPE_ADD pass, with the row's own description as evidence.",
     "exampleSource": "highest-prominence rows carrying no type",
-    "examplePoolSize": 47,
+    "examplePoolSize": 33,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
+     "okhi",
      "zenith-protocols",
      "xycloo-labs",
      "whalehub",
      "varial",
      "sub-rosa",
-     "stellar-trkiye",
-     "stellar-south-africa",
      "stellar-scaffold",
-     "stellar-peru",
-     "stellar-nigeria",
-     "stellar-mexico",
-     "stellar-kenya"
+     "stellar-ambassador-program",
+     "starmaker-latam",
+     "stake-capital",
+     "soneso",
+     "script3"
     ]
    },
    {
     "entity": "project",
     "field": "sourced",
     "missing": 11,
-    "of": 1133,
+    "of": 1123,
     "share": 1,
     "whyItMatters": "A lifecycle claim with no source cannot be re-checked by a caller. It is our assertion, not evidence.",
     "closedBy": "Curate a dated source URL, or downgrade the basis to match the evidence we actually have.",

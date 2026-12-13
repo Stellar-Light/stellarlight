@@ -9051,7 +9051,6 @@ export const TYPES_ADD: Record<string, string[]> = {
 	fundable: ["Payments"], // automated payouts, payment streaming, crypto-to-fiat offramping
 	blockroll: ["Payments", "Stablecoin", "Card Issuing"], // USDC payments + DeFindex yield + Visa card funded from Stellar USDC
 	"stellarx-ph": ["Education"], // developer education/community program (Soroban workshops, roadshows)
-	acta: ["Security"], // decentralized identity / verifiable credentials — the directory's Security typing for identity (idOS, Chaincerts precedent)
 	"squid-router": ["Bridge"], // cross-chain swap/bridge aggregator on Axelar routing assets to Stellar
 	volta: ["Wallet"], // non-custodial smart-contract multisig wallet / enterprise asset control panel
 	turbolong: ["Lending"], // leveraged longs built as atomic recursive Blend lending loops
@@ -9230,7 +9229,7 @@ export const TYPES_SET: Record<string, string[]> = {
 	keystone: ["Wallet"], // keyst.one: hardware wallet.
 	mxlet: ["Wallet"], // xlet.io: open Stellar hardware wallet.
 	decaf: ["Wallet", "Payments"], // decaf.so: non-custodial wallet for cross-border money movement — Wallet + Payments, not Payments alone.
-	reclaim: ["Security", "SDK"], // reclaimprotocol.org: zkTLS credential/proof-of-personhood protocol + zkFetch SDK (Soroban example). Security + the developer SDK.
+	reclaim: ["Identity", "SDK"], // reclaimprotocol.org: zkTLS credential/proof-of-personhood protocol + zkFetch SDK (Soroban example). Identity (2026-12-13, was Security) + the developer SDK.
 	trustline: ["Security", "SDK", "Infrastructure"], // trustline.id: security SDK + smart-contract insurance. Adds the SDK it ships.
 	trustful: ["Infrastructure"], // trustful-stellar.vercel.app: reputation/attestation system (badges + on-chain data) — infra primitive, not security tooling.
 	paychant: ["Anchor", "Payments"], // paychant.com: fiat on/off-ramp gateway — an anchor + payments, not payments alone.
@@ -9269,6 +9268,16 @@ export const TYPES_SET: Record<string, string[]> = {
 	xccy: ["Derivatives"], // docs.xccy.finance/introduction/what-is-xccy: "An interest rate swap market on Stellar that trades a lending venue's floating yield against a fixed rate for a fixed term."
 	lusty: ["Derivatives", "Yield"], // lusty.finance: "An options yield venue on Stellar. You sell a covered call on the asset you hold, or a cash-secured put with dollars"
 	"lusty-finance": ["Derivatives", "Yield"], // same product as lusty: lusty.finance names itself a "Crypto Options Protocol" that pays the option premium upfront
+	// Identity (owner call 2026-12-13): the type is new, and these sat in
+	// Security (humantech in Wallet alone) for want of a member. Exact-sync so
+	// Security leaves and no sync puts it back. acta left TYPES_ADD for this.
+	acta: ["Identity"], // decentralized identity and verifiable credentials platform: W3C credentials on Soroban, did:stellar method
+	idos: ["Identity"], // idos.network: decentralized identity and data layer with reusable KYC
+	chaincerts: ["Identity"], // chaincerts.co: issues verifiable credentials and DIDs on Soroban
+	"stellar-passport": ["Identity", "Wallet"], // passkey-secured identity and participation layer, with a wallet
+	didstellar: ["Identity"], // a W3C DID method for Stellar (Inactive)
+	mimoto: ["Identity"], // ZK identity verification for payments (Inactive)
+	humantech: ["Wallet", "Identity"], // keys, wallets and identity infrastructure for personhood
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

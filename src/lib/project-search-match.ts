@@ -381,6 +381,11 @@ export const INTENT_TYPE: Record<string, string> = {
 	perpetual: "Derivatives",
 	perpetuals: "Derivatives",
 	futures: "Derivatives",
+	// 2026-12-13: identity and credentials have their own type. "did" is left
+	// out: it is a common English word ("did anyone build...").
+	identity: "Identity",
+	credential: "Identity",
+	credentials: "Identity",
 	anchor: "Anchor",
 	"on-ramp": "Anchor",
 	onramp: "Anchor",

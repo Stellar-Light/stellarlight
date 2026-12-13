@@ -1,6 +1,6 @@
 {
-	"generatedAt": "2026-12-11T22:40:39.616Z",
-	"specVersion": "1.9.179",
+	"generatedAt": "2026-12-12T21:17:04.285Z",
+	"specVersion": "1.9.180",
 	"graceDays": 10,
 	"expectedOps": [
 		"analyzeEcosystem",
