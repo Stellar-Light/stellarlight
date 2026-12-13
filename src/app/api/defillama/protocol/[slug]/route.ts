@@ -11,6 +11,7 @@ import {
 	tvlStaleOf,
 	tvlUnavailableOf,
 } from "@/lib/status-checks";
+import { findWholeSet } from "@/lib/whole-set";
 
 type Params = Promise<{ slug: string }>;
 
@@ -28,6 +29,8 @@ const BENJI = RWA_REGISTRY.find(
 const SUPPLY_PRICED: Record<
 	string,
 	{
+		/** registry id: the key of its stored daily closes */
+		assetId: string;
 		code: string;
 		issuer: string;
 		unitPriceUSD: number;
@@ -42,6 +45,7 @@ const SUPPLY_PRICED: Record<
 	BENJI?.code && BENJI.issuer
 		? {
 				benji: {
+					assetId: BENJI.id,
 					code: BENJI.code,
 					issuer: BENJI.issuer,
 					unitPriceUSD: 1,
@@ -83,6 +87,48 @@ const MANUAL_TVL_OVERRIDES: Record<
 		url: "https://www.wisdomtree.com/investments/digital-funds",
 	},
 };
+
+const DAY = 86_400_000;
+
+/** A fund token's stored end-of-day supply (asset-supply-days, written by
+ * scripts/record-asset-supply.ts), priced, oldest first. Each point is dated
+ * at the instant its close holds: the end of its day. Null when the store
+ * cannot be read whole: the chart is left out and the live figure stands. */
+async function storedSupplyHistory(
+	assetId: string,
+	unitPriceUSD: number,
+): Promise<{ date: number; tvl: number }[] | null> {
+	try {
+		const payload = await getPayloadSafe();
+		if (!payload) return null;
+		const set = await findWholeSet<{ day?: unknown; supply?: unknown }>(
+			payload,
+			{
+				collection: "asset-supply-days",
+				where: { assetId: { equals: assetId } },
+				// ponytail: one row a day, so 20,000 is 54 years of one asset
+				limit: 20_000,
+				depth: 0,
+				sort: "day",
+				select: { day: true, supply: true },
+			},
+		);
+		if (!set.complete) return null;
+		return set.docs.flatMap((d) =>
+			typeof d.day === "string" && typeof d.supply === "number"
+				? [
+						{
+							date: Date.parse(`${d.day}T00:00:00Z`) + DAY,
+							tvl: d.supply * unitPriceUSD,
+						},
+					]
+				: [],
+		);
+	} catch (e) {
+		console.error(`[tvl ${assetId}] stored supply read failed`, e);
+		return null;
+	}
+}
 
 /** A stored number, or null: never 0 for unread. */
 const num = (v: unknown): number | null =>
@@ -127,7 +173,10 @@ export async function GET(
 		// A failed read throws to the 503 below, never a figure.
 		const priced = SUPPLY_PRICED[lowerSlug];
 		if (priced) {
-			const { supply, readAt } = await cachedSupply(priced.code, priced.issuer);
+			const [{ supply, readAt }, history] = await Promise.all([
+				cachedSupply(priced.code, priced.issuer),
+				storedSupplyHistory(priced.assetId, priced.unitPriceUSD),
+			]);
 			return NextResponse.json({
 				found: true,
 				name: priced.name,
@@ -137,8 +186,9 @@ export async function GET(
 				currentTVL: supply * priced.unitPriceUSD,
 				change1d: null,
 				change7d: null,
-				// Horizon keeps no history: unknown, not an empty series.
-				historicalTVL: null,
+				// Horizon keeps no history: the closes are replayed and stored.
+				// None stored yet is unknown, not an empty series.
+				historicalTVL: history?.length ? history : null,
 				asOf: readAt,
 				sourceUrl: horizonAssetUrl(priced.code, priced.issuer),
 				method: priced.method,

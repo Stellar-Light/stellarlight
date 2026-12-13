@@ -8,6 +8,7 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
 import { ApiUsage } from "./collections/ApiUsage";
+import { AssetSupplyDays } from "./collections/AssetSupplyDays";
 import { Audits } from "./collections/Audits";
 import { AwardBallots } from "./collections/AwardBallots";
 import { AwardNominees } from "./collections/AwardNominees";
@@ -100,6 +101,7 @@ export default buildConfig({
 		Audits,
 		Stablecoins,
 		StablecoinSnapshots,
+		AssetSupplyDays,
 		RwaAssets,
 		OracleReadings,
 		TokenIntegrations,

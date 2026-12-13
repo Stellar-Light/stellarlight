@@ -75,6 +75,7 @@ export interface Config {
 		audits: Audit;
 		stablecoins: Stablecoin;
 		"stablecoin-snapshots": StablecoinSnapshot;
+		"asset-supply-days": AssetSupplyDay;
 		"rwa-assets": RwaAsset;
 		"oracle-readings": OracleReading;
 		"token-integrations": TokenIntegration;
@@ -129,6 +130,9 @@ export interface Config {
 		"stablecoin-snapshots":
 			| StablecoinSnapshotsSelect<false>
 			| StablecoinSnapshotsSelect<true>;
+		"asset-supply-days":
+			| AssetSupplyDaysSelect<false>
+			| AssetSupplyDaysSelect<true>;
 		"rwa-assets": RwaAssetsSelect<false> | RwaAssetsSelect<true>;
 		"oracle-readings": OracleReadingsSelect<false> | OracleReadingsSelect<true>;
 		"token-integrations":
@@ -1538,6 +1542,35 @@ export interface Stablecoin {
 	 * Set when we stop tracking an asset. Not a claim the issuer stopped issuing it.
 	 */
 	retiredAt?: string | null;
+	updatedAt: string;
+	createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "asset-supply-days".
+ */
+export interface AssetSupplyDay {
+	id: string;
+	/**
+	 * `${assetId}:${day}`
+	 */
+	key: string;
+	/**
+	 * Registry id: CODE-GISSUER
+	 */
+	assetId: string;
+	/**
+	 * UTC date, YYYY-MM-DD
+	 */
+	day: string;
+	/**
+	 * Units at the end of the day: every balance Horizon counts (trustlines in each state, claimable balances, pools, contracts)
+	 */
+	supply: number;
+	/**
+	 * When the run that replayed this close read Horizon
+	 */
+	measuredAt: string;
 	updatedAt: string;
 	createdAt: string;
 }
@@ -3643,6 +3676,10 @@ export interface PayloadLockedDocument {
 				value: string | StablecoinSnapshot;
 		  } | null)
 		| ({
+				relationTo: "asset-supply-days";
+				value: string | AssetSupplyDay;
+		  } | null)
+		| ({
 				relationTo: "rwa-assets";
 				value: string | RwaAsset;
 		  } | null)
@@ -4270,6 +4307,19 @@ export interface StablecoinsSelect<T extends boolean = true> {
 	measuredAt?: T;
 	note?: T;
 	retiredAt?: T;
+	updatedAt?: T;
+	createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "asset-supply-days_select".
+ */
+export interface AssetSupplyDaysSelect<T extends boolean = true> {
+	key?: T;
+	assetId?: T;
+	day?: T;
+	supply?: T;
+	measuredAt?: T;
 	updatedAt?: T;
 	createdAt?: T;
 }
