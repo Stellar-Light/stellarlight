@@ -149,6 +149,13 @@ export const DIRECTORY_CATEGORIES: DirectoryCategory[] = [
 			"Security firms, audit providers and safety tooling serving Stellar and Soroban builders.",
 	},
 	{
+		slug: "identity",
+		type: "Identity",
+		heading: "Stellar Identity & Credentials",
+		description:
+			"Decentralized identity, verifiable credentials and reusable KYC built on Stellar and Soroban.",
+	},
+	{
 		slug: "exchanges",
 		type: "Exchange",
 		heading: "Exchanges Supporting Stellar",

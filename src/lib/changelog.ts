@@ -31,6 +31,16 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-13",
+		surfaces: ["api", "mcp"],
+		version: "spec@1.9.181",
+		type: "added",
+		summary:
+			"Project types gain Identity: decentralized identity, verifiable credentials or reusable KYC. searchProjects and getLeaderboard accept type=Identity, the hackathon build operations accept and can serve it as a category, /directory/identity lists it, and the search_projects MCP tool takes it from its next release.",
+		detail:
+			"Identity projects sat in Security for want of a type. Once the curation lane runs, ACTA, idOS, Chaincerts, DIDStellar and Mimoto are Identity, Reclaim is Identity and SDK, Stellar Passport is Identity and Wallet, and HumanTech adds Identity to Wallet. searchProjects reads identity, credential and credentials as asking for the Identity type.",
+	},
+	{
 		date: "2026-12-11",
 		surfaces: ["api"],
 		version: "spec@1.9.180",

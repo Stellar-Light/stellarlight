@@ -57,6 +57,7 @@ const projectTypes = [
 	{ id: "Gaming", label: "Gaming" },
 	{ id: "Education", label: "Education" },
 	{ id: "Security", label: "Security" },
+	{ id: "Identity", label: "Identity" },
 	{ id: "NFT", label: "NFT" },
 	{ id: "RWA", label: "RWA" },
 	{ id: "Stablecoin", label: "Stablecoin" },
