@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-13T16:11:17.757Z",
- "asOf": "2026-12-13T16:11:17.757Z",
+ "generatedAt": "2026-12-14T17:42:58.539Z",
+ "asOf": "2026-12-14T17:42:58.539Z",
  "source": "scripts/check-links.ts",
  "rule": "A URL is listed here only when a probe PROVED it broken (404/410/DNS/refused). A bot wall, a 5xx or a timeout proves nothing and is never listed — those escalate on their own streak. Each entry names the records that cite it, because the repair is on the record, not the URL.",
- "checked": 3432,
+ "checked": 3458,
  "brokenSplit": "broken = cited by at least one row that is not already retired, so somebody has to look. brokenOnRetired = every citing row is already Inactive or Draft: the dead link agrees with the verdict we already published, so it is corroboration, not a defect. Only `broken` reaches the improvement ledger.",
  "broken": [
   {
@@ -59,6 +59,17 @@
    ],
    "citedByStatus": [
     "6a532d79e1ffb5df785f171c: n/a"
+   ]
+  },
+  {
+   "url": "https://dropzey.com",
+   "httpStatus": 404,
+   "reason": "Not Found",
+   "targets": [
+    "projects/dropzey.links.website"
+   ],
+   "citedByStatus": [
+    "dropzey: Live"
    ]
   },
   {
@@ -194,6 +205,17 @@
    ]
   },
   {
+   "url": "https://github.com/stellar-index/stellarindex",
+   "httpStatus": 404,
+   "reason": "Not Found",
+   "targets": [
+    "projects/stellar-index.links.github"
+   ],
+   "citedByStatus": [
+    "stellar-index: Live"
+   ]
+  },
+  {
    "url": "https://github.com/tolgayayci/sava",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -213,6 +235,17 @@
    ],
    "citedByStatus": [
     "wallet-guru: n/a"
+   ]
+  },
+  {
+   "url": "https://github.com/y0ngdev",
+   "httpStatus": 404,
+   "reason": "Not Found",
+   "targets": [
+    "builders/6ae9786d4e41d3e9ffbe4060.github_username"
+   ],
+   "citedByStatus": [
+    "6ae9786d4e41d3e9ffbe4060: n/a"
    ]
   },
   {
@@ -370,17 +403,6 @@
    ]
   },
   {
-   "url": "https://x.com/catalyst_bm",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "entities/intellecteu.links.twitter"
-   ],
-   "citedByStatus": [
-    "intellecteu: n/a"
-   ]
-  },
-  {
    "url": "https://x.com/coalapay",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -392,17 +414,6 @@
    ]
   },
   {
-   "url": "https://x.com/contentdaoapp",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/content-dao.links.twitter"
-   ],
-   "citedByStatus": [
-    "content-dao: Live"
-   ]
-  },
-  {
    "url": "https://x.com/createplayearn",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -411,17 +422,6 @@
    ],
    "citedByStatus": [
     "katagames: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/DAOstar_One",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/opengrants.links.twitter"
-   ],
-   "citedByStatus": [
-    "opengrants: Live"
    ]
   },
   {
@@ -458,28 +458,6 @@
    ]
   },
   {
-   "url": "https://x.com/ethena_labs",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/ethena.links.twitter"
-   ],
-   "citedByStatus": [
-    "ethena: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/fti_us",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/franklin-templeton.links.twitter"
-   ],
-   "citedByStatus": [
-    "franklin-templeton: Live"
-   ]
-  },
-  {
    "url": "https://x.com/luanlabs",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -513,72 +491,6 @@
    ]
   },
   {
-   "url": "https://x.com/nectar_xlm",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/nectar-network.links.twitter"
-   ],
-   "citedByStatus": [
-    "nectar-network: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/niladao",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/nila.links.twitter"
-   ],
-   "citedByStatus": [
-    "nila: Development"
-   ]
-  },
-  {
-   "url": "https://x.com/novattigroup",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/novatti.links.twitter"
-   ],
-   "citedByStatus": [
-    "novatti: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/ondofinance",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/ondo.links.twitter"
-   ],
-   "citedByStatus": [
-    "ondo: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/puntored_co",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/puntored.links.twitter"
-   ],
-   "citedByStatus": [
-    "puntored: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/slyagentic",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/sly.links.twitter"
-   ],
-   "citedByStatus": [
-    "sly: Live"
-   ]
-  },
-  {
    "url": "https://x.com/spaceandtimedb",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -598,19 +510,6 @@
    ],
    "citedByStatus": [
     "stride: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/tauvlo",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/tokenway.links.twitter",
-    "projects/tauvlo.links.twitter"
-   ],
-   "citedByStatus": [
-    "tokenway: Live",
-    "tauvlo: Live"
    ]
   },
   {
