@@ -1,0 +1,107 @@
+name: Record asset supply
+# workflow-health: signal-steps: ^Propagate the red$
+#
+# Stores BENJI's supply at the end of each UTC day (asset-supply-days), the
+# history behind its TVL chart. Horizon keeps no history, so the script
+# replays each close back from a live reading (scripts/record-asset-supply.ts)
+# and writes only a walk that is checked against a reading it did not start
+# from.
+#
+# Daily after midnight UTC: the walk goes back until it re-closes the newest
+# stored day, which an earlier run closed from its own reading. The two must
+# agree to the stroop. A delayed or missed run is filled by the next one.
+#
+# The first run has nothing stored, so it is checked by two readings: dispatch
+# "backfill" about 23:15 UTC with wait 60, so the wait spans the issuer's
+# nightly dividend payments (about 23:45 UTC). It walks to the end of
+# Horizon's history (about a year).
+#
+# Manual runs default to DRY RUN: writing takes an explicit execute:true.
+# Exit codes: 1 = a finding (check missed, a stored close disagrees, a write
+# did not read back), 2 = could not look (Horizon, an unreadable delta, a
+# check of nothing). Either goes red through "Propagate the red".
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Actually write. Unchecked = dry run (replays and prints, writes nothing)."
+        type: boolean
+        required: false
+        default: false
+      backfill:
+        description: "Walk to the end of Horizon's history instead of back to yesterday."
+        type: boolean
+        required: false
+        default: false
+      wait:
+        description: "Minutes between two readings the walk is checked against. 0 = check against stored closes only."
+        type: string
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: record-asset-supply
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Record supply
+        id: record
+        continue-on-error: true
+        env:
+          DATABASE_URI: ${{ secrets.DATABASE_URI }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+          WAIT: ${{ inputs.wait || '0' }}
+        shell: bash
+        run: |
+          # Scheduled runs write; manual runs need the box ticked. set +e so
+          # the script's own exit code (pipefail, not tee's) reaches the
+          # propagate step.
+          set +e
+          flags=(--wait="$WAIT")
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.execute }}" = "true" ]; then
+            flags+=(--execute)
+          fi
+          if [ "${{ inputs.backfill }}" = "true" ]; then
+            flags+=(--backfill)
+          fi
+          pnpm exec tsx scripts/record-asset-supply.ts "${flags[@]}" 2>&1 | tee record.log
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Track the signal (rolling issue)
+        uses: ./.github/actions/rolling-issue
+        with:
+          title-prefix: "Asset supply record red"
+          outcome: ${{ steps.record.outcome }}
+          body-file: record.log
+
+      - name: Propagate the red
+        if: steps.record.outcome == 'failure'
+        run: |
+          if [ "${{ steps.record.outputs.code }}" = "2" ]; then
+            echo "BLIND: Horizon could not be read, a delta could not be read, or nothing checked the walk. Not a finding about the supply."
+          else
+            echo "FINDING: the replay missed its check, a stored close disagrees, or a write did not read back. See the Record step."
+          fi
+          exit "${{ steps.record.outputs.code || 1 }}"
