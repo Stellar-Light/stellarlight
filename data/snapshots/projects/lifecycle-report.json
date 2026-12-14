@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-13T19:56:57.108Z",
+	"generatedAt": "2026-12-14T22:39:43.352Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-13",
+	"latestSnapshot": "2026-12-14",
 	"historyStart": "2026-10-02",
-	"snapshots": 72,
+	"snapshots": 73,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -13,28 +13,28 @@
 	},
 	"groups": {
 		"all": {
-			"listed": 1123,
-			"launched": 1001,
-			"markedLive": 904,
-			"liveOnStrongEvidence": 379,
-			"observedActive": 290,
-			"noActivityData": 502
+			"listed": 1132,
+			"launched": 1002,
+			"markedLive": 905,
+			"liveOnStrongEvidence": 380,
+			"observedActive": 289,
+			"noActivityData": 503
 		},
 		"scf": {
 			"listed": 729,
 			"launched": 637,
 			"markedLive": 554,
 			"liveOnStrongEvidence": 232,
-			"observedActive": 204,
+			"observedActive": 203,
 			"noActivityData": 242
 		},
 		"nonScf": {
-			"listed": 394,
-			"launched": 364,
-			"markedLive": 350,
-			"liveOnStrongEvidence": 147,
+			"listed": 403,
+			"launched": 365,
+			"markedLive": 351,
+			"liveOnStrongEvidence": 148,
 			"observedActive": 86,
-			"noActivityData": 260
+			"noActivityData": 261
 		}
 	},
 	"cohorts": {
@@ -63,7 +63,7 @@
 				"launched": 268,
 				"markedLive": 264,
 				"liveOnStrongEvidence": 108,
-				"observedActive": 114,
+				"observedActive": 113,
 				"noActivityData": 108
 			},
 			{
@@ -88,12 +88,12 @@
 			},
 			{
 				"cohort": "2026",
-				"listed": 299,
-				"launched": 273,
-				"markedLive": 265,
-				"liveOnStrongEvidence": 109,
+				"listed": 308,
+				"launched": 274,
+				"markedLive": 266,
+				"liveOnStrongEvidence": 110,
 				"observedActive": 58,
-				"noActivityData": 205
+				"noActivityData": 206
 			}
 		]
 	},
@@ -199,6 +199,7 @@
 			"strata",
 			"sub-rosa",
 			"thaw-digital",
+			"tinkazo",
 			"tokenway",
 			"tradable",
 			"turnstay",
