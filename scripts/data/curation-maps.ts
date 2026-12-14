@@ -3837,6 +3837,12 @@ export const GITHUB_LINK_FIX: Record<string, string> = {
 	// docs.crediolabs.ai links the untangledfinance org (shared with Untangled
 	// Finance), so the link names Credio's own repo, not the org.
 	"crediolabs-ai": "https://github.com/untangledfinance/oz-policy-builder",
+	// ── 2026-12-14: github.com/tupui is the founder's personal account, so
+	// every Stellar repo on it was credited to Tansu (Stellar Stratum, a
+	// separate multisig app, and four other side projects). Tansu's mainnet
+	// contract record names Consulting-Manao/tansu; the org also holds
+	// ChimpDAO, so the link names the repo, not the org.
+	tansu: "https://github.com/Consulting-Manao/tansu",
 };
 
 /** Rebrands — name, website, and description move together so both the old
@@ -8964,6 +8970,8 @@ export const GITHUB_REPOS_ADD: Record<
 	],
 	// the org is titled "VestingLabs (TokenOps)" and @tokenops/sdk names it; archived
 	tokenops: [{ owner: "VestingLabs", name: "stellar_vesting" }],
+	// its homepage is vault.tansu.dev
+	tansu: [{ owner: "tupui", name: "tansu-vault" }],
 };
 
 /** The whole github group (orgLogin and repos), exact, for rows whose stored
