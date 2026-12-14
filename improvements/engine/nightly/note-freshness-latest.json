@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-13T20:34:17.147Z",
+	"generatedAt": "2026-12-14T23:40:39.344Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-11 (published 2026-12-11)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-14 (published 2026-12-14)",
 			"surface": "code"
 		},
 		{
@@ -69,12 +69,12 @@
 		},
 		{
 			"probe": "note-stale:rango-exchange/rango-sdk:npm:rango-sdk",
-			"note": "note (asOf 2026-09-02) cites 0.5.0; registry latest is 0.6.0 (published 2026-09-23)",
+			"note": "note (asOf 2026-09-02) cites 0.5.0; registry latest is 0.7.0 (published 2026-12-14)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:rango-exchange/rango-sdk:npm:rango-sdk-basic",
-			"note": "note (asOf 2026-09-02) cites 0.5.0; registry latest is 0.6.0 (published 2026-09-23)",
+			"note": "note (asOf 2026-09-02) cites 0.5.0; registry latest is 0.7.0 (published 2026-12-14)",
 			"surface": "code"
 		},
 		{
@@ -148,8 +148,18 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-stale:soneso/kmp-stellar-sdk:maven:com.soneso.stellar:stellar-sdk",
+			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.20.0 (published 2026-12-11)",
+			"surface": "code"
+		},
+		{
 			"probe": "note-stale:soneso/stellar_flutter_sdk:pub:stellar_flutter_sdk",
 			"note": "note (asOf 2026-09-01) cites 3.6.0; registry latest is 3.14.0 (published 2026-12-10)",
+			"surface": "code"
+		},
+		{
+			"probe": "note-stale:lightsail-network/java-stellar-sdk-android-spi:maven:network.lightsail:stellar-sdk-android-spi",
+			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{
@@ -180,6 +190,11 @@
 		{
 			"probe": "note-stale:horizontalsystems/stellar-web-sdk:npm:stellar-web-sdk",
 			"note": "note (asOf 2026-09-07) cites 0.2.0; registry latest is 0.2.1 (published 2026-09-16)",
+			"surface": "code"
+		},
+		{
+			"probe": "note-stale:lightsail-network/java-stellar-sdk:maven:network.lightsail:stellar-sdk",
+			"note": "note (asOf 2026-09-01) cites 5.0.0; registry latest is 6.1.0 (published 2026-12-09)",
 			"surface": "code"
 		},
 		{

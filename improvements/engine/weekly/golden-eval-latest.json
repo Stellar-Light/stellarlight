@@ -63,7 +63,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8846856355667114,
+      "topScore": 0.8846119046211243,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -171,7 +171,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8310980796813965,
+      "topScore": 0.8310695886611938,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -297,7 +297,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8236862421035767,
+      "topScore": 0.8238770961761475,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -351,7 +351,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8463366627693176,
+      "topScore": 0.8458904027938843,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -369,7 +369,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8181679248809814,
+      "topScore": 0.8183109760284424,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -653,9 +653,11 @@
       "id": "latest-protocol-release",
       "category": "protocol-currency",
       "mode": "research",
-      "status": "PASS",
-      "matched": true,
-      "missingRegexes": [],
+      "status": "FAIL",
+      "matched": false,
+      "missingRegexes": [
+        "protocol\\s*(2[6-9]|30)|zipper|bell"
+      ],
       "forbiddenHits": [],
       "topScore": 0.7088154559058838,
       "urlOk": null,
@@ -665,7 +667,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "soroban-meter – Track Soroban contract resource costs & catc"
+      "sample": "Scopuly Release 2.1.0 - A More Secure Stellar Wallet, USDC P"
     },
     {
       "id": "recent-mainnet-upgrade",
@@ -960,5 +962,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-13T20:27:19Z"
+  "generatedAt": "2026-12-14T23:33:38Z"
 }
