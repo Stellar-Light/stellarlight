@@ -43,6 +43,10 @@ export interface SnapshotRow {
 	 * serves none. Absent on snapshots written before 2026-11-23, which did
 	 * not record it: not a reading of "none". */
 	onchain?: OnchainReading | null;
+	/** Newest dated release of the project's app or package from the store's
+	 * or registry's own record (src/data/app-releases.ts), YYYY-MM-DD; null =
+	 * none listed or not read that day. Absent before 2026-12-16. */
+	lastRelease?: string | null;
 }
 
 export interface Snapshot {
@@ -58,7 +62,7 @@ export const DEFINITIONS = {
 	markedLive: "Status Live, on any evidence.",
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
-	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading; or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading, so for those days it counts commits and the deployment record only.`,
+	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading, a new version of its app in the App Store or of its package in a registry, read from the store's own record; or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, so earlier days count less.`,
 	noActivityData:
 		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
@@ -87,6 +91,7 @@ export type ActiveBy =
 	| "repoCommit"
 	| "contractEvent"
 	| "assetMovement"
+	| "release"
 	| "mainnetDeployment";
 
 /**
@@ -110,6 +115,8 @@ export function activeEvidence(
 	const moved = p.onchain?.asset?.lastMovedAt;
 	if (moved && inWindow(moved, date))
 		dated.push(["assetMovement", moved.slice(0, 10)]);
+	if (p.lastRelease && inWindow(p.lastRelease, date))
+		dated.push(["release", p.lastRelease.slice(0, 10)]);
 	dated.sort((a, b) => b[1].localeCompare(a[1]));
 	const by = dated.map(([b]) => b);
 	if (onchainLive(p)) by.push("mainnetDeployment");
@@ -330,6 +337,7 @@ function activeList(rows: SnapshotRow[], date: string) {
 		repoCommit: 0,
 		contractEvent: 0,
 		assetMovement: 0,
+		release: 0,
 		mainnetDeployment: 0,
 	};
 	const projects = rows

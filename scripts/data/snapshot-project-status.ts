@@ -18,6 +18,7 @@
 import "../load-env";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { APP_RELEASES } from "../../src/data/app-releases";
 import {
 	lifecycleMetrics,
 	type Snapshot,
@@ -119,6 +120,61 @@ export async function servedProjects(): Promise<{
 }
 
 /** slug → first-listed date (provenance.firstSeenAt, else the row's creation). */
+/**
+ * Newest release per listed project, from Apple's lookup API (one call per
+ * storefront) and the npm registry. A store that does not answer leaves its
+ * projects without a release for the day and says so: it never aborts the
+ * snapshot, because a missing release only undercounts.
+ */
+export async function releaseDates(): Promise<Map<string, string>> {
+	const out = new Map<string, string>();
+	const keep = (slug: string, at: unknown) => {
+		const d = day(at);
+		if (d && (!out.has(slug) || d > (out.get(slug) as string)))
+			out.set(slug, d);
+	};
+	const byCountry = new Map<string, Array<{ slug: string; id: number }>>();
+	for (const a of APP_RELEASES)
+		if (a.store === "appstore")
+			byCountry.set(a.country, [...(byCountry.get(a.country) ?? []), a]);
+	for (const [country, apps] of byCountry) {
+		try {
+			const d = await getJson(
+				`https://itunes.apple.com/lookup?country=${country}&id=${apps.map((a) => a.id).join(",")}`,
+			);
+			for (const r of d.results ?? []) {
+				const app = apps.find((a) => a.id === r.trackId);
+				if (app) keep(app.slug, r.currentVersionReleaseDate);
+			}
+			const missing = apps.filter(
+				(a) => !d.results?.some((r: { trackId: number }) => r.trackId === a.id),
+			);
+			if (missing.length)
+				console.log(
+					`  releases: App Store (${country}) did not list ${missing.map((a) => a.slug).join(", ")}`,
+				);
+		} catch (e) {
+			console.log(
+				`  releases: App Store (${country}) could not be read: ${(e as Error).message}`,
+			);
+		}
+	}
+	for (const a of APP_RELEASES) {
+		if (a.store !== "npm") continue;
+		try {
+			const d = await getJson(
+				`https://registry.npmjs.org/${a.name.replace("/", "%2F")}`,
+			);
+			keep(a.slug, d.time?.[d["dist-tags"]?.latest]);
+		} catch (e) {
+			console.log(
+				`  releases: npm ${a.name} could not be read: ${(e as Error).message}`,
+			);
+		}
+	}
+	return out;
+}
+
 async function listedDates(): Promise<Map<string, string>> {
 	const { getPayload } = await import("payload");
 	const configPromise = (await import("../../src/payload.config")).default;
@@ -182,6 +238,11 @@ async function main() {
 			listedFrom = `carried from ${prior.date}`;
 		}
 	}
+	const releases = await releaseDates();
+	for (const r of rows) r.lastRelease = releases.get(r.slug) ?? null;
+	console.log(
+		`releases read: ${releases.size} of ${new Set(APP_RELEASES.map((a) => a.slug)).size} listed projects`,
+	);
 	rows.sort((a, b) => a.slug.localeCompare(b.slug));
 
 	const snapshot: Snapshot = { date: today, projects: rows };

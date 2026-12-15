@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-	isLaunched,
 	activeEvidence,
+	isLaunched,
 	isObservedActive,
 	lifecycleMetrics,
 	type SnapshotRow,
@@ -89,6 +89,12 @@ describe("launched and alive definitions", () => {
 			}),
 		});
 		expect(activeEvidence(moved, d)?.by).toEqual(["assetMovement"]);
+		// A new app or package version read from the store's own record.
+		expect(activeEvidence(row({ lastRelease: "2026-11-30" }), d)).toEqual({
+			by: ["release"],
+			lastActiveAt: "2026-11-30",
+		});
+		expect(isObservedActive(row({ lastRelease: "2026-06-16" }), d)).toBe(false);
 		// A status check dates a read, not use: it shows nothing on its own.
 		expect(
 			isObservedActive(
