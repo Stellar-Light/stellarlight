@@ -47,7 +47,18 @@ export interface SnapshotRow {
 	 * or registry's own record (src/data/app-releases.ts), YYYY-MM-DD; null =
 	 * none listed or not read that day. Absent before 2026-12-16. */
 	lastRelease?: string | null;
+	/** Newest operation the project's own accounts sent (Horizon), YYYY-MM-DD;
+	 * null = none read. Absent before 2026-12-16. */
+	lastAccountActivity?: string | null;
+	/** DefiLlama TVL in USD (tvlUSD) and the day it was read. */
+	tvl?: number | null;
+	tvlAsOf?: string | null;
 }
+
+/** TVL below this is dust left in a contract, not a product in use.
+ * ponytail: a flat floor; a TVL trend would tell a live protocol from a
+ * drained one if a lane ever stores the history. */
+export const TVL_FLOOR_USD = 1000;
 
 export interface Snapshot {
 	date: string;
@@ -62,7 +73,7 @@ export const DEFINITIONS = {
 	markedLive: "Status Live, on any evidence.",
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
-	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading, a new version of its app in the App Store or of its package in a registry, read from the store's own record; or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, so earlier days count less.`,
+	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading, a new version of its app in the App Store or of its package in a registry, read from the store's own record, an operation sent by one of its own accounts (Horizon); or TVL of at least $1,000 on DefiLlama read within the window, or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
 	noActivityData:
 		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
@@ -92,6 +103,8 @@ export type ActiveBy =
 	| "contractEvent"
 	| "assetMovement"
 	| "release"
+	| "accountActivity"
+	| "tvl"
 	| "mainnetDeployment";
 
 /**
@@ -117,8 +130,14 @@ export function activeEvidence(
 		dated.push(["assetMovement", moved.slice(0, 10)]);
 	if (p.lastRelease && inWindow(p.lastRelease, date))
 		dated.push(["release", p.lastRelease.slice(0, 10)]);
+	if (p.lastAccountActivity && inWindow(p.lastAccountActivity, date))
+		dated.push(["accountActivity", p.lastAccountActivity.slice(0, 10)]);
 	dated.sort((a, b) => b[1].localeCompare(a[1]));
 	const by = dated.map(([b]) => b);
+	// TVL is money held on the day DefiLlama was read: a state, so it shows the
+	// product in use without dating the activity.
+	if ((p.tvl ?? 0) >= TVL_FLOOR_USD && inWindow(p.tvlAsOf ?? null, date))
+		by.push("tvl");
 	if (onchainLive(p)) by.push("mainnetDeployment");
 	if (!by.length) return null;
 	return { by, lastActiveAt: dated[0]?.[1] ?? null };
@@ -338,6 +357,8 @@ function activeList(rows: SnapshotRow[], date: string) {
 		contractEvent: 0,
 		assetMovement: 0,
 		release: 0,
+		accountActivity: 0,
+		tvl: 0,
 		mainnetDeployment: 0,
 	};
 	const projects = rows

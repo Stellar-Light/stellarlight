@@ -95,6 +95,27 @@ describe("launched and alive definitions", () => {
 			lastActiveAt: "2026-11-30",
 		});
 		expect(isObservedActive(row({ lastRelease: "2026-06-16" }), d)).toBe(false);
+		// An operation the project's own account sent, dated.
+		expect(
+			activeEvidence(row({ lastAccountActivity: "2026-12-07" }), d),
+		).toEqual({
+			by: ["accountActivity"],
+			lastActiveAt: "2026-12-07",
+		});
+		// TVL is a state: it counts above the floor, read in the window, and
+		// never dates the activity.
+		expect(
+			activeEvidence(row({ tvl: 55_000_000, tvlAsOf: "2026-12-14" }), d),
+		).toEqual({
+			by: ["tvl"],
+			lastActiveAt: null,
+		});
+		expect(isObservedActive(row({ tvl: 999, tvlAsOf: "2026-12-14" }), d)).toBe(
+			false,
+		);
+		expect(
+			isObservedActive(row({ tvl: 5_000, tvlAsOf: "2026-01-01" }), d),
+		).toBe(false);
 		// A status check dates a read, not use: it shows nothing on its own.
 		expect(
 			isObservedActive(

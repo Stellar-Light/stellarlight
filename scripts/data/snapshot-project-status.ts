@@ -20,6 +20,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import {
+	isLaunched,
 	lifecycleMetrics,
 	type Snapshot,
 	type SnapshotRow,
@@ -32,7 +33,7 @@ const DIR = "data/snapshots/projects";
 const EXECUTE = process.argv.includes("--execute");
 const WITH_LISTED = process.argv.includes("--with-listed-dates");
 const FIELDS =
-	"slug,status,statusBasis,statusAsOf,lifecycle,lastActivityAt,scfAwarded,scfAwardedRounds,deployment,category,repos,onchain";
+	"slug,status,statusBasis,statusAsOf,lifecycle,lastActivityAt,scfAwarded,scfAwardedRounds,deployment,category,repos,onchain,tvlUSD,tvlAsOf";
 
 // biome-ignore lint/suspicious/noExplicitAny: the API's JSON
 async function getJson(url: string): Promise<any> {
@@ -60,12 +61,16 @@ const day = (s: unknown) =>
 export async function servedProjects(): Promise<{
 	rows: SnapshotRow[];
 	byStatus: Record<string, number>;
+	/** Accounts the on-chain map proves are the project's own (strong tier,
+	 * own-account evidence, not shared, not ended), by slug. */
+	ownAccounts: Map<string, string[]>;
 }> {
 	const probe = await getJson(`${API}?status=__list__&limit=1`);
 	const statuses: string[] = probe.validStatuses ?? [];
 	if (!statuses.length) throw new Error("could not read the valid statuses");
 	const rows: SnapshotRow[] = [];
 	const byStatus: Record<string, number> = {};
+	const ownAccounts = new Map<string, string[]>();
 	for (const status of statuses) {
 		// biome-ignore lint/suspicious/noExplicitAny: the API's JSON
 		const got: any[] = [];
@@ -113,10 +118,26 @@ export async function servedProjects(): Promise<{
 				repos: Array.isArray(p.repos) ? p.repos.length : 0,
 				listed: null,
 				onchain: onchainReadingOf(p.onchain),
+				tvl: typeof p.tvlUSD === "number" ? p.tvlUSD : null,
+				tvlAsOf: day(p.tvlAsOf),
 			});
+			const own = (Array.isArray(p.onchain?.accounts) ? p.onchain.accounts : [])
+				.filter(
+					// biome-ignore lint/suspicious/noExplicitAny: the API's JSON
+					(a: any) =>
+						a?.tier === "strong" &&
+						Array.isArray(a.evidence) &&
+						a.evidence.includes("own-account") &&
+						!a.sharedWithinFamily &&
+						!a.endedAt &&
+						typeof a.address === "string",
+				)
+				// biome-ignore lint/suspicious/noExplicitAny: the API's JSON
+				.map((a: any) => a.address as string);
+			if (own.length) ownAccounts.set(p.slug, own);
 		}
 	}
-	return { rows, byStatus };
+	return { rows, byStatus, ownAccounts };
 }
 
 /** slug → first-listed date (provenance.firstSeenAt, else the row's creation). */
@@ -175,6 +196,82 @@ export async function releaseDates(): Promise<Map<string, string>> {
 	return out;
 }
 
+/**
+ * Newest commit per project across every linked repo in the index (archive
+ * tier left out, as the search page leaves it out). The search page's own
+ * lastActivityAt comes from one capped repo read per page of projects, so a
+ * project with many repos can crowd another's out of it. A failed read keeps
+ * the served value and says so.
+ */
+export async function repoCommitDates(
+	today: string,
+): Promise<Map<string, string>> {
+	const out = new Map<string, string>();
+	const since = new Date(Date.parse(today) - 400 * 86_400_000).toISOString();
+	try {
+		for (let page = 1; page < 100; page++) {
+			const d = await getJson(
+				`https://stellarlight.xyz/api/repos?where[projectSlug][exists]=true&where[tier][not_equals]=archive&where[lastCommitAt][greater_than]=${since}&select[projectSlug]=true&select[lastCommitAt]=true&depth=0&limit=500&page=${page}`,
+			);
+			for (const r of d.docs ?? []) {
+				const at = day(r.lastCommitAt);
+				if (r.projectSlug && at && at > (out.get(r.projectSlug) ?? ""))
+					out.set(r.projectSlug, at);
+			}
+			if (!d.hasNextPage) break;
+		}
+	} catch (e) {
+		console.log(
+			`  repos: the repo index could not be read, served dates kept: ${(e as Error).message}`,
+		);
+		return new Map();
+	}
+	return out;
+}
+
+/**
+ * Newest operation each project's own accounts sent themselves (a payment,
+ * an offer, a contract call), from Horizon. Incoming payments do not count:
+ * anyone can send dust to an account. An account Horizon will not answer for
+ * within the time budget is left unread and logged, never read as idle.
+ */
+export async function accountActivityDates(
+	own: Map<string, string[]>,
+	budgetMs = 6 * 60_000,
+): Promise<{ dates: Map<string, string>; read: number; unread: number }> {
+	const dates = new Map<string, string>();
+	const jobs = [...own].flatMap(([slug, accts]) =>
+		accts.map((a) => ({ slug, a })),
+	);
+	const stop = Date.now() + budgetMs;
+	let read = 0;
+	let unread = 0;
+	const worker = async () => {
+		for (let j = jobs.shift(); j; j = jobs.shift()) {
+			if (Date.now() > stop) {
+				unread++;
+				continue;
+			}
+			try {
+				const d = await getJson(
+					`https://horizon.stellar.org/accounts/${j.a}/operations?order=desc&limit=100`,
+				);
+				const mine = (d._embedded?.records ?? []).find(
+					(o: { source_account?: string }) => o.source_account === j.a,
+				);
+				const at = day(mine?.created_at);
+				if (at && at > (dates.get(j.slug) ?? "")) dates.set(j.slug, at);
+				read++;
+			} catch {
+				unread++;
+			}
+		}
+	};
+	// Two at a time: four drew Horizon's rate limit on 12 of 101 accounts.
+	await Promise.all([1, 2].map(worker));
+	return { dates, read, unread };
+}
+
 async function listedDates(): Promise<Map<string, string>> {
 	const { getPayload } = await import("payload");
 	const configPromise = (await import("../../src/payload.config")).default;
@@ -215,7 +312,7 @@ function loadHistory(): Snapshot[] {
 
 async function main() {
 	const today = new Date().toISOString().slice(0, 10);
-	const { rows, byStatus } = await servedProjects();
+	const { rows, byStatus, ownAccounts } = await servedProjects();
 	const unique = new Set(rows.map((r) => r.slug)).size;
 	if (unique !== rows.length)
 		throw new Error(
@@ -238,6 +335,25 @@ async function main() {
 			listedFrom = `carried from ${prior.date}`;
 		}
 	}
+	const commits = await repoCommitDates(today);
+	for (const r of rows) {
+		const c = commits.get(r.slug);
+		if (c && c > (r.lastActivity ?? "")) r.lastActivity = c;
+	}
+	console.log(
+		`repo commits read: ${commits.size} projects from the repo index`,
+	);
+	const launched = new Map(
+		[...ownAccounts].filter(([slug]) => {
+			const r = rows.find((x) => x.slug === slug);
+			return r && isLaunched(r);
+		}),
+	);
+	const acct = await accountActivityDates(launched);
+	for (const r of rows) r.lastAccountActivity = acct.dates.get(r.slug) ?? null;
+	console.log(
+		`own accounts read: ${acct.read}, unread: ${acct.unread}, for ${launched.size} launched projects`,
+	);
 	const releases = await releaseDates();
 	for (const r of rows) r.lastRelease = releases.get(r.slug) ?? null;
 	console.log(
@@ -269,6 +385,14 @@ async function main() {
 	console.log(
 		`  history: ${report.snapshots} snapshot(s) since ${report.historyStart}; ${report.survival.windowDays}-day survival available from ${report.survival.availableFrom}`,
 	);
+	if (report.active)
+		console.log(
+			`  active by evidence (overlapping): ${Object.entries(
+				report.active.byEvidence,
+			)
+				.map(([k, v]) => `${k} ${v}`)
+				.join(", ")}`,
+		);
 	const use = report.onchainUse;
 	if (use)
 		console.log(
