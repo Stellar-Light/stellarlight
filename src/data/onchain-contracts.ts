@@ -1104,4 +1104,27 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		},
 		source: "https://mgusd.moneygram.com/.well-known/stellar.toml",
 	},
+	{
+		// Franklin Templeton's gBENJI. www.franklintempleton.com's stellar.toml
+		// (read 2026-12-15) lists gBENJI with this issuer, beside BENJI, which
+		// the benji row holds. 7 mints across 8 accounts in the 7 days to
+		// 2026-12-15.
+		slug: "franklin-templeton",
+		asset: {
+			code: "gBENJI",
+			issuer: "GD5J73EKK5IYL5XS3FBTHHX7CZIYRP7QXDL57XFWGC2WVYWT326OBXRP",
+		},
+		source: "https://www.franklintempleton.com/.well-known/stellar.toml",
+	},
+	{
+		// WisdomTree's USD. stellar.wisdomtree.com's stellar.toml (ORG_NAME
+		// WisdomTree, Inc., read 2026-12-15) lists USD with this issuer. 3 mints,
+		// 1 burn and 3 transfers across 6 accounts in the 7 days to 2026-12-15.
+		slug: "wisdomtree",
+		asset: {
+			code: "USD",
+			issuer: "GC2ATEL4K2O5BJO7Z76MYSV6TKHCROKV5GXEOU7NO2TUEOOMFDDIPWID",
+		},
+		source: "https://stellar.wisdomtree.com/.well-known/stellar.toml",
+	},
 ];
