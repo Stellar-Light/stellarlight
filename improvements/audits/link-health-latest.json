@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-14T17:42:58.539Z",
- "asOf": "2026-12-14T17:42:58.539Z",
+ "generatedAt": "2026-12-15T21:52:58.649Z",
+ "asOf": "2026-12-15T21:52:58.649Z",
  "source": "scripts/check-links.ts",
  "rule": "A URL is listed here only when a probe PROVED it broken (404/410/DNS/refused). A bot wall, a 5xx or a timeout proves nothing and is never listed — those escalate on their own streak. Each entry names the records that cite it, because the repair is on the record, not the URL.",
- "checked": 3458,
+ "checked": 3464,
  "brokenSplit": "broken = cited by at least one row that is not already retired, so somebody has to look. brokenOnRetired = every citing row is already Inactive or Draft: the dead link agrees with the verdict we already published, so it is corroboration, not a defect. Only `broken` reaches the improvement ledger.",
  "broken": [
   {
@@ -205,17 +205,6 @@
    ]
   },
   {
-   "url": "https://github.com/stellar-index/stellarindex",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/stellar-index.links.github"
-   ],
-   "citedByStatus": [
-    "stellar-index: Live"
-   ]
-  },
-  {
    "url": "https://github.com/tolgayayci/sava",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -293,6 +282,17 @@
    ]
   },
   {
+   "url": "https://No",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "builders/6b1256ed0e854b3930bb0855.website_url"
+   ],
+   "citedByStatus": [
+    "6b1256ed0e854b3930bb0855: n/a"
+   ]
+  },
+  {
    "url": "https://padparadscho.com",
    "httpStatus": null,
    "reason": "fetch failed",
@@ -301,6 +301,17 @@
    ],
    "citedByStatus": [
     "6a9a5e6d32df846e8503fdaf: n/a"
+   ]
+  },
+  {
+   "url": "https://raissacillero",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "builders/6acdc8edda8e6b8575dde141.website_url"
+   ],
+   "citedByStatus": [
+    "6acdc8edda8e6b8575dde141: n/a"
    ]
   },
   {
@@ -356,171 +367,6 @@
    ],
    "citedByStatus": [
     "69d19a821a0f3c3e3c2706e2: n/a"
-   ]
-  },
-  {
-   "url": "https://x.com/airswifttech",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/airswift.links.twitter"
-   ],
-   "citedByStatus": [
-    "airswift: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/artizen",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/artizen.links.twitter"
-   ],
-   "citedByStatus": [
-    "artizen: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/bebopcash",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/bebop.links.twitter"
-   ],
-   "citedByStatus": [
-    "bebop: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/boundless_xyz",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/boundless.links.twitter"
-   ],
-   "citedByStatus": [
-    "boundless: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/coalapay",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/coala-pay.links.twitter"
-   ],
-   "citedByStatus": [
-    "coala-pay: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/createplayearn",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/katagames.links.twitter"
-   ],
-   "citedByStatus": [
-    "katagames: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/decentriolabs",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/decentrio.links.twitter"
-   ],
-   "citedByStatus": [
-    "decentrio: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/dropzeyofficial",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/dropzey.links.twitter"
-   ],
-   "citedByStatus": [
-    "dropzey: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/emigrofi",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/emigro.links.twitter"
-   ],
-   "citedByStatus": [
-    "emigro: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/luanlabs",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/fluxity.links.twitter"
-   ],
-   "citedByStatus": [
-    "fluxity: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/lumenswap",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/lumenswap.links.twitter"
-   ],
-   "citedByStatus": [
-    "lumenswap: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/nearxschool",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/nearx.links.twitter"
-   ],
-   "citedByStatus": [
-    "nearx: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/spaceandtimedb",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/space-and-time.links.twitter"
-   ],
-   "citedByStatus": [
-    "space-and-time: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/stridesocials",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/stride.links.twitter"
-   ],
-   "citedByStatus": [
-    "stride: Live"
-   ]
-  },
-  {
-   "url": "https://x.com/thehub_dao",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/the-hub.links.twitter"
-   ],
-   "citedByStatus": [
-    "the-hub: Development"
    ]
   },
   {
@@ -640,6 +486,17 @@
    ]
   },
   {
+   "url": "https://https",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "projects/borderdollar.links.twitter"
+   ],
+   "citedByStatus": [
+    "borderdollar: Inactive"
+   ]
+  },
+  {
    "url": "https://octoplace.io",
    "httpStatus": 404,
    "reason": "Not Found",
@@ -694,52 +551,6 @@
    ],
    "citedByStatus": [
     "walletban: Inactive"
-   ]
-  },
-  {
-   "url": "https://x.com/multiclique_org",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/multiclique.links.twitter"
-   ],
-   "citedByStatus": [
-    "multiclique: Inactive"
-   ]
-  },
-  {
-   "url": "https://x.com/sorobanlearning",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/soroban-learn.links.twitter"
-   ],
-   "citedByStatus": [
-    "soroban-learn: Inactive"
-   ]
-  },
-  {
-   "url": "https://x.com/venture23xyz",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/localcoin.links.twitter"
-   ],
-   "citedByStatus": [
-    "localcoin: Inactive"
-   ]
-  },
-  {
-   "url": "https://x.com/vibrantwallet",
-   "httpStatus": 404,
-   "reason": "Not Found",
-   "targets": [
-    "projects/vibrant.links.twitter",
-    "entities/sunship-inc.links.twitter"
-   ],
-   "citedByStatus": [
-    "vibrant: Draft",
-    "sunship-inc: n/a"
    ]
   },
   {
