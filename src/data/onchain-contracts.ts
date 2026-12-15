@@ -743,4 +743,365 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		},
 		source: "https://pubnet-sep.latamex.com/.well-known/stellar.toml",
 	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-15: 8408 authorized trustlines, supply 12,714,047.06.
+		// Issuer's newest operation is a clawback on 2026-11-11 (ledger 65424493).
+		// Issuer home_domain is engn.upesa.app.
+		slug: "upesa",
+		asset: {
+			code: "eNGN",
+			issuer: "GCDNWCWHLMROXHK4ELDALCADJRBNRINS4PRBAFXVCVDD3YNRSWIIOQQP",
+		},
+		source: "https://api.upesa.app/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-15 (UTC): 6,577 holders, 83,047,620.99 NGNC supply, 712,040
+		// NGNC in pools. Newest NGNC/XLM trade 2026-12-15T21:31:39Z, newest
+		// NGNC/USDC trade 2026-12-15T18:10:02Z. Issuer paid 50,000 NGNC on
+		// 2026-12-12.
+		slug: "ngnc",
+		asset: {
+			code: "NGNC",
+			issuer: "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+		},
+		source: "https://ngnc.online/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Horizon. 2 authorized trustlines (2 more unauthorized),
+		// 139,987.50 BRLP outstanding, no DEX trades.
+		slug: "pagfinance",
+		asset: {
+			code: "BRLP",
+			issuer: "GDD3ZAU3GHMI44VCMXED2JHJ6ZBO33GQGXAJPNMTASIC24ZMNSQYNPRF",
+		},
+		source: "https://brlp.money/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-16: 3459 authorized holders, supply 28,624,903.84. Newest
+		// issuer KES payment 2026-12-05T04:40:34Z.
+		slug: "kes",
+		asset: {
+			code: "KES",
+			issuer: "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO",
+		},
+		source:
+			"https://web.archive.org/web/20250115113731id_/https://connect.clickpesa.com/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-16: 5,957 holders, 1,266,627,900.57 supply, 17 liquidity
+		// pools.
+		slug: "tzs",
+		asset: {
+			code: "TZS",
+			issuer: "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO",
+		},
+		source:
+			"https://web.archive.org/web/20250506114716/https://connect.clickpesa.com/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-16: 5,957 holders, 1,266,627,900.57 supply, 17 liquidity
+		// pools. Newest TZS payment into the issuer 2026-12-05T04:51:54Z (5,089.46
+		// TZS from a holder).
+		slug: "clickspesa",
+		asset: {
+			code: "TZS",
+			issuer: "GA2MSSZKJOU6RNL3EJKH3S5TB5CDYTFQFWRYFGUJVIN5I6AOIRTLUHTO",
+		},
+		source:
+			"https://web.archive.org/web/20250506114716/https://connect.clickpesa.com/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-16 on Horizon. 664 authorized holders, 25,484 USDGLO in accounts,
+		// 225,759 in contracts, 34 liquidity pools. Newest trade vs XLM
+		// 2026-12-15T21:54:54Z, vs USDC 2026-12-15T21:51:24Z.
+		slug: "glo-dollar",
+		asset: {
+			code: "USDGLO",
+			issuer: "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+		},
+		source: "https://glodollar.org/articles/smart-contract-addresses",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-16: 16 holders, 2,309,558.44 supply. SAC
+		// CBDSGEJI6O7FIBLF5ZFLRQ5VUHRVQUCMIE5RV5Z6N5Y7ME7FHND7MIKE had 0 events in
+		// the RPC window (about 7 days).
+		slug: "rivool-finance",
+		asset: {
+			code: "SBRL",
+			issuer: "GCHCHABG57ZC6RMWQK34Q7XPMXDHMTD6G22T5HDXOOIRGOBCAKHS3VMC",
+		},
+		source: "https://rivool.finance/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// /assets read 2026-12-16: 26 authorized holders, 25,382,248.94 supply.
+		// Issuer home_domain is mgusd.moneygram.com. Real movement shows in its
+		// asset contract events (next item). The issuer's own newest Horizon
+		// payments are 0.
+		slug: "moneygram",
+		asset: {
+			code: "MGUSD",
+			issuer: "GAIUGZZZSL47BKH27SUDZESZELFJDPE2UM52RACOSFJ7BIVBGKUEJSUZ",
+		},
+		source: "https://mgusd.moneygram.com/.well-known/stellar.toml",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// read 2026-12-15 (UTC): 5 trustline holders, 201.99 starUSD on trustlines
+		// plus 800.40 in contracts. SAC transfer events on 2026-12-10. No DEX
+		// trades. Soroban RPC read 2026-12-15 (UTC) (retention back to ledger
+		// 65895176, about 2026-12-08): newest event ledger 66006616 at
+		// 2026-12-15T08:46:19Z (topic trove). Instance live, last modified ledger
+		// 66006616, live until 68638075.
+		slug: "lucent",
+		contracts: [
+			{
+				address: "CBHYCGXGOVXCPOBPCRBVUHIWUCRQEBXW2E6QJNWW7D6JZBMEGY2OIHOC",
+				label: "Lucent trove_manager (mainnet)",
+			},
+			{
+				address: "CDKPODSNXXP67GAEUQOFN2NUN6IB4TFONSZHWK4IZFETYRQRIOCCRJ7O",
+				label: "Lucent borrower_operations (mainnet)",
+			},
+			{
+				address: "CA3ZVHLKVA4BPNY3NJ7XGCRZN732FKBWDOU6U2NHMXP6P2I3K7V3CFJH",
+				label: "Lucent stability_pool (mainnet)",
+			},
+		],
+		asset: {
+			code: "starUSD",
+			issuer: "GB4LPUA66I2OZYGIXLZT2AMQZF3NA53PCU6QMXFS7XSPQ5DC2PXYT2D2",
+		},
+		source: "https://app.starusd.xyz/assets/index-B9Z3gCNE.js",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Horizon. 19,399 trustlines, 620,065,843.94 LSP held, 235
+		// liquidity pools. Newest LSP/XLM trade 2026-12-15T22:01:14Z. Newest issuer
+		// payments are 0.0000001 XLM dust, not issuance.
+		slug: "lumenswap",
+		asset: {
+			code: "LSP",
+			issuer: "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK",
+		},
+		source: "https://lumenswap.io/assets/index-BiaPPSbd.js",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Soroban RPC. Instance found, last written at ledger 65455907
+		// (2026-11-13). getEvents from ledger 65916120 (RPC oldest 65895161, about 7
+		// days) returned 0 events.
+		slug: "lend",
+		contracts: [
+			{
+				address: "CBMN2E3MPKNKIJL67JU46ZZBAAQMZEUIR7WTKZ76UC5MTXWLZZK5QMTR",
+				label: "Lend op_token (the Stellar entry in Lend's app data)",
+			},
+		],
+		source: "https://app.lend.xyz/",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Soroban RPC. Instance found, last written at ledger 65699233
+		// (2026-11-27). getEvents from ledger 65916184 (RPC oldest 65895225, about 7
+		// days) returned 0 events.
+		slug: "stbl",
+		contracts: [
+			{
+				address: "CBZ4DCE7PYMUTOAKKUTRSUPT3FJFVOWCSKWUM5A72D6SAVMUJE5JN2PJ",
+				label: "STBL USST",
+			},
+			{
+				address: "CA7AG25C72ZNHBKYJEGZ4GDZJO3A5OH4CT7ICBN6SE3HS43W4E4S4AGO",
+				label: "STBL YLD",
+			},
+			{
+				address: "CD2HWOVQFUABQEMEI3X4AT2GJUWRRYYBT76O3NWJY5BHCJ3MOLZA35VC",
+				label: "STBL USDY issuer",
+			},
+			{
+				address: "CATOPAHXKSGLQ4RL37AP2I5SNPCAQ6Q5XMTHD5WQF27CUDHRYGBQV6FD",
+				label: "STBL USDY yield distributor",
+			},
+			{
+				address: "CBFFLSKTIQIHFJTVEFZ2NF2ZNF2IPXUDOPUGLC4PUPMRUAFPABTSBRAJ",
+				label: "STBL register",
+			},
+			{
+				address: "CBPPOZ56UGLPIF6TGJZUA6LM7OEWQUVMX2SGAV3ZT5EOXRGSXR3CKQM7",
+				label: "STBL core",
+			},
+		],
+		source: "https://docs.stbl.com/llms-full.txt",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Soroban
+		// RPC read 2026-12-15 (UTC) (retention back to ledger 65895197, about
+		// 2026-12-08): newest event ledger 66013099 at 2026-12-15T17:46:37Z
+		// (WITHDRAW). Instance live until 68087637.
+		slug: "sentora",
+		contracts: [
+			{
+				address: "CA54LVHMAY7HGLMVPN4W72XJB4OGKVZBZX26FWN6JD4P3HJFWQUQEHJO",
+				label: "Sentora XLM vault (Stellar DeFi Hub, provider sentora)",
+			},
+			{
+				address: "CAHEWHOPPDBQYFMAOLDOXXGUX2BCR7EXP4CWYCRY3NEAJB35YPZMMJFF",
+				label: "Sentora USDC vault (Stellar DeFi Hub, provider sentora)",
+			},
+			{
+				address: "CAQRAXBU6G4AAX4BZ7R4WLB62TSVAQFS5ZXJDVXRLAU2NZ2ZTGU5QOYB",
+				label: "Sentora PYUSD vault (Stellar DeFi Hub, provider sentora)",
+			},
+		],
+		source: "https://stellardefihub.com/assets/index-DqOYP1vN.js",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Soroban
+		// RPC read 2026-12-15 (UTC) (retention back to ledger 65895223, about
+		// 2026-12-08): newest event ledger 65958558 at 2026-12-12T14:01:10Z
+		// (key_proposed). Instance live until 68082544.
+		slug: "zarf",
+		contracts: [
+			{
+				address: "CBKLFPGJMA4WYEFMR33ZHXNE3VDSRUVN6T2UNHVSOA2VWW4HM7ZQC26U",
+				label: "Zarf JWK Registry (mainnet)",
+			},
+			{
+				address: "CACUAS4VS54R4YK637DN6VMEFZJNDZ3MZX5JSU3ZZFL6XZCIFH5K2W3C",
+				label: "Zarf Factory (mainnet)",
+			},
+			{
+				address: "CBE3F6LQL5PTGAJT6O2BTITCSOKLZFCPTN52LJ364ELYWAQ5EY7CGFFI",
+				label: "Zarf Verifier (mainnet)",
+			},
+		],
+		source: "https://docs.zarf.to/resources/deployed-contracts/",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Soroban
+		// RPC read 2026-12-16: instance present, last modified at ledger 63674127 on
+		// 2026-07-27T15:37:34Z. 0 events from ledger 65916160 (about 5.8 days, RPC
+		// oldest 65895212).
+		slug: "trustswap",
+		contracts: [
+			{
+				address: "CCZP4CJT7SBGIRGX5G5EQO5LPZS7JTXPC7NXQN2SWKJ4WXDAJYGLF7LP",
+				label: "Team Finance Stellar staking contract",
+			},
+		],
+		source:
+			"https://stellar.team.finance/_next/static/chunks/6391-98a8200767962b09.js",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-16 via Soroban RPC. Contract instance last modified at ledger
+		// 65889069 (2026-12-08T13:29:50Z). Instance holds name AllUnity EUR, symbol
+		// EURAU, 6 decimals, TotalSupply 17,201 EURAU, so the supply changed that
+		// day.
+		slug: "eurau",
+		contracts: [
+			{
+				address: "CB44W727WSLHPXJ47A6DHF5D34RKWSOZAMEDXO3CF5TEEEQ2ZX4V3VRI",
+				label: "EURAU token (SEP-41)",
+			},
+		],
+		source: "https://allunity.com/eurau",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Soroban RPC. Instance found, instance last written at ledger
+		// 64654225 (2026-09-28). Its USDC SAC balance entry was last changed at
+		// ledger 65146093 (2026-10-26).
+		slug: "alula",
+		contracts: [
+			{
+				address: "CBP76I2FRMUKYKIYYBKN3DH7TSWMFAJF2WTDC7Q2OHQFBIVWP7CAAI5Q",
+				label: "Alula market",
+			},
+			{
+				address: "CCEXBV3VX3RW7UW66VOSVXL7KEMSFC2DMLCFT264ZBY3MDHEMDXFOMOY",
+				label: "Alula Soroswap provider",
+			},
+			{
+				address: "CBAEVZTBCNZOB3FCLRAORTGK6MOTG6SU6PREG6JFWR24WTYXOXERWHB2",
+				label: "Alula Aquarius provider",
+			},
+		],
+		source:
+			"https://github.com/pointgroup-labs/alula/blob/19acb433fb3ba668f7159ce0cd3f28a3b24f8c40/packages/client-sdk/src/constants.ts",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Read
+		// 2026-12-15 on Soroban RPC. getEvents from ledger 65895187 (2026-12-08, the
+		// RPC keeps about 7 days) to the tip found 9 events, newest 2026-12-11
+		// ledger 65945353. Instance live, last modified 2026-11-06.
+		slug: "balanced-network",
+		contracts: [
+			{
+				address: "CCT4ZYIYZ3TUO2AWQFEOFGBZ6HQP3GW5TA37CK7CRZVFRDXYTHTYX7KP",
+				label: "bnUSD (Stellar)",
+			},
+			{
+				address: "CAGP34E2VHGO7Y3NEJHCMVFMTTTIYCGBWUH7FTCMHMVYAMQBIILX5GXH",
+				label: "assetManager (Stellar)",
+			},
+		],
+		source:
+			"https://github.com/balancednetwork/balanced-network-interface/blob/c8bf2ed00012ddee2bf00c2e2116f004b4f95d7e/packages/xwagmi/src/constants/xChains.ts",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Soroban
+		// RPC read 2026-12-16: instance present, last modified at ledger 63567834 on
+		// 2026-07-20T17:42:37Z. 0 events from ledger 65916291 (about 5.8 days, RPC
+		// oldest 65895332).
+		slug: "humantech",
+		contracts: [
+			{
+				address: "CCNTHEVSWNDOQAMXXHFOLQIXWUINUPTJIM6AXFSKODNVXWA4N7XV3AI5",
+				label: "human_id_sbt (Human ID soulbound token, mainnet)",
+			},
+		],
+		source:
+			"https://github.com/holonym-foundation/id-hub-contracts/blob/48f19336369fb288323af69fc99c5d20fae8f8a1/contracts/stellar/human-id/deployments.md",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Instance
+		// found, last modified ledger 65188292 (2026-10-28T22:40:43Z). 0 events in
+		// the RPC window back to ledger 65895116 (about 7 days).
+		slug: "prism",
+		contracts: [
+			{
+				address: "CCGPKYGAZWCQVMYRAROHKOACRVNIDWLAZPF3LFYJJMGZJUZ3MJP7FZQL",
+				label: "Prism USTRY DeFindex vault",
+			},
+			{
+				address: "CAWOR3R7CCTVTJE3DFLONZETA6GO7DKAOVVWWGHLXU6GCQU56WNH3JPJ",
+				label: "Prism USTRY hodl strategy",
+			},
+		],
+		source:
+			"https://github.com/HeylmStoned/ustry-hodl-strategy/blob/7c6ea9df85b584ed8ae03e5800c4dc9b690c6335/DEPLOYED.md",
+	},
+	{
+		// Found 2026-12-15 (find-active round 1, second reader confirmed). Horizon
+		// /assets read 2026-12-16: 26 authorized holders, 25,382,248.94 supply.
+		// Issuer home_domain is mgusd.moneygram.com. Real movement shows in its
+		// asset contract events (next item). The issuer's own newest Horizon
+		// payments are 0.
+		slug: "mgusd",
+		asset: {
+			code: "MGUSD",
+			issuer: "GAIUGZZZSL47BKH27SUDZESZELFJDPE2UM52RACOSFJ7BIVBGKUEJSUZ",
+		},
+		source: "https://mgusd.moneygram.com/.well-known/stellar.toml",
+	},
 ];
