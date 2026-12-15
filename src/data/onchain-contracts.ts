@@ -669,4 +669,41 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		source:
 			"https://github.com/perspectivefi/spectra-stellar-bridge-public/blob/main/docs/DEPLOYMENT.md (bridge, messenger); https://app.spectra.finance/api/v1/stellar/pools (PT markets)",
 	},
+	{
+		// curvefi/curve-frontend at e767ec35 (read 2026-12-16):
+		// apps/stellar/src/lib/networks.ts names the mainnet StableSwap factory.
+		// The factory's own registry (pool_count 4, then pool_registration 0 to
+		// 3, Soroban RPC read 2026-12-16) gives the four pools, each on
+		// implementation index 0, and each pool's factory() answers this
+		// factory. Labels are each pool's own token name. Three pools were
+		// opened through the factory by other accounts, but a pool has no admin
+		// of its own: the factory's admin and fee receiver (GAZAA5GX..., which
+		// also opened the USDT0 / USDC pool) govern all four. That is unlike the
+		// operator-run pool left out of BLNT's seed.
+		slug: "curve-finance",
+		contracts: [
+			{
+				address: "CC2DWZ5RDSC5BZKEDQ5BABNUATX5EFJ4GCOENDXULEDVBHH2OKXFKYS5",
+				label: "StableSwap factory",
+			},
+			{
+				address: "CCCIPCJDDIGV7HAVUNAWHOLD3LGJ7N6OLS5RMGQXJFT2QBDNHMF2DKNI",
+				label: "USDC / USDT0 / PYUSD pool",
+			},
+			{
+				address: "CDBO7EYIJEORR5OFQ6S7CD53GLJXSQIKKABDIXDPGYRCINOXDHK35NJQ",
+				label: "USDT0 / USDC pool",
+			},
+			{
+				address: "CD3P4C5ALF5PCM4H26KQNDOF6OMVV4K4YKIKCHUW6J24KVWSN7ERV3GK",
+				label: "USDT0 / USDC #2 pool",
+			},
+			{
+				address: "CDGKGEF2XOJ7X7K4NL7N3WIMN72NRCZIL2G3T65EILX6MX44CR6VUOLG",
+				label: "EURC/EURQ pool",
+			},
+		],
+		source:
+			"https://github.com/curvefi/curve-frontend/blob/e767ec351844e911fac83f3abff5e25cee9a6ce4/apps/stellar/src/lib/networks.ts",
+	},
 ];

@@ -137,6 +137,22 @@ describe("onchain seed map", () => {
 	});
 });
 
+describe("Curve's seed", () => {
+	it("is the mainnet StableSwap factory its own app names, and the four pools in that factory's registry", () => {
+		const curve = ONCHAIN_SEEDS.find((s) => s.slug === "curve-finance");
+		expect(curve?.source).toMatch(
+			/^https:\/\/github\.com\/curvefi\/curve-frontend\/blob\/[0-9a-f]{40}\/apps\/stellar\//,
+		);
+		expect((curve?.contracts ?? []).map((c) => c.address)).toEqual([
+			"CC2DWZ5RDSC5BZKEDQ5BABNUATX5EFJ4GCOENDXULEDVBHH2OKXFKYS5",
+			"CCCIPCJDDIGV7HAVUNAWHOLD3LGJ7N6OLS5RMGQXJFT2QBDNHMF2DKNI",
+			"CDBO7EYIJEORR5OFQ6S7CD53GLJXSQIKKABDIXDPGYRCINOXDHK35NJQ",
+			"CD3P4C5ALF5PCM4H26KQNDOF6OMVV4K4YKIKCHUW6J24KVWSN7ERV3GK",
+			"CDGKGEF2XOJ7X7K4NL7N3WIMN72NRCZIL2G3T65EILX6MX44CR6VUOLG",
+		]);
+	});
+});
+
 // A seed may name the repo a contract's code comes from, and a curator may
 // take a contract away from a row: both decide attribution, so both carry
 // what settles them.
