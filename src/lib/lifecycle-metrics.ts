@@ -58,9 +58,9 @@ export const DEFINITIONS = {
 	markedLive: "Status Live, on any evidence.",
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
-	observedActive: `A commit in a linked repo within ${ACTIVE_WINDOW_DAYS} days of the snapshot, or a mainnet deployment observed through on-chain activity.`,
+	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading; or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading, so for those days it counts commits and the deployment record only.`,
 	noActivityData:
-		"Launched, with no linked repo commit and no on-chain deployment record: alive or not, we cannot observe it.",
+		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
 
 const DAY = 86_400_000;
@@ -75,10 +75,50 @@ export const isLiveOnStrongEvidence = (p: SnapshotRow) =>
 	p.status === "Live" && isStrongStatusBasis(p.basis);
 const onchainLive = (p: SnapshotRow) =>
 	p.network === "mainnet" && p.networkBasis === "onchain-activity";
+const inWindow = (at: string | null | undefined, date: string) => {
+	if (!at) return false;
+	const d = daysBetween(at.slice(0, 10), date);
+	return d >= 0 && d <= ACTIVE_WINDOW_DAYS;
+};
+
+/** What shows a project active. A status check is not here: its date is
+ * when a lane or a curator read the project, not when it was used. */
+export type ActiveBy =
+	| "repoCommit"
+	| "contractEvent"
+	| "assetMovement"
+	| "mainnetDeployment";
+
+/**
+ * Why a project counts as observed active on `date`, newest dated evidence
+ * first; null when nothing we hold shows activity. A mainnet deployment the
+ * network field records as seen on chain carries no date of its own.
+ */
+export function activeEvidence(
+	p: SnapshotRow,
+	date: string,
+): { by: ActiveBy[]; lastActiveAt: string | null } | null {
+	const dated: Array<[ActiveBy, string]> = [];
+	if (inWindow(p.lastActivity, date) && p.lastActivity)
+		dated.push(["repoCommit", p.lastActivity.slice(0, 10)]);
+	const events = (p.onchain?.contracts ?? [])
+		.map((c) => c.lastEventAt)
+		.filter((at): at is string => inWindow(at, date))
+		.sort();
+	if (events.length)
+		dated.push(["contractEvent", events[events.length - 1].slice(0, 10)]);
+	const moved = p.onchain?.asset?.lastMovedAt;
+	if (moved && inWindow(moved, date))
+		dated.push(["assetMovement", moved.slice(0, 10)]);
+	dated.sort((a, b) => b[1].localeCompare(a[1]));
+	const by = dated.map(([b]) => b);
+	if (onchainLive(p)) by.push("mainnetDeployment");
+	if (!by.length) return null;
+	return { by, lastActiveAt: dated[0]?.[1] ?? null };
+}
+
 export const isObservedActive = (p: SnapshotRow, date: string) =>
-	onchainLive(p) ||
-	(p.lastActivity !== null &&
-		daysBetween(p.lastActivity, date) <= ACTIVE_WINDOW_DAYS);
+	activeEvidence(p, date) !== null;
 
 export interface GroupCounts {
 	listed: number;
@@ -98,7 +138,7 @@ function count(rows: SnapshotRow[], date: string): GroupCounts {
 		liveOnStrongEvidence: launched.filter(isLiveOnStrongEvidence).length,
 		observedActive: launched.filter((p) => isObservedActive(p, date)).length,
 		noActivityData: launched.filter(
-			(p) => p.lastActivity === null && !onchainLive(p),
+			(p) => p.lastActivity === null && !isObservedActive(p, date),
 		).length,
 	};
 }
@@ -153,6 +193,17 @@ export interface LifecycleReport {
 	};
 	/** Absent on reports written before 2026-11-23. */
 	onchainUse?: OnchainUseReport;
+	/** Every launched project observed active on the latest snapshot, with
+	 * what shows it. Absent on reports written before 2026-12-16. */
+	active?: {
+		asOf: string;
+		byEvidence: Record<ActiveBy, number>;
+		projects: Array<{
+			slug: string;
+			by: ActiveBy[];
+			lastActiveAt: string | null;
+		}>;
+	};
 }
 
 /**
@@ -270,5 +321,25 @@ export function lifecycleMetrics(
 			readings,
 		},
 		onchainUse: onchainUse(snaps),
+		active: activeList(rows, latest.date),
 	};
+}
+
+function activeList(rows: SnapshotRow[], date: string) {
+	const byEvidence: Record<ActiveBy, number> = {
+		repoCommit: 0,
+		contractEvent: 0,
+		assetMovement: 0,
+		mainnetDeployment: 0,
+	};
+	const projects = rows
+		.filter(isLaunched)
+		.flatMap((p) => {
+			const e = activeEvidence(p, date);
+			if (!e) return [];
+			for (const b of e.by) byEvidence[b] += 1;
+			return [{ slug: p.slug, ...e }];
+		})
+		.sort((a, b) => a.slug.localeCompare(b.slug));
+	return { asOf: date, byEvidence, projects };
 }

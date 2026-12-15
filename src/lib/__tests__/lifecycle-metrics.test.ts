@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	isLaunched,
+	activeEvidence,
 	isObservedActive,
 	lifecycleMetrics,
 	type SnapshotRow,
@@ -44,6 +45,120 @@ describe("launched and alive definitions", () => {
 			),
 		).toBe(true);
 		expect(isObservedActive(row({}), d)).toBe(false);
+	});
+	it("observed active also reads the dated on-chain evidence we hold: a contract event, an asset movement, a Live status resting on an on-chain check", () => {
+		const d = "2026-12-14";
+		const reading = (over: object) => ({
+			asOf: "2026-12-08T18:00:00Z",
+			contracts: [],
+			asset: null,
+			...over,
+		});
+		const event = row({
+			onchain: reading({
+				contracts: [
+					{
+						id: "C1",
+						lastEventAt: "2026-11-08T22:19:12Z",
+						activeLedgers: 16,
+						ttl: "live",
+					},
+					{
+						id: "C2",
+						lastEventAt: "2025-01-01T00:00:00Z",
+						activeLedgers: 3,
+						ttl: "archived",
+					},
+				],
+			}),
+		});
+		expect(activeEvidence(event, d)).toEqual({
+			by: ["contractEvent"],
+			lastActiveAt: "2026-11-08",
+		});
+		const moved = row({
+			onchain: reading({
+				asset: {
+					code: "X",
+					issuer: "G",
+					supply: 1,
+					trustlines: 1,
+					holders: 1,
+					lastMovedAt: "2026-12-08T18:06:01Z",
+				},
+			}),
+		});
+		expect(activeEvidence(moved, d)?.by).toEqual(["assetMovement"]);
+		// A status check dates a read, not use: it shows nothing on its own.
+		expect(
+			isObservedActive(
+				row({ basis: "onchain-activity", asOf: "2026-12-01" }),
+				d,
+			),
+		).toBe(false);
+		// The window: day 180 counts, day 181 and a future date do not.
+		expect(isObservedActive(row({ lastActivity: "2026-06-17" }), d)).toBe(true);
+		expect(isObservedActive(row({ lastActivity: "2026-06-16" }), d)).toBe(
+			false,
+		);
+		expect(isObservedActive(row({ lastActivity: "2026-12-20" }), d)).toBe(
+			false,
+		);
+		// Old evidence shows nothing.
+		expect(
+			isObservedActive(
+				row({
+					onchain: reading({
+						contracts: [
+							{
+								id: "C",
+								lastEventAt: "2026-01-01T00:00:00Z",
+								activeLedgers: 1,
+								ttl: null,
+							},
+						],
+					}),
+				}),
+				d,
+			),
+		).toBe(false);
+		expect(
+			isObservedActive(
+				row({ basis: "onchain-activity", asOf: "2026-01-02" }),
+				d,
+			),
+		).toBe(false);
+		expect(
+			isObservedActive(
+				row({
+					status: "Inactive",
+					wasLive: true,
+					basis: "onchain-activity",
+					asOf: "2026-12-01",
+				}),
+				d,
+			),
+		).toBe(false);
+		// Several kinds: newest dated first, and the undated network record last.
+		const all = row({
+			lastActivity: "2026-10-01",
+			network: "mainnet",
+			networkBasis: "onchain-activity",
+			onchain: reading({
+				contracts: [
+					{
+						id: "C",
+						lastEventAt: "2026-12-01T00:00:00Z",
+						activeLedgers: 9,
+						ttl: "live",
+					},
+				],
+			}),
+		});
+		expect(activeEvidence(all, d)).toEqual({
+			by: ["contractEvent", "repoCommit", "mainnetDeployment"],
+			lastActiveAt: "2026-12-01",
+		});
 	});
 	it("scf eras", () => {
 		expect(scfEra(3)).toBe("rounds 1-15");
