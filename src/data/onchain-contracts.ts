@@ -706,4 +706,41 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		source:
 			"https://github.com/curvefi/curve-frontend/blob/e767ec351844e911fac83f3abff5e25cee9a6ce4/apps/stellar/src/lib/networks.ts",
 	},
+	{
+		// PayPal USD on Stellar, issued by Paxos. Paxos's own PYUSD page names
+		// this issuer (read 2026-12-15), the issuer account's home_domain is
+		// token-metadata.paxos.com, and src/data/stablecoin-registry.ts holds the
+		// same issuer. Its asset contract moved 20,000+ times across 272 accounts
+		// in the 7 days to 2026-12-15 (Soroban RPC getEvents).
+		slug: "pyusd",
+		asset: {
+			code: "PYUSD",
+			issuer: "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+		},
+		source: "https://www.paxos.com/assets/pyusd",
+	},
+	{
+		// Stronghold's SHX. The issuer account's home_domain is stronghold.co and
+		// its stellar.toml (ORG_NAME Stronghold, read 2026-12-15) lists SHX with
+		// this issuer. 20,000+ transfers across 350 accounts in the 7 days to
+		// 2026-12-15.
+		slug: "stronghold",
+		asset: {
+			code: "SHX",
+			issuer: "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH",
+		},
+		source: "https://stronghold.co/.well-known/stellar.toml",
+	},
+	{
+		// ARST, the Argentine peso token. The issuer account's home_domain is
+		// pubnet-sep.latamex.com, whose stellar.toml (read 2026-12-15) lists ARST
+		// with this issuer; src/data/stablecoin-registry.ts holds the same issuer.
+		// 158 transfers across 11 accounts in the 7 days to 2026-12-15.
+		slug: "arst",
+		asset: {
+			code: "ARST",
+			issuer: "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+		},
+		source: "https://pubnet-sep.latamex.com/.well-known/stellar.toml",
+	},
 ];
