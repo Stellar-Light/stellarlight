@@ -5407,6 +5407,17 @@ export const STATUS_FIX: Record<
 		sourceUrl: "https://stellartools.xyz/",
 		note: "stellartools.xyz answers HTTP 402 (deployment disabled), and its Live status rested on that page answering. Archived captures show the tool served from 2024-07-20 to 2026-07-19; its repository was last committed 2025-07-31. Read 2026-12-07.",
 	},
+	// Owner call 2026-12-09: Bebop reads as shut down on its own domain and
+	// handle. The other nine rows of that call landed with find-active round 3.
+	bebop: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-09",
+		sourceUrl: "https://bebop.cash/",
+		wasLive: false,
+		note: "bebop.cash redirects to an expired-domain listing; x.com/bebopcash does not exist (2026-11-11); its escrow contract repository was last pushed 2024-11-14 and links no app. Read 2026-12-09.",
+	},
 	// Two rows of the class with their own answering site, where the evidence
 	// on the third-party page supports a basis of its own (2026-11-12).
 	// sentora: the stored source is Sentora's launch post in its own Medium
