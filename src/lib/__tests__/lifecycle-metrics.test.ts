@@ -88,7 +88,19 @@ describe("launched and alive definitions", () => {
 				},
 			}),
 		});
-		expect(activeEvidence(moved, d)?.by).toEqual(["assetMovement"]);
+		// A holder moving a token is not the project acting.
+		expect(activeEvidence(moved, d)).toBeNull();
+		expect(activeEvidence(row({ lastIssuance: "2026-12-08" }), d)).toEqual({
+			by: ["assetIssuance"],
+			lastActiveAt: "2026-12-08",
+		});
+		// Inactive is a judgment: no signal brings the row back.
+		expect(
+			activeEvidence(
+				row({ status: "Inactive", wasLive: true, lastIssuance: "2026-12-08" }),
+				d,
+			),
+		).toBeNull();
 		// A new app or package version read from the store's own record.
 		expect(activeEvidence(row({ lastRelease: "2026-11-30" }), d)).toEqual({
 			by: ["release"],

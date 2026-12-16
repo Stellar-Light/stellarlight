@@ -50,6 +50,10 @@ export interface SnapshotRow {
 	/** Newest operation the project's own accounts sent (Horizon), YYYY-MM-DD;
 	 * null = none read. Absent before 2026-12-16. */
 	lastAccountActivity?: string | null;
+	/** Newest weekly on-chain reading at which the project's asset supply
+	 * rose: units only its issuer can create (issuanceDates). Absent before
+	 * 2026-12-16. */
+	lastIssuance?: string | null;
 	/** DefiLlama TVL in USD (tvlUSD) and the day it was read. */
 	tvl?: number | null;
 	tvlAsOf?: string | null;
@@ -73,7 +77,7 @@ export const DEFINITIONS = {
 	markedLive: "Status Live, on any evidence.",
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
-	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts or a movement of its asset in the weekly on-chain reading, a new version of its app in the App Store or of its package in a registry, read from the store's own record, an operation sent by one of its own accounts (Horizon); or TVL of at least $1,000 on DefiLlama read within the window, or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
+	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts in the weekly on-chain reading, new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count), a new version of its app in the App Store or of its package in a registry, read from the store's own record, an operation sent by one of its own accounts or its asset's issuer (Horizon); never a project whose status is Inactive; or TVL of at least $1,000 on DefiLlama read within the window, or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
 	noActivityData:
 		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
@@ -101,7 +105,7 @@ const inWindow = (at: string | null | undefined, date: string) => {
 export type ActiveBy =
 	| "repoCommit"
 	| "contractEvent"
-	| "assetMovement"
+	| "assetIssuance"
 	| "release"
 	| "accountActivity"
 	| "tvl"
@@ -116,6 +120,8 @@ export function activeEvidence(
 	p: SnapshotRow,
 	date: string,
 ): { by: ActiveBy[]; lastActiveAt: string | null } | null {
+	// A person or a verdict judged it inactive: a signal never overrides that.
+	if (p.status === "Inactive") return null;
 	const dated: Array<[ActiveBy, string]> = [];
 	if (inWindow(p.lastActivity, date) && p.lastActivity)
 		dated.push(["repoCommit", p.lastActivity.slice(0, 10)]);
@@ -125,9 +131,10 @@ export function activeEvidence(
 		.sort();
 	if (events.length)
 		dated.push(["contractEvent", events[events.length - 1].slice(0, 10)]);
-	const moved = p.onchain?.asset?.lastMovedAt;
-	if (moved && inWindow(moved, date))
-		dated.push(["assetMovement", moved.slice(0, 10)]);
+	// Anyone holding a token can move it, so a transfer says nothing about the
+	// project. New supply does: only the issuer can create it.
+	if (p.lastIssuance && inWindow(p.lastIssuance, date))
+		dated.push(["assetIssuance", p.lastIssuance.slice(0, 10)]);
 	if (p.lastRelease && inWindow(p.lastRelease, date))
 		dated.push(["release", p.lastRelease.slice(0, 10)]);
 	if (p.lastAccountActivity && inWindow(p.lastAccountActivity, date))
@@ -141,6 +148,31 @@ export function activeEvidence(
 	if (onchainLive(p)) by.push("mainnetDeployment");
 	if (!by.length) return null;
 	return { by, lastActiveAt: dated[0]?.[1] ?? null };
+}
+
+/** Per slug, the newest on-chain reading day at which the asset's supply
+ * outside the issuer rose over the reading before it. Supply counts every
+ * unit outside the issuer (balances, pools, claimable balances, contracts),
+ * so it can only rise when the issuer creates units. */
+export function issuanceDates(snapshots: Snapshot[]): Map<string, string> {
+	const seen = new Map<string, Array<[string, number]>>();
+	for (const s of [...snapshots].sort((a, b) => a.date.localeCompare(b.date)))
+		for (const p of s.projects) {
+			const at = p.onchain?.asOf?.slice(0, 10);
+			const supply = p.onchain?.asset?.supply;
+			if (!at || typeof supply !== "number") continue;
+			const list = seen.get(p.slug) ?? [];
+			if (list.at(-1)?.[0] !== at) list.push([at, supply]);
+			seen.set(p.slug, list);
+		}
+	const out = new Map<string, string>();
+	for (const [slug, list] of seen)
+		for (let i = list.length - 1; i > 0; i--)
+			if (list[i][1] > list[i - 1][1]) {
+				out.set(slug, list[i][0]);
+				break;
+			}
+	return out;
 }
 
 export const isObservedActive = (p: SnapshotRow, date: string) =>
@@ -355,7 +387,7 @@ function activeList(rows: SnapshotRow[], date: string) {
 	const byEvidence: Record<ActiveBy, number> = {
 		repoCommit: 0,
 		contractEvent: 0,
-		assetMovement: 0,
+		assetIssuance: 0,
 		release: 0,
 		accountActivity: 0,
 		tvl: 0,

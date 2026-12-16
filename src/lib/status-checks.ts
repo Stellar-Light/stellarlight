@@ -318,6 +318,18 @@ export const LLAMA_MAP: Record<string, readonly string[]> = {
 	// $750k on 2026-09-26, the seven Stellar PT markets); the Stellar slice
 	// is what lands, never the $18.9M multichain total.
 	"spectra-finance": ["spectra-v2"],
+	// 2026-12-16: Stellar listings DefiLlama carries that no row read. Each
+	// name and site matches the directory row; DefiLlama's Stellar slice lands.
+	"curve-finance": ["curve-stellar"],
+	huma: ["huma"],
+	"near-intents": ["near-intents"],
+	untangled: ["untangled-rwa"],
+	xoxno: ["xoxno-lending"],
+	vaquita: ["vaquita-protocol"],
+	"k2-lend": ["k2-lend"],
+	"peridot-finance": ["peridot"],
+	alula: ["alula"],
+	"balanced-network": ["balanced-exchange"],
 };
 
 export interface LlamaListingInput {

@@ -18,9 +18,12 @@
 import "../load-env";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { ACTIVE_GOLDEN } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import {
+	activeEvidence,
 	isLaunched,
+	issuanceDates,
 	lifecycleMetrics,
 	type Snapshot,
 	type SnapshotRow,
@@ -254,7 +257,7 @@ export async function accountActivityDates(
 			}
 			try {
 				const d = await getJson(
-					`https://horizon.stellar.org/accounts/${j.a}/operations?order=desc&limit=100`,
+					`https://horizon.stellar.org/accounts/${j.a}/operations?order=desc&limit=200`,
 				);
 				const mine = (d._embedded?.records ?? []).find(
 					(o: { source_account?: string }) => o.source_account === j.a,
@@ -343,6 +346,14 @@ async function main() {
 	console.log(
 		`repo commits read: ${commits.size} projects from the repo index`,
 	);
+	// The asset's issuer is the project's own account: an operation it sends
+	// (a mint, a clawback, a payment) is the project acting.
+	for (const r of rows) {
+		const iss = r.onchain?.asset?.issuer;
+		if (!iss) continue;
+		const own = ownAccounts.get(r.slug) ?? [];
+		if (!own.includes(iss)) ownAccounts.set(r.slug, [...own, iss]);
+	}
 	const launched = new Map(
 		[...ownAccounts].filter(([slug]) => {
 			const r = rows.find((x) => x.slug === slug);
@@ -359,6 +370,8 @@ async function main() {
 	console.log(
 		`releases read: ${releases.size} of ${new Set(APP_RELEASES.map((a) => a.slug)).size} listed projects`,
 	);
+	const issued = issuanceDates([...history, { date: today, projects: rows }]);
+	for (const r of rows) r.lastIssuance = issued.get(r.slug) ?? null;
 	rows.sort((a, b) => a.slug.localeCompare(b.slug));
 
 	const snapshot: Snapshot = { date: today, projects: rows };
@@ -393,6 +406,20 @@ async function main() {
 				.map(([k, v]) => `${k} ${v}`)
 				.join(", ")}`,
 		);
+	const bySlug = new Map(rows.map((r) => [r.slug, r]));
+	const misses = ACTIVE_GOLDEN.filter((c) => {
+		const r = bySlug.get(c.slug);
+		return !r || (activeEvidence(r, today) !== null) !== c.active;
+	});
+	console.log(
+		`  active golden: ${ACTIVE_GOLDEN.length - misses.length} of ${ACTIVE_GOLDEN.length} agree`,
+	);
+	for (const c of misses) {
+		const r = bySlug.get(c.slug);
+		console.log(
+			`    MISS ${c.slug}: expected ${c.active ? "active" : "not active"}, rule says ${r ? JSON.stringify(activeEvidence(r, today)) : "no row"} (${c.why})`,
+		);
+	}
 	const use = report.onchainUse;
 	if (use)
 		console.log(
