@@ -601,7 +601,6 @@ const ROUND_2_ACTIVE: Array<[slug: string, kind: string, source: string]> = [
 	],
 	["stellar-harness", "repo", "https://github.com/devodii/stellar-harness"],
 	["stellar-index", "repo", "https://github.com/Stellar-Index/StellarIndex"],
-	["stellar-scaffold", "repo", "https://github.com/stellar-scaffold/cli"],
 	[
 		"stellarbeat",
 		"repo",
