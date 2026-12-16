@@ -124,6 +124,7 @@ import {
 	LAUNCH_EVIDENCE,
 	LAUNCH_KNOWN_BASES,
 	LAUNCH_PERIODS,
+	LIFECYCLE_STATES,
 	type MONTH_FIELDS,
 	OUTSIDE_CALLER_READINGS,
 	PLAN_TYPES,
@@ -2072,6 +2073,27 @@ const COHORT_PROJECT = {
 		operatingNow: cs(
 			"Strongest current evidence it operates: on-chain (any event in 90 days, the team's own included), product, person (90 days), app (a store release in 180 days); code (maintenance only), recorded inactive, none (no reading). null: outside the cohort, first award under 180 days old or no SCF award, not read (meta.definitions.operatingNow).",
 		),
+		lifecycleActive: {
+			type: "object",
+			description:
+				"The lifecycle report's answer for this project on meta.asOfDates.lifecycleActive, the same as /api/lifecycle: active (launched, with dated evidence of the project acting within 180 days: a commit in a linked repo, its own contract events or writes, new supply of its asset, operations its own accounts send, a release, or its own page offering its Stellar product), building (not launched yet, with the same dated evidence) or quiet (neither, or we cannot see it). Holder transfers never count. operatingNow is the cohort's own older reading and can differ.",
+			required: ["state", "by", "lastActiveAt"],
+			properties: {
+				state: { type: "string", enum: [...LIFECYCLE_STATES] },
+				by: {
+					type: "array",
+					items: { type: "string" },
+					description:
+						"Kinds of evidence, newest first: repoCommit, contractEvent, contractWrite, assetIssuance, release, operatingPage, accountActivity; tvl and mainnetDeployment only beside dated evidence.",
+				},
+				lastActiveAt: {
+					type: "string",
+					format: "date",
+					nullable: true,
+					description: "Day of the newest dated evidence.",
+				},
+			},
+		},
 		operatingEvidenceDate: cd("Date of the operating evidence."),
 		observable: {
 			type: "boolean",

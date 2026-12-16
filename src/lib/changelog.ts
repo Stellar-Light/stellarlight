@@ -33,6 +33,14 @@ export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: "2026-12-17",
 		surfaces: ["api"],
+		version: "spec@1.9.186",
+		type: "added",
+		summary:
+			"/api/cohort/projects carries lifecycleActive on every project: the lifecycle report's own answer (active, building or quiet), with the kinds of evidence and the newest date, so the cohort and /api/lifecycle agree on who is active. meta.asOfDates.lifecycleActive names the snapshot it was read from.",
+	},
+	{
+		date: "2026-12-17",
+		surfaces: ["api"],
 		version: "spec@1.9.185",
 		type: "added",
 		summary:
