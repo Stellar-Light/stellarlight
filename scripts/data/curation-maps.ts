@@ -87,6 +87,89 @@ export const STATUS_FIX: Record<
 		wasLive?: boolean;
 	}
 > = {
+	// 2026-12-16 false-positive audit (owner-approved): Live rows counted
+	// active whose evidence failed. Never shipped on mainnet moves to
+	// Development; shut down moves to Inactive.
+	agama: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/agamafinance/agama-soroban",
+		wasLive: false,
+		replaceNote: true,
+		note: "Only ever ran on testnet (false-positive audit, read 2026-12-16, owner-approved): agamafinance/agama-stellar-vaults has only testnet deployment files and a testnet deploy script. agama-soroban's README says Live on Testnet and its deploy scripts set NET=testnet. No mainnet deployment record in either repo. agama.finance still returns 429, so the site could not be read.",
+	},
+	alternun: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/alternun-development/alternunV2-Stellar-POC",
+		wasLive: false,
+		replaceNote: true,
+		note: "Only ever ran on testnet (false-positive audit, read 2026-12-16, owner-approved): Reproduced. In alternun-development/alternun the word stellar appears only in 6 docs FAQ files, no code. The org's only Stellar repo is alternunV2-Stellar-POC: main last commit 2025-11-21 marked paused, demo branch commit 2026-11-09 says 'redeploy on testnet', README says all 7 contracts are on Stellar testnet. No stellar.toml on alternun.io. The V2 base repo targets Celo.",
+	},
+	axal: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/getaxal",
+		wasLive: false,
+		replaceNote: true,
+		note: "Only ever ran on testnet (false-positive audit, read 2026-12-16, owner-approved): Reproduced. getaxal org has three repos and none has a Stellar or Soroban path. verified-signer's newest work is a Solana branch merged 2026-12-07. axal-docs supported chains lists Ethereum, Base, Monad, Arbitrum, Polygon, and the live docs page says the same. The axal.com app bundle (2.9 MB) has no stellar or soroban string.",
+	},
+	cara7: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/CARA7org/Cara7-on-Stellar",
+		wasLive: false,
+		replaceNote: true,
+		note: "Only ever ran on testnet (false-positive audit, read 2026-12-16, owner-approved): Reproduced. CARA7org/Cara7-on-Stellar has real commits on 2026-11-26, but its README says the contracts all run on testnet and the evidence folder is testnet runs. The org's two other repos stopped in early 2025. cara7.org did not answer. No mainnet evidence found.",
+	},
+	clixpesa: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/clixpesa/soroban-rosca",
+		wasLive: false,
+		replaceNote: true,
+		note: "Only ever ran on testnet (false-positive audit, read 2026-12-16, owner-approved): Reproduced. clixpesa/soroban-rosca README says public Testnet deployment is pending and Mainnet is not enabled. Commits by kachdekan run to 2026-11-26, so the work is real but unshipped. Looked again: mint-contracts is Solidity on Celo Alfajores, analytics-proxy is logging code, and the live Play app com.clixpesa.pasha (updated Dec 12, 2026) names Celo and never Stellar.",
+	},
+	astrograph: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/astroband/astrograph",
+		wasLive: true,
+		replaceNote: true,
+		note: "Shut down (false-positive audit, read 2026-12-16, owner-approved): Reproduced. astrograph.io and its stellar.toml return 404 Site Not Found. The newest commit on the astroband/astrograph default branch is 2021-02-12. The repo pushed dates in 2026 are snyk and dependabot branches only. The astrograph.io site repo last changed 2024-06-06. No account of its own is named.",
+	},
+	boundless: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/boundless-xyz/boundless",
+		wasLive: true,
+		replaceNote: true,
+		note: "Shut down (false-positive audit, read 2026-12-16, owner-approved): Reproduced. boundless-xyz/boundless is archived and its README says the protocol has been retired and proving is paused indefinitely. Newest commits (2026-11-30, 11-12) retire indexers and sunset services. boundless-xyz/stellar-risc0-verifier returns 404.",
+	},
+	"token-tails": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://tokentails.com/feed/news/stellar-community-fund-grant",
+		wasLive: true,
+		replaceNote: true,
+		note: "Shut down (false-positive audit, read 2026-12-16, owner-approved): It can be checked from the project's own site, and the answer is that the Stellar product closed. tokentails.com/feed/news/stellar-community-fund-grant (updated 19 Oct 2026) says: Token Tails closed its Stellar cat packs on 9 October 2026, and its games now pay a shelter through /shelter-payouts, which runs on Arc. Reproduced the counted repo 404.",
+	},
 	// 2026-12-16 find-active round 3 (owner-approved): Live rows checked for a
 	// mainnet product. Never launched moves to Development; shut down moves to Inactive.
 	jia: {
@@ -2440,14 +2523,6 @@ export const STATUS_FIX: Record<
 		sourceUrl: "https://github.com/stackman27/soroban-opt-oracle",
 		note: "Weak-basis sweep 2026-09-06: the row's only URL is its GitHub repo, and that repo returns 404 — deleted or made private. Nothing else to probe.",
 	},
-	axal: {
-		from: "Live",
-		to: "Live",
-		basis: "human-verified",
-		asOf: "2026-09-03",
-		sourceUrl: "https://itunes.apple.com/lookup?id=6752484843&country=us",
-		note: "Next-100 packet 2026-09-06 (product-state rule), coordinator re-probed: Packet 2026-09-06 (high): App Store 'Axal: High Yield Savings' v3.28 released 2026-09-03; Play com.axal.android updated 2026-09-02; own repo getaxal/verified-signer pushed 2026-08-31. Stellar not visible on the listing (USDC by Circle). Add both store ids to availability.",
-	},
 	cobo: {
 		from: "Live",
 		to: "Live",
@@ -2455,14 +2530,6 @@ export const STATUS_FIX: Record<
 		asOf: "2026-09-06",
 		sourceUrl: "https://manuals.cobo.com/en/portal/supported-tokens-and-chains",
 		note: "Next-100 packet 2026-09-06 (product-state rule), coordinator re-probed: Packet 2026-09-06 (high): Cobo Portal manual lists Stellar in the supported-chains table (and XLM in transfers/fee-model pages), observed 2026-09-06; Cobo Guard iOS v2.1.8 released 2026-07-08; CoboGlobal SDK repos pushed 2026-09-02 (org repos).",
-	},
-	clixpesa: {
-		from: "Live",
-		to: "Live",
-		basis: "human-verified",
-		asOf: "2026-06-23",
-		sourceUrl: "https://play.google.com/store/apps/details?id=com.clixpesa.app",
-		note: "Next-100 packet 2026-09-06 (product-state rule), coordinator re-probed: Packet 2026-09-06 (medium): Play 'Clixpesa' updated 2026-06-23 (75 d), 100+ downloads; no iOS app; app.clixpesa.com NXDOMAIN; Stellar not named on the site or listing; org clixpesa/mint-contracts pushed 2026-04-07 (org repo). Add Play id to availability.",
 	},
 	artizen: {
 		from: "Live",
@@ -3113,14 +3180,6 @@ export const STATUS_FIX: Record<
 		sourceUrl: "https://abroad.finance/",
 		note: 'Verification packet 2026-09-05, owner-approved: site 200 "Abroad | Real time payments infrastructure for Wallets"; repo abroad-finance/abroad pushed 2026-08-13 (high confidence).',
 	},
-	alternun: {
-		from: "Live",
-		to: "Live",
-		basis: "human-verified",
-		asOf: "2026-09-05",
-		sourceUrl: "https://alternun.io/",
-		note: 'Verification packet 2026-09-05, owner-approved: site 200 "Alternun | ReDeFining the future"; repo alternun-development/alternun pushed 2026-09-04 (high confidence).',
-	},
 	basement: {
 		from: "Live",
 		to: "Inactive",
@@ -3136,14 +3195,6 @@ export const STATUS_FIX: Record<
 		asOf: "2026-09-05",
 		sourceUrl: "https://blindpay.com/",
 		note: 'Verification packet 2026-09-05, owner-approved: site 200 "BlindPay | Stablecoin API for global payments"; repo blindpaylabs/skills pushed 2026-09-04 (high confidence).',
-	},
-	boundless: {
-		from: "Live",
-		to: "Live",
-		basis: "human-verified",
-		asOf: "2026-09-05",
-		sourceUrl: "https://boundless.network/",
-		note: 'Verification packet 2026-09-05, owner-approved: site 200 "Boundless \u2014 The inference partner for AI-native startups"; repo boundless-xyz/steel pushed 2026-08-31 (high confidence).',
 	},
 	// 2026-11-12, owner call (wasLive left as stored): chainsatlas.com (Wayback
 	// 2022-08-08 to 2026-04-15) offers a multi-chain SDK with sign-up at
@@ -3280,14 +3331,6 @@ export const STATUS_FIX: Record<
 		asOf: "2026-09-06",
 		sourceUrl: "https://app.thegivehub.com/api.php/campaigns",
 		note: "Owner-approved 2026-09-06 (\"apply the downgrades\") from the deep verification (#1384/#1385): Deep verify 2026-09-06: the app's own API returns [] for campaigns, active campaigns, the featured campaign id and donations; app shell 'Unable to Load Content'; documented api.thegivehub.com has no DNS; app repo thegivehub/app pushed 2026-06-03 (the packet's www repo is the marketing site). Empty metrics veto Live; no parked/retired page (high). Receipt improvements/receipts/the-give-hub-2026-09-06.json.",
-	},
-	"token-tails": {
-		from: "Live",
-		to: "Live",
-		basis: "human-verified",
-		asOf: "2026-09-05",
-		sourceUrl: "https://tokentails.com/",
-		note: 'Verification packet 2026-09-05, owner-approved: site 200 "Token Tails | A family of feline care"; repo zbagdzevicius/tokentails pushed 2026-07-24 (high confidence).',
 	},
 	untangled: {
 		from: "Live",
@@ -11059,6 +11102,8 @@ export const CATEGORY_SET: Record<string, (typeof PROJECT_CATEGORIES)[number]> =
 		cantina: "Community",
 		"cheesecake-labs": "Community",
 		eqlab: "Community",
+		// false-positive audit 2026-12-16: a gamified educational course.
+		"stellar-quest": "Community",
 	};
 
 /** The whole github group (orgLogin and repos), exact, for rows whose stored

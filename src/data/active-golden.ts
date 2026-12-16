@@ -42,6 +42,8 @@ export const GOLDEN_RULES = {
 		"Development says how far along a project is, not whether anyone works on it. A project not launched yet is building when it shows dated work the way its kind does: commits and a testnet deployment for a protocol, a beta or testnet app and its own progress posts for an app, testnet issuance or licensing steps for an asset, testnet SEP services for an anchor, pre-release packages for a tool. (Owner call 2026-12-16; Ben Wallet commits on its unshipped wallet.)",
 	"waitlist-is-not-building":
 		"A waitlist, a coming-soon page or a pitch with nothing dated is not building, however good it looks.",
+	"evidence-must-be-stellar":
+		"Evidence counts only when it is the project's own Stellar product: a company's repos for other chains, an app that names no Stellar, a changelog that never mentions it or a blog's republish date show the company working, not its Stellar product. (CertiK, Rarible, Flutterwave, BOSS Money, Space and Time; false-positive audit 2026-12-16.)",
 	"launched-in-development":
 		"A Development row whose product runs on mainnet has launched: the status is what is wrong. (Moonlight, owner call 2026-12-16.)",
 } as const;
@@ -2569,6 +2571,368 @@ const ROUND_3: Array<
 ];
 
 const ALL_CASES: ActiveGoldenCase[] = [
+	// False-positive audit, 2026-12-16: 325 projects counted active on one
+	// kind of evidence, each re-checked by a second reader.
+	{
+		slug: "chainpatrol",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Cloned chainpatrol/docs and discord-bot: no file names Stellar or Soroban. Other org repos are forks for other chains. chainpatrol.com names Stellar only in a Stellar Foundation testimonial, and its sitemap has no Stellar URL. No other dated Stellar evidence was found.",
+		source: "https://github.com/chainpatrol",
+	},
+	{
+		slug: "coinspect",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. GitHub code search over the whole coinspect org returns 0 hits for stellar and 0 for soroban. Its active repos are dappfence and wallet security tools for EVM. Looked once more: no Stellar product repo, release or page of its own. Its Stellar work is audits for others, which do not count.",
+		source: "https://github.com/coinspect",
+	},
+	{
+		slug: "dapplooker",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Cloned graphprotocol-docker and openclaw-skills: no Stellar or Soroban text. dapplooker.com/stellar returns the generic 5 KB app shell, the sitemap and docs.dapplooker.com have no Stellar entry, and the homepage shows only a Stellar partner logo. No other dated Stellar evidence was found.",
+		source: "https://github.com/dapplooker",
+	},
+	{
+		slug: "flutterwave",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced, and found stronger proof. Code search over the Flutterwave org returns 0 hits for stellar. Flutterwave's own developer docs page on stablecoin payouts (updated 19 October 2026) lists its supported networks and states that transfers to wallets on Tron, Stellar or similar networks will fail. So its current stablecoin product does not run on Stellar.",
+		source: "https://github.com/Flutterwave",
+	},
+	{
+		slug: "noir",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. GitHub code search for soroban and for stellar in noir-lang/noir returns 0. Across the noir-lang org the only Soroban hit is awesome-noir/README.md, a link list. Noir is a chain-neutral ZK language by Aztec with no Stellar product, account or page of its own. Soroban verifiers for Noir proofs belong to the teams that build them.",
+		source: "https://github.com/noir-lang/noir",
+	},
+	{
+		slug: "pathpulse-ai",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Cloned all three org repos: no Stellar or Soroban text. pathpulse.ai, its Scout and PulseGen pages and llms-full.txt name Stellar once, in a partner list next to Aptos. The Scout app was released 2026-11-24 but its listing names no Stellar, wallet or token feature. The company is live; nothing ties its product to Stellar.",
+		source: "https://pathpulse.ai/",
+	},
+	{
+		slug: "rarible",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: No rarible repo matches stellar or soroban. Recent repos are EVM, SVM and Flow. rarible.com and docs.rarible.org home pages carry no Stellar text. GitHub code search was rate limited, so the code-level check is from repo names and the audit only.",
+		source: "https://github.com/rarible",
+	},
+	{
+		slug: "splito",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. Splitoio/web-app returns 404, and the org now holds only website and .github. splito.io and app.splito.io both resolve to 91.195.240.94 and fail TLS. The landing at new-landing-alpha.vercel.app is up and offers USDC or XLM on Stellar, but its only app link goes to the parked app.splito.io.",
+		source: "https://github.com/Splitoio",
+	},
+	{
+		slug: "tala",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. The inventure org has only a 2023 stellar-go fork and unrelated Scala and test repos. tala.co has no stellar.toml. Its own Stellar pages are press releases outside the window: the Visa, Circle, Stellar partnership and the 2024-10-15 launch of a self-custodial wallet 'powered by the Stellar network' in Peru.",
+		source: "https://github.com/inventure",
+	},
+	{
+		slug: "teken",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: moonbite-gmbh/multisig-ui returns 404. The org's only public repo, soroban-multisig-contracts, last changed 2026-06-17, two days before the window opens on 2026-06-19. teken.app serves a parked domain page. A repo search for teken soroban finds nothing else. The product's site is gone and no dated evidence is left.",
+		source: "https://github.com/moonbite-gmbh",
+	},
+	{
+		slug: "tricorn",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. BoostyLabs/hotpot-sdk-go has no Stellar code, and no BoostyLabs repo name or description points to a Stellar bridge. tricorn.network redirects to bridge.utexo.com, which does not answer. Looked again: of the 48 UTEXO-Protocol repos none is named for Stellar or Soroban, and bridge-smart-contracts and usdt0-smart-contracts hold only ethereum and tron folders.",
+		source: "https://github.com/BoostyLabs",
+	},
+	{
+		slug: "boss-pay",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. App 1169518032 is IDT's BOSS Money Transfer (com.bossrevolution.money.production), released 2026-11-30. Its description and bossmoney.com name no Stellar, USDC or stablecoin. Looked once more: leafglobalfintech.com is up but names no Stellar and has no stellar.toml, and the Play listing it links (com.leafglobalfintech.leaf_app) returns 404.",
+		source:
+			"https://apps.apple.com/us/app/boss-money-transfer-send-cash/id1169518032",
+	},
+	{
+		slug: "kolan",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: I could read it, so this is no longer could-not-check. kolan.xyz loads in a browser. The home, pricing, perps and blog pages, the terms of service and all nine site scripts carry no mention of Stellar. kolan.xyz has no stellar.toml (404). The terms say funds settle in USDC through Bridge, with no chain named.",
+		source: "https://kolan.xyz/",
+	},
+	{
+		slug: "space-and-time",
+		active: false,
+		rule: "evidence-must-be-stellar",
+		why: "False-positive audit, 2026-12-16: Reproduced. The Stellar guide, the Stellar launch post and the unrelated introducing-sxt-chain post all carry datePublished 2026-12-10T13:45:09 or :10, so the date is a bulk republish, not a new post.",
+		source:
+			"https://www.spaceandtime.io/blog/scan-and-analyze-stellar-blockchain-data-with-space-and-time",
+	},
+	{
+		slug: "agama",
+		active: false,
+		launched: false,
+		rule: "testnet-is-not-launched",
+		why: "False-positive audit, 2026-12-16: agamafinance/agama-stellar-vaults has only testnet deployment files and a testnet deploy script. agama-soroban's README says Live on Testnet and its deploy scripts set NET=testnet. No mainnet deployment record in either repo. agama.finance still returns 429, so the site could not be read.",
+		source: "https://github.com/agamafinance/agama-soroban",
+	},
+	{
+		slug: "alternun",
+		active: false,
+		launched: false,
+		rule: "testnet-is-not-launched",
+		why: "False-positive audit, 2026-12-16: Reproduced. In alternun-development/alternun the word stellar appears only in 6 docs FAQ files, no code. The org's only Stellar repo is alternunV2-Stellar-POC: main last commit 2025-11-21 marked paused, demo branch commit 2026-11-09 says 'redeploy on testnet', README says all 7 contracts are on Stellar testnet. No stellar.toml on alternun.io. The V2 base repo targets Celo.",
+		source: "https://github.com/alternun-development/alternunV2-Stellar-POC",
+	},
+	{
+		slug: "axal",
+		active: false,
+		launched: false,
+		rule: "testnet-is-not-launched",
+		why: "False-positive audit, 2026-12-16: Reproduced. getaxal org has three repos and none has a Stellar or Soroban path. verified-signer's newest work is a Solana branch merged 2026-12-07. axal-docs supported chains lists Ethereum, Base, Monad, Arbitrum, Polygon, and the live docs page says the same. The axal.com app bundle (2.9 MB) has no stellar or soroban string.",
+		source: "https://github.com/getaxal",
+	},
+	{
+		slug: "cara7",
+		active: false,
+		launched: false,
+		rule: "testnet-is-not-launched",
+		why: "False-positive audit, 2026-12-16: Reproduced. CARA7org/Cara7-on-Stellar has real commits on 2026-11-26, but its README says the contracts all run on testnet and the evidence folder is testnet runs. The org's two other repos stopped in early 2025. cara7.org did not answer. No mainnet evidence found.",
+		source: "https://github.com/CARA7org/Cara7-on-Stellar",
+	},
+	{
+		slug: "clixpesa",
+		active: false,
+		launched: false,
+		rule: "testnet-is-not-launched",
+		why: "False-positive audit, 2026-12-16: Reproduced. clixpesa/soroban-rosca README says public Testnet deployment is pending and Mainnet is not enabled. Commits by kachdekan run to 2026-11-26, so the work is real but unshipped. Looked again: mint-contracts is Solidity on Celo Alfajores, analytics-proxy is logging code, and the live Play app com.clixpesa.pasha (updated Dec 12, 2026) names Celo and never Stellar.",
+		source: "https://github.com/clixpesa/soroban-rosca",
+	},
+	{
+		slug: "astrograph",
+		active: false,
+		rule: "inactive-wins",
+		why: "False-positive audit, 2026-12-16: Reproduced. astrograph.io and its stellar.toml return 404 Site Not Found. The newest commit on the astroband/astrograph default branch is 2021-02-12. The repo pushed dates in 2026 are snyk and dependabot branches only. The astrograph.io site repo last changed 2024-06-06. No account of its own is named.",
+		source: "https://github.com/astroband/astrograph",
+	},
+	{
+		slug: "boundless",
+		active: false,
+		rule: "inactive-wins",
+		why: "False-positive audit, 2026-12-16: Reproduced. boundless-xyz/boundless is archived and its README says the protocol has been retired and proving is paused indefinitely. Newest commits (2026-11-30, 11-12) retire indexers and sunset services. boundless-xyz/stellar-risc0-verifier returns 404.",
+		source: "https://github.com/boundless-xyz/boundless",
+	},
+	{
+		slug: "token-tails",
+		active: false,
+		rule: "inactive-wins",
+		why: "False-positive audit, 2026-12-16: It can be checked from the project's own site, and the answer is that the Stellar product closed. tokentails.com/feed/news/stellar-community-fund-grant (updated 19 Oct 2026) says: Token Tails closed its Stellar cat packs on 9 October 2026, and its games now pay a shelter through /shelter-payouts, which runs on Arc. Reproduced the counted repo 404.",
+		source: "https://tokentails.com/feed/news/stellar-community-fund-grant",
+	},
+	{
+		slug: "stellar-quest",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "False-positive audit, 2026-12-16: stellar/soroban-quest describes itself as a gamified educational course. Commits in the window are two security scanning workflows; the last content change is 2026-02-23. Education is not a project by the owner's rule.",
+		source: "https://github.com/stellar/soroban-quest",
+	},
+	{
+		slug: "57blocks",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: 57blocks/weather-x402 is 57blocks' own repo, not a fork, described as the demo for the AgentSmith Stellar Facilitator. Staff commits on 2026-11-17 and 2026-11-18 are real server and deploy work. agentsmith-oss and agentsmith-contracts (Soroban) were pushed 2026-10-23.",
+	},
+	{
+		slug: "bim-exchange",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: lpvelo/BIM-Stellar has one commit in the window, a Next.js security bump on 2026-10-21; real work ended 2026-02-16. exchange.bim.finance/swap today ships Stellar wallet, Stellar DEX and Stellar liquidity strings.",
+	},
+	{
+		slug: "bitso",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: A blog post is a dated announcement. Bitso's own API returns the xlm_usd book with a ticker stamped 2026-12-16 and 24h volume near 256,000 XLM.",
+	},
+	{
+		slug: "blaze",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The blaze-xyz repos pushed in the window are AI CFO demos, a Grok plugin and a starter kit. docs.blaze.money carries 'USDC on Stellar, Ethereum, and Polygon' today.",
+	},
+	{
+		slug: "blindpay",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: blindpaylabs/blindpay-node has human commits on 2026-12-11 and 2026-12-04. Code search finds stellar in 18 files, including payouts, fees and wallets resources.",
+	},
+	{
+		slug: "blockroll",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. open-assets is a logo and data repo with two commits. iTunes lookup (ng store) shows Blockroll by Blockroll Inc. version 1.1.3 released 2026-11-26. Blockroll's own networks-tokens.json lists stellar_usdc, and a 2026-06-26 commit 'feat(stellar): use dedicated Stellar USDC asset logo' backs it.",
+	},
+	{
+		slug: "codelnpay",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The repo README says the code lives in private repos, and the 2026-08-10 commits are doc edits. The README links Google Play com.codeln.codelnpay, which shows 'Updated on Aug 24, 2026'. I did not find the word Stellar on the Play listing itself; the Stellar tie comes from the project's own SCF docs.",
+	},
+	{
+		slug: "crebit-pay",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: docs.crebitpay.com/openapi-partner.json returns 200 today, carries the text polygon/base/stellar are opt-in twice, names Stellar 22 times and has the SEP-29 memo rule. It is Crebit's own API spec offering Stellar settlement.",
+	},
+	{
+		slug: "crypto-com",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The repo is not Stellar code. Crypto.com Exchange's own API lists XLM_USD, XLM_USDT and XLMUSD-PERP as tradable today, and the XLM_USD ticker shows 24h volume of about 1.34M XLM.",
+	},
+	{
+		slug: "dcent",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: DcentWallet/dcent-web-connector has human commits on 2026-12-04 and 2026-09-30. Code search finds stellar in 34 files, including the coin type lists. The newest commits are Tezos docs and a version bump, so the repo is the wallet SDK that covers Stellar, not Stellar-only work.",
+	},
+	{
+		slug: "elementpay",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: elementpay.net home page today shows a Stellar chip in its chain list. It is the company's own page naming a supported chain. The evidence is thin: no Stellar code or toml behind it. Keep it but mark it low confidence.",
+	},
+	{
+		slug: "fiatsend",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: developer.fiatsend.com carries the text 'no Stellar wallet is connected for' fiatsend checkout today. The org also holds a 'Stellar x Fiatsend Technical Architecture' repo pushed 2026-10-09, which is a plan, not code.",
+	},
+	{
+		slug: "figure",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: ylds.com/.well-known/stellar.toml names Figure Certificate Company and issuer GAC7MOPT for YLDS. Horizon shows the issuer itself invoking contracts on 2026-12-11 and 2026-12-09. I did not decode the function names.",
+	},
+	{
+		slug: "getblock",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. getblock.io/nodes/xlm/ is GetBlock's own page, returns 200 and carries the match text twice, offering a Stellar RPC node today.",
+	},
+	{
+		slug: "hana",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: hanawallet.io today carries the quoted sentence and a chain entry for stellar with status live.",
+	},
+	{
+		slug: "kryptos",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The page answers 200, is Kryptos's own, and its title is Seamlessly Integrate Stellar with Kryptos. It names OAuth Import and Manual Import and says Connect Stellar to Kryptos with read-only sync. One fix: the page text is Connect Stellar with Kryptos with no full stop after it, so the audit's match string with the full stop will not match.",
+	},
+	{
+		slug: "liquify",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The drop reasons mostly reproduce: no Stellar on liquify.com or its sitemap, /portal/chains/stellar is 404, the mainnet RPC URL answers 'Chain not found' 404, the testnet host does not resolve, no stellar.toml. But one claim is wrong.",
+	},
+	{
+		slug: "lumen-loop",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. lumenloop.com read today carries the text Stellar Ecosystem News with items dated Dec 13 to Dec 16, 2026. Org repos: stellar-ecosystem-db pushed today and lumenloop-skills on 2026-12-13, the rest before the window. Owner call: the hub is close to a content channel, so confirm Lumen Loop counts as a project.",
+	},
+	{
+		slug: "m1x-global",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: A press release is dated news. usdm1.com stellar.toml names issuer GDM5QWWX for USDM1. Horizon shows the issuer itself sent invoke_host_function on 2026-12-11, create_account on 2026-12-10 and several invokes on 2026-11-24. Caveat stands: the toml names the Republic of the Marshall Islands as the org, not M1X.",
+	},
+	{
+		slug: "marketnode",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. The page is on marketnode.com, dated 29 Oct 2026, and carries the match text. It says Marketnode's offering of the BNY US dollar liquidity fund on Stellar is live. Caveat: it is a recap of an interview, not a product page, and no on-chain asset was tied to Marketnode. The gateway page only links news items about Stellar.",
+	},
+	{
+		slug: "myaza",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Reproduced. myazahq/kyc-sdk-react now resolves to todenhq/toden-react, another product. docs.myaza.co returns 200 and carries the match text today.",
+	},
+	{
+		slug: "normal",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Both counted repos return 404. Public normalfinance repos were last pushed 2026-02-22 or earlier. normalfinance.io links Google Play io.normalfinance.app, which shows 'Updated on Nov 19, 2026' and says savings grow with on-chain lending on the Stellar network.",
+	},
+	{
+		slug: "nownodes",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. nownodes.io/nodes/stellar-xlm is NOWNodes' own product page, live today, sells shared and dedicated Stellar nodes and carries the match text.",
+	},
+	{
+		slug: "ondo",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Reproduced on chain. ondo.finance toml names USDY issuer GAJMPX5N and lists GC5T3RH2 in ACCOUNTS. Horizon shows the issuer paid 307,150.949755 USDY to GC5T3RH2 on 2026-07-15, plus mints on 2026-07-07 and 2026-06-22, and sent an invoke_host_function on 2026-11-11. I did not decode that call as set_admin, but it is the issuer acting.",
+	},
+	{
+		slug: "pagcrypto",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. PagCrypto/token-list is 404 and the org has 0 public repos. pag.finance names PagCrypto and Stellar and links brlp.money. The brlp.money stellar.toml (ORG_NAME PagFinance, status live) names issuer GDD3ZAU3 and account GCTNXLT4. Horizon shows the issuer paying 60 BRLP on 2026-11-18 and 25 BRLP on 2026-11-19 to GCTNXLT4, each returned to the issuer seconds later.",
+	},
+	{
+		slug: "paykit",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: payrouteshq/stellartools is in PayKit's own org. Its main branch shows SEP-24 anchor flow commits by two people merged 2026-09-01 and a prettier fix on 2026-09-24. The repo was last pushed 2026-11-09 on another branch.",
+	},
+	{
+		slug: "peerpesa",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. docs.peerpesa.co/supported-currencies read today says PeerPesa supports onramps and offramps on Stellar and Celo and lists XLM and USDC under network identifier stellar. One correction: the page dateModified is 2026-10-26, not 2026-12-04. Still inside the window and live today.",
+	},
+	{
+		slug: "pretium",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Reproduced. derrickbundi/pretium-mcp is a User account repo, last pushed 2026-09-14. pretium.africa/llms.txt links docs.xwift.africa as its Payment API docs, and docs.xwift.africa/networks shows a STELLAR network card with USDC today. Caveat: the llms.txt summary line names only Celo, Base and BNB, so the two own sources disagree. The docs page is the more specific one.",
+	},
+	{
+		slug: "range",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The changelog has zero mentions of Stellar, so its newest release is general company work. stellar.range.org is live today, titled Stellar Cross-Chain Explorer, and carries the match text.",
+	},
+	{
+		slug: "rendbit",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The Rendbit org has 0 public repos. Apple lookup shows RendBit 1.1.31 released 2026-12-04 by Hireskill Global Services with seller URL rendbit.com. rendbit.com's app bundle names Hireskill, links id6802441146 and names Stellar, XLM and Linkio.",
+	},
+	{
+		slug: "ripio",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. api.ripiotrade.co/v4/public/currencies read today: USDC is active with deposit and withdrawal on, and has a network with code stellar. app.ripio.com rates API quotes XLM_ARS buy 202.915 and sell 192.499 today. Both match strings are present verbatim.",
+	},
+	{
+		slug: "runtime-verification",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Reproduced. stellar-facilitator-bazaar holds one file, architecture-documentation.md, and no code. The replacement holds: stellar-debugger is in the runtimeverification org, not a fork, and has human commits in the window.",
+	},
+	{
+		slug: "shift-markets",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: The blog case study alone fails, as the audit says. But Shift's own Integrations Hub page lists Stellar among its integrated chains today (logo next to Aptos, Sui, Arbitrum). Its own 2026-11-02 case study says Shift built the TDME platform that supports ZARC issuance on Stellar. The evidence is thin (a logo, no text), so treat as low confidence.",
+	},
+	{
+		slug: "sikadesk",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Not-launched is wrong. The audit read only the staging host. api.sikadesk.com/.well-known/stellar.toml uses the Public Global Stellar Network passphrase and Circle's mainnet USDC issuer GA5ZSEJY... Its SEP-24 info shows USDC deposit and withdraw enabled, and SEP-38 info offers USDC against GHS by mobile money or bank. That is Sikadesk's own mainnet ramp offered today.",
+	},
+	{
+		slug: "taurus",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: taurushq-io/taurus-protect-sdk has human commits on 2026-09-24 and 2026-09-25, and a code search finds 22 files naming Stellar in it. It is the SDK of Taurus-PROTECT custody, which handles Stellar. The Stellar operation models were not read line by line here.",
+	},
+	{
+		slug: "untangled",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Confirmed. untangledfinance/oz-policy-builder is Untangled's own repo with Soroban contracts under contracts/stellar (policy-interpreter, prime-seat, custody-gate). Commit 'Fix the [SCA] preliminary findings in the Stellar contracts' on 2026-11-23, and audit fix commits on 2026-10-28 to 2026-10-30.",
+	},
+	{
+		slug: "volta-circuit",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: voltacircuit.com today carries the quoted text and names Stellar 13 times on Volta's own landing page for its multi-sig vault product.",
+	},
+	{
+		slug: "yellow-card",
+		active: true,
+		why: "False-positive audit, 2026-12-16: the counted evidence failed and other dated evidence holds: Reproduced. yellowcardfinancial/commercial-interview-starter is described as a TTL starter pack, not a product. The help center article returns 200 and its table lists USDC on ERC20 (ETH), XLM, SOL, BASE for API and Payments Dashboard.",
+	},
 	// A live company's asset is active even when it moves little.
 	{
 		slug: "franklin-templeton",
@@ -2742,13 +3106,6 @@ const ALL_CASES: ActiveGoldenCase[] = [
 		why: "Our check of 2026-12-15 found release activity on 2026-11-30: BOSS Money Transfer (App Store id1169518032, IDT Global Processing Services).",
 		source:
 			"https://apps.apple.com/us/app/boss-money-transfer-send-cash/id1169518032",
-	},
-	{
-		slug: "cara7",
-		active: true,
-		why: "Our check of 2026-12-15 found repo activity on 2026-11-26: Cara7-on-Stellar (auto ABS tokenization platform on Stellar).",
-		source:
-			"https://github.com/CARA7org/Cara7-on-Stellar/blob/b61405edff3410ca8bbb3fcf29166862a7af4add/README.md",
 	},
 	{
 		slug: "centrifuge",

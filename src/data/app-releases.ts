@@ -23,30 +23,12 @@ export type AppRelease =
 
 export const APP_RELEASES: AppRelease[] = [
 	{
-		// BOSS Money, the app Leaf Global's site says it became (seller IDT).
-		slug: "boss-pay",
-		store: "appstore",
-		id: 1169518032,
-		country: "us",
-		source:
-			"https://apps.apple.com/us/app/boss-money-transfer-send-cash/id1169518032",
-	},
-	{
 		// The Coins app, linked from coins.ph; listed in the Philippine store.
 		slug: "coins-ph",
 		store: "appstore",
 		id: 972324049,
 		country: "ph",
 		source: "https://www.coins.ph/",
-	},
-	{
-		// Seller Crebit Pay; the store link is in crebitpay.com's own page code.
-		slug: "crebit-pay",
-		store: "appstore",
-		id: 6755078024,
-		country: "us",
-		source:
-			"https://apps.apple.com/us/app/crebit-fast-global-payments/id6755078024",
 	},
 	{
 		// Both store links are on coindisco.com.
@@ -62,13 +44,6 @@ export const APP_RELEASES: AppRelease[] = [
 		store: "npm",
 		name: "@vottun/stellar-sdk",
 		source: "https://registry.npmjs.org/@vottun/stellar-sdk",
-	},
-	{
-		// Range's API changelog: Stellar is on its Data API coverage page and
-		// its Risk API supported chains.
-		slug: "range",
-		store: "changelog",
-		source: "https://docs.range.org/resources/changelog.md",
 	},
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
 	// store listing or ledger, then reproduced by a second reader.
@@ -315,13 +290,6 @@ export const APP_RELEASES: AppRelease[] = [
 		source: "https://github.com/bnogalm/stellarqtsdk/releases",
 	},
 	// find-active round 3, 2026-12-16.
-	{
-		slug: "kolan",
-		store: "appstore",
-		id: 6504928290,
-		country: "us",
-		source: "https://itunes.apple.com/lookup?id=6504928290",
-	},
 	{
 		slug: "lantern",
 		store: "appstore",
