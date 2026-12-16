@@ -14,6 +14,8 @@ const categories = [
 	{ id: "Asset", label: "Asset" },
 	{ id: "Protocol/Contract", label: "Protocol/Contract" },
 	{ id: "Anchor", label: "Anchor" },
+	{ id: "Community", label: "Community" },
+	{ id: "Content", label: "Content" },
 ];
 
 export function HomepageSearch() {

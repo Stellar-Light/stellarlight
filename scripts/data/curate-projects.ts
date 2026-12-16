@@ -53,6 +53,7 @@ import {
 	TYPE_ADD,
 	TYPES_ADD,
 	TYPES_SET,
+	CATEGORY_SET,
 	VENUE_ROLE,
 	WALLET_AVAILABILITY,
 	WEBSITE_FIXES,
@@ -925,6 +926,29 @@ const DUPE_MERGES: Array<{
 	fill?: { shortDescription?: string; github?: string };
 	copyScf?: boolean;
 }> = [
+	// ── find-active round 2, 2026-12-16 (owner: fold) ─────────────────────
+	// One product seeded twice, found when the same page, account or app
+	// answered for both rows. The row we keep is the curated one; the award
+	// moves where it sat on the other.
+	// globachain.com redirects to zynta.com (read 2026-12-16): one company,
+	// renamed; the SCF record sits on the old name.
+	{ dupe: "globachain", canonical: "zynta", copyScf: true },
+	// Both "Wirex", one wirexapp.com; wirex-pay carries the curated name,
+	// site, types and status.
+	{ dupe: "wirex", canonical: "wirex-pay" },
+	// webacy, webacy-inc and dd: one company (docs.webacy.com; dd's site is
+	// dapp.webacy.com and its description is webacy-inc's word for word).
+	{ dupe: "webacy", canonical: "webacy-inc" },
+	{ dupe: "dd", canonical: "webacy-inc" },
+	// One swap aggregator (docs.houdini.com); houdiniswap holds the award.
+	{ dupe: "houdini", canonical: "houdiniswap" },
+	// One gift-card cashback app; loop holds the award.
+	{ dupe: "loop-finance", canonical: "loop" },
+	// Same App Store app (id 1601795189, "Shaheen money") and the same
+	// account in shaheen.money's stellar.toml; empowch holds the award.
+	{ dupe: "shaheen-money", canonical: "empowch" },
+	// Same BLNT-Protocol GitHub org and the same pool contracts.
+	{ dupe: "blnt-protocol", canonical: "blnt" },
 	// ── Same-entity sweep 2026-09-08 ────────────────────────────────────────
 	// Found by grouping active rows on website-host + github-OWNER and keeping
 	// groups whose shortDescription is byte-identical: 21 groups shared both
@@ -2944,6 +2968,25 @@ async function main() {
 		}
 		console.log(`  ${slug}: types [${cur.join(", ")}] → [${want.join(", ")}]`);
 		writes.push({ id: d.id, slug, data: { types: want } });
+	}
+
+	for (const [slug, want] of Object.entries(CATEGORY_SET)) {
+		const r = await payload.find({
+			collection: "projects",
+			where: { slug: { equals: slug } },
+			limit: 1,
+			depth: 0,
+			overrideAccess: true,
+		});
+		// biome-ignore lint/suspicious/noExplicitAny: Payload doc shape
+		const d = r.docs[0] as any;
+		if (!d) {
+			console.log(`  WARN: no project "${slug}" — skipped`);
+			continue;
+		}
+		if (d.category === want) continue;
+		console.log(`  ${slug}: category ${d.category} → ${want}`);
+		writes.push({ id: d.id, slug, data: { category: want } });
 	}
 
 	for (const [slug, nets] of Object.entries(SUPPORTED_NETWORKS)) {

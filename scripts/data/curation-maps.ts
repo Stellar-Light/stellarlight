@@ -22,6 +22,7 @@ import type {
 	AVAILABILITY_PLATFORMS,
 	AVAILABILITY_STATES,
 	PRODUCT_KINDS,
+	PROJECT_CATEGORIES,
 	VENUE_ROLES,
 } from "../../src/lib/project-types";
 import type { AvailabilityCheck } from "../../src/lib/wallet-coverage";
@@ -86,6 +87,199 @@ export const STATUS_FIX: Record<
 		wasLive?: boolean;
 	}
 > = {
+	// 2026-12-16 find-active round 2: marked Live, never shipped on mainnet.
+	"ballast-re": {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl:
+			"https://github.com/chrisc999/ballast-re/blob/e7f475ff86/README.md",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Development is recent, but no mainnet product has shipped. If the directory counts testnet builds with fresh commits as active, this row flips to active on the repo item.",
+	},
+	bluechip: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://bluechip.org/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Bluechip rates stablecoins in general, but its Stellar product (Stellar stablecoin ratings, wallet rating tool) exists only as an SCF award. SCF money is not activity.",
+	},
+	"bullring-finance": {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://bullring.finance/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): The trade payments business is live, but none of its own readable pages name Stellar. The Anchor Platform and USDC-on-Stellar claim in the listing is not backed by anything Bullring publishes today. The blog could not be read.",
+	},
+	cryptomate: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://cryptomate.me/.well-known/stellar.toml",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): The company runs other products, but its Stellar product (MoneyGram cash to card via USDC) is still in build. Its own toml, updated 2026-12-10, says the mainnet wallet does not exist yet. Recheck when Tranche 3 lands.",
+	},
+	domipago: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/melomar10/domipago",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): The fiat remittance service runs, but its Stellar product was only ever a pitch in a README. No Stellar code or Stellar feature shipped that we can see.",
+	},
+	forestio: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://forestio.ai/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Our description says it plans to tokenize forestry data. Nothing on its site shows a Stellar product.",
+	},
+	gladius: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/gladiusclub/gladius-contracts",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Gladius only ever deployed to testnet: the mainnet deployment ids are empty, the site offers sandbox demos and a waitlist, and code stopped in July 2024.",
+	},
+	koul: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://koul.me/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Koul runs on Stellar testnet only. No mainnet product has shipped. Development looks recent.",
+	},
+	latch: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/3K1-Labs/latch-web",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Heavy development, but the product has not shipped. The site FAQ says 'We are preparing Latch for mainnet' and asks visitors to join the waitlist. Repos are active (commits this week), so it is building, not Live.",
+	},
+	metafyed: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl:
+			"https://www.metafyed.com/announcement/g3nvb37oag5ppj2txd0lscfd0hy9kv",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Metafyed runs RWA deals elsewhere, but its Stellar product was announced as in development in Oct 2025 and no own source shows it shipped. Marketplace could not be read (502).",
+	},
+	metrik: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://metrik-demo-b.vercel.app/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Only link is a Vercel demo whose bundle points at Stellar testnet only; no mainnet contract or public repo found.",
+	},
+	movantis: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://www.movantis.com/news",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Movantis is a working payments company, but its Stellar rail is announced as planned (2026-10-28), not shown live. If an integration announcement inside 180 days is enough, this flips to active; recheck in early 2027 for a live US to El Salvador USDC corridor.",
+	},
+	muney: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://muney.app/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Muney's live product runs on Polygon; its own page says the Stellar corridor is not live yet. Ibis's front-end names MUNEY as a provider, but that is Ibis's code.",
+	},
+	nebulavrf: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/nebulavrf",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Testnet only, no mainnet deployment named, and no commit in the last 10 months.",
+	},
+	"nuvant-technologies": {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://nuvante.io/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Developer docs exist and a sandbox (sandbox.nuvante.io) is offered, but the Stellar side is testnet only. The Stellar setup guide (client-rendered at nuvante.io/developers/docs/guides/chains/stellar) says the sandbox runs on Stellar Testnet and the custody.",
+	},
+	paystreme: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://www.paystreme.com/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Paystreme is an unreleased product of MyWalletGuru LLC (same company as the wallet-guru row).",
+	},
+	paywit: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://docs.paywit.xyz/sdks/javascript",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Its own docs say today: Paywit is on sandbox, on the Stellar testnet with test USDC, and mainnet is coming. No mainnet product has shipped, so the Live label does not hold yet.",
+	},
+	satellite: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://getsatellite.io/",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Still a beta waitlist with no live app found and no Stellar product named.",
+	},
+	sorostarter: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/SoroStarter/ido-protocol-soroban",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Only test-network builds were ever published: the dapp and contracts point at Futurenet and name no mainnet contract. Work stopped in April 2025 and every domain is down, so no product appears to have shipped on mainnet.",
+	},
+	tracee: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl:
+			"https://traceegroup.com/tokenized-lab/regulated-tokens-on-stellar",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): A consulting firm. Its only Stellar product is a testnet build its own page calls not in production. No mainnet product found. The firm itself is operating and the testnet work is recent.",
+	},
+	ziriz: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/ZirizApp/ziriz-contract-nft-series",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): Only an alpha on Stellar testnet has ever been offered (backend api-ziriz-testnet-v2.paras.id). No mainnet contract or product is named anywhere, and contract work stopped in August 2024.",
+	},
 	// 2026-09-23: seeded as a new record from the i³ intake before noticing the
 	// directory already held it as fastbuka (site choppaddi.com, "FKA FastBuka",
 	// alias). A duplicate is hidden, never dead: Draft + canonicalSlug →
@@ -2008,12 +2202,15 @@ export const STATUS_FIX: Record<
 	},
 	warmancer: {
 		from: "Live",
-		to: "Live",
+		to: "Development",
 		basis: "human-verified",
-		asOf: "2026-08-28",
-		sourceUrl: "https://www.warmancer.com/",
-		note: "game live at warmancer.com (the .io in the row 404s — WEBSITE_FIXES moves it)",
+		asOf: "2026-12-16",
+		sourceUrl:
+			"https://github.com/towa-hi/warmancer-docs/blob/82a8fac0ec003c25e8a4e48e495bdcaa335c4eeb/devlog.md",
+		wasLive: false,
+		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): The Warmancer web game is live but plays off-chain; its Stellar side was only ever shown on testnet. The developer is still writing Stellar code (Unity toolkit, 2026-09-17), but that is a separate tool, not a Warmancer launch on Stellar.",
 	},
+
 	wisdomtree: {
 		from: "Live",
 		to: "Live",
@@ -3386,13 +3583,14 @@ export const STATUS_FIX: Record<
 	},
 	"hi-fifo": {
 		from: "Live",
-		to: "Draft",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://www.youtube.com/@hififo/about",
-		wasLive: false,
-		note: "Education content (a YouTube channel), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+		replaceNote: true,
+		note: "Education content (a YouTube channel), not a project: listed under Content, which no project count reads (owner, 2026-12-16).",
 	},
+
 	"ios-mac-stellar-sdk": hostBasisWithdrawn(
 		"Live",
 		"its GitHub repository page (github.com) answering",
@@ -3466,22 +3664,24 @@ export const STATUS_FIX: Record<
 	},
 	"roberto-sanz": {
 		from: "Live",
-		to: "Draft",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://www.youtube.com/@RobertoSanzCriptomonedas/about",
-		wasLive: false,
-		note: "Education content (a YouTube playlist), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+		replaceNote: true,
+		note: "Education content (a YouTube playlist), not a project: listed under Content, which no project count reads (owner, 2026-12-16).",
 	},
+
 	"roberto-sanz-criptomonedas": {
 		from: "Live",
-		to: "Draft",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://www.youtube.com/@RobertoSanzCriptomonedas/about",
-		wasLive: false,
-		note: "Education content (a YouTube channel), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+		replaceNote: true,
+		note: "Education content (a YouTube channel), not a project: listed under Content, which no project count reads (owner, 2026-12-16).",
 	},
+
 	sanctum: {
 		from: "Live",
 		to: "Inactive",
@@ -3608,13 +3808,14 @@ export const STATUS_FIX: Record<
 	},
 	web3dev: {
 		from: "Live",
-		to: "Draft",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://discord.com/api/v10/invites/web3dev",
-		wasLive: false,
-		note: "Education content (a Discord community that teaches Web3 development), not a project: owner-approved 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+		replaceNote: true,
+		note: "Education content (a Discord study group), not a project: listed under Community, which no project count reads (owner, 2026-12-16).",
 	},
+
 	// Owner call 2026-12-07: two Live rows whose status rested on a site that
 	// no longer answers. stellarscam.report has timed out on 109 runs of the
 	// daily link check; its last archived page (2020-11-01) called itself a
@@ -9110,7 +9311,6 @@ export const GITHUB_REPOS_ADD: Record<
 		{ owner: "bandprotocol", name: "falcon" },
 		{ owner: "bandprotocol", name: "band-std-reference-contracts-soroban" },
 	],
-	"blnt-protocol": [{ owner: "blnt-protocol", name: "blnt-contracts-v3" }],
 	"cosmos-pay": [
 		{ owner: "CosmosPay", name: "CosmosPay-Wallet" },
 		{ owner: "CosmosPay", name: "CosmosPay-Community-Server" },
@@ -9217,6 +9417,46 @@ export const GITHUB_REPOS_ADD: Record<
 	yieldxyz: [{ owner: "stakekit", name: "widget" }],
 	"zenith-protocols": [{ owner: "zenith-protocols", name: "zenex-sdk-js" }],
 };
+
+/**
+ * Rows listed under a category no project count reads (NON_PROJECT_CATEGORIES
+ * in src/lib/project-types.ts). Owner, 2026-12-16: education programs,
+ * community groups, agencies and investors go under Community; podcasts,
+ * channels and news under Content. Found by find-active round 2, each read
+ * from its own site or channel and reproduced by a second reader.
+ */
+export const CATEGORY_SET: Record<string, (typeof PROJECT_CATEGORIES)[number]> =
+	{
+		"block-by-block": "Content",
+		cryptoconexin: "Content",
+		"haciendo-stellar": "Content",
+		"hi-fifo": "Content",
+		"noticias-trading": "Content",
+		"roberto-sanz": "Content",
+		"roberto-sanz-criptomonedas": "Content",
+		teachmedefi: "Content",
+		baf: "Community",
+		"dapp-world": "Community",
+		"dfs-ventures": "Community",
+		easya: "Community",
+		"encode-club": "Community",
+		galactictalk: "Community",
+		guava: "Community",
+		myosin: "Community",
+		"rise-in": "Community",
+		"rwa-foundation": "Community",
+		"soroban-academy": "Community",
+		"starmaker-latam": "Community",
+		"stellar-ambassador-program": "Community",
+		"stellar-global": "Community",
+		stellarprodev: "Community",
+		"stellarx-ph": "Community",
+		"tellus-cooperative": "Community",
+		"the-starship-soroban": "Community",
+		venalabs: "Community",
+		web3dev: "Community",
+		womenbiz: "Community",
+	};
 
 /** The whole github group (orgLogin and repos), exact, for rows whose stored
  * group still claims another product's repo after their link was fixed or
@@ -9637,6 +9877,7 @@ export function curatedFieldsFor(slug: string): Set<string> {
 	const owned = new Set<string>();
 	if (slug in DESCRIPTION_FIXES) owned.add("shortDescription");
 	if (slug in TYPES_SET || slug in TYPES_ADD) owned.add("types");
+	if (slug in CATEGORY_SET) owned.add("category");
 	if (slug in STATUS_FIX) owned.add("status");
 	if (slug in NAME_FIXES) owned.add("name");
 	if (slug in WEBSITE_FIXES) owned.add("links.website");
@@ -9676,6 +9917,7 @@ export function curatedSlugs(): string[] {
 			...Object.keys(DESCRIPTION_FIXES),
 			...Object.keys(TYPES_SET),
 			...Object.keys(TYPES_ADD),
+			...Object.keys(CATEGORY_SET),
 			...Object.keys(STATUS_FIX),
 			...Object.keys(NAME_FIXES),
 			...Object.keys(WEBSITE_FIXES),
@@ -10580,6 +10822,7 @@ export const OWNERSHIP_COVERAGE: Array<{
 	},
 	{ map: TYPES_SET, name: "TYPES_SET", field: "types" },
 	{ map: TYPES_ADD, name: "TYPES_ADD", field: "types" },
+	{ map: CATEGORY_SET, name: "CATEGORY_SET", field: "category" },
 	{ map: STATUS_FIX, name: "STATUS_FIX", field: "status" },
 	{ map: NAME_FIXES, name: "NAME_FIXES", field: "name" },
 	{ map: WEBSITE_FIXES, name: "WEBSITE_FIXES", field: "links.website" },

@@ -553,7 +553,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "Halborn audit: LI.FI Stellar execution router",
 	},
 	{
-		slug: "houdini",
+		slug: "houdiniswap",
 		url: "https://docs.houdini.com/overview/coverage-and-economy/chain-tokens-partners",
 		match: 'alt="Stellar Logo"',
 		what: "Houdini supported chains table",
@@ -1140,13 +1140,13 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "WalletConnect Pay: Stellar (USDC) support guide",
 	},
 	{
-		slug: "webacy",
+		slug: "webacy-inc",
 		url: "https://docs.webacy.com/supported-blockchains.md",
 		match: "| Stellar | `stellar` | Full Support |",
 		what: "Webacy supported blockchains",
 	},
 	{
-		slug: "webacy",
+		slug: "webacy-inc",
 		url: "https://docs.webacy.com/stellar.md",
 		match:
 			"The Webacy API provides risk assessment for the Stellar blockchain ecosystem",
@@ -1159,7 +1159,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "WhiteBIT public assets endpoint: XLM and USDC on Stellar",
 	},
 	{
-		slug: "wirex",
+		slug: "wirex-pay",
 		url: "https://www.wirexapp.com/products/wallets/index.html",
 		match:
 			"The main EVM chains, Solana, Tron and Stellar, with USDC, USDT and more.",

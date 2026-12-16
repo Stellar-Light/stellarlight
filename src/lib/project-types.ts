@@ -20,7 +20,18 @@ export const PROJECT_CATEGORIES = [
 	"Asset",
 	"Protocol/Contract",
 	"Anchor",
+	// 2026-12-16 (owner): education programs, community groups, agencies and
+	// investors are listed under Community, podcasts, channels and news under
+	// Content. Listed, never counted as projects (NON_PROJECT_CATEGORIES).
+	"Community",
+	"Content",
 ] as const;
+
+/** Listed rows that are not projects: they leave every lifecycle count. */
+export const NON_PROJECT_CATEGORIES: readonly string[] = [
+	"Community",
+	"Content",
+];
 
 export const PROJECT_TYPES = [
 	"Wallet",

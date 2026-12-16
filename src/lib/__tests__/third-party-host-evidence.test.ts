@@ -507,13 +507,13 @@ const REGRADED: Record<string, string> = {
  * projects; the rest were read again and carry what was found. */
 const REGRADED_1216: Record<string, string> = {
 	"ben-wallet": "Development",
-	"hi-fifo": "Draft",
-	"roberto-sanz": "Draft",
-	"roberto-sanz-criptomonedas": "Draft",
+	"hi-fifo": "Live",
+	"roberto-sanz": "Live",
+	"roberto-sanz-criptomonedas": "Live",
 	"stellar-qt-sdk": "Live",
 	lumenshade: "Development",
 	teken: "Development",
-	web3dev: "Draft",
+	web3dev: "Live",
 };
 
 describe("each swept row loses its basis and its source, dated, and keeps its status", () => {

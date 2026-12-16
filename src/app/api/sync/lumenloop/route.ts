@@ -183,62 +183,16 @@ export async function POST(request: Request) {
 				});
 
 				if (existing.docs.length > 0) {
-					const existingDoc = existing.docs[0];
-
-					// Only update if source is LumenloopSeed or it's unverified
-					if (
-						existingDoc.provenance?.source === "LumenloopSeed" ||
-						existingDoc.verificationLevel === "Unverified"
-					) {
-						if (dryRun) {
-							dryRunLog.push({
-								action: "update",
-								type: "project",
-								name: mapped.name!,
-								details: `Existing slug: ${slug}`,
-							});
-							stats.projects.updated++;
-						} else {
-							await payload.update({
-								collection: "projects",
-								id: existingDoc.id,
-								data: {
-									...mapped,
-									slug,
-									provenance: {
-										...mapped.provenance,
-										firstSeenAt:
-											existingDoc.provenance?.firstSeenAt ||
-											mapped.provenance?.firstSeenAt,
-									},
-								},
-							});
-							stats.projects.updated++;
-						}
-
-						// Link entity if parent exists
-						if (parentEntity) {
-							await linkEntity(
-								payload,
-								parentEntity,
-								existing.docs[0].id,
-								entityMap,
-								stats,
-								errors,
-								dryRun,
-								dryRunLog,
-							);
-						}
-					} else {
-						stats.projects.skipped++;
-						if (dryRun) {
-							dryRunLog.push({
-								action: "skip",
-								type: "project",
-								name: mapped.name!,
-								details: `Source: ${existingDoc.provenance?.source}, Verified: ${existingDoc.verificationLevel}`,
-							});
-						}
+					// A row we hold is ours: the feed never writes onto it (owner,
+					// 2026-12-16). scripts/sync-lumenloop.ts reports where it differs.
+					stats.projects.skipped++;
+					if (dryRun) {
+						dryRunLog.push({
+							action: "skip",
+							type: "project",
+							name: mapped.name!,
+							details: `Held by Stellar Light: ${slug}`,
+						});
 					}
 				} else {
 					// Create new project

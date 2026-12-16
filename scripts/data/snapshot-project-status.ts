@@ -34,6 +34,7 @@ import {
 	type SnapshotRow,
 } from "../../src/lib/lifecycle-metrics";
 import { onchainReadingOf } from "../../src/lib/onchain-use";
+import { NON_PROJECT_CATEGORIES } from "../../src/lib/project-types";
 import { exitAfterFlush } from "../lib/exit-after-flush";
 
 const API = "https://stellarlight.xyz/api/projects/search";
@@ -529,7 +530,10 @@ async function main() {
 	// Launched and active, as the report reads them: retention uses both.
 	const verdict = (c: (typeof ACTIVE_GOLDEN)[number]) => {
 		const r = bySlug.get(c.slug);
-		if (c.notAProject) return r ? "published as a project" : null;
+		if (c.notAProject)
+			return r && !NON_PROJECT_CATEGORIES.includes(r.category ?? "")
+				? "published as a project"
+				: null;
 		if (!r) return "no row";
 		const launched = isLaunched(r);
 		if (c.launched !== undefined && launched !== c.launched)

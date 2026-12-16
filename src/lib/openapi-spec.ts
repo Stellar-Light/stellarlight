@@ -86,6 +86,7 @@ import {
 	AVAILABILITY_PLATFORMS,
 	AVAILABILITY_STATES,
 	PRODUCT_KINDS,
+	PROJECT_CATEGORIES,
 	PROJECT_TYPES,
 	VENUE_ROLES,
 } from "./project-types";
@@ -4627,15 +4628,7 @@ export const spec: OpenAPISpec = {
 						description: "Filter by category",
 						schema: {
 							type: "string",
-							enum: [
-								"Infrastructure",
-								"Tooling",
-								"User-Facing App",
-								"Asset",
-								"Protocol/Contract",
-								"Anchor",
-								"Partner Integration",
-							],
+							enum: [...PROJECT_CATEGORIES],
 						},
 					},
 					{
@@ -13827,15 +13820,7 @@ export const spec: OpenAPISpec = {
 					slug: { type: "string" },
 					category: {
 						type: "string",
-						enum: [
-							"Infrastructure",
-							"Tooling",
-							"User-Facing App",
-							"Asset",
-							"Protocol/Contract",
-							"Anchor",
-							"Partner Integration",
-						],
+						enum: [...PROJECT_CATEGORIES],
 					},
 					shortDescription: {
 						type: "string",

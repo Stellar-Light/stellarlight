@@ -10,6 +10,7 @@
  * here asserts a number the snapshots do not hold: a definition that has no
  * data yet says when it will.
  */
+import { NON_PROJECT_CATEGORIES } from "./project-types";
 import {
 	type OnchainReading,
 	type OnchainUseReport,
@@ -293,7 +294,21 @@ export function lifecycleMetrics(
 	windowDays = ACTIVE_WINDOW_DAYS,
 ): LifecycleReport {
 	if (!history.length) throw new Error("no snapshots");
-	const snaps = [...history].sort((a, b) => a.date.localeCompare(b.date));
+	const sorted = [...history].sort((a, b) => a.date.localeCompare(b.date));
+	// A row ever classed Community or Content (an education program, a
+	// podcast) is listed but is not a project: it leaves every snapshot, so it
+	// neither counts nor reads as a project that ended.
+	const notProject = new Set(
+		sorted.flatMap((s) =>
+			s.projects
+				.filter((p) => NON_PROJECT_CATEGORIES.includes(p.category ?? ""))
+				.map((p) => p.slug),
+		),
+	);
+	const snaps = sorted.map((s) => ({
+		...s,
+		projects: s.projects.filter((p) => !notProject.has(p.slug)),
+	}));
 	const first = snaps[0];
 	const latest = snaps[snaps.length - 1];
 	const rows = latest.projects;

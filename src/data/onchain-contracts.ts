@@ -1318,7 +1318,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		source: "https://onchain.kaiko.com/api/stellar/data",
 	},
 	{
-		slug: "loop-finance",
+		slug: "loop",
 		contracts: [
 			{
 				address: "CCMSIXASOCYJZDZQKSWYLPTW2GG6ONBWNL4NG4P6T6RYLUZXQIH4BIBF",
@@ -1535,7 +1535,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			"https://whalehub-1.gitbook.io/whalehub/technical/chain-information",
 	},
 	{
-		slug: "wirex",
+		slug: "wirex-pay",
 		contracts: [
 			{
 				address: "CCRZBVBWNMDYOOQNJKB6TGMTSE5HE57RWQUGTN3AWBHMDHO45UCABJRE",

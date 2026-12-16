@@ -8,14 +8,12 @@
  */
 import "./load-env";
 import { execSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import yaml from "js-yaml";
 import {
 	changedFields,
-	feedOwnedFields,
 	feedStampsProvenance,
-	withoutCuratedFields,
 } from "../src/lib/utils/curated-fields";
 import {
 	extractEntryId,
@@ -23,7 +21,6 @@ import {
 	mapLumenloopEntry,
 } from "../src/lib/utils/lumenloop-mapper";
 import { generateSlug } from "../src/lib/utils/normalize";
-import { curatedFieldsFor } from "./data/curation-maps";
 import { exitAfterFlush } from "./lib/exit-after-flush";
 
 // --- CLI args ---
@@ -35,18 +32,55 @@ const skipEntities = args.includes("--skip-entities");
 const stats = {
 	projects: {
 		inserted: 0,
-		updated: 0,
 		skipped: 0,
 		errors: 0,
-		curatedFieldsKept: 0,
-		/** Dry run only: rows whose stored fields the patch would change. */
-		rowsWouldChange: 0,
-		fieldChanges: {} as Record<string, number>,
 	},
 	entities: { created: 0, linked: 0, skipped: 0, errors: 0 },
 	total_files: 0,
 };
 const errors: string[] = [];
+
+/** Fields compared on rows we hold. The feed's status is a constant "Live"
+ * and its verificationLevel a constant "Unverified", so neither says anything. */
+const FEED_NOISE = new Set(["provenance", "status", "verificationLevel"]);
+const DIFF_FIELDS = [
+	"name",
+	"shortDescription",
+	"category",
+	"types",
+	"links.website",
+	"links.github",
+	"links.twitter",
+	"links.docs",
+];
+const valueAt = (o: Record<string, unknown>, path: string): unknown =>
+	path
+		.split(".")
+		.reduce<unknown>(
+			(v, k) =>
+				v && typeof v === "object"
+					? (v as Record<string, unknown>)[k]
+					: undefined,
+			o,
+		);
+const isEmpty = (v: unknown) =>
+	v === undefined ||
+	v === null ||
+	v === "" ||
+	(Array.isArray(v) && v.length === 0);
+const diffs = {
+	rows: [] as Array<{
+		slug: string;
+		file: string;
+		differs: Record<string, { ours: unknown; theirs: unknown }>;
+		theyLack: string[];
+	}>,
+	fieldCounts: {} as Record<string, number>,
+	lackCounts: {} as Record<string, number>,
+};
+const reportPath = args.includes("--report")
+	? args[args.indexOf("--report") + 1]
+	: null;
 
 /** The provenance the feed stamps on a row it updates, or {} for none.
  *
@@ -208,119 +242,38 @@ async function main() {
 
 			if (existing.docs.length > 0) {
 				const doc = existing.docs[0];
-				// A lineage shadow (canonicalSlug set) is not a record: its facts live on
-				// the canonical row and its status is the fold's (Draft, hidden). The
-				// feed must not write onto it — on 2026-09-05 the sync restored "Live"
-				// onto 13 shadows the dedup lane had hidden hours earlier, the third
-				// writer on one field in one day.
-				const shadowOf = (doc as { canonicalSlug?: string | null })
-					.canonicalSlug;
-				if (shadowOf) {
+				// A row we hold is ours: the feed never writes onto it, whatever
+				// its source or basis (owner, 2026-12-16). It overwrote curated
+				// categories, statuses and links for months, each fix a new guard
+				// on one more field. Now it reports, and a person decides: where
+				// the feed says something else, and what it lacks that we hold.
+				const theirs = mapped as unknown as Record<string, unknown>;
+				const ours = doc as unknown as Record<string, unknown>;
+				const differs = changedFields(theirs, ours, FEED_NOISE);
+				const lacks = DIFF_FIELDS.filter(
+					(f) => !isEmpty(valueAt(ours, f)) && isEmpty(valueAt(theirs, f)),
+				);
+				for (const f of differs)
+					diffs.fieldCounts[f] = (diffs.fieldCounts[f] ?? 0) + 1;
+				for (const f of lacks)
+					diffs.lackCounts[f] = (diffs.lackCounts[f] ?? 0) + 1;
+				if (differs.length || lacks.length) {
+					diffs.rows.push({
+						slug,
+						file,
+						differs: Object.fromEntries(
+							differs.map((f) => [
+								f,
+								{ ours: valueAt(ours, f), theirs: valueAt(theirs, f) },
+							]),
+						),
+						theyLack: lacks,
+					});
 					console.log(
-						`  SKIP: ${mapped.name} (${slug}) is a shadow of ${shadowOf} — the feed does not write onto shadows`,
+						`  DIFF: ${slug}${differs.length ? ` differs [${differs.join(", ")}]` : ""}${lacks.length ? ` they lack [${lacks.join(", ")}]` : ""}`,
 					);
-					continue;
 				}
-
-				// Only update LumenloopSeed or Unverified projects
-				if (
-					doc.provenance?.source === "LumenloopSeed" ||
-					doc.verificationLevel === "Unverified"
-				) {
-					// A curation registry OWNS the fields it names for this slug —
-					// the feed must not write them back (lessons class 32). Curating
-					// a record never made it ineligible for this branch, so every
-					// curated field was reverted within 24h of any curate run.
-					// A status a LANE earned outranks a feed label, whether or not a
-					// curation map happens to name the row. The map protected 161 of
-					// 309 touched rows; the other 148 carried repo-activity (84),
-					// product-integration (52), onchain-activity (11) or
-					// human-verified (1) and the feed's label would have overwritten
-					// the evidence. It had not bitten yet only because the two mostly
-					// agree — the damage lands exactly when we know better, which is
-					// the whole point of holding the row.
-					//
-					// The same weak-basis test already decides whether the sync may
-					// stamp its own provenance; it now decides whether it may write
-					// the status at all.
-					// An explicit list of tiers WE produced, not "anything but weak".
-					// site-liveness is deliberately absent: it means a page answered,
-					// which a parked domain also does, and it is often months stale.
-					// Protecting it would mean the feed could never tell us a project
-					// died — losing the one thing an upstream curator is well placed
-					// to notice. The feed keeps refreshing those; it may not touch a
-					// status our own lanes or a human established.
-					const owned = feedOwnedFields(
-						curatedFieldsFor(slug),
-						doc.statusBasis,
-					);
-					const { data: patch, protectedFields } = withoutCuratedFields(
-						mapped,
-						owned,
-					);
-
-					if (dryRun) {
-						// Name the fields, not just the row: a dry run that cannot
-						// say what it would change cannot show a lane fight.
-						const changes = changedFields(
-							patch as Record<string, unknown>,
-							doc as unknown as Record<string, unknown>,
-						);
-						for (const f of changes)
-							stats.projects.fieldChanges[f] =
-								(stats.projects.fieldChanges[f] ?? 0) + 1;
-						if (changes.length) stats.projects.rowsWouldChange++;
-						console.log(
-							`  UPDATE: ${mapped.name} (${slug})${
-								changes.length
-									? ` would change [${changes.join(", ")}]`
-									: " no field changes"
-							}${
-								protectedFields.length
-									? ` [curated, not overwritten: ${protectedFields.join(", ")}]`
-									: ""
-							}`,
-						);
-					} else {
-						const provenanceStamp = feedProvenanceStamp(
-							doc,
-							owned,
-							patch as { status?: string },
-							file,
-						);
-						await payload.update({
-							collection: "projects",
-							id: doc.id,
-							data: {
-								...patch,
-								...provenanceStamp,
-								slug,
-								provenance: {
-									...mapped.provenance,
-									firstSeenAt:
-										doc.provenance?.firstSeenAt ||
-										mapped.provenance?.firstSeenAt,
-								},
-							},
-						});
-						console.log(
-							`  UPDATED: ${mapped.name} → ${doc.id}${
-								protectedFields.length
-									? ` [curated, not overwritten: ${protectedFields.join(", ")}]`
-									: ""
-							}`,
-						);
-					}
-					if (protectedFields.length) stats.projects.curatedFieldsKept++;
-					stats.projects.updated++;
-
-					// Link entity
-					if (parentEntity && !skipEntities) {
-						await linkEntity(payload, parentEntity, doc.id, entityMap, dryRun);
-					}
-				} else {
-					stats.projects.skipped++;
-				}
+				stats.projects.skipped++;
 			} else {
 				// Create new project
 				if (dryRun) {
@@ -372,12 +325,17 @@ async function main() {
 	console.log("");
 	console.log("Projects:");
 	console.log(`  New:     ${stats.projects.inserted}`);
-	console.log(`  Updated: ${stats.projects.updated}`);
 	console.log(`  Skipped: ${stats.projects.skipped}`);
 	console.log(`  Errors:  ${stats.projects.errors}`);
 	console.log(
-		`  Curated records whose owned fields were left alone: ${stats.projects.curatedFieldsKept}`,
+		`  Rows we hold where the feed differs or lacks data: ${diffs.rows.length}`,
 	);
+	console.log(`    differs, by field: ${JSON.stringify(diffs.fieldCounts)}`);
+	console.log(`    they lack, by field: ${JSON.stringify(diffs.lackCounts)}`);
+	if (reportPath) {
+		writeFileSync(reportPath, JSON.stringify(diffs, null, 1));
+		console.log(`  Differences written to ${reportPath}`);
+	}
 	console.log("");
 	console.log("Entities:");
 	console.log(`  Created: ${stats.entities.created}`);
