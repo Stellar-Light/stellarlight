@@ -6,6 +6,7 @@
  * makes "alive N days after launch" measurable, from the first snapshot on.
  *
  *   pnpm exec tsx scripts/data/snapshot-project-status.ts              dry run: counts and the headline
+ *   ... --rows <file>   also write each row's launched state and active evidence
  *   pnpm exec tsx scripts/data/snapshot-project-status.ts --execute    write today's snapshot and the report
  *   add --with-listed-dates to read each project's first-listed date from the
  *   database (the lane does); without it the date is carried from the latest
@@ -565,6 +566,22 @@ async function main() {
 				.map(([k, v]) => `${k} ${v}`)
 				.join(" · ")}`,
 		);
+	// --rows <file>: each row's launched state and active evidence, for a
+	// person or a checking round to read (the dry run writes nothing else).
+	const rowsAt = process.argv.indexOf("--rows");
+	if (rowsAt > 0 && process.argv[rowsAt + 1]) {
+		writeFileSync(
+			process.argv[rowsAt + 1],
+			JSON.stringify(
+				rows.map((r) => ({
+					...r,
+					launched: isLaunched(r),
+					active: isLaunched(r) ? activeEvidence(r, today) : null,
+				})),
+			),
+		);
+		console.log(`  rows written to ${process.argv[rowsAt + 1]}`);
+	}
 	if (!EXECUTE) {
 		console.log("\nDRY RUN: nothing written. Re-run with --execute.");
 		return;
