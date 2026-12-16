@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-14T22:39:43.352Z",
+	"generatedAt": "2026-12-16T01:11:57.226Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-14",
+	"latestSnapshot": "2026-12-16",
 	"historyStart": "2026-10-02",
-	"snapshots": 73,
+	"snapshots": 74,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -17,24 +17,24 @@
 			"launched": 1002,
 			"markedLive": 905,
 			"liveOnStrongEvidence": 380,
-			"observedActive": 289,
-			"noActivityData": 503
+			"observedActive": 348,
+			"noActivityData": 436
 		},
 		"scf": {
 			"listed": 729,
 			"launched": 637,
 			"markedLive": 554,
 			"liveOnStrongEvidence": 232,
-			"observedActive": 203,
-			"noActivityData": 242
+			"observedActive": 218,
+			"noActivityData": 225
 		},
 		"nonScf": {
 			"listed": 403,
 			"launched": 365,
 			"markedLive": 351,
 			"liveOnStrongEvidence": 148,
-			"observedActive": 86,
-			"noActivityData": 261
+			"observedActive": 130,
+			"noActivityData": 211
 		}
 	},
 	"cohorts": {
@@ -54,7 +54,7 @@
 				"launched": 246,
 				"markedLive": 202,
 				"liveOnStrongEvidence": 84,
-				"observedActive": 63,
+				"observedActive": 61,
 				"noActivityData": 83
 			},
 			{
@@ -63,8 +63,8 @@
 				"launched": 268,
 				"markedLive": 264,
 				"liveOnStrongEvidence": 108,
-				"observedActive": 113,
-				"noActivityData": 108
+				"observedActive": 131,
+				"noActivityData": 90
 			},
 			{
 				"cohort": "round unknown",
@@ -72,8 +72,8 @@
 				"launched": 8,
 				"markedLive": 8,
 				"liveOnStrongEvidence": 8,
-				"observedActive": 7,
-				"noActivityData": 0
+				"observedActive": 6,
+				"noActivityData": 1
 			}
 		],
 		"nonScfByListedYear": [
@@ -83,7 +83,7 @@
 				"launched": 91,
 				"markedLive": 85,
 				"liveOnStrongEvidence": 38,
-				"observedActive": 28,
+				"observedActive": 29,
 				"noActivityData": 55
 			},
 			{
@@ -92,8 +92,8 @@
 				"launched": 274,
 				"markedLive": 266,
 				"liveOnStrongEvidence": 110,
-				"observedActive": 58,
-				"noActivityData": 206
+				"observedActive": 101,
+				"noActivityData": 156
 			}
 		]
 	},
