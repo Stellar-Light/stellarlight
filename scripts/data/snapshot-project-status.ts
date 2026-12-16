@@ -161,7 +161,9 @@ export async function operatingPageDates(
 	today: string,
 ): Promise<Map<string, string>> {
 	const out = new Map<string, string>();
-	for (const p of OPERATING_PAGES) {
+	// Eight reads at a time: one slow page waits out its own timeout only.
+	const queue = [...OPERATING_PAGES];
+	const read = async (p: (typeof OPERATING_PAGES)[number]) => {
 		try {
 			const r = await fetch(p.url, {
 				headers: { "User-Agent": "stellarlight-snapshot" },
@@ -170,7 +172,7 @@ export async function operatingPageDates(
 			if (!r.ok) throw new Error(`${r.status}`);
 			if (!(await r.text()).includes(p.match)) {
 				console.log(`  operating: ${p.url} no longer carries "${p.match}"`);
-				continue;
+				return;
 			}
 			const d = p.at ?? today;
 			if (!out.has(p.slug) || d > (out.get(p.slug) as string))
@@ -180,7 +182,12 @@ export async function operatingPageDates(
 				`  operating: ${p.url} could not be read: ${(e as Error).message}`,
 			);
 		}
-	}
+	};
+	await Promise.all(
+		Array.from({ length: 8 }, async () => {
+			for (let p = queue.shift(); p; p = queue.shift()) await read(p);
+		}),
+	);
 	return out;
 }
 
@@ -234,6 +241,19 @@ export async function releaseDates(): Promise<Map<string, string>> {
 		} catch (e) {
 			console.log(
 				`  releases: ${a.source} could not be read: ${(e as Error).message}`,
+			);
+		}
+	}
+	for (const a of APP_RELEASES) {
+		if (a.store !== "github") continue;
+		try {
+			const d = await getJson(
+				`https://api.github.com/repos/${a.repo}/releases?per_page=1`,
+			);
+			keep(a.slug, d[0]?.published_at);
+		} catch (e) {
+			console.log(
+				`  releases: GitHub ${a.repo} could not be read: ${(e as Error).message}`,
 			);
 		}
 	}

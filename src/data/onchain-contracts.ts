@@ -725,6 +725,15 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		// this issuer. 20,000+ transfers across 350 accounts in the 7 days to
 		// 2026-12-15.
 		slug: "stronghold",
+		contracts: [
+			{
+				// Named on Stronghold's own bridge page (read 2026-12-16).
+				address: "CBQUIGZOIDHXLROQ5E4MYLGXU2EFQS4IXDUYP2CGZP4N7B5WKZROUUFT",
+				label:
+					"SHx cross-chain bridge contract (Stellar to Ethereum via Axelar)",
+				source: "https://gateway.stronghold.co/bridge",
+			},
+		],
 		asset: {
 			code: "SHX",
 			issuer: "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH",
@@ -1156,5 +1165,440 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		},
 		source:
 			"https://github.com/DefiLlama/peggedassets-server/blob/master/src/adapters/peggedAssets/ethena-usde/index.ts",
+	},
+	// 2026-12-16 find-active round 2: found from each row's own site, docs,
+	// store listing or ledger, then reproduced by a second reader (Fable).
+	{
+		slug: "agentsmith",
+		contracts: [
+			{
+				address: "CCV4RALFBEE2QLKPK6H5ZX24CYMKIFN3723J5J4TMDEFWAFLELGYODNI",
+				label: "AgentSmith upto-settlement-kernel on pubnet (status active)",
+			},
+		],
+		source:
+			"https://github.com/57blocks/agentsmith-contracts/blob/d92dc868ba2b03e534beacfbdd04ddb4332ae978/deployments/stellar-pubnet.json",
+	},
+	{
+		slug: "alloy",
+		contracts: [
+			{
+				address: "CDV2FJ4J2IIFSUREC5VAHINVCSVZGOMIMXJHA32XD7H2CMY6DNXD6KDM",
+				label: "Alloy Platform contract",
+			},
+			{
+				address: "CCBONNERPF2UQGMRTOJELOSA574VDY6XFRNKLLVBZNLLEULZ65UYPWJJ",
+				label: "aRAIL fund token (Issuer Rails Demo)",
+			},
+		],
+		source:
+			"https://github.com/0xDanomite/alloy-stellar/blob/4ed8639e8e624d2b9674ac7edb665bbd5dcfa5da/README.md",
+	},
+
+	{
+		slug: "archax",
+		contracts: [
+			{
+				address: "CCQE5XH3HCDQKFIMHPJDRL4OCFLKN6CAZGZDMZKXI474633KCCGPNKHD",
+				label: "$GOVY (GOVY by Archax) Soroban token on Stellar",
+			},
+		],
+		source: "https://govy.finance/",
+	},
+	{
+		slug: "ars",
+		asset: {
+			code: "ARS",
+			issuer: "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+		},
+		source: "https://api.anclap.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "audd",
+		asset: {
+			code: "AUDD",
+			issuer: "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+		},
+		source: "https://audd.digital/.well-known/stellar.toml",
+	},
+	{
+		slug: "cyphras",
+		contracts: [
+			{
+				address: "CDE6MIQAS4P3YXAH6SFFYUP5XPPVPXXAVCTO5ATEUUTJW376KUTKQK7Z",
+				label: "Cyphras XLM private-payments vault (mainnet)",
+			},
+		],
+		source:
+			"https://github.com/cyphras/cyphras-contracts/blob/2565cc476aab8413cd03c2c8b99c6b2d7454e9a9/deployments/mainnet.json",
+	},
+	{
+		slug: "dogstar",
+		asset: {
+			code: "XTAR",
+			issuer: "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4",
+		},
+		source: "https://dogstarcoin.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "eurckobo",
+		asset: {
+			code: "EURC",
+			issuer: "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+		},
+		source: "https://mykobo.co/.well-known/stellar.toml",
+	},
+	{
+		slug: "eurs",
+		asset: {
+			code: "EURS",
+			issuer: "GC5FGCDEOGOGSNWCCNKS3OMEVDHTE3Q5A5FEQWQKV3AXA7N6KDQ2CUZJ",
+		},
+		source: "https://stasis.net/.well-known/stellar.toml",
+	},
+
+	{
+		slug: "hot-protocol",
+		contracts: [
+			{
+				address: "CCLWL5NYSV2WJQ3VBU44AMDHEVKEPA45N2QP2LL62O3JVKPGWWAQUVAG",
+				label:
+					"HOT Bridge Stellar contract (default in omni-sdk bridge-stellar)",
+			},
+		],
+		source:
+			"https://github.com/hot-dao/omni-sdk/blob/ead5c13236a03a911f77a6c7b383482872b88ce7/src/bridge-stellar/index.ts",
+	},
+	{
+		slug: "janus-henderson",
+		contracts: [
+			{
+				address: "CBHOEKLWTB6HR2A3IXHIIMQG5FOXWXS6EG4Q5YJDRPMXPCX7M24CYR2O",
+				label: "JTRSY, Janus Henderson Anemoy Treasury Fund token on Stellar",
+			},
+			{
+				address: "CDV6U7OEVY6KUEJ4WNS63AYB6RFU3BAE7AZJOQ7LPH447C6NWUXEZZSO",
+				label: "JAAA, Janus Henderson Anemoy AAA CLO Fund token on Stellar",
+			},
+		],
+		source: "https://docs.centrifuge.io/llms-full.txt",
+	},
+	{
+		slug: "k2-lend",
+		contracts: [
+			{
+				address: "CCTUJZLYFAW7ZNQD2SXMUZIHBUUJJICYRKWLZJ6SK6TGNAWNXOJIV6J7",
+				label: "K2 kinetic_router",
+			},
+			{
+				address: "CDWPVHKB2O4D2SX42EQMX7YFHZHOART4LZUNNE5XZE72L7BUKTPF6TZE",
+				label: "K2 Earn Market router",
+				source:
+					"https://docs.k2lend.com/third-party-markets/contract-addresses.md",
+			},
+			{
+				address: "CDHRPTO3NLGQ2CV75LFV6NF6ZMXIPGPID5GTAZTEICBYLMLKJICOMFZK",
+				label: "K2 USDC aToken",
+			},
+			{
+				address: "CCQ4J5VLQHM2ORP4K7GBVAJJPK5SGG23DH4RD7QEHAZDHTN7JNESNXKZ",
+				label: "K2 treasury",
+			},
+		],
+		source: "https://docs.k2lend.com/contracts.md",
+	},
+	{
+		slug: "kaiko",
+		contracts: [
+			{
+				address: "CB7CCXIAPEJVZ6CWJIUAFC2GC5XMTEXZO6HQE5JLMEJP3JDJ5TVAM3OL",
+				label: "Kaiko Reference Rates oracle on Stellar (Data On-Ramp)",
+			},
+		],
+		source: "https://onchain.kaiko.com/api/stellar/data",
+	},
+	{
+		slug: "loop-finance",
+		contracts: [
+			{
+				address: "CCMSIXASOCYJZDZQKSWYLPTW2GG6ONBWNL4NG4P6T6RYLUZXQIH4BIBF",
+				label: "Loop GBPLOOP vault",
+			},
+			{
+				address: "CCU2SGN67UX2TI4KTZGGY457LBYBEPTWO5PMFTWELVUQLU5OEJEWSVNO",
+				label:
+					"GBPLOOP token (SAC, issuer GDJKNYU6XPT2LMKLO54A4WJWT4OTYTTCHB7PNKCA4M5V2B6IBYEJXQNL)",
+			},
+			{
+				address: "CCBDANQFVTH3AX3IN7KOWPHAGS44MRWBM6JTPEP3MJFY4MATSD4M2G5S",
+				label: "Loop passkey wallet factory",
+			},
+		],
+		source:
+			"https://loopfinance.io/_expo/static/js/web/__common-914c179cd19e7c5863d5c262f3fe9f56.js",
+	},
+	{
+		slug: "lumexo",
+		asset: {
+			code: "LMX",
+			issuer: "GCJF4534PAFBOQ6R7QLVMRKUQV2AMNGEXGGDDN2ISYAIN5XPKTLUMEXO",
+		},
+		source: "https://lumexo.io/.well-known/stellar.toml",
+	},
+	{
+		slug: "manatee-wallet",
+		contracts: [
+			{
+				address: "CDRZZ3Y5QBMIQ73FBYW6KDWDNDR2LHBGFHTGSEVH5LT4GG4EG4GFMRHS",
+				label: "Manatee deployer contract (mainnet)",
+			},
+		],
+		source:
+			"https://github.com/lightsail-network/manatee-wallet/blob/d0c21e3f6f7a286551bcb6e1cbb873303cc723c5/contracts/deployments/mainnet.json",
+	},
+	{
+		slug: "pen",
+		asset: {
+			code: "PEN",
+			issuer: "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+		},
+		source: "https://api.anclap.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "principal",
+		contracts: [
+			{
+				address: "CCKXG4HSVH57AQTYJDNNXHQBCGNH6KRFNMCMATTMYFUX2TDQ7GD5K7IT",
+				label: "Principal oracle (mainnet shared.oracle)",
+			},
+			{
+				address: "CBTW7CU46PMCPKZQ3VX6OBELOEC7HHQXJSAX535VW3EK34MVS7UWPFR7",
+				label: "Principal market contract (mainnet createdLedgers)",
+			},
+		],
+		source:
+			"https://github.com/principal-protocol-org/dapp/blob/d063ccc09d9c7a42af1c04c2594884697af39d0e/config/manifests/mainnet.json",
+	},
+	{
+		slug: "pyth",
+		contracts: [
+			{
+				address: "CACZ3GBAKUPIAFRILUFO27J5RUH5GJ2VSJ46LP6GJYSKGDRTQ5MS3HCH",
+				label: "Pyth Pro contract, Stellar mainnet",
+			},
+		],
+		source: "https://docs.pyth.network/pro/contract-addresses.mdx",
+	},
+	{
+		slug: "reyts",
+		contracts: [
+			{
+				address: "CAZ6RFIEFJOZTW45WPRDD6RLDMDYEEU256ATBCZTBPKXHHFZ3COW724V",
+				label: "RCAD token contract (named in toml)",
+			},
+		],
+		asset: {
+			code: "RCAD",
+			issuer: "GBENR77GICO2Y3TOD5V6BQSVXMS7TKVP3CWLLBDQYU2OVQM6RWZGPNKQ",
+		},
+		source: "https://reyts.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "seidar",
+		contracts: [
+			{
+				address: "CB2XUBNX5WI77MAPZ76X67CUPWGOGDFBK7TIBQ2UTFAVGTIPFTTQCOMZ",
+				label: "seidar-leverage (Blend one-transaction leverage) on mainnet",
+			},
+		],
+		source:
+			"https://github.com/seidar-hq/seidar/blob/1cd602dc65ee3567611b7be7da2aba740ccef7f9/services/api/wrangler.toml",
+	},
+	{
+		slug: "soroban-domains",
+		contracts: [
+			{
+				address: "CC75Z72OCE667WVPQOROIWDAGBOXFNJ4VQONQEURL74EYIDLWA4F7FEN",
+				label:
+					"Soroban Domains contract (app constant next to the Domain and SubDomain types)",
+			},
+			{
+				address: "CADCRH6BW3MIZBBE7JOVKROR2GBEG64TJDT5Y3EX3OOIWRDZOOT5XUHD",
+				label: "Soroban Domains contract (app constant)",
+			},
+		],
+		source: "https://app.sorobandomains.org/chunk-2GV6BX2U.js",
+	},
+	{
+		slug: "stellar-defi-hub",
+		contracts: [
+			{
+				address: "CCZSNGVMEHRKMMMQGVDHAXT3KSWIMPEPRRTUE2GU3F6TW4XA2Y6EMHN3",
+				label:
+					"Stellar DeFi Hub rewards escrow (EscrowContractId in front-end config)",
+			},
+			{
+				address: "CDDGPUBNAFY275EMGRJWH3GTSHCJHJEKIUYT4DYF7JKHNO5QKM7E36JH",
+				label:
+					"Stellar DeFi Hub batcher (BATCHER_CONTRACT in front-end config)",
+			},
+		],
+		source: "https://stellardefihub.com/assets/index-DqOYP1vN.js",
+	},
+	{
+		slug: "sub-rosa",
+		contracts: [
+			{
+				address: "CDQOFNCJE5Z4ZZL76DU5652FOUKJVEIZWHFGCZVWH63UYBGPSZIPC325",
+				label: "Sub Rosa Core v2 on Stellar Mainnet",
+			},
+		],
+		source:
+			"https://github.com/karagozemin/Sub-Rosa/blob/705e282c9246cd6547fdc413ccee35420899c220/README.md",
+	},
+	{
+		slug: "tinkazo",
+		contracts: [
+			{
+				address: "CANQLUVTYYZWHT2L75VDW27CWU2LKWB6EBK2AHSMHGIDRC5XSF2EVL3K",
+				label: "Tinkazo raffle contract (mainnet)",
+			},
+		],
+		source:
+			"https://github.com/nema1502/tinkazo/blob/10b1917a26c08aa311fd8203bf2dba6359b3278f/src/stellar/deployments.json",
+	},
+	{
+		slug: "tokeshare",
+		contracts: [
+			{
+				address: "CC2MTI3REEQUMDJYOLQHK4D6GPGSTGPZOWH3G75SECSOTOH7L7GGLG5O",
+				label: "TFW_001 token (Tokeshare forwill001)",
+			},
+			{
+				address: "CAFYUWC2U7GX4DNG6JRZLPYDNXDOLJNHP5RWVAMOTOA5QO75N4B56X45",
+				label: "TFW_001 sale contract",
+			},
+		],
+		source: "https://tokeshare.co/stellar/metrics",
+	},
+	{
+		slug: "tradable",
+		contracts: [
+			{
+				address: "CASROBRQ2YBICCT5SARQJTLWVV7RUYPMKJHDBS7N2E43FV5RA2FPRXHI",
+				label: "Tradable Deal Factory (Stellar mainnet)",
+			},
+			{
+				address: "CC7CVKHDNLYOFWFKDELW5CURYVM5TB2AF4LUVZHJMOMHEPWKGFGBMWYW",
+				label: "Tradable Deal Registry (Stellar mainnet)",
+			},
+			{
+				address: "CADADJWERBHK44U5N5IXI3G4YPME5AF4SQV3EXGIPBYYZTMNZAWISICK",
+				label: "Tradable Deal Price Engine (Stellar mainnet)",
+			},
+		],
+		source: "https://doc.tradable.xyz/product-docs/smart-contract-addresses",
+	},
+	{
+		slug: "usdm1",
+		asset: {
+			code: "USDM1",
+			issuer: "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+		},
+		source: "https://usdm1.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "usdy",
+		asset: {
+			code: "USDY",
+			issuer: "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+		},
+		source: "https://ondo.finance/.well-known/stellar.toml",
+	},
+	{
+		slug: "vnx",
+		asset: {
+			code: "VCHF",
+			issuer: "GDXLSLCOPPHTWOQXLLKSVN4VN3G67WD2ENU7UMVAROEYVJLSPSEWXIZN",
+		},
+		source: "https://vnx.io/transparency",
+	},
+	{
+		slug: "whalehub",
+		contracts: [
+			{
+				address: "CC72BEVVKHQ57PB5FCKAZYRXCSR6DOQSTN46QR7RZMMM64YWNRPDS24S",
+				label: "WhaleHub Staking Contract (staking, vaults, rewards, ICE)",
+			},
+		],
+		source:
+			"https://whalehub-1.gitbook.io/whalehub/technical/chain-information",
+	},
+	{
+		slug: "wirex",
+		contracts: [
+			{
+				address: "CCRZBVBWNMDYOOQNJKB6TGMTSE5HE57RWQUGTN3AWBHMDHO45UCABJRE",
+				label: "Wirex BaaS ContractRegistry, Stellar production",
+			},
+			{
+				address: "CDUSZXUYVM64ASLGRMI5VO4VA6WQ7UCVI35K5DFW3ZKOKVXAXA4GQSJD",
+				label: "Wirex FundsManagement, resolved from the registry",
+				source: "https://docs.wirexapp.com/docs/retail-credentials.md",
+			},
+			{
+				address: "CDOQ3QYS3BVOGS2UC4GDTBETNJFN2B3SBZ6KAYTCHT5NVQMARKXWMAIQ",
+				label: "Wirex TokensRegistry, resolved from the registry",
+				source: "https://docs.wirexapp.com/docs/retail-credentials.md",
+			},
+			{
+				address: "CDLOQ4LHDOJHYVT3UUAZLS73LFVWPQDG2DFUKH4BXYI4VSHXITOSV7WK",
+				label: "Wirex Accounts, resolved from the registry",
+				source: "https://docs.wirexapp.com/docs/retail-credentials.md",
+			},
+		],
+		source: "https://docs.wirexapp.com/docs/retail-environments.md",
+	},
+	{
+		slug: "wowmax",
+		contracts: [
+			{
+				address: "CBMPYAEOGQUJ3LVMFXPN3X4GVNPPEI6FVG6YC7HYBYSN26KODOLUSNPF",
+				label:
+					"WOWMAX executor (wowmax-stellar-router), from README and public/mainnet.contracts.json",
+			},
+		],
+		source:
+			"https://github.com/wowmax-exchange/wowmax-stellar-contracts/blob/57a4942f0d7ca79f33c789ac0ee704b9651ac6b1/public/mainnet.contracts.json",
+	},
+	{
+		slug: "xbid-ai",
+		contracts: [
+			{
+				address: "CCFPIXHDA3IYFHCBJMR27H6FBLSEFDO2TPB73FJT4SAVCFHSQKBB72ZU",
+				label: "XBID escrow contract (mainnet)",
+			},
+		],
+		source:
+			"https://github.com/xbid-ai/xbid-ai-escrow/blob/cd1c5ad89fe498cccb2e330ee5f9b290770262d9/README.md",
+	},
+	{
+		slug: "ylds",
+		asset: {
+			code: "YLDS",
+			issuer: "GAC7MOPTQLQUM3KC24AW4GHS3RLF72LPEZO54AH7EZ6TSMGRB5SOAVH3",
+		},
+		source: "https://www.ylds.com/.well-known/stellar.toml",
+	},
+	{
+		slug: "zenith-protocols",
+		contracts: [
+			{
+				address: "CCFAGINF6GMNNPIHXDIUM6KOSDMTKIU5J67O5Y75MGOJAYVOVHYUP5ZB",
+				label: "Zenex XLM-USD market contract",
+			},
+		],
+		source:
+			"https://github.com/zenith-protocols/zenex-docs/blob/f7c5d50c19b404b375c2104036e7f7ff3bfee97f/docs/deployments.md",
 	},
 ];

@@ -17,7 +17,9 @@ export type AppRelease =
 	| { slug: string; store: "npm"; name: string; source: string }
 	/** A changelog whose newest entry is its first "## vX.Y.Z: D Month YYYY"
 	 * heading; source is the page read. */
-	| { slug: string; store: "changelog"; source: string };
+	| { slug: string; store: "changelog"; source: string }
+	/** A GitHub repo whose newest published release dates the project. */
+	| { slug: string; store: "github"; repo: string; source: string };
 
 export const APP_RELEASES: AppRelease[] = [
 	{
@@ -67,5 +69,249 @@ export const APP_RELEASES: AppRelease[] = [
 		slug: "range",
 		store: "changelog",
 		source: "https://docs.range.org/resources/changelog.md",
+	},
+	// 2026-12-16 find-active round 2: found from each row's own site, docs,
+	// store listing or ledger, then reproduced by a second reader (Fable).
+	{
+		slug: "akuna",
+		store: "appstore",
+		id: 6748705575,
+		country: "gh",
+		source: "https://apps.apple.com/gh/app/akuna-wallet/id6748705575",
+	},
+	{
+		slug: "arculus",
+		store: "appstore",
+		id: 1575425801,
+		country: "us",
+		source: "https://apps.apple.com/us/app/arculus-wallet/id1575425801",
+	},
+	{
+		slug: "cinko",
+		store: "appstore",
+		id: 6449597118,
+		country: "us",
+		source: "https://cinkoapp.onelink.me/OQDe/5wcwsc4k",
+	},
+	{
+		slug: "coca",
+		store: "appstore",
+		id: 1594165139,
+		country: "us",
+		source: "https://apps.apple.com/app/id1594165139",
+	},
+	{
+		slug: "creit-tech",
+		store: "npm",
+		name: "@creit.tech/stellar-wallets-kit",
+		source: "https://github.com/Creit-Tech/Stellar-Wallets-Kit",
+	},
+	{
+		slug: "decaf",
+		store: "appstore",
+		id: 1616564038,
+		country: "us",
+		source: "https://apps.apple.com/us/app/decaf-wallet/id1616564038",
+	},
+	{
+		slug: "digitpay-finance",
+		store: "appstore",
+		id: 6747904851,
+		country: "ng",
+		source: "https://digitpay.finance/",
+	},
+	{
+		slug: "ebioro",
+		store: "appstore",
+		id: 1662259255,
+		country: "us",
+		source: "https://ebioro.com/",
+	},
+	{
+		slug: "empowch",
+		store: "appstore",
+		id: 1601795189,
+		country: "us",
+		source: "https://apps.apple.com/us/app/shaheen-money/id1601795189",
+	},
+	{
+		slug: "fastbuka",
+		store: "appstore",
+		id: 6761775761,
+		country: "ng",
+		source: "https://apps.apple.com/ng/app/choppaddi/id6761775761",
+	},
+	{
+		slug: "figo",
+		store: "appstore",
+		id: 6761028040,
+		country: "ng",
+		source: "https://apps.apple.com/app/figo-global-dollar-card/id6761028040",
+	},
+	{
+		slug: "freedom-pay-wallet",
+		store: "appstore",
+		id: 6448116005,
+		country: "us",
+		source: "https://freedompaywallet.com/",
+	},
+	{
+		slug: "greeppay",
+		store: "appstore",
+		id: 6748326073,
+		country: "us",
+		source: "https://apps.apple.com/app/id6748326073",
+	},
+	{
+		slug: "jetpad",
+		store: "appstore",
+		id: 6748644408,
+		country: "ng",
+		source: "https://jetpad.finance/",
+	},
+	{
+		slug: "klever",
+		store: "appstore",
+		id: 1615064243,
+		country: "br",
+		source:
+			"https://apps.apple.com/br/app/klever-wallet-bitcoin-cripto/id1615064243",
+	},
+	{
+		slug: "lumexo",
+		store: "appstore",
+		id: 6805515504,
+		country: "us",
+		source: "https://lumexo.io/",
+	},
+	{
+		slug: "metamask",
+		store: "npm",
+		name: "@metamask/connect-stellar",
+		source: "https://github.com/MetaMask/connect-stellar",
+	},
+	{
+		slug: "neftwerk",
+		store: "appstore",
+		id: 6789494437,
+		country: "us",
+		source: "https://www.neftwerk.com/",
+	},
+	{
+		slug: "onekey",
+		store: "appstore",
+		id: 1609559473,
+		country: "us",
+		source: "https://apps.apple.com/app/id1609559473",
+	},
+	{
+		slug: "palremit",
+		store: "appstore",
+		id: 6502370740,
+		country: "ng",
+		source:
+			"https://apps.apple.com/ng/app/palremit-send-swap-cards/id6502370740",
+	},
+	{
+		slug: "para",
+		store: "npm",
+		name: "@getpara/stellar-sdk-v14-integration",
+		source:
+			"https://github.com/getpara/examples-hub/blob/fbd1922ee7bb91bc627092112b1700b972cc02bd/web/with-react-nextjs/signer-stellar-sdk/package.json",
+	},
+	{
+		slug: "payqin",
+		store: "appstore",
+		id: 1397872810,
+		country: "us",
+		source: "https://apps.apple.com/app/id1397872810",
+	},
+	{
+		slug: "payrit",
+		store: "appstore",
+		id: 6463464675,
+		country: "ng",
+		source: "https://apps.apple.com/ng/app/id6463464675",
+	},
+	{
+		slug: "reyts",
+		store: "appstore",
+		id: 6477858140,
+		country: "ng",
+		source: "https://reyts.com/",
+	},
+	{
+		slug: "sorted",
+		store: "appstore",
+		id: 6802289348,
+		country: "hk",
+		source: "https://apps.apple.com/hk/app/sorted-wallet/id6802289348",
+	},
+	{
+		slug: "surgepay",
+		store: "appstore",
+		id: 6748153951,
+		country: "us",
+		source: "https://surgepay.tech/",
+	},
+	{
+		slug: "ultra-stellar",
+		store: "appstore",
+		id: 1404357892,
+		country: "us",
+		source: "https://apps.apple.com/app/id1404357892",
+	},
+	{
+		slug: "ultra-stellar",
+		store: "npm",
+		name: "@lobstrco/signer-extension-api",
+		source: "https://www.npmjs.com/package/@lobstrco/signer-extension-api",
+	},
+	{
+		slug: "ultra-stellar",
+		store: "appstore",
+		id: 1452248529,
+		country: "us",
+		source: "https://apps.apple.com/app/id1452248529",
+	},
+	{
+		slug: "utoken",
+		store: "appstore",
+		id: 6480348587,
+		country: "us",
+		source: "https://apps.apple.com/us/app/upesa/id6480348587",
+	},
+	{
+		slug: "varial",
+		store: "appstore",
+		id: 6743947720,
+		country: "us",
+		source: "https://varialwallet.com/",
+	},
+	{
+		slug: "vesseo",
+		store: "appstore",
+		id: 1514223107,
+		country: "us",
+		source: "https://apps.apple.com/app/id1514223107",
+	},
+	{
+		slug: "yieldxyz",
+		store: "npm",
+		name: "@stakekit/widget",
+		source: "https://www.npmjs.com/package/@stakekit/widget",
+	},
+	{
+		slug: "zebec",
+		store: "npm",
+		name: "@zebec-network/stellar-payroll-sdk",
+		source:
+			"https://docs.zebec.io/developer-docs/sdks/streaming-sdk/stellar-streaming-sdk",
+	},
+	{
+		slug: "stellar-qt-sdk",
+		store: "github",
+		repo: "bnogalm/stellarqtsdk",
+		source: "https://github.com/bnogalm/stellarqtsdk/releases",
 	},
 ];

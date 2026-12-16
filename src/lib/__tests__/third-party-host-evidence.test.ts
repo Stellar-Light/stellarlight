@@ -510,7 +510,7 @@ const REGRADED_1216: Record<string, string> = {
 	"hi-fifo": "Draft",
 	"roberto-sanz": "Draft",
 	"roberto-sanz-criptomonedas": "Draft",
-	"stellar-qt-sdk": "Inactive",
+	"stellar-qt-sdk": "Live",
 	lumenshade: "Development",
 	teken: "Development",
 	web3dev: "Draft",

@@ -3580,12 +3580,12 @@ export const STATUS_FIX: Record<
 	// galactictalk row runs, so the host list cannot carry it: fixed per row.
 	"stellar-qt-sdk": {
 		from: "Live",
-		to: "Inactive",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
-		sourceUrl: "https://github.com/bnogalm/stellarqtsdk/commits",
-		wasLive: true,
-		note: "An open-source C++ and Qt library that shipped; its repository's last commit is 2025-04-11. Read 2026-12-16, owner-approved.",
+		sourceUrl: "https://github.com/bnogalm/stellarqtsdk/releases",
+		replaceNote: true,
+		note: "An open-source C++ and Qt library for Stellar that ships: releases 1.0.5 (2026-10-26) and 1.1.0 (2026-11-03) on its own GitHub releases page, read 2026-12-16.",
 	},
 	"stellar-nest": {
 		from: "Live",
@@ -9086,6 +9086,136 @@ export const GITHUB_REPOS_ADD: Record<
 	tokenops: [{ owner: "VestingLabs", name: "stellar_vesting" }],
 	// its homepage is vault.tansu.dev
 	tansu: [{ owner: "tupui", name: "tansu-vault" }],
+	// 2026-12-16 find-active round 2: found from each row's own site, docs,
+	// store listing or ledger, then reproduced by a second reader (Fable).
+	"57blocks": [
+		{ owner: "57blocks", name: "soroban-verification-service" },
+		{ owner: "57blocks", name: "weather-x402" },
+	],
+	agentsmith: [
+		{ owner: "57blocks", name: "agentsmith-contracts" },
+		{ owner: "57blocks", name: "agentsmith-oss" },
+	],
+	alchemy: [{ owner: "alchemyplatform", name: "docs" }],
+	alloy: [{ owner: "0xDanomite", name: "alloy-stellar" }],
+	assay: [
+		{ owner: "Garkuwa-Studio", name: "assay-indexer" },
+		{ owner: "Garkuwa-Studio", name: "assay" },
+	],
+	astrolabe: [
+		{ owner: "codemelt-dev", name: "astrolabe-be" },
+		{ owner: "codemelt-dev", name: "stellarExplorer" },
+	],
+	band: [
+		{ owner: "bandprotocol", name: "falcon" },
+		{ owner: "bandprotocol", name: "band-std-reference-contracts-soroban" },
+	],
+	"blnt-protocol": [{ owner: "blnt-protocol", name: "blnt-contracts-v3" }],
+	"cosmos-pay": [
+		{ owner: "CosmosPay", name: "CosmosPay-Wallet" },
+		{ owner: "CosmosPay", name: "CosmosPay-Community-Server" },
+	],
+	"creit-tech": [{ owner: "Creit-Tech", name: "Stellar-Wallets-Kit" }],
+	cyphras: [
+		{ owner: "cyphras", name: "cyphras-extension" },
+		{ owner: "cyphras", name: "cyphras-contracts" },
+	],
+	dogstar: [{ owner: "dogstarcoin", name: "dogstar-bridge-stellar" }],
+	flashback: [
+		{ owner: "flashbacknetwork", name: "FlashbackClient" },
+		{ owner: "flashbacknetwork", name: "flashonstellar" },
+	],
+	friendbot: [{ owner: "stellar", name: "friendbot" }],
+	fystack: [{ owner: "fystack", name: "stellar-wallet" }],
+	gaian: [{ owner: "Gaian-Network", name: "gaian-stellar-integration" }],
+	"hitz-protocol": [{ owner: "skyhitz", name: "hitz-gravity" }],
+	"horizon-as-a-service": [{ owner: "withObsrvr", name: "stellar-ingest" }],
+	"hot-protocol": [
+		{ owner: "hot-dao", name: "omni-sdk" },
+		{ owner: "hot-dao", name: "kit" },
+	],
+	hubble: [
+		{ owner: "stellar", name: "stellar-dbt-public" },
+		{ owner: "stellar", name: "stellar-etl" },
+	],
+	inferara: [
+		{ owner: "inferara", name: "soroban-ret" },
+		{ owner: "inferara", name: "soroban-security-portal" },
+	],
+	keystone: [{ owner: "KeystoneHQ", name: "keystone3-firmware" }],
+	kuvarsend: [{ owner: "KuvarPay", name: "kuvarsend-stellar" }],
+	lomi: [{ owner: "lomiafrica", name: "stellar" }],
+	lumoscore: [{ owner: "razarizv1", name: "lumoscore" }],
+	"manatee-wallet": [{ owner: "lightsail-network", name: "manatee-wallet" }],
+	metamask: [{ owner: "MetaMask", name: "test-dapp-stellar" }],
+	mpcvault: [{ owner: "mpcvault", name: "mpcvaultapis" }],
+	"near-intents": [{ owner: "near", name: "intents" }],
+	neftwerk: [{ owner: "Neftwerk", name: "mpg-web.neftwerk" }],
+	nirium: [{ owner: "nirium-protocol", name: "nirium" }],
+	onekey: [{ owner: "onekeyhq", name: "app-monorepo" }],
+	paltalabs: [{ owner: "paltalabs", name: "the-strategists" }],
+	para: [{ owner: "getpara", name: "examples-hub" }],
+	predicate: [{ owner: "predicatelabs", name: "predicate-contracts" }],
+	principal: [{ owner: "principal-protocol-org", name: "principal" }],
+	rahat: [
+		{ owner: "rahataid", name: "rahat-platform" },
+		{ owner: "rahataid", name: "rahat-project-aa" },
+	],
+	rubic: [{ owner: "Cryptorubic", name: "rubic-app" }],
+	script3: [{ owner: "script3", name: "auctioneer-bot" }],
+	seidar: [{ owner: "seidar-hq", name: "seidar" }],
+	soneso: [
+		{ owner: "Soneso", name: "stellar_flutter_sdk" },
+		{ owner: "Soneso", name: "kmp-stellar-sdk" },
+		{ owner: "Soneso", name: "stellar-php-sdk" },
+	],
+	"soroban-domains": [{ owner: "Creit-Tech", name: "sorobandomains-sc" }],
+	"soroban-governor": [{ owner: "script3", name: "soroban-governor-ui" }],
+	sorobuild: [
+		{ owner: "SoroBuild", name: "sorobuild-ide" },
+		{ owner: "SoroBuild", name: "sorobuild-studio" },
+	],
+	"squid-router": [{ owner: "0xsquid", name: "examples" }],
+	steexp: [{ owner: "chatch", name: "stellarexplorer" }],
+	"stellar-atlas": [{ owner: "stellar-atlas", name: "StellarAtlas" }],
+	"stellar-dashboard": [{ owner: "stellar", name: "dashboard" }],
+	"stellar-defi-dune-dashboards": [
+		{ owner: "paltalabs", name: "stellar-defi-dune-dashboard" },
+	],
+	"stellar-disbursement-platform-sdp": [
+		{ owner: "stellar", name: "stellar-disbursement-platform-backend" },
+	],
+	"stellar-harness": [{ owner: "devodii", name: "stellar-harness" }],
+	"stellar-index": [{ owner: "Stellar-Index", name: "StellarIndex" }],
+	"stellar-oracle-shield": [
+		{ owner: "sunzu-lab", name: "stellar-oracle-shield" },
+	],
+	"stellar-qt-sdk": [{ owner: "bnogalm", name: "stellarqtsdk" }],
+	stellarbeat: [
+		{ owner: "withObsrvr", name: "stellarbeat" },
+		{ owner: "stellarbeat", name: "stellarbeat" },
+	],
+	stellarguard: [{ owner: "stellarguard", name: "stellarguard" }],
+	stellarport: [{ owner: "stellarport", name: "a3s" }],
+	"sub-rosa": [{ owner: "karagozemin", name: "Sub-Rosa" }],
+	tinkazo: [{ owner: "nema1502", name: "tinkazo" }],
+	trezor: [
+		{ owner: "trezor", name: "trezor-firmware" },
+		{ owner: "trezor", name: "trezor-suite" },
+	],
+	"ultra-stellar": [{ owner: "lobstrco", name: "signer-extension-api" }],
+	varial: [{ owner: "stellar", name: "freighter" }],
+	veridise: [{ owner: "Veridise", name: "stellar-auth-macro" }],
+	walletconnect: [{ owner: "WalletConnect", name: "walletconnect-monorepo" }],
+	wowmax: [{ owner: "wowmax-exchange", name: "wowmax-stellar-contracts" }],
+	"xycloo-labs": [
+		{ owner: "xycloo", name: "zephyr-vm" },
+		{ owner: "xycloo", name: "rs-zephyr-toolkit" },
+		{ owner: "xycloo", name: "rs-ingest" },
+		{ owner: "xycloo", name: "blend-comet-lp-remediation" },
+	],
+	yieldxyz: [{ owner: "stakekit", name: "widget" }],
+	"zenith-protocols": [{ owner: "zenith-protocols", name: "zenex-sdk-js" }],
 };
 
 /** The whole github group (orgLogin and repos), exact, for rows whose stored
