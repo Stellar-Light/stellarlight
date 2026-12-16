@@ -56,13 +56,16 @@ describe("onchain seed map", () => {
 		const sourced = ONCHAIN_SEEDS.flatMap((s) =>
 			(s.contracts ?? []).filter((c) => c.source !== undefined),
 		);
-		expect(sourced.map((c) => c.address).sort()).toEqual([
-			"CACUXRNBUFV7BFPKUDLVJFQI6H7EHHNSJPOFJSCWJCYUUYMORM6C63AL",
-			"CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
-			"CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
-			"CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC",
-			"CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
-		]);
+		// The 2026-11-11 adds keep their own sources; later seeds may add more.
+		expect(sourced.map((c) => c.address)).toEqual(
+			expect.arrayContaining([
+				"CACUXRNBUFV7BFPKUDLVJFQI6H7EHHNSJPOFJSCWJCYUUYMORM6C63AL",
+				"CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+				"CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
+				"CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC",
+				"CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
+			]),
+		);
 		for (const c of sourced) expect(c.source).toMatch(/^https:\/\//);
 	});
 	// 2026-12-04: the on-chain map named Reflector's XRF token contract "price
@@ -134,6 +137,22 @@ describe("onchain seed map", () => {
 				"CASYAKK3SHDN6S2E6IUOBVRXT3KKPVQCVQO4GNBDTVE6XZQQMW4UMIHE",
 			]),
 		);
+	});
+});
+
+describe("Curve's seed", () => {
+	it("is the mainnet StableSwap factory its own app names, and the four pools in that factory's registry", () => {
+		const curve = ONCHAIN_SEEDS.find((s) => s.slug === "curve-finance");
+		expect(curve?.source).toMatch(
+			/^https:\/\/github\.com\/curvefi\/curve-frontend\/blob\/[0-9a-f]{40}\/apps\/stellar\//,
+		);
+		expect((curve?.contracts ?? []).map((c) => c.address)).toEqual([
+			"CC2DWZ5RDSC5BZKEDQ5BABNUATX5EFJ4GCOENDXULEDVBHH2OKXFKYS5",
+			"CCCIPCJDDIGV7HAVUNAWHOLD3LGJ7N6OLS5RMGQXJFT2QBDNHMF2DKNI",
+			"CDBO7EYIJEORR5OFQ6S7CD53GLJXSQIKKABDIXDPGYRCINOXDHK35NJQ",
+			"CD3P4C5ALF5PCM4H26KQNDOF6OMVV4K4YKIKCHUW6J24KVWSN7ERV3GK",
+			"CDGKGEF2XOJ7X7K4NL7N3WIMN72NRCZIL2G3T65EILX6MX44CR6VUOLG",
+		]);
 	});
 });
 

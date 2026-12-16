@@ -60,9 +60,20 @@ jobs:
       - name: Install deps
         run: pnpm install --frozen-lockfile
 
-      - name: Dry run — log what would change (no writes)
-        run: pnpm exec tsx scripts/sync-lumenloop.ts
+      # Rows we already hold are never written (2026-12-16): the run lists
+      # where the feed differs from them and what it lacks that we hold.
+      - name: Dry run, log new rows and differences (no writes)
+        run: pnpm exec tsx scripts/sync-lumenloop.ts --report lumenloop-diff.json
 
-      - name: Execute sync — upsert projects + entities
+      - name: Execute sync, create new projects and entities
         if: github.event_name == 'schedule' || inputs.execute
         run: pnpm exec tsx scripts/sync-lumenloop.ts --execute
+
+      - name: Keep the differences report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumenloop-diff
+          path: lumenloop-diff.json
+          if-no-files-found: ignore
+          retention-days: 30

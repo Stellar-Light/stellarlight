@@ -1368,7 +1368,7 @@ export interface components {
             name: string;
             slug: string;
             /** @enum {string} */
-            category: "Infrastructure" | "Tooling" | "User-Facing App" | "Asset" | "Protocol/Contract" | "Anchor" | "Partner Integration";
+            category: "Infrastructure" | "Tooling" | "Partner Integration" | "User-Facing App" | "Asset" | "Protocol/Contract" | "Anchor" | "Community" | "Content";
             /** @description The one-line description; null when the row holds none. */
             shortDescription?: string | null;
             /**
@@ -4148,7 +4148,7 @@ export interface operations {
                 /** @description Keyword query (free text) */
                 q?: components["parameters"]["q"];
                 /** @description Filter by category */
-                category?: "Infrastructure" | "Tooling" | "User-Facing App" | "Asset" | "Protocol/Contract" | "Anchor" | "Partner Integration";
+                category?: "Infrastructure" | "Tooling" | "Partner Integration" | "User-Facing App" | "Asset" | "Protocol/Contract" | "Anchor" | "Community" | "Content";
                 /** @description Filter to projects whose `types[]` includes this product type; server-side exact membership, e.g. `type=Wallet` enumerates Wallet-typed records (combine with `q` and/or `status` to scope further, or use alone to list a type). Distinct from `category` (a project has ONE category but can carry several types). Unknown values return 400 with validTypes. */
                 type?: "Wallet" | "DEX" | "Lending" | "Bridge" | "Infrastructure" | "Payments" | "Anchor" | "SDK" | "Indexer" | "Explorer" | "Analytics" | "AI" | "Gaming" | "Education" | "Security" | "NFT" | "RWA" | "Stablecoin" | "Social Impact" | "RPC" | "Faucet" | "Card Issuing" | "Exchange" | "Oracle" | "Yield" | "Derivatives" | "Identity";
                 /** @description Filter to SCF-funded projects only */

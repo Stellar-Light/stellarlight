@@ -500,19 +500,25 @@ describe("Pakana.Net publishes no repo of its own (gate M2)", () => {
 		expect(fansOut("https://github.com/lockb0x-llc")).toBe(true);
 		expect(GITHUB_REPOS_SET.pakananet).toEqual({ orgLogin: null, repos: [] });
 	});
-	it("the Razor suite keeps its own repo and gets no write", async () => {
+	// Its status moves on its own evidence (find-active round 3, 2026-12-16);
+	// what this gate guards is its GitHub link.
+	it("the Razor suite keeps its own repo and gets no GitHub write", async () => {
 		const lines = await curate(rows(), false);
 		expect(lines).toContain(`  pakananet: github REMOVED (was ${stored})`);
 		expect(
 			lines.filter(
 				(l) =>
 					l.startsWith("  stellar-razor-and-blazor-suite:") &&
-					!l.endsWith("skip"),
+					/github/i.test(l),
 			),
 		).toEqual([]);
 		await curate(rows(), true);
 		expect(
-			state.updates.filter((u) => u.id === "id-stellar-razor-and-blazor-suite"),
+			state.updates.filter(
+				(u) =>
+					u.id === "id-stellar-razor-and-blazor-suite" &&
+					("links" in u.data || "orgLogin" in u.data),
+			),
 		).toEqual([]);
 	});
 });

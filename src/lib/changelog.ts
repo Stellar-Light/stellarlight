@@ -31,6 +31,22 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-16",
+		surfaces: ["api"],
+		version: "spec@1.9.184",
+		type: "added",
+		summary:
+			"Two project categories for listed rows that are not projects: Community (education programs, community groups, agencies and investors) and Content (podcasts, channels and news). /api/projects/search accepts both as category filters. /api/lifecycle leaves them out of every count, in every snapshot, so a row moved there neither counts nor reads as a project that ended. 43 rows move there, among them Rise In, EasyA, Encode Club, the Stellar Ambassador Program and the Block by Block podcast.",
+	},
+	{
+		date: "2026-12-15",
+		surfaces: ["api"],
+		version: "spec@1.9.183",
+		type: "fixed",
+		summary:
+			"/api/lifecycle counts a project as observed active from dated evidence of the project acting within 180 days of the snapshot, measured per kind of project: a commit in any linked repo (read from the repo index, not only the five repos the search page carries inline), an event from its own contract or a write to its contract's instance state (Soroban RPC; use that emits no event still writes state), new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count, since anyone holding a token can move it), an operation sent by one of its own accounts or its asset's issuer (Horizon; incoming payments do not count), a new version of its app in the App Store, its package on npm, its GitHub release or its own changelog, the company's own page still offering its Stellar product (an exchange, custodian or app with no public code or contracts of its own; re-read daily, so it lapses when the page drops the product), with DefiLlama TVL of at least $1,000 listed beside other evidence but never counted on its own: money left in a contract nobody touches still shows as TVL. A project whose status is Inactive never counts, whatever its signals: that status is a judgment a signal does not override. Each active project is listed with what shows it and its newest dated evidence. Read against 2026-12-15 data, observedActive is 366 of 1,002 launched. Eleven Stellar listings on DefiLlama that no row read now map to their rows (Curve, Huma, NEAR Intents, Untangled, XOXNO, Vaquita, K2 Lend, Peridot, Alula, Balanced). Snapshots before 2026-12-16 carry no release, account, issuance or TVL reading.",
+	},
+	{
 		date: "2026-12-13",
 		surfaces: ["api"],
 		version: "spec@1.9.182",

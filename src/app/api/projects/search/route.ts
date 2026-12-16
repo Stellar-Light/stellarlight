@@ -77,7 +77,11 @@ import {
 	HIDDEN_PROJECT_STATUSES,
 	RESOLVABLE_PROJECT_STATUSES,
 } from "@/lib/project-status";
-import { PROJECT_TYPES, VENUE_ROLES } from "@/lib/project-types";
+import {
+	PROJECT_CATEGORIES,
+	PROJECT_TYPES,
+	VENUE_ROLES,
+} from "@/lib/project-types";
 import { type RepoResult, searchRepos } from "@/lib/repo-search";
 import {
 	mergeProducts,
@@ -1038,15 +1042,7 @@ async function handle(req: NextRequest) {
 
 	// Reject an unrecognized category (declared as an enum in the OpenAPI; was a
 	// silent 200/0). Matches the project category select options + leaderboard.
-	const VALID_CATEGORIES = [
-		"Infrastructure",
-		"Tooling",
-		"User-Facing App",
-		"Asset",
-		"Protocol/Contract",
-		"Anchor",
-		"Partner Integration",
-	] as const;
+	const VALID_CATEGORIES = PROJECT_CATEGORIES;
 	if (category && !(VALID_CATEGORIES as readonly string[]).includes(category)) {
 		return NextResponse.json(
 			{

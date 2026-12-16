@@ -320,7 +320,9 @@ export interface Project {
 		| "User-Facing App"
 		| "Asset"
 		| "Protocol/Contract"
-		| "Anchor";
+		| "Anchor"
+		| "Community"
+		| "Content";
 	types?:
 		| (
 				| "Wallet"
