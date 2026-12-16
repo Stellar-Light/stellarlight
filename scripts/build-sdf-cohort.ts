@@ -562,9 +562,11 @@ const projects: CohortProject[] = [...fingerprint.values()]
 				.filter((h) => h.basis === "product" && h.endedAt)
 				.map((h) => h.endedAt as string)
 				.sort()[0] ?? null;
-		// a row outside the cohort has no cohort line: its name and category
-		// come from the directory read, carried on its cohort_v2 row
-		const category = str(f.category) ?? str(c.category) ?? x.category ?? null;
+		// a row outside the cohort has no cohort line: its name comes from the
+		// directory read, carried on its cohort_v2 row. Category is the newest
+		// directory read's (cohort_v2 carries it), so a row that moved to
+		// Community or Content says so; the older reads are the fallback.
+		const category = x.category ?? str(f.category) ?? str(c.category) ?? null;
 		const name = str(c.name) ?? x.name ?? null;
 		if (!name) throw new Error(`${f.slug}: a served row with no name`);
 		return {
