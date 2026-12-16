@@ -2,7 +2,7 @@
  * Apps and packages whose newest release dates a project's activity, read
  * daily by scripts/data/snapshot-project-status.ts from the store's or
  * registry's own record: Apple's lookup API (by app id and storefront) and
- * the npm registry. A listing names the project's own app or package, found
+ * the npm registry, or a project's own changelog page. A listing names the project's own app or package, found
  * from the project's site or the store page's seller, and checked by a second
  * reader (2026-12-15, find-active round 1).
  */
@@ -14,7 +14,10 @@ export type AppRelease =
 			country: string;
 			source: string;
 	  }
-	| { slug: string; store: "npm"; name: string; source: string };
+	| { slug: string; store: "npm"; name: string; source: string }
+	/** A changelog whose newest entry is its first "## vX.Y.Z: D Month YYYY"
+	 * heading; source is the page read. */
+	| { slug: string; store: "changelog"; source: string };
 
 export const APP_RELEASES: AppRelease[] = [
 	{
@@ -57,5 +60,12 @@ export const APP_RELEASES: AppRelease[] = [
 		store: "npm",
 		name: "@vottun/stellar-sdk",
 		source: "https://registry.npmjs.org/@vottun/stellar-sdk",
+	},
+	{
+		// Range's API changelog: Stellar is on its Data API coverage page and
+		// its Risk API supported chains.
+		slug: "range",
+		store: "changelog",
+		source: "https://docs.range.org/resources/changelog.md",
 	},
 ];

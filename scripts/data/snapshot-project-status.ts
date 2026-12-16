@@ -188,6 +188,26 @@ export async function releaseDates(): Promise<Map<string, string>> {
 		}
 	}
 	for (const a of APP_RELEASES) {
+		if (a.store !== "changelog") continue;
+		try {
+			const r = await fetch(a.source, {
+				headers: { "User-Agent": "stellarlight-snapshot" },
+				signal: AbortSignal.timeout(30_000),
+			});
+			if (!r.ok) throw new Error(`${r.status}`);
+			// The newest entry is the first dated version heading.
+			const m = (await r.text()).match(
+				/^## v[\d.]+:\s*(\d{1,2} [A-Z][a-z]+ \d{4})\s*$/m,
+			);
+			if (m) keep(a.slug, new Date(`${m[1]} UTC`).toISOString());
+			else console.log(`  releases: ${a.source} has no dated version heading`);
+		} catch (e) {
+			console.log(
+				`  releases: ${a.source} could not be read: ${(e as Error).message}`,
+			);
+		}
+	}
+	for (const a of APP_RELEASES) {
 		if (a.store !== "npm") continue;
 		try {
 			const d = await getJson(

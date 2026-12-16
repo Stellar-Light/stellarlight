@@ -7048,6 +7048,26 @@ export const SEEDS: Array<{
 			"https://stellar.expert/explorer/public/contract/CANQLUVTYYZWHT2L75VDW27CWU2LKWB6EBK2AHSMHGIDRC5XSF2EVL3K",
 		statusBasis: "human-verified",
 	},
+	{
+		// Owner-requested 2026-12-16. Absent by name and by domain on 2026-12-16.
+		// Live on the operator's own announcement of 2026-12-15: Stellar support
+		// in Stable Sea Terminal, USDC on Stellar into WisdomTree's tokenized
+		// funds and back, settled onchain.
+		slug: "stable-sea",
+		name: "Stable Sea",
+		category: "User-Facing App",
+		status: "Live",
+		types: ["RWA", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Stable Sea Terminal is a platform for companies to hold stablecoins and onchain securities. On Stellar, clients hold USDC and subscribe to and redeem WisdomTree's tokenized money market and fixed income funds, settled onchain, while Stable Sea pays the network reserves and fees and manages the trustlines.",
+		links: { website: "https://www.stablesea.com/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-16",
+		statusSourceUrl:
+			"https://www.stablesea.com/blog/stable-sea-terminal-adds-native-stellar-support-letting-institutions-move-from-usdc-to-tokenized-money-market-funds-onchain",
+		statusBasis: "operator-announcement",
+	},
 ];
 
 /** sls-035 (#517): DEX-landscape role for the clearest records: makes the
@@ -9512,6 +9532,16 @@ export const DEPLOYMENT_VERIFIED: Record<
 		sourceUrl: "https://docs.spiko.io/documentation/tokenization/addresses",
 		checkedAt: "2026-11-12",
 		note: "Spiko's own docs (Tokenization, Addresses, read 2026-11-12) list its Stellar contracts, each linked to stellar.expert's public network explorer, and all nine tokens are registry rows the mainnet ledger holds (getLedgerEntries, 2026-11-12): USTBL CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO, EUTBL CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF, UKTBL CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR, SPKCC CDS2GCAQTNQINSCJUJIVBJXILKBWP5PU7LOBGHMP3X47QCQBFKPMTCNT, eurSPKCC CDWOB6T7SVSMMQN5V3P2OPTBAXOP7DAZHGVW3PYTZIKHVFKN6TBSXR6A, SAFO CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX, eurSAFO CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP, gbpSAFO CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP and chfSAFO CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4 (zero supply). The page also lists Spiko's Permission Manager and Redemption Manager contracts.",
+	},
+	// 2026-12-16 (owner: on mainnet now): Lucent's app bundle names its mainnet
+	// trove_manager, borrower_operations and stability_pool; all three instances
+	// were written on mainnet in the 24 hours to 2026-12-16, and starUSD
+	// (issuer GB4LPUA6...) has holders on Horizon.
+	lucent: {
+		network: "mainnet",
+		sourceUrl: "https://app.starusd.xyz/assets/index-B9Z3gCNE.js",
+		checkedAt: "2026-12-16",
+		note: "Lucent's app bundle (read 2026-12-16) names its mainnet contracts CBHYCGXG..., CDKPODSN... and CA3ZVHLK...; getLedgerEntries shows each instance live and written in the day to 2026-12-16, and Horizon lists starUSD from issuer GB4LPUA66I2OZYGIXLZT2AMQZF3NA53PCU6QMXFS7XSPQ5DC2PXYT2D2 held by 5 accounts.",
 	},
 	ondo: {
 		network: "mainnet",

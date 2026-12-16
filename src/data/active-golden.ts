@@ -75,6 +75,25 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 		active: true,
 		why: "Its contracts emit events every week (on-chain reading).",
 	},
+	{
+		slug: "stable-sea",
+		active: true,
+		why: "Stable Sea Terminal added Stellar on 2026-12-15: USDC on Stellar into WisdomTree's tokenized funds and back (owner, 2026-12-16).",
+		source:
+			"https://www.stablesea.com/blog/stable-sea-terminal-adds-native-stellar-support-letting-institutions-move-from-usdc-to-tokenized-money-market-funds-onchain",
+	},
+	{
+		slug: "lucent",
+		active: true,
+		why: "On mainnet now: its contracts were written in the day to 2026-12-16 and starUSD has holders (owner, 2026-12-16).",
+		source: "https://starusd.xyz/",
+	},
+	{
+		slug: "range",
+		active: true,
+		why: "Released v1.7.55 of its Data and Risk APIs on 2026-12-15, with Stellar covered (owner, 2026-12-16).",
+		source: "https://docs.range.org/resources/changelog.md",
+	},
 	// Anyone can move a token: holders moving a dead project's coin is not the
 	// project acting.
 	{
@@ -336,12 +355,6 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 		why: "Our check of 2026-12-15 found repo activity on 2026-12-14: ProofBridge contracts (stellar/ Soroban workspace, soroban-sdk 30).",
 		source:
 			"https://github.com/Explore-Beyond-Innovations/proofbridge-contracts/tree/5739e742a7711c1a03a8bad4bdd2c898f28555bc/stellar",
-	},
-	{
-		slug: "range",
-		active: true,
-		why: "Our check of 2026-12-15 found release activity on 2026-12-15: Range API changelog, v1.7.55.",
-		source: "https://docs.range.org/resources/changelog.md",
 	},
 	{
 		slug: "reapp",
