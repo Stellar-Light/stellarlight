@@ -537,6 +537,10 @@ async function main() {
 				.map(([k, v]) => `${k} ${v}`)
 				.join(", ")}`,
 		);
+	if (report.building)
+		console.log(
+			`  building (not launched, dated activity): ${report.building.projects.length}`,
+		);
 	const bySlug = new Map(rows.map((r) => [r.slug, r]));
 	// Launched and active, as the report reads them: retention uses both.
 	const verdict = (c: (typeof ACTIVE_GOLDEN)[number]) => {
