@@ -512,7 +512,7 @@ const REGRADED_1216: Record<string, string> = {
 	"roberto-sanz-criptomonedas": "Live",
 	"stellar-qt-sdk": "Live",
 	lumenshade: "Development",
-	teken: "Development",
+	teken: "Live",
 	web3dev: "Live",
 };
 

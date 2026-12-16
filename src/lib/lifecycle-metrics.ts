@@ -10,13 +10,14 @@
  * here asserts a number the snapshots do not hold: a definition that has no
  * data yet says when it will.
  */
-import { NON_PROJECT_CATEGORIES } from "./project-types";
+
 import {
 	type OnchainReading,
 	type OnchainUseReport,
 	onchainUse,
 } from "./onchain-use";
 import { isStrongStatusBasis } from "./project-status";
+import { NON_PROJECT_CATEGORIES } from "./project-types";
 
 /** One project as the directory served it on the snapshot day. */
 export interface SnapshotRow {
@@ -84,7 +85,7 @@ export const DEFINITIONS = {
 	markedLive: "Status Live, on any evidence.",
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
-	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts in the weekly on-chain reading, a write to one of its contracts' instance state (Soroban RPC), new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count), a new version of its app in the App Store, of its package in a registry or of its GitHub release, read from the store's own record, the company's own page still offering its Stellar product (an exchange, custodian or app with no public code or contracts of its own), an operation sent by one of its own accounts or its asset's issuer (Horizon); never a project whose status is Inactive. DefiLlama TVL of at least $1,000 read within the window is listed beside other evidence but never counts on its own; or a mainnet deployment observed through on-chain activity. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
+	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts in the weekly on-chain reading (a token contract's events are holders moving it and do not count), a write to one of its contracts' instance state (Soroban RPC), new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count), a new version of its app in the App Store, of its package in a registry or of its GitHub release, read from the store's own record, the company's own page still offering its Stellar product (an exchange, custodian or app with no public code or contracts of its own), an operation sent by one of its own accounts or its asset's issuer (Horizon); never a project whose status is Inactive. DefiLlama TVL of at least $1,000 read within the window and a mainnet deployment seen on chain are listed beside dated evidence but never count on their own. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
 	noActivityData:
 		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
@@ -135,6 +136,7 @@ export function activeEvidence(
 	if (inWindow(p.lastActivity, date) && p.lastActivity)
 		dated.push(["repoCommit", p.lastActivity.slice(0, 10)]);
 	const events = (p.onchain?.contracts ?? [])
+		.filter((c) => !c.token)
 		.map((c) => c.lastEventAt)
 		.filter((at): at is string => inWindow(at, date))
 		.sort();
@@ -157,15 +159,13 @@ export function activeEvidence(
 	// TVL is money held on the day DefiLlama was read: a state. Money left in a
 	// contract nobody touches still shows, so it backs other evidence and never
 	// makes a project active on its own.
-	if (
-		(dated.length || onchainLive(p)) &&
-		(p.tvl ?? 0) >= TVL_FLOOR_USD &&
-		inWindow(p.tvlAsOf ?? null, date)
-	)
+	// Only dated evidence makes a project active. TVL and a mainnet deployment
+	// are states with no date of their own: listed beside it, never alone.
+	if (!dated.length) return null;
+	if ((p.tvl ?? 0) >= TVL_FLOOR_USD && inWindow(p.tvlAsOf ?? null, date))
 		by.push("tvl");
 	if (onchainLive(p)) by.push("mainnetDeployment");
-	if (!by.length) return null;
-	return { by, lastActiveAt: dated[0]?.[1] ?? null };
+	return { by, lastActiveAt: dated[0][1] };
 }
 
 /** Per slug, the newest on-chain reading day at which the asset's supply
@@ -173,20 +173,28 @@ export function activeEvidence(
  * unit outside the issuer (balances, pools, claimable balances, contracts),
  * so it can only rise when the issuer creates units. */
 export function issuanceDates(snapshots: Snapshot[]): Map<string, string> {
-	const seen = new Map<string, Array<[string, number]>>();
+	const seen = new Map<string, Array<[string, number, string]>>();
 	for (const s of [...snapshots].sort((a, b) => a.date.localeCompare(b.date)))
 		for (const p of s.projects) {
 			const at = p.onchain?.asOf?.slice(0, 10);
-			const supply = p.onchain?.asset?.supply;
-			if (!at || typeof supply !== "number") continue;
+			const a = p.onchain?.asset;
+			const supply = a?.supply;
+			if (!at || !a || typeof supply !== "number") continue;
 			const list = seen.get(p.slug) ?? [];
-			if (list.at(-1)?.[0] !== at) list.push([at, supply]);
+			if (list.at(-1)?.[0] !== at)
+				list.push([at, supply, `${a.code}:${a.issuer}`]);
 			seen.set(p.slug, list);
 		}
 	const out = new Map<string, string>();
 	for (const [slug, list] of seen)
 		for (let i = list.length - 1; i > 0; i--)
-			if (list[i][1] > list[i - 1][1]) {
+			// A rise counts only between two readings of the same asset, from a
+			// supply above zero: a changed seed or a failed read is not a mint.
+			if (
+				list[i][2] === list[i - 1][2] &&
+				list[i - 1][1] > 0 &&
+				list[i][1] > list[i - 1][1]
+			) {
 				out.set(slug, list[i][0]);
 				break;
 			}
@@ -214,7 +222,10 @@ function count(rows: SnapshotRow[], date: string): GroupCounts {
 		liveOnStrongEvidence: launched.filter(isLiveOnStrongEvidence).length,
 		observedActive: launched.filter((p) => isObservedActive(p, date)).length,
 		noActivityData: launched.filter(
-			(p) => p.lastActivity === null && !isObservedActive(p, date),
+			(p) =>
+				p.lastActivity === null &&
+				!onchainLive(p) &&
+				!isObservedActive(p, date),
 		).length,
 	};
 }

@@ -36,7 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
 		version: "spec@1.9.184",
 		type: "added",
 		summary:
-			"Two project categories for listed rows that are not projects: Community (education programs, community groups, agencies and investors) and Content (podcasts, channels and news). /api/projects/search accepts both as category filters. /api/lifecycle leaves them out of every count, in every snapshot, so a row moved there neither counts nor reads as a project that ended. 29 rows move there, among them Rise In, EasyA, Encode Club, the Stellar Ambassador Program and the Block by Block podcast.",
+			"Two project categories for listed rows that are not projects: Community (education programs, community groups, agencies and investors) and Content (podcasts, channels and news). /api/projects/search accepts both as category filters. /api/lifecycle leaves them out of every count, in every snapshot, so a row moved there neither counts nor reads as a project that ended. 43 rows move there, among them Rise In, EasyA, Encode Club, the Stellar Ambassador Program and the Block by Block podcast.",
 	},
 	{
 		date: "2026-12-15",

@@ -3,6 +3,7 @@ import {
 	activeEvidence,
 	isLaunched,
 	isObservedActive,
+	issuanceDates,
 	lifecycleMetrics,
 	type SnapshotRow,
 	scfEra,
@@ -32,7 +33,7 @@ describe("launched and alive definitions", () => {
 		expect(isLaunched(row({ status: "Inactive", wasLive: false }))).toBe(false);
 		expect(isLaunched(row({ status: "Development" }))).toBe(false);
 	});
-	it("observed active = a commit within 180 days, or mainnet seen on chain", () => {
+	it("observed active = a commit within 180 days; a mainnet deployment has no date and never counts alone", () => {
 		const d = "2026-10-02";
 		expect(isObservedActive(row({ lastActivity: "2026-05-01" }), d)).toBe(true);
 		expect(isObservedActive(row({ lastActivity: "2026-01-01" }), d)).toBe(
@@ -43,7 +44,7 @@ describe("launched and alive definitions", () => {
 				row({ network: "mainnet", networkBasis: "onchain-activity" }),
 				d,
 			),
-		).toBe(true);
+		).toBe(false);
 		expect(isObservedActive(row({}), d)).toBe(false);
 	});
 	it("observed active also reads the dated on-chain evidence we hold: a contract event, an asset movement, a Live status resting on an on-chain check", () => {
@@ -76,6 +77,21 @@ describe("launched and alive definitions", () => {
 			by: ["contractEvent"],
 			lastActiveAt: "2026-11-08",
 		});
+		// A token contract's events are holders moving it (a fund token, a SAC).
+		const tokenOnly = row({
+			onchain: reading({
+				contracts: [
+					{
+						id: "C3",
+						lastEventAt: "2026-12-01T00:00:00Z",
+						activeLedgers: 9,
+						ttl: "live",
+						token: "sep41",
+					},
+				],
+			}),
+		});
+		expect(activeEvidence(tokenOnly, d)).toBeNull();
 		const moved = row({
 			onchain: reading({
 				asset: {
@@ -108,10 +124,12 @@ describe("launched and alive definitions", () => {
 		});
 		expect(isObservedActive(row({ lastRelease: "2026-06-16" }), d)).toBe(false);
 		// A company's own page offering its Stellar product (Bitso, Fireblocks).
-		expect(activeEvidence(row({ lastOperatingPage: "2026-12-14" }), d)).toEqual({
-			by: ["operatingPage"],
-			lastActiveAt: "2026-12-14",
-		});
+		expect(activeEvidence(row({ lastOperatingPage: "2026-12-14" }), d)).toEqual(
+			{
+				by: ["operatingPage"],
+				lastActiveAt: "2026-12-14",
+			},
+		);
 		expect(
 			activeEvidence(
 				row({ lastOperatingPage: "2026-12-14", status: "Inactive" }),
@@ -217,6 +235,36 @@ describe("launched and alive definitions", () => {
 			lastActiveAt: "2026-12-01",
 		});
 	});
+	it("issuance needs a rise between two readings of the same asset, from a supply above zero", () => {
+		const snap = (date: string, code: string, supply: number) => ({
+			date,
+			projects: [
+				row({
+					onchain: {
+						asOf: `${date}T00:00:00Z`,
+						contracts: [],
+						asset: {
+							code,
+							issuer: "G",
+							supply,
+							trustlines: 1,
+							holders: 1,
+							lastMovedAt: null,
+						},
+					},
+				}),
+			],
+		});
+		const at = (a: number, b: number, codeB = "X") =>
+			issuanceDates([
+				snap("2026-12-01", "X", a),
+				snap("2026-12-08", codeB, b),
+			]).get("p");
+		expect(at(10, 20)).toBe("2026-12-08");
+		expect(at(20, 10)).toBeUndefined();
+		expect(at(10, 20, "Y")).toBeUndefined();
+		expect(at(0, 20)).toBeUndefined();
+	});
 	it("scf eras", () => {
 		expect(scfEra(3)).toBe("rounds 1-15");
 		expect(scfEra(30)).toBe("rounds 16-30");
@@ -261,7 +309,8 @@ describe("lifecycleMetrics", () => {
 			launched: 4,
 			markedLive: 3,
 			liveOnStrongEvidence: 1,
-			observedActive: 2,
+			// e: a mainnet deployment with no dated activity is on record, not active.
+			observedActive: 1,
 			noActivityData: 2,
 		});
 		expect(r.groups.scf.listed).toBe(4);

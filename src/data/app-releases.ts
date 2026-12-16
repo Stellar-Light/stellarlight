@@ -71,7 +71,7 @@ export const APP_RELEASES: AppRelease[] = [
 		source: "https://docs.range.org/resources/changelog.md",
 	},
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
-	// store listing or ledger, then reproduced by a second reader (Fable).
+	// store listing or ledger, then reproduced by a second reader.
 	{
 		slug: "akuna",
 		store: "appstore",

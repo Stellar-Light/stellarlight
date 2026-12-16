@@ -62,10 +62,10 @@ jobs:
 
       # Rows we already hold are never written (2026-12-16): the run lists
       # where the feed differs from them and what it lacks that we hold.
-      - name: Dry run — log new rows and differences (no writes)
+      - name: Dry run, log new rows and differences (no writes)
         run: pnpm exec tsx scripts/sync-lumenloop.ts --report lumenloop-diff.json
 
-      - name: Execute sync — create new projects + entities
+      - name: Execute sync, create new projects and entities
         if: github.event_name == 'schedule' || inputs.execute
         run: pnpm exec tsx scripts/sync-lumenloop.ts --execute
 

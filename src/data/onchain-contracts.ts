@@ -31,6 +31,12 @@ export interface OnchainSeed {
 		 * the address: say in a comment what names the repo, and when. A
 		 * contract with build metadata needs none; the lane reads it. */
 		sourceRepo?: string;
+		/** A token contract: "sac" for a classic asset's Stellar Asset Contract,
+		 * "sep41" for a Soroban token. Its events are mostly holders moving the
+		 * token, which anyone can do, so they never show the project active;
+		 * new supply does. A SAC's instance can be created by anyone, so its
+		 * writes do not count either. */
+		token?: "sac" | "sep41";
 	}>;
 	asset?: { code: string; issuer: string };
 	/** Primary source the addresses were read from. */
@@ -101,6 +107,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
 				label: "KALE token (SAC)",
+				token: "sac",
 			},
 		],
 		asset: {
@@ -142,6 +149,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY",
 				label: "BLND token (SAC)",
+				token: "sac",
 			},
 			// 2026-11-24: the manifest's "comet" key, the BLND:USDC pool Blend's
 			// v1 and v2 backstops hold as their backstop token (Blend's docs list
@@ -210,6 +218,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS",
 				label: "BLNT asset (SAC)",
+				token: "sac",
 			},
 			{
 				address: "CDSO6FQSBJ3U3AJHBNNLHHKSMKTTDDN3GLGF3KZTMXBFV7SVB43ZJERT",
@@ -287,6 +296,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 				// reflector.network).
 				address: "CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA",
 				label: "XRF token (SAC)",
+				token: "sac",
 			},
 			// Reflector's two other public mainnet oracles (2026-11-11): its
 			// orchestrator config (network pubnet) lists them as type oracle with
@@ -523,6 +533,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CDNJSOJKURHQUDBO7OHK7Z64R2CNMIAWXENHM24ALK7Y3H56EU6PUOKR",
 				label: "PERI ($P) token",
+				token: "sep41",
 			},
 			{
 				address: "CBU4Y7CJFOUZZE3QBOXTKM54UTUYW3SDJWTNMDGJBNCR5HS5UCEKV3BE",
@@ -559,6 +570,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CBEBQCQ7S6INRNRPDMSJHXXFQ3PRYJN6DVS6KSPPV4RIP7MCD55WYOGY",
 				label: "BTC (Mar-25) VST share token (shareId)",
+				token: "sep41",
 			},
 			{
 				address: "CATCQIV7C5QTCLMBXQ3LZ3U6BQFL5AMAFOKXNLSLDK6CLBFBJWO7CHVH",
@@ -567,6 +579,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CCZXWZIEUFSDHINYBS2NAVOOGG3U657EEXNGBUTIZAOMLFC2PYK6ZJDN",
 				label: "ETH (Mar-25) VST share token (shareId)",
+				token: "sep41",
 			},
 			{
 				address: "CA47LEDIUMKJ7LSDI3OLNTZFHMX6RX4PC7KADOM3OMAZ4SI4FK254OGW",
@@ -575,6 +588,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CBO43XS6UOAOUUQDEE7JRCJ7SCSXUGTW2PNNSR3V5TQVL7MDXZL6XQ7X",
 				label: "BTC (Dec-24) VST share token (shareId)",
+				token: "sep41",
 			},
 			{
 				address: "CBBB7U7R5DGPYRBZU4U7EN7SEXMA7GJZV53NDA6A5PPJQIBHBOVTT7HW",
@@ -583,6 +597,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CBBVLM6W5FEYKCKHRLNTTLITIHMYQ437LVY7I7HXCGTPXPW3P6O4ZYZD",
 				label: "ETH (Dec-24) VST share token (shareId)",
+				token: "sep41",
 			},
 		],
 		source:
@@ -913,6 +928,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CBMN2E3MPKNKIJL67JU46ZZBAAQMZEUIR7WTKZ76UC5MTXWLZZK5QMTR",
 				label: "Lend op_token (the Stellar entry in Lend's app data)",
+				token: "sep41",
 			},
 		],
 		source: "https://app.lend.xyz/",
@@ -1021,6 +1037,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CB44W727WSLHPXJ47A6DHF5D34RKWSOZAMEDXO3CF5TEEEQ2ZX4V3VRI",
 				label: "EURAU token (SEP-41)",
+				token: "sep41",
 			},
 		],
 		source: "https://allunity.com/eurau",
@@ -1167,7 +1184,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			"https://github.com/DefiLlama/peggedassets-server/blob/master/src/adapters/peggedAssets/ethena-usde/index.ts",
 	},
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
-	// store listing or ledger, then reproduced by a second reader (Fable).
+	// store listing or ledger, then reproduced by a second reader.
 	{
 		slug: "agentsmith",
 		contracts: [
@@ -1189,6 +1206,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CCBONNERPF2UQGMRTOJELOSA574VDY6XFRNKLLVBZNLLEULZ65UYPWJJ",
 				label: "aRAIL fund token (Issuer Rails Demo)",
+				token: "sep41",
 			},
 		],
 		source:
@@ -1201,6 +1219,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CCQE5XH3HCDQKFIMHPJDRL4OCFLKN6CAZGZDMZKXI474633KCCGPNKHD",
 				label: "$GOVY (GOVY by Archax) Soroban token on Stellar",
+				token: "sep41",
 			},
 		],
 		source: "https://govy.finance/",
@@ -1275,10 +1294,12 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CBHOEKLWTB6HR2A3IXHIIMQG5FOXWXS6EG4Q5YJDRPMXPCX7M24CYR2O",
 				label: "JTRSY, Janus Henderson Anemoy Treasury Fund token on Stellar",
+				token: "sep41",
 			},
 			{
 				address: "CDV6U7OEVY6KUEJ4WNS63AYB6RFU3BAE7AZJOQ7LPH447C6NWUXEZZSO",
 				label: "JAAA, Janus Henderson Anemoy AAA CLO Fund token on Stellar",
+				token: "sep41",
 			},
 		],
 		source: "https://docs.centrifuge.io/llms-full.txt",
@@ -1299,6 +1320,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CDHRPTO3NLGQ2CV75LFV6NF6ZMXIPGPID5GTAZTEICBYLMLKJICOMFZK",
 				label: "K2 USDC aToken",
+				token: "sep41",
 			},
 			{
 				address: "CCQ4J5VLQHM2ORP4K7GBVAJJPK5SGG23DH4RD7QEHAZDHTN7JNESNXKZ",
@@ -1328,6 +1350,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 				address: "CCU2SGN67UX2TI4KTZGGY457LBYBEPTWO5PMFTWELVUQLU5OEJEWSVNO",
 				label:
 					"GBPLOOP token (SAC, issuer GDJKNYU6XPT2LMKLO54A4WJWT4OTYTTCHB7PNKCA4M5V2B6IBYEJXQNL)",
+				token: "sac",
 			},
 			{
 				address: "CCBDANQFVTH3AX3IN7KOWPHAGS44MRWBM6JTPEP3MJFY4MATSD4M2G5S",
@@ -1395,6 +1418,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CAZ6RFIEFJOZTW45WPRDD6RLDMDYEEU256ATBCZTBPKXHHFZ3COW724V",
 				label: "RCAD token contract (named in toml)",
+				token: "sep41",
 			},
 		],
 		asset: {
@@ -1473,6 +1497,7 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 			{
 				address: "CC2MTI3REEQUMDJYOLQHK4D6GPGSTGPZOWH3G75SECSOTOH7L7GGLG5O",
 				label: "TFW_001 token (Tokeshare forwill001)",
+				token: "sep41",
 			},
 			{
 				address: "CAFYUWC2U7GX4DNG6JRZLPYDNXDOLJNHP5RWVAMOTOA5QO75N4B56X45",

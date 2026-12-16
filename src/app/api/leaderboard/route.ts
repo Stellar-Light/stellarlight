@@ -20,7 +20,7 @@ import { jsonSafe } from "@/lib/json-safe";
 import { methodNotAllowed } from "@/lib/method-not-allowed";
 import { getPayloadSafe } from "@/lib/payload-client";
 import { isGone } from "@/lib/project-repos";
-import { PROJECT_TYPES } from "@/lib/project-types";
+import { PROJECT_CATEGORIES, PROJECT_TYPES } from "@/lib/project-types";
 import { tvlStaleOf, tvlUnavailableOf } from "@/lib/status-checks";
 import { findWholeSet } from "@/lib/whole-set";
 
@@ -178,15 +178,7 @@ export async function GET(req: NextRequest) {
 	}
 	// Reject an unrecognized category (was 200 with 0 rows — drift report #8).
 	// Mirrors the project `category` select options in src/collections/Projects.ts.
-	const VALID_CATEGORIES = [
-		"Infrastructure",
-		"Tooling",
-		"Partner Integration",
-		"User-Facing App",
-		"Asset",
-		"Protocol/Contract",
-		"Anchor",
-	] as const;
+	const VALID_CATEGORIES = PROJECT_CATEGORIES;
 	if (
 		category &&
 		category !== "all" &&

@@ -50,7 +50,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "xBull's web wallet (v2, passkeys) answers on its own domain; its build is dated 2026-12-01.",
 	},
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
-	// store listing or ledger, then reproduced by a second reader (Fable).
+	// store listing or ledger, then reproduced by a second reader.
 	{
 		slug: "21x",
 		url: "https://21x.eu/21x-partners-with-utila-to-connect-institutional-wallets-to-its-regulated-onchain-venue/",
@@ -835,13 +835,6 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "Orion home: DeFi position data for Stellar",
 	},
 	{
-		slug: "ottersec",
-		url: "https://osec.io/audits/",
-		match: "57Blocks",
-		at: "2026-11-13",
-		what: "OtterSec audit reports list",
-	},
-	{
 		slug: "owlting",
 		url: "https://anchor.owlpay.com/sep24/info",
 		match: '"deposit":{"USDC":{"enabled":true',
@@ -1000,12 +993,6 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		url: "https://syklo.io/",
 		match: "Syklo corre sobre Stellar",
 		what: "Syklo home and FAQ: P2P USDC app running on Stellar",
-	},
-	{
-		slug: "syklo",
-		url: "https://webapp.syklo.io/",
-		match: "Syklo",
-		what: "Syklo web app (PWA)",
 	},
 	{
 		slug: "sytemap",

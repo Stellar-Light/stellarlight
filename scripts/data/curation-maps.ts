@@ -332,7 +332,7 @@ export const STATUS_FIX: Record<
 		asOf: "2026-12-16",
 		sourceUrl: "https://mica.rent/",
 		wasLive: false,
-		note: "Only ever ran on testnet (find-active round 3, read 2026-12-16, owner-approved): micatechnology/escrow_api is a bootcamp Go bridge, newest commit 2023-04-29. mica.rent loads as a rental site. I could not re-run the code search for the testnet client, so that detail rests on the finder.",
+		note: "Only ever ran on testnet (find-active round 3, read 2026-12-16, owner-approved): micatechnology/escrow_api is a bootcamp Go bridge, newest commit 2023-04-29. mica.rent loads as a rental site. The code search for the testnet client was not re-run, so that detail rests on the first reader.",
 	},
 	securx: {
 		from: "Live",
@@ -368,7 +368,7 @@ export const STATUS_FIX: Record<
 		asOf: "2026-12-16",
 		sourceUrl: "https://alfredpay.io/",
 		wasLive: false,
-		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): The dashboard.alfredpay.io bundle says Solana settles today and that EVM and Stellar can be registered for upcoming payouts. The homepage and API docs do not mention Stellar and no stellar.toml is served on alfredpay.io or api.alfredpay.io. If an earlier Alfred anchor once ran on Stellar this would be dead instead; I found no own source for one.",
+		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): The dashboard.alfredpay.io bundle says Solana settles today and that EVM and Stellar can be registered for upcoming payouts. The homepage and API docs do not mention Stellar and no stellar.toml is served on alfredpay.io or api.alfredpay.io. If an earlier Alfred anchor once ran on Stellar this would be dead instead; No own source for one was found.",
 	},
 	bloccpay: {
 		from: "Live",
@@ -377,7 +377,7 @@ export const STATUS_FIX: Record<
 		asOf: "2026-12-16",
 		sourceUrl: "https://bloccpay.com/",
 		wasLive: false,
-		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): bloccpay.com loads and Stellar appears only as a logo in a marquee of company logos. No Stellar product is offered on the pages I read.",
+		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): bloccpay.com loads and Stellar appears only as a logo in a marquee of company logos. No Stellar product is offered on the pages read.",
 	},
 	"meria-defi": {
 		from: "Live",
@@ -924,7 +924,7 @@ export const STATUS_FIX: Record<
 		asOf: "2026-12-16",
 		sourceUrl: "https://vialabs.io/",
 		wasLive: false,
-		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): GitHub code search in vialabs-io finds 0 hits for stellar and 0 for soroban, and the newest push is 2025-10-08. I found no mainnet contract the project names.",
+		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): GitHub code search in vialabs-io finds 0 hits for stellar and 0 for soroban, and the newest push is 2025-10-08. No mainnet contract the project names was found.",
 	},
 	clear: {
 		from: "Live",
@@ -961,7 +961,7 @@ export const STATUS_FIX: Record<
 		asOf: "2026-12-16",
 		sourceUrl: "https://tip-me.org/",
 		wasLive: false,
-		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): tip-me.org loads and names Stellar, but only as a funder. I found no Stellar payout rail offered.",
+		note: "No mainnet product on Stellar shipped (find-active round 3, read 2026-12-16, owner-approved): tip-me.org loads and names Stellar, but only as a funder. No Stellar payout rail is offered.",
 	},
 	warren: {
 		from: "Live",
@@ -1206,8 +1206,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://github.com/clickpesa",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): clickpesadebtfund.com does not resolve and the fund's own org went quiet on 2024-11-08. No own source names a pool, and Horizon has no CPYT asset (the UI's default collateral code) on mainnet, so it may never have reached mainnet. The parent ClickPesa org's commits are not this row's.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): clickpesadebtfund.com does not resolve and the fund's own org went quiet on 2024-11-08. No own source names a pool, and Horizon has no CPYT asset (the UI's default collateral code) on mainnet, so it may never have reached mainnet. The parent ClickPesa org's commits are not this row's.",
 	},
 	"infinity-wallet": {
 		from: "Live",
@@ -1307,8 +1307,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://iflux.app/",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): iflux.app loads and links App Store id 1534426282 and Google Play com.fluxpayment. iTunes lookup returns nothing in NG and US, Google Play answers 404, and an App Store search for flux pay in Nigeria finds no Flux app. The site never mentions Stellar.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): iflux.app loads and links App Store id 1534426282 and Google Play com.fluxpayment. iTunes lookup returns nothing in NG and US, Google Play answers 404, and an App Store search for flux pay in Nigeria finds no Flux app. The site never mentions Stellar.",
 	},
 	"city-states": {
 		from: "Live",
@@ -1325,8 +1325,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://github.com/wirecash",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): wirecash.com does not resolve today; its last archived copy (2026-06-09) was a 'Connect with us' marketing page for stablecoin infrastructure that never named Stellar. The site is gone, and it may never have shipped a Stellar product at all, so not-launched would also fit.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): wirecash.com does not resolve today; its last archived copy (2026-06-09) was a 'Connect with us' marketing page for stablecoin infrastructure that never named Stellar. The site is gone, and it may never have shipped a Stellar product at all, so not-launched would also fit.",
 	},
 	copperx: {
 		from: "Live",
@@ -1379,8 +1379,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "http://www.drivedeb.com",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): http://www.drivedeb.com answers with a parking page and HTTPS fails. No app, repo or Stellar address was found under the name.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): http://www.drivedeb.com answers with a parking page and HTTPS fails. No app, repo or Stellar address was found under the name.",
 	},
 	uils: {
 		from: "Live",
@@ -1406,8 +1406,8 @@ export const STATUS_FIX: Record<
 		to: "Inactive",
 		basis: "human-verified",
 		asOf: "2026-12-16",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): getpaid.africa has Cloudflare name servers but no A record, for the bare domain or www. No app found. If it never shipped on Stellar, not-launched fits as well.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): getpaid.africa has Cloudflare name servers but no A record, for the bare domain or www. No app found. If it never shipped on Stellar, not-launched fits as well.",
 	},
 	plutope: {
 		from: "Live",
@@ -1415,8 +1415,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://plutope.com/",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): plutopemerchant.com has no A or NS record and plutope.com has no Stellar or XLM text. No merchant app found. If it never reached mainnet, not-launched fits.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): plutopemerchant.com has no A or NS record and plutope.com has no Stellar or XLM text. No merchant app found. If it never reached mainnet, not-launched fits.",
 	},
 	sentit: {
 		from: "Live",
@@ -1424,8 +1424,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://sentit.io/",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): sentit.io is now a waitlist for tokenized Nigerian debt with no Stellar text, and no Sentit wallet is in the App Store. I could not show the old wallet ever ran on mainnet, so not-launched may fit better.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): sentit.io is now a waitlist for tokenized Nigerian debt with no Stellar text, and no Sentit wallet is in the App Store. Nothing shows the old wallet ever ran on mainnet.",
 	},
 	kwickbit: {
 		from: "Live",
@@ -1569,8 +1569,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://chronospay.io/",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): chronospay.io redirects by script to /lander and fails TLS. www and app.chronospay.io return '404 - Unknown site', and chronospay.com is the same parked lander. No App Store or Google Play result for the name.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): chronospay.io redirects by script to /lander and fails TLS. www and app.chronospay.io return '404 - Unknown site', and chronospay.com is the same parked lander. No App Store or Google Play result for the name.",
 	},
 	spatium: {
 		from: "Live",
@@ -1597,8 +1597,8 @@ export const STATUS_FIX: Record<
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://unalivio.com/",
-		wasLive: true,
-		note: "Shut down (find-active round 3, read 2026-12-16, owner-approved): The landing page loads but every action link points to /# and it has no Stellar, USDC wallet or app code. No app, store or WhatsApp entry point is linked. Only a shell page is left.",
+		wasLive: false,
+		note: "Gone, and never shown live on Stellar (find-active round 3, read 2026-12-16, owner-approved): The landing page loads but every action link points to /# and it has no Stellar, USDC wallet or app code. No app, store or WhatsApp entry point is linked. Only a shell page is left.",
 	},
 	securrency: {
 		from: "Live",
@@ -5095,6 +5095,7 @@ export const STATUS_FIX: Record<
 	sorosan: {
 		from: "Live",
 		to: "Inactive",
+		wasLive: false,
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "https://sorosan-dapp.vercel.app/",
@@ -5103,6 +5104,7 @@ export const STATUS_FIX: Record<
 	"posted-app": {
 		from: "Live",
 		to: "Inactive",
+		wasLive: false,
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl: "http://posted.app/",
@@ -5364,12 +5366,13 @@ export const STATUS_FIX: Record<
 	},
 	teken: {
 		from: "Live",
-		to: "Development",
+		to: "Live",
 		basis: "human-verified",
 		asOf: "2026-12-16",
-		sourceUrl: "https://github.com/moonbite-gmbh/soroban-multisig-contracts",
-		wasLive: false,
-		note: "The only public repository is its multisig contract (pushed 2026-06-17); the multisig UI repository is gone and no app or site for Teken was found. Read 2026-12-16, owner-approved.",
+		sourceUrl:
+			"https://github.com/MoonBite-GmbH/soroban-multisig-contracts/tree/9c38d1bd5a",
+		replaceNote: true,
+		note: "Live on mainnet (find-active round 3, read 2026-12-16): the repo's upgrade script targets mainnet multisig CCGDOYLH..., a test file calls it the mainnet deployment holding 10M PHO, and the instance exists on mainnet, last written 2026-06-30. Replaces the 2026-12-16 move to Development, made before this deployment was found.",
 	},
 	web3dev: {
 		from: "Live",
@@ -10661,7 +10664,7 @@ export const GITHUB_REPOS_ADD: Record<
 > = {
 	// ── 2026-12-16 find-active round 1: each repo found from the row's own
 	// site or org and holding Stellar code, then reproduced by a second
-	// reader (Fable) with its newest commit date. Linked so the repo index
+	// reader with its newest commit date. Linked so the repo index
 	// dates these rows' activity.
 	"crypto-link": [{ owner: "crypto-link-payments", name: "crypto-link" }],
 	eara: [{ owner: "LUNARxy", name: "Eara-Stellar-Suite" }],
@@ -10853,7 +10856,7 @@ export const GITHUB_REPOS_ADD: Record<
 	// its homepage is vault.tansu.dev
 	tansu: [{ owner: "tupui", name: "tansu-vault" }],
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
-	// store listing or ledger, then reproduced by a second reader (Fable).
+	// store listing or ledger, then reproduced by a second reader.
 	"57blocks": [
 		{ owner: "57blocks", name: "soroban-verification-service" },
 		{ owner: "57blocks", name: "weather-x402" },

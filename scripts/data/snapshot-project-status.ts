@@ -21,6 +21,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
+import { ONCHAIN_SEEDS } from "../../src/data/onchain-contracts";
 import { OPERATING_PAGES } from "../../src/data/operating-pages";
 import {
 	instanceKey,
@@ -359,7 +360,9 @@ export async function contractWriteDates(
 	rows: SnapshotRow[],
 ): Promise<Map<string, string>> {
 	const ids = rows.flatMap((r) =>
-		(r.onchain?.contracts ?? []).map((c) => ({ slug: r.slug, id: c.id })),
+		(r.onchain?.contracts ?? [])
+			.filter((c) => c.token !== "sac")
+			.map((c) => ({ slug: r.slug, id: c.id })),
 	);
 	const entries = await readLedgerEntries(ids.map((x) => instanceKey(x.id)));
 	if (!entries) {
@@ -488,6 +491,20 @@ async function main() {
 	console.log(
 		`operating pages read: ${operating.size} of ${new Set(OPERATING_PAGES.map((p) => p.slug)).size} listed projects`,
 	);
+	// A token contract's events are holders moving it: mark them so the active
+	// rule never reads a transfer as the project acting.
+	const tokens = new Map(
+		ONCHAIN_SEEDS.flatMap((x) =>
+			(x.contracts ?? []).flatMap((c) =>
+				c.token ? [[c.address, c.token] as const] : [],
+			),
+		),
+	);
+	for (const r of rows)
+		for (const c of r.onchain?.contracts ?? []) {
+			const t = tokens.get(c.id);
+			if (t) c.token = t;
+		}
 	const writes = await contractWriteDates(rows.filter(isLaunched));
 	for (const r of rows) r.lastContractWrite = writes.get(r.slug) ?? null;
 	console.log(`contract writes read: ${writes.size} projects`);

@@ -60,7 +60,7 @@ export interface ActiveGoldenCase {
  * find-active round 2 (2026-12-16): 470 Live rows nothing showed as active,
  * each measured the way its kind of project shows use, found from its own
  * site, docs, store listing, repo or ledger, and reproduced by a second
- * reader (Fable). Kind is the strongest evidence found; source is where.
+ * reader. Kind is the strongest evidence found; source is where.
  */
 const ROUND_2_ACTIVE: Array<[slug: string, kind: string, source: string]> = [
 	[
@@ -984,7 +984,7 @@ const ROUND_3: Array<
 	[
 		"bloccpay",
 		"not-launched",
-		"bloccpay.com loads and Stellar appears only as a logo in a marquee of company logos. No Stellar product is offered on the pages I read.",
+		"bloccpay.com loads and Stellar appears only as a logo in a marquee of company logos. No Stellar product is offered on the pages read.",
 		"",
 	],
 	[
@@ -1620,7 +1620,7 @@ const ROUND_3: Array<
 	[
 		"mica",
 		"not-launched-testnet",
-		"micatechnology/escrow_api is a bootcamp Go bridge, newest commit 2023-04-29. mica.rent loads as a rental site. I could not re-run the code search for the testnet client, so that detail rests on the finder.",
+		"micatechnology/escrow_api is a bootcamp Go bridge, newest commit 2023-04-29. mica.rent loads as a rental site. The code search for the testnet client was not re-run, so that detail rests on the first reader.",
 		"",
 	],
 	[
@@ -2376,7 +2376,7 @@ const ROUND_3: Array<
 	[
 		"tip-me",
 		"not-launched",
-		"tip-me.org loads and names Stellar, but only as a funder. I found no Stellar payout rail offered.",
+		"tip-me.org loads and names Stellar, but only as a funder. No Stellar payout rail is offered.",
 		"",
 	],
 	[
@@ -2490,7 +2490,7 @@ const ROUND_3: Array<
 	[
 		"via-labs",
 		"not-launched",
-		"GitHub code search in vialabs-io finds 0 hits for stellar and 0 for soroban, and the newest push is 2025-10-08. I found no mainnet contract the project names.",
+		"GitHub code search in vialabs-io finds 0 hits for stellar and 0 for soroban, and the newest push is 2025-10-08. No mainnet contract the project names was found.",
 		"",
 	],
 	[
@@ -2561,7 +2561,7 @@ const ROUND_3: Array<
 	],
 ];
 
-export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
+const ALL_CASES: ActiveGoldenCase[] = [
 	// A live company's asset is active even when it moves little.
 	{
 		slug: "franklin-templeton",
@@ -3966,3 +3966,8 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 		}),
 	),
 ];
+
+/** One case per slug: an explicit case first, then round 3, then round 2. */
+export const ACTIVE_GOLDEN: ActiveGoldenCase[] = ALL_CASES.filter(
+	(c, i, all) => all.findIndex((x) => x.slug === c.slug) === i,
+);

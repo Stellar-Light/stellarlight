@@ -21,6 +21,9 @@ export interface OnchainReading {
 		/** Lifetime count of ledgers with an event; null = not read. */
 		activeLedgers: number | null;
 		ttl: string | null;
+		/** Set by the snapshot from src/data/onchain-contracts.ts: a token
+		 * contract, whose events are holders moving it. */
+		token?: "sac" | "sep41";
 	}>;
 	asset: {
 		code: string;
