@@ -2211,7 +2211,6 @@ export const STATUS_FIX: Record<
 		note: "Warmancer has shut down (owner, 2026-12-16). Its Stellar side was only ever shown on testnet; the web game played off-chain, so it never launched on Stellar (find-active round 2).",
 	},
 
-
 	wisdomtree: {
 		from: "Live",
 		to: "Live",
@@ -9417,6 +9416,11 @@ export const GITHUB_REPOS_ADD: Record<
 	],
 	yieldxyz: [{ owner: "stakekit", name: "widget" }],
 	"zenith-protocols": [{ owner: "zenith-protocols", name: "zenex-sdk-js" }],
+	// find-active round 3, 2026-12-16.
+	"balanced-network": [
+		{ owner: "balancednetwork", name: "balanced-network-interface" },
+	],
+	humantech: [{ owner: "holonym-foundation", name: "refunite-network" }],
 };
 
 /**

@@ -314,4 +314,46 @@ export const APP_RELEASES: AppRelease[] = [
 		repo: "bnogalm/stellarqtsdk",
 		source: "https://github.com/bnogalm/stellarqtsdk/releases",
 	},
+	// find-active round 3, 2026-12-16.
+	{
+		slug: "kolan",
+		store: "appstore",
+		id: 6504928290,
+		country: "us",
+		source: "https://itunes.apple.com/lookup?id=6504928290",
+	},
+	{
+		slug: "lantern",
+		store: "appstore",
+		id: 6807381727,
+		country: "us",
+		source: "https://apps.apple.com/app/id6807381727",
+	},
+	{
+		slug: "reapp",
+		store: "npm",
+		name: "@ackrate/core",
+		source:
+			"https://github.com/ackrate/ackrate-protocol-contracts/blob/e4a816603794e7e1bb360a118b8f285e47974238/contracts/mainnet-v2/README.md",
+	},
+	{
+		slug: "scaffold-stellar",
+		store: "npm",
+		name: "stellar-scaffold-cli",
+		source: "https://scaffoldstellar.org/",
+	},
+	{
+		slug: "scaffold-stellar",
+		store: "github",
+		repo: "stellar-scaffold/cli",
+		source:
+			"https://github.com/stellar-scaffold/cli/blob/9edb742ad28da81addccd4cee4801b630fcaeeb6/crates/stellar-build/src/networks.rs",
+	},
+	{
+		slug: "wisdomtree",
+		store: "appstore",
+		id: 1620597330,
+		country: "us",
+		source: "https://apps.apple.com/app/id1620597330",
+	},
 ];

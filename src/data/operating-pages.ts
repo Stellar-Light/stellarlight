@@ -354,19 +354,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		match: "core Stellar settlement engine",
 		what: "Centiiv Proxy Chain Routing docs",
 	},
-	{
-		slug: "chainless",
-		url: "https://docs.notus.team/docs/guides/bitcoin-stellar-solana",
-		match:
-			"Send dollars from Ethereum, Polygon, Base or Arbitrum to a Stellar account.",
-		what: "Notus API docs (Chainless publisher): Send dollars to Stellar",
-	},
-	{
-		slug: "chainless",
-		url: "https://notus.team/",
-		match: "Avalanche, Stellar, Robinhood Chain",
-		what: "Notus home: supported chains include Stellar; Chainless runs on Notus",
-	},
+
 	{
 		slug: "chipper",
 		url: "https://support.chippercash.com/en/articles/6127247-what-networks-does-chipper-cash-use-for-crypto-on-chain-transactions",
@@ -440,13 +428,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		match: '"target_currency":"xlm"',
 		what: "Coinone KRW/XLM market ticker",
 	},
-	{
-		slug: "cv-labs",
-		url: "https://www.cvlabs.com/press-releases/cv-labs-unveils-elite-global-cohort-transforming-cross-border-finance",
-		match: "The Stellar x CV Labs Accelerator announces its first cohort",
-		at: "2026-08-18",
-		what: "CV Labs press release: first Stellar x CV Labs Accelerator cohort",
-	},
+
 	{
 		slug: "dune",
 		url: "https://dune.com/docs/data-catalog/stellar/overview",
@@ -544,14 +526,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		at: "2026-03-20",
 		what: "Goldsky changelog, newest Stellar entry",
 	},
-	{
-		slug: "halborn",
-		url: "https://www.halborn.com/audits/lifi/smart-contract-assessment-ed0808",
-		match:
-			"LI.FI engaged Halborn to conduct a security assessment of the LI.FI Stellar execution router",
-		at: "2026-07-28",
-		what: "Halborn audit: LI.FI Stellar execution router",
-	},
+
 	{
 		slug: "houdiniswap",
 		url: "https://docs.houdini.com/overview/coverage-and-economy/chain-tokens-partners",
@@ -954,12 +929,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		at: "2025-05-29",
 		what: "Rain adds native Stellar support (launch announcement)",
 	},
-	{
-		slug: "sava",
-		url: "https://getsava.app/",
-		match: "You can withdraw it with any Stellar wallet that supports Blend",
-		what: "Sava home page",
-	},
+
 	{
 		slug: "scorechain",
 		url: "https://www.scorechain.com/blockchains/stellar",
@@ -1184,5 +1154,81 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		url: "https://zynta.com/",
 		match: "across Solana, Stellar, and Ethereum",
 		what: "Zynta homepage, settlement routing",
+	},
+	// find-active round 3, 2026-12-16: pages a plain fetch matched today.
+	{
+		slug: "fermah-pay",
+		url: "https://docs.fermah.xyz/fermah-pay",
+		match:
+			"live on Stellar mainnet with Circle\u2019s USDC since December 2026",
+		what: "Fermah Pay docs",
+	},
+	{
+		slug: "fonbnk",
+		url: "https://fonbnk.com/",
+		match:
+			"Settle stablecoins and native assets across Base, Ethereum, Solana, Polygon, TON, Celo, Stellar, BNB, Arbitrum, and more.",
+		what: "Fonbnk stablecoin on/off-ramp",
+	},
+	{
+		slug: "fonbnk",
+		url: "https://docs.fonbnk.com/v1.5/endpoints/models.md",
+		match: '"enum":["POLYGON","ETHEREUM","STELLAR"',
+		what: "Fonbnk On-ramp API network enum",
+	},
+	{
+		slug: "gami-labs",
+		url: "https://gamilabsen.substack.com/p/stellar-research-paper",
+		match: "launch of the earnUSDC and earnXLM vaults, curated by Gami Labs",
+		at: "2026-09-14",
+		what: "Gami Labs Stellar research paper (vault launch post)",
+	},
+	{
+		slug: "minah",
+		url: "https://minah.io/",
+		match:
+			"Blockchain-secured issuance and settlement, with every position and coupon recorded on-chain",
+		what: "Minah home page",
+	},
+	{
+		slug: "paychant",
+		url: "https://developer.paychant.com/resources/supported-stablecoins",
+		match: "stellar_usdc",
+		what: "Paychant supported stablecoins (developer docs)",
+	},
+	{
+		slug: "sentora",
+		url: "https://sentora.com/research/articles/stellar-the-blockchain-wall-street-was-quietly-waiting-for",
+		match: "The initial vault is now open for XLM",
+		at: "2026-07-16",
+		what: "Sentora article announcing Stellar-native vaults",
+	},
+	{
+		slug: "shift-markets",
+		url: "https://www.shiftmarkets.com/blog/td-markets-case-study",
+		match: "a rand-pegged stablecoin issued on the Stellar network",
+		at: "2026-11-02",
+		what: "TD Markets case study (ZARC on Stellar)",
+	},
+	{
+		slug: "trustswap",
+		url: "https://blog.team.finance/were-live-on-stellar-create-lock-vest-and-distribute-tokens-on-stellar-no-code-required/",
+		match: "Team Finance now supports the Stellar network.",
+		at: "2026-07-28",
+		what: "Launch post: We're Live on Stellar",
+	},
+	{
+		slug: "tucambio",
+		url: "https://tucambio.app/",
+		match:
+			"Env\u00eda y recibe dinero en segundos usando USDC en la red Stellar.",
+		what: "TuCambio home page and app text",
+	},
+	{
+		slug: "upesa",
+		url: "https://upesa.app/",
+		match:
+			"Built on Stellar blockchain with multi-currency support and enterprise payment rails.",
+		what: "Upesa home page",
 	},
 ];

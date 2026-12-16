@@ -1601,4 +1601,35 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		source:
 			"https://github.com/zenith-protocols/zenex-docs/blob/f7c5d50c19b404b375c2104036e7f7ff3bfee97f/docs/deployments.md",
 	},
+	{
+		// find-active round 3, 2026-12-16, reproduced by a second reader.
+		slug: "fermah-pay",
+		contracts: [
+			{
+				address: "CBRO7DJAORRXIQN2UG4NU57DK2SVIEQAFXC2G5MVX7HYSMMDUAOP3FVX",
+				label: "Fermah Pay prepaid ledger contract (mainnet)",
+				source: "https://docs.fermah.xyz/fermah-pay",
+			},
+			{
+				address: "CDMZYBBUTXSH6PCT42HATBFXDY3YIN5YKIZU4ELR3GLE5ZCUKRLPCFEE",
+				label: "Fermah Pay vault (mainnet)",
+				source: "https://docs.fermah.xyz/fermah-pay",
+			},
+		],
+		source: "https://docs.fermah.xyz/fermah-pay",
+	},
+	{
+		// find-active round 3, 2026-12-16, reproduced by a second reader.
+		slug: "reapp",
+		contracts: [
+			{
+				address: "CCLZEBJXG4YVJEPBCR5F27N733BCK5HQJWZZGB3K54JVODY3VAGP4HWR",
+				label: "Mainnet v2 MandateRegistry 0.4.1",
+				source:
+					"https://github.com/ackrate/ackrate-protocol-contracts/blob/e4a816603794e7e1bb360a118b8f285e47974238/contracts/mainnet-v2/README.md",
+			},
+		],
+		source:
+			"https://github.com/ackrate/ackrate-protocol-contracts/blob/e4a816603794e7e1bb360a118b8f285e47974238/contracts/mainnet-v2/README.md",
+	},
 ];
