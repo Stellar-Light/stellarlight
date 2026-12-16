@@ -264,6 +264,14 @@ describe("launched and alive definitions", () => {
 		expect(at(20, 10)).toBeUndefined();
 		expect(at(10, 20, "Y")).toBeUndefined();
 		expect(at(0, 20)).toBeUndefined();
+		// A rise on an older asset is not a mint of the one the row holds now.
+		expect(
+			issuanceDates([
+				snap("2026-11-24", "X", 100),
+				snap("2026-12-01", "X", 200),
+				snap("2026-12-08", "Y", 50),
+			]).get("p"),
+		).toBeUndefined();
 	});
 	it("scf eras", () => {
 		expect(scfEra(3)).toBe("rounds 1-15");

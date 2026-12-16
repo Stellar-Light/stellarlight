@@ -21,7 +21,6 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
-import { ONCHAIN_SEEDS } from "../../src/data/onchain-contracts";
 import { OPERATING_PAGES } from "../../src/data/operating-pages";
 import {
 	instanceKey,
@@ -34,6 +33,7 @@ import {
 	lifecycleMetrics,
 	type Snapshot,
 	type SnapshotRow,
+	TOKEN_KINDS,
 } from "../../src/lib/lifecycle-metrics";
 import { onchainReadingOf } from "../../src/lib/onchain-use";
 import { NON_PROJECT_CATEGORIES } from "../../src/lib/project-types";
@@ -493,16 +493,9 @@ async function main() {
 	);
 	// A token contract's events are holders moving it: mark them so the active
 	// rule never reads a transfer as the project acting.
-	const tokens = new Map(
-		ONCHAIN_SEEDS.flatMap((x) =>
-			(x.contracts ?? []).flatMap((c) =>
-				c.token ? [[c.address, c.token] as const] : [],
-			),
-		),
-	);
 	for (const r of rows)
 		for (const c of r.onchain?.contracts ?? []) {
-			const t = tokens.get(c.id);
+			const t = TOKEN_KINDS.get(c.id);
 			if (t) c.token = t;
 		}
 	const writes = await contractWriteDates(rows.filter(isLaunched));

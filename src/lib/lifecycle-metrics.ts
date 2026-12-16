@@ -11,6 +11,7 @@
  * data yet says when it will.
  */
 
+import { ONCHAIN_SEEDS } from "../data/onchain-contracts";
 import {
 	type OnchainReading,
 	type OnchainUseReport,
@@ -108,6 +109,17 @@ const inWindow = (at: string | null | undefined, date: string) => {
 	return d >= 0 && d <= ACTIVE_WINDOW_DAYS;
 };
 
+/** Token contracts named in the seeds (SAC or SEP-41), by address. Read here
+ * rather than from the stored reading so snapshots written before the mark
+ * existed are judged by the same rule. */
+export const TOKEN_KINDS: ReadonlyMap<string, "sac" | "sep41"> = new Map(
+	ONCHAIN_SEEDS.flatMap((x) =>
+		(x.contracts ?? []).flatMap((c) =>
+			c.token ? [[c.address, c.token] as const] : [],
+		),
+	),
+);
+
 /** What shows a project active. A status check is not here: its date is
  * when a lane or a curator read the project, not when it was used. */
 export type ActiveBy =
@@ -136,7 +148,7 @@ export function activeEvidence(
 	if (inWindow(p.lastActivity, date) && p.lastActivity)
 		dated.push(["repoCommit", p.lastActivity.slice(0, 10)]);
 	const events = (p.onchain?.contracts ?? [])
-		.filter((c) => !c.token)
+		.filter((c) => !(c.token ?? TOKEN_KINDS.get(c.id)))
 		.map((c) => c.lastEventAt)
 		.filter((at): at is string => inWindow(at, date))
 		.sort();
@@ -187,17 +199,16 @@ export function issuanceDates(snapshots: Snapshot[]): Map<string, string> {
 		}
 	const out = new Map<string, string>();
 	for (const [slug, list] of seen)
-		for (let i = list.length - 1; i > 0; i--)
-			// A rise counts only between two readings of the same asset, from a
-			// supply above zero: a changed seed or a failed read is not a mint.
-			if (
-				list[i][2] === list[i - 1][2] &&
-				list[i - 1][1] > 0 &&
-				list[i][1] > list[i - 1][1]
-			) {
+		for (let i = list.length - 1; i > 0; i--) {
+			// Only readings of the asset the row holds now: a changed seed is
+			// not a mint, so stop at the change.
+			if (list[i][2] !== list[i - 1][2]) break;
+			// From a supply above zero: a failed read is not a mint either.
+			if (list[i - 1][1] > 0 && list[i][1] > list[i - 1][1]) {
 				out.set(slug, list[i][0]);
 				break;
 			}
+		}
 	return out;
 }
 

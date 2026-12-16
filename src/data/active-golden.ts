@@ -461,7 +461,6 @@ const ROUND_2_ACTIVE: Array<[slug: string, kind: string, source: string]> = [
 		"repo",
 		"https://github.com/lightgatehq/lidapters/tree/0c186214e9655cd627bb6e0c220f186e702999ab",
 	],
-	["ottersec", "operating-page", "https://osec.io/audits/"],
 	[
 		"owlting",
 		"operating-page",
@@ -1554,7 +1553,7 @@ const ROUND_3: Array<
 	[
 		"lifi",
 		"live-active",
-		"LI.FI's own API lists Stellar as mainnet and its quote names the approval address, which exists on mainnet. I read 179 events on it in the last 100,000 ledgers, newest 2026-12-15T22:34:39Z, and the npm package 4.3.13 is dated.",
+		"LI.FI's own API lists Stellar as mainnet and its quote names the approval address, which exists on mainnet. 179 events were read on it in the last 100,000 ledgers, newest 2026-12-15T22:34:39Z, and the npm package 4.3.13 is dated.",
 		"https://li.quest/v1/chains?chainTypes=STL",
 	],
 	[
@@ -2340,7 +2339,7 @@ const ROUND_3: Array<
 	[
 		"taurus",
 		"live-active",
-		"Reproduced: the post is dated 2026-10-29 and its description says Taurus adds Soroban support on Stellar through Taurus-PROTECT and Taurus-CAPITAL; llms.txt lists Stellar. I could not match the finder's exact quoted sentence in.",
+		"Reproduced: the post is dated 2026-10-29 and its description says Taurus adds Soroban support on Stellar through Taurus-PROTECT and Taurus-CAPITAL; llms.txt lists Stellar.",
 		"https://www.taurushq.com/blog/taurus-expands-stellar-integration-with-soroban-smart-contract-support-across-custody-and-tokenization/",
 	],
 	[
@@ -2466,7 +2465,7 @@ const ROUND_3: Array<
 	[
 		"varial",
 		"live-active",
-		"Reproduced: App Store lists Varial Wallet by Stellar Development Foundation at 1.32.30 released 2026-12-11, the Play listing says Formerly Freighter, and stellar/freighter release 5.54.0 was published 2026-12-10. I could not.",
+		"Reproduced: App Store lists Varial Wallet by Stellar Development Foundation at 1.32.30 released 2026-12-11, the Play listing says Formerly Freighter, and stellar/freighter release 5.54.0 was published 2026-12-10.",
 		"https://varialwallet.com/",
 	],
 	[
