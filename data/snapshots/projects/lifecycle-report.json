@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-16T17:29:16.599Z",
+	"generatedAt": "2026-12-16T18:56:15.503Z",
 	"source": "data/snapshots/projects/*.json.gz",
 	"latestSnapshot": "2026-12-16",
 	"historyStart": "2026-10-02",
@@ -9,32 +9,33 @@
 		"markedLive": "Status Live, on any evidence.",
 		"liveOnStrongEvidence": "Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
 		"observedActive": "Activity we can date within 180 days of the snapshot: a commit in a linked repo, an event from one of its contracts in the weekly on-chain reading (a token contract's events are holders moving it and do not count), a write to one of its contracts' instance state (Soroban RPC), new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count), a new version of its app in the App Store, of its package in a registry or of its GitHub release, read from the store's own record, the company's own page still offering its Stellar product (an exchange, custodian or app with no public code or contracts of its own), an operation sent by one of its own accounts or its asset's issuer (Horizon); never a project whose status is Inactive. DefiLlama TVL of at least $1,000 read within the window and a mainnet deployment seen on chain are listed beside dated evidence but never count on their own. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.",
+		"building": "Not launched yet (status Development or Pre-Release) and still being worked on: the same dated evidence as observedActive, within 180 days of the snapshot. Development says how far along a project is, not whether anyone works on it.",
 		"noActivityData": "Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it."
 	},
 	"groups": {
 		"all": {
 			"listed": 1082,
-			"launched": 794,
-			"markedLive": 652,
-			"liveOnStrongEvidence": 370,
-			"observedActive": 453,
-			"noActivityData": 203
+			"launched": 795,
+			"markedLive": 653,
+			"liveOnStrongEvidence": 371,
+			"observedActive": 454,
+			"noActivityData": 199
 		},
 		"scf": {
-			"listed": 704,
-			"launched": 479,
-			"markedLive": 364,
-			"liveOnStrongEvidence": 210,
-			"observedActive": 249,
-			"noActivityData": 110
+			"listed": 715,
+			"launched": 487,
+			"markedLive": 372,
+			"liveOnStrongEvidence": 213,
+			"observedActive": 255,
+			"noActivityData": 112
 		},
 		"nonScf": {
-			"listed": 378,
-			"launched": 315,
-			"markedLive": 288,
-			"liveOnStrongEvidence": 160,
-			"observedActive": 204,
-			"noActivityData": 93
+			"listed": 367,
+			"launched": 308,
+			"markedLive": 281,
+			"liveOnStrongEvidence": 158,
+			"observedActive": 199,
+			"noActivityData": 87
 		}
 	},
 	"cohorts": {
@@ -60,11 +61,20 @@
 			{
 				"cohort": "rounds 31-45",
 				"listed": 302,
-				"launched": 199,
-				"markedLive": 191,
-				"liveOnStrongEvidence": 105,
-				"observedActive": 148,
+				"launched": 200,
+				"markedLive": 192,
+				"liveOnStrongEvidence": 106,
+				"observedActive": 149,
 				"noActivityData": 30
+			},
+			{
+				"cohort": "rounds 46+",
+				"listed": 11,
+				"launched": 7,
+				"markedLive": 7,
+				"liveOnStrongEvidence": 2,
+				"observedActive": 5,
+				"noActivityData": 2
 			},
 			{
 				"cohort": "round unknown",
@@ -84,16 +94,16 @@
 				"markedLive": 72,
 				"liveOnStrongEvidence": 38,
 				"observedActive": 37,
-				"noActivityData": 42
+				"noActivityData": 39
 			},
 			{
 				"cohort": "2026",
-				"listed": 287,
-				"launched": 230,
-				"markedLive": 216,
-				"liveOnStrongEvidence": 122,
-				"observedActive": 167,
-				"noActivityData": 51
+				"listed": 276,
+				"launched": 223,
+				"markedLive": 209,
+				"liveOnStrongEvidence": 120,
+				"observedActive": 162,
+				"noActivityData": 48
 			}
 		]
 	},
@@ -3291,15 +3301,15 @@
 	"active": {
 		"asOf": "2026-12-16",
 		"byEvidence": {
-			"repoCommit": 262,
-			"contractEvent": 78,
-			"contractWrite": 94,
+			"repoCommit": 263,
+			"contractEvent": 79,
+			"contractWrite": 95,
 			"assetIssuance": 12,
 			"release": 42,
 			"operatingPage": 127,
 			"accountActivity": 44,
 			"tvl": 12,
-			"mainnetDeployment": 67
+			"mainnetDeployment": 104
 		},
 		"projects": [
 			{
@@ -3409,7 +3419,8 @@
 				"by": [
 					"repoCommit",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-10-31"
 			},
@@ -3432,7 +3443,8 @@
 				"by": [
 					"accountActivity",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-10-28"
 			},
@@ -3468,7 +3480,8 @@
 				"slug": "archax",
 				"by": [
 					"contractWrite",
-					"operatingPage"
+					"operatingPage",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-27"
 			},
@@ -3577,7 +3590,8 @@
 				"slug": "balanced-network",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4089,7 +4103,8 @@
 				"slug": "curve-finance",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4276,7 +4291,8 @@
 			{
 				"slug": "eurau",
 				"by": [
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-08"
 			},
@@ -4307,7 +4323,8 @@
 				"by": [
 					"operatingPage",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4384,7 +4401,8 @@
 			{
 				"slug": "franklin-templeton",
 				"by": [
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4556,7 +4574,8 @@
 				"slug": "humantech",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-08"
 			},
@@ -4612,7 +4631,8 @@
 			{
 				"slug": "janus-henderson",
 				"by": [
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-08-27"
 			},
@@ -4649,7 +4669,8 @@
 				"slug": "k2-lend",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-29"
 			},
@@ -4658,7 +4679,8 @@
 				"by": [
 					"operatingPage",
 					"repoCommit",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4778,7 +4800,8 @@
 				"slug": "layerzero",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -4799,7 +4822,8 @@
 			{
 				"slug": "lend",
 				"by": [
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-13"
 			},
@@ -4892,7 +4916,8 @@
 				"slug": "loop",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-20"
 			},
@@ -4946,7 +4971,8 @@
 			{
 				"slug": "lumexo",
 				"by": [
-					"release"
+					"release",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-03"
 			},
@@ -5066,9 +5092,20 @@
 			{
 				"slug": "moneygram",
 				"by": [
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "moonlight",
+				"by": [
+					"repoCommit",
+					"contractWrite",
+					"contractEvent",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-10-28"
 			},
 			{
 				"slug": "moonpay",
@@ -5443,7 +5480,8 @@
 				"by": [
 					"contractEvent",
 					"contractWrite",
-					"repoCommit"
+					"repoCommit",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -5452,7 +5490,8 @@
 				"by": [
 					"accountActivity",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -5542,7 +5581,8 @@
 				"by": [
 					"contractEvent",
 					"release",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-10-18"
 			},
@@ -5695,7 +5735,8 @@
 				"slug": "seidar",
 				"by": [
 					"repoCommit",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-14"
 			},
@@ -5705,7 +5746,8 @@
 					"contractEvent",
 					"contractWrite",
 					"operatingPage",
-					"tvl"
+					"tvl",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -5805,7 +5847,8 @@
 				"slug": "soroban-domains",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-25"
 			},
@@ -5917,7 +5960,8 @@
 				"slug": "stbl",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -5971,7 +6015,8 @@
 				"slug": "stellar-defi-hub",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6277,7 +6322,8 @@
 				"slug": "tinkazo",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-15"
 			},
@@ -6306,7 +6352,8 @@
 				"slug": "tokeshare",
 				"by": [
 					"operatingPage",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6315,7 +6362,8 @@
 				"by": [
 					"contractEvent",
 					"contractWrite",
-					"operatingPage"
+					"operatingPage",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-11-06"
 			},
@@ -6355,7 +6403,8 @@
 				"by": [
 					"operatingPage",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-07-28"
 			},
@@ -6421,7 +6470,8 @@
 				"slug": "upesa",
 				"by": [
 					"operatingPage",
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6543,7 +6593,8 @@
 				"slug": "vnx",
 				"by": [
 					"operatingPage",
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6604,7 +6655,8 @@
 				"by": [
 					"contractEvent",
 					"contractWrite",
-					"tvl"
+					"tvl",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6620,7 +6672,8 @@
 				"by": [
 					"operatingPage",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6652,7 +6705,8 @@
 				"slug": "xbid-ai",
 				"by": [
 					"contractWrite",
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6717,7 +6771,8 @@
 				"slug": "zarf",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-12"
 			},
@@ -6740,7 +6795,8 @@
 				"slug": "zenith-protocols",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-16"
 			},
@@ -6757,6 +6813,633 @@
 					"operatingPage"
 				],
 				"lastActiveAt": "2026-12-16"
+			}
+		]
+	},
+	"building": {
+		"asOf": "2026-12-16",
+		"byEvidence": {
+			"repoCommit": 84,
+			"contractEvent": 6,
+			"contractWrite": 0,
+			"assetIssuance": 0,
+			"release": 1,
+			"operatingPage": 0,
+			"accountActivity": 0,
+			"tvl": 0,
+			"mainnetDeployment": 10
+		},
+		"projects": [
+			{
+				"slug": "accelar",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-17"
+			},
+			{
+				"slug": "ai-net",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-30"
+			},
+			{
+				"slug": "ai-transparency-token",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-28"
+			},
+			{
+				"slug": "airswift",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-04"
+			},
+			{
+				"slug": "assay",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-06"
+			},
+			{
+				"slug": "axis",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-05"
+			},
+			{
+				"slug": "ballast-re",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-02"
+			},
+			{
+				"slug": "ben-wallet",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "bevor",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-15"
+			},
+			{
+				"slug": "blade",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-13"
+			},
+			{
+				"slug": "btq",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-11"
+			},
+			{
+				"slug": "bwb",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-09"
+			},
+			{
+				"slug": "calimero",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "cards402",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-09"
+			},
+			{
+				"slug": "catlog",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-06"
+			},
+			{
+				"slug": "chats",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-01"
+			},
+			{
+				"slug": "clevercon",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-04"
+			},
+			{
+				"slug": "d-fct",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-23"
+			},
+			{
+				"slug": "dex-tools",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-30"
+			},
+			{
+				"slug": "dia",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "dropzey",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-03"
+			},
+			{
+				"slug": "energypay-tesouro-yield",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-06"
+			},
+			{
+				"slug": "escala",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-08"
+			},
+			{
+				"slug": "for-yield",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-30"
+			},
+			{
+				"slug": "helix",
+				"by": [
+					"repoCommit",
+					"contractEvent",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-04"
+			},
+			{
+				"slug": "highrable",
+				"by": [
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-11-28"
+			},
+			{
+				"slug": "kchng",
+				"by": [
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-04"
+			},
+			{
+				"slug": "kotlin-stellar-sdk",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-25"
+			},
+			{
+				"slug": "kutana",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-20"
+			},
+			{
+				"slug": "latch",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-15"
+			},
+			{
+				"slug": "legasi",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-07-08"
+			},
+			{
+				"slug": "lendoor",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-07"
+			},
+			{
+				"slug": "lumenia",
+				"by": [
+					"repoCommit",
+					"contractEvent",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "lunar-finance",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-17"
+			},
+			{
+				"slug": "lusty",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-08"
+			},
+			{
+				"slug": "meridian-yield",
+				"by": [
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-04"
+			},
+			{
+				"slug": "micopay",
+				"by": [
+					"repoCommit",
+					"contractEvent",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "micro-be",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-16"
+			},
+			{
+				"slug": "microvault",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "mydatacoin",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-03"
+			},
+			{
+				"slug": "mystic",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "neftwerk",
+				"by": [
+					"release"
+				],
+				"lastActiveAt": "2026-10-29"
+			},
+			{
+				"slug": "nila",
+				"by": [
+					"contractEvent",
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-15"
+			},
+			{
+				"slug": "nirvana-labs",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-11"
+			},
+			{
+				"slug": "noether",
+				"by": [
+					"repoCommit",
+					"contractEvent",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-11-24"
+			},
+			{
+				"slug": "nouns",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-12"
+			},
+			{
+				"slug": "nouns-builder-protocol",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-10"
+			},
+			{
+				"slug": "nulucre-agents",
+				"by": [
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-15"
+			},
+			{
+				"slug": "octarine",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-17"
+			},
+			{
+				"slug": "openzeppelin-stellar-privacy-wallet",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-21"
+			},
+			{
+				"slug": "payala",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-12"
+			},
+			{
+				"slug": "pipeline",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-09"
+			},
+			{
+				"slug": "pipeops",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-12"
+			},
+			{
+				"slug": "policywright",
+				"by": [
+					"contractEvent",
+					"repoCommit",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-11"
+			},
+			{
+				"slug": "pollar",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "quietbook",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-07"
+			},
+			{
+				"slug": "quilltip",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-12"
+			},
+			{
+				"slug": "rift",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "sentinel",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-09"
+			},
+			{
+				"slug": "sextant-agent",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-09"
+			},
+			{
+				"slug": "slimepay",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-10"
+			},
+			{
+				"slug": "soroban-contract-source-verification-service",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-15"
+			},
+			{
+				"slug": "soroban-timelock-contract",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-04"
+			},
+			{
+				"slug": "spinach",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-11"
+			},
+			{
+				"slug": "stabble",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-18"
+			},
+			{
+				"slug": "stellar-agent-wallet-skill",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-03"
+			},
+			{
+				"slug": "stellar-confidential-token-sdk",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-06"
+			},
+			{
+				"slug": "stellar-indexer",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-09-10"
+			},
+			{
+				"slug": "stellar-memory",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-06"
+			},
+			{
+				"slug": "stellar-oracle-shield",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-04"
+			},
+			{
+				"slug": "stellar-unity-developer-kit",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-09-17"
+			},
+			{
+				"slug": "stellarpay-x402",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-04"
+			},
+			{
+				"slug": "stellarsight",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-03"
+			},
+			{
+				"slug": "switchly",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-15"
+			},
+			{
+				"slug": "talos",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-25"
+			},
+			{
+				"slug": "teji",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-09-07"
+			},
+			{
+				"slug": "the-strategists",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-06"
+			},
+			{
+				"slug": "tilt-pay",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-29"
+			},
+			{
+				"slug": "truway-yield",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-05"
+			},
+			{
+				"slug": "urbanflip",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-08-16"
+			},
+			{
+				"slug": "wagent",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-12-14"
+			},
+			{
+				"slug": "warpdrive",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-06-29"
+			},
+			{
+				"slug": "yativo",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-10-22"
+			},
+			{
+				"slug": "yieldbackcash",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-04"
+			},
+			{
+				"slug": "zkella",
+				"by": [
+					"repoCommit"
+				],
+				"lastActiveAt": "2026-11-13"
 			}
 		]
 	}
