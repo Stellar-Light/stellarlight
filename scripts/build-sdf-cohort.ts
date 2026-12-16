@@ -108,6 +108,31 @@ const csv = (file: string) =>
 	new Map(
 		parseCsv(readFileSync(join(COHORT, file), "utf8")).map((r) => [r.slug, r]),
 	);
+// The lifecycle report's own answer per project (/api/lifecycle), so the
+// cohort and the lifecycle report never disagree on who is active.
+const lifecycle = JSON.parse(
+	readFileSync("data/snapshots/projects/lifecycle-report.json", "utf8"),
+) as {
+	latestSnapshot: string;
+	active?: {
+		projects: { slug: string; by: string[]; lastActiveAt: string | null }[];
+	};
+	building?: {
+		projects: { slug: string; by: string[]; lastActiveAt: string | null }[];
+	};
+};
+const lifecycleState = new Map<string, CohortProject["lifecycleActive"]>();
+for (const [state, list] of [
+	["building", lifecycle.building?.projects ?? []],
+	["active", lifecycle.active?.projects ?? []],
+] as const)
+	for (const p of list)
+		lifecycleState.set(p.slug, {
+			state,
+			by: p.by,
+			lastActiveAt: p.lastActiveAt,
+		});
+
 const json = <T>(file: string) =>
 	JSON.parse(readFileSync(join(SCF, file), "utf8")) as T;
 
@@ -678,6 +703,11 @@ const projects: CohortProject[] = [...fingerprint.values()]
 					) ?? null),
 			planType: planTypeOf(category),
 			operatingNow: str(f.operating_now),
+			lifecycleActive: lifecycleState.get(f.slug) ?? {
+				state: "quiet",
+				by: [],
+				lastActiveAt: null,
+			},
 			operatingEvidenceDate: str(o.evidence_date),
 			observable: bool(o.strong_channel),
 			productProbe: str(o.product_probe),
@@ -797,10 +827,14 @@ for (const p of projects) {
 	// deployersToExclude and the own accounts are part of the full list
 	for (const a of p.onchainIds.deployersToExclude)
 		if (!team.get(a)?.reasons.includes("deployer"))
-			throw new Error(`${p.slug}: deployer ${a} missing from teamAddressesToExclude`);
+			throw new Error(
+				`${p.slug}: deployer ${a} missing from teamAddressesToExclude`,
+			);
 	for (const a of p.onchainIds.accounts)
 		if (!team.has(a))
-			throw new Error(`${p.slug}: own account ${a} missing from teamAddressesToExclude`);
+			throw new Error(
+				`${p.slug}: own account ${a} missing from teamAddressesToExclude`,
+			);
 }
 for (const s of [
 	...Object.keys(teamAndSearch.teamAddresses),
@@ -959,6 +993,7 @@ const bundle: CohortBundle = {
 		launchAgesCountedTo: RETENTION_ASOF,
 		scfAwards: scfRounds.meta.scfReadAt.slice(0, 10),
 		scfPaid: scfPagesReadAt.slice(0, 10),
+		lifecycleActive: lifecycle.latestSnapshot,
 	},
 	builtAt: new Date().toISOString(),
 	sources: [

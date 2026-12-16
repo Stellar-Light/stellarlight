@@ -100,6 +100,9 @@ export const CONFIDENCE_LEVELS = ["high", "medium", "low"] as const;
 /** How exact a last date is: the day, or only its month (the date is the 1st). */
 export const DATE_PRECISION = ["day", "month"] as const;
 /** SDF's plan's project types, mapped from the directory category. */
+/** The lifecycle report's answer per project (/api/lifecycle). */
+export const LIFECYCLE_STATES = ["active", "building", "quiet"] as const;
+
 export const PLAN_TYPES = [
 	"application",
 	"infrastructure",
@@ -315,6 +318,14 @@ export interface CohortProject {
 	confidenceBasis: string | null;
 	planType: (typeof PLAN_TYPES)[number] | null;
 	operatingNow: string | null;
+	/** The lifecycle report's answer on meta.asOfDates.lifecycleActive
+	 * (/api/lifecycle): active (launched, dated evidence in 180 days),
+	 * building (not launched yet, dated work) or quiet (neither). */
+	lifecycleActive: {
+		state: (typeof LIFECYCLE_STATES)[number];
+		by: string[];
+		lastActiveAt: string | null;
+	};
 	operatingEvidenceDate: string | null;
 	observable: boolean | null;
 	productProbe: string | null;

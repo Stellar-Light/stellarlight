@@ -23,30 +23,12 @@ export type AppRelease =
 
 export const APP_RELEASES: AppRelease[] = [
 	{
-		// BOSS Money, the app Leaf Global's site says it became (seller IDT).
-		slug: "boss-pay",
-		store: "appstore",
-		id: 1169518032,
-		country: "us",
-		source:
-			"https://apps.apple.com/us/app/boss-money-transfer-send-cash/id1169518032",
-	},
-	{
 		// The Coins app, linked from coins.ph; listed in the Philippine store.
 		slug: "coins-ph",
 		store: "appstore",
 		id: 972324049,
 		country: "ph",
 		source: "https://www.coins.ph/",
-	},
-	{
-		// Seller Crebit Pay; the store link is in crebitpay.com's own page code.
-		slug: "crebit-pay",
-		store: "appstore",
-		id: 6755078024,
-		country: "us",
-		source:
-			"https://apps.apple.com/us/app/crebit-fast-global-payments/id6755078024",
 	},
 	{
 		// Both store links are on coindisco.com.
@@ -62,13 +44,6 @@ export const APP_RELEASES: AppRelease[] = [
 		store: "npm",
 		name: "@vottun/stellar-sdk",
 		source: "https://registry.npmjs.org/@vottun/stellar-sdk",
-	},
-	{
-		// Range's API changelog: Stellar is on its Data API coverage page and
-		// its Risk API supported chains.
-		slug: "range",
-		store: "changelog",
-		source: "https://docs.range.org/resources/changelog.md",
 	},
 	// 2026-12-16 find-active round 2: found from each row's own site, docs,
 	// store listing or ledger, then reproduced by a second reader.
@@ -316,13 +291,6 @@ export const APP_RELEASES: AppRelease[] = [
 	},
 	// find-active round 3, 2026-12-16.
 	{
-		slug: "kolan",
-		store: "appstore",
-		id: 6504928290,
-		country: "us",
-		source: "https://itunes.apple.com/lookup?id=6504928290",
-	},
-	{
 		slug: "lantern",
 		store: "appstore",
 		id: 6807381727,
@@ -355,5 +323,51 @@ export const APP_RELEASES: AppRelease[] = [
 		id: 1620597330,
 		country: "us",
 		source: "https://apps.apple.com/app/id1620597330",
+	},
+	// find-active round 4, 2026-12-16: read from each project's own repo,
+	// site or store listing, reproduced by a second reader.
+	{
+		slug: "cryptomate",
+		store: "npm",
+		name: "@cryptomate/moneygram-stellar",
+		source: "https://github.com/crypto-mate/moneygram-stellar",
+	},
+	{
+		slug: "flashback",
+		store: "npm",
+		name: "@flashbacktech/flashbackclient",
+		source: "https://www.npmjs.com/package/@flashbacktech/flashbackclient",
+	},
+	{
+		slug: "policywright",
+		store: "npm",
+		name: "policywright",
+		source: "https://github.com/NectarLabsio/policywright",
+	},
+	{
+		slug: "pollar",
+		store: "npm",
+		name: "@pollar/core",
+		source: "https://github.com/pollar-xyz/pollar",
+	},
+	{
+		// Linked from getsava.app; listed in the Turkish store.
+		slug: "sava",
+		store: "appstore",
+		id: 6836422065,
+		country: "tr",
+		source: "https://apps.apple.com/tr/app/sava-save-in-usdc/id6836422065",
+	},
+	{
+		slug: "stellar-agent-wallet-skill",
+		store: "github",
+		repo: "mpprouter/stellar-agent-wallet-skill",
+		source: "https://github.com/mpprouter/stellar-agent-wallet-skill/releases",
+	},
+	{
+		slug: "stellar-memory",
+		store: "npm",
+		name: "soroban-memory",
+		source: "https://github.com/duraznito16/stellar-memory",
 	},
 ];

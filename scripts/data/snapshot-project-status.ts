@@ -23,6 +23,7 @@ import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import { OPERATING_PAGES } from "../../src/data/operating-pages";
 import { OWN_ACCOUNTS } from "../../src/data/own-accounts";
+import { REPO_NOT_STELLAR } from "../../src/data/repo-not-stellar";
 import {
 	instanceKey,
 	readLedgerEntries,
@@ -461,6 +462,8 @@ async function main() {
 		const c = commits.get(r.slug);
 		if (c && c > (r.lastActivity ?? "")) r.lastActivity = c;
 	}
+	// A company's repos that are not its Stellar product date nothing here.
+	for (const r of rows) if (REPO_NOT_STELLAR[r.slug]) r.lastActivity = null;
 	console.log(
 		`repo commits read: ${commits.size} projects from the repo index`,
 	);

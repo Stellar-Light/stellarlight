@@ -80,4 +80,35 @@ export const OWN_ACCOUNTS: OwnAccount[] = [
 		label: "Warp bridge Stellar account in warp.velo.org's production bundle",
 		source: "https://warp.velo.org/static/js/main.9209d2bb.chunk.js",
 	},
+	// find-active round 4, 2026-12-16.
+	{
+		slug: "asgcard",
+		address: "GAHYHA55RTD2J4LAVJILTNHWMF2H2YVK5QXLQT3CHCJSVET3VRWPOCW6",
+		label: "x402 payTo account its docs name",
+		source: "https://asgcard.dev/docs",
+	},
+	{
+		slug: "catlog",
+		address: "GBOCW6AA2PAHAZJN6DTCMQTKWM3B5W6HM32SRATY5UUOB2IHGJJ6LCFH",
+		label: "USDC settlement account its checkout evidence names",
+		source: "https://github.com/catlog-shop/catlog-transaction-tests",
+	},
+	{
+		slug: "ctx",
+		address: "GC6L6FNPKQWAZOURRLQBMANZS2EPPC7PYDEBZFUYUIKWTA7Q4EMSQY7D",
+		label: "Cards402 treasury named in its discovery file",
+		source: "https://api.cards402.com/v1/.well-known/mpp",
+	},
+	{
+		slug: "nulucre-agents",
+		address: "GCRUBFDANV52JP3URUJ7EZGPZKFEESBTW7T3FV2SJXZZGB6HDNRBWV24",
+		label: "x402 payTo account in its manifest",
+		source: "https://nulucre.com/.well-known/x402.json",
+	},
+	{
+		slug: "sendana",
+		address: "GCGOWY6XZ6PLNP47SNJO2TCTQKNICG2AFV4CQ7VTX4VSI72QWZZZLUK4",
+		label: "sponsor account named in its app bundle",
+		source: "https://app.usesendana.com/",
+	},
 ];
