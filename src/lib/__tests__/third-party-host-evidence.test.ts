@@ -487,7 +487,7 @@ const REGRADED: Record<string, string> = {
 	"kmac-state-machine-template": "Inactive",
 	"kyc-token": "Inactive",
 	"luminary-s-archive": "Inactive",
-	moonlight: "Development",
+	moonlight: "Live",
 	"open-gamefi-sdk": "Inactive",
 	sanctum: "Inactive",
 	sendin: "Inactive",
@@ -516,6 +516,12 @@ const REGRADED_1216: Record<string, string> = {
 	web3dev: "Live",
 };
 
+/** Rows regraded a second time: the entry now starts from the status the
+ * first regrade wrote. Owner call 2026-12-16: Moonlight is live. */
+const REGRADED_TWICE: Record<string, { from: string; day: string }> = {
+	moonlight: { from: "Development", day: "2026-12-16" },
+};
+
 describe("each swept row loses its basis and its source, dated, and keeps its status", () => {
 	it("covers the 35 rows moved to unverified", () => {
 		expect(Object.keys(SWEPT)).toHaveLength(35);
@@ -524,12 +530,14 @@ describe("each swept row loses its basis and its source, dated, and keeps its st
 		it(slug, () => {
 			const fix = STATUS_FIX[slug];
 			if (slug in REGRADED || slug in REGRADED_1216) {
-				const day = slug in REGRADED ? "2026-12-07" : "2026-12-16";
+				const again = REGRADED_TWICE[slug];
+				const day =
+					again?.day ?? (slug in REGRADED ? "2026-12-07" : "2026-12-16");
 				// Read again 2026-12-07: the entry carries what was read, a
 				// person stands behind it, and it writes onto the row the
 				// sweep left (status kept, basis unverified).
 				expect(fix).toMatchObject({
-					from: status,
+					from: again?.from ?? status,
 					to: REGRADED[slug] ?? REGRADED_1216[slug],
 					basis: "human-verified",
 					asOf: day,
@@ -542,7 +550,12 @@ describe("each swept row loses its basis and its source, dated, and keeps its st
 				expect(fix.note).toMatch(new RegExp(day));
 				expect(fix.note).not.toMatch(/Basis withdrawn|[\u2013\u2014\u00b7]/);
 				expect(
-					statusFixHold(fix, { status, statusBasis: "unverified" }),
+					statusFixHold(
+						fix,
+						again
+							? { status: again.from, statusBasis: "human-verified" }
+							: { status, statusBasis: "unverified" },
+					),
 				).toBeNull();
 				// A stamp's note only fills an empty one: dobprotocol replaces
 				// the withdrawn note it carries.
