@@ -87,6 +87,7 @@ export const DEFINITIONS = {
 	liveOnStrongEvidence:
 		"Status Live where the status rests on the product itself (repo activity, on-chain activity, a product integration, a package release or a human check), not on its website answering or on the team's own announcement.",
 	observedActive: `Activity we can date within ${ACTIVE_WINDOW_DAYS} days of the snapshot: a commit in a linked repo, an event from one of its contracts in the weekly on-chain reading (a token contract's events are holders moving it and do not count), a write to one of its contracts' instance state (Soroban RPC), new supply of its asset between two weekly readings (only the issuer can create it; a transfer between holders does not count), a new version of its app in the App Store, of its package in a registry or of its GitHub release, read from the store's own record, the company's own page still offering its Stellar product (an exchange, custodian or app with no public code or contracts of its own), an operation sent by one of its own accounts or its asset's issuer (Horizon); never a project whose status is Inactive. DefiLlama TVL of at least $1,000 read within the window and a mainnet deployment seen on chain are listed beside dated evidence but never count on their own. Snapshots before 2026-11-23 hold no on-chain reading and those before 2026-12-16 no release, account or TVL reading, so earlier days count less.`,
+	building: `Not launched yet (status Development or Pre-Release) and still being worked on: the same dated evidence as observedActive, within ${ACTIVE_WINDOW_DAYS} days of the snapshot. Development says how far along a project is, not whether anyone works on it.`,
 	noActivityData:
 		"Launched, with no linked repo commit and no on-chain activity or deployment on record: alive or not, we cannot observe it.",
 } as const;
@@ -98,6 +99,9 @@ const daysBetween = (a: string, b: string) =>
 export const isLaunched = (p: SnapshotRow) =>
 	p.status === "Live" || (p.status === "Inactive" && p.wasLive === true);
 export const isMarkedLive = (p: SnapshotRow) => p.status === "Live";
+/** Not launched yet: being built, or about to ship. */
+export const isPreLaunch = (p: SnapshotRow) =>
+	p.status === "Development" || p.status === "Pre-Release";
 /** Strong = STRONG_STATUS_BASES, the one list every surface reads. */
 export const isLiveOnStrongEvidence = (p: SnapshotRow) =>
 	p.status === "Live" && isStrongStatusBasis(p.basis);
@@ -293,15 +297,20 @@ export interface LifecycleReport {
 	onchainUse?: OnchainUseReport;
 	/** Every launched project observed active on the latest snapshot, with
 	 * what shows it. Absent on reports written before 2026-12-16. */
-	active?: {
-		asOf: string;
-		byEvidence: Record<ActiveBy, number>;
-		projects: Array<{
-			slug: string;
-			by: ActiveBy[];
-			lastActiveAt: string | null;
-		}>;
-	};
+	active?: EvidenceList;
+	/** Every project not launched yet with dated activity: being built.
+	 * Absent on reports written before 2026-12-17. */
+	building?: EvidenceList;
+}
+
+export interface EvidenceList {
+	asOf: string;
+	byEvidence: Record<ActiveBy, number>;
+	projects: Array<{
+		slug: string;
+		by: ActiveBy[];
+		lastActiveAt: string | null;
+	}>;
 }
 
 /**
@@ -433,11 +442,16 @@ export function lifecycleMetrics(
 			readings,
 		},
 		onchainUse: onchainUse(snaps),
-		active: activeList(rows, latest.date),
+		active: evidenceList(rows, latest.date, isLaunched),
+		building: evidenceList(rows, latest.date, isPreLaunch),
 	};
 }
 
-function activeList(rows: SnapshotRow[], date: string) {
+function evidenceList(
+	rows: SnapshotRow[],
+	date: string,
+	keep: (p: SnapshotRow) => boolean,
+): EvidenceList {
 	const byEvidence: Record<ActiveBy, number> = {
 		repoCommit: 0,
 		contractEvent: 0,
@@ -450,7 +464,7 @@ function activeList(rows: SnapshotRow[], date: string) {
 		mainnetDeployment: 0,
 	};
 	const projects = rows
-		.filter(isLaunched)
+		.filter(keep)
 		.flatMap((p) => {
 			const e = activeEvidence(p, date);
 			if (!e) return [];

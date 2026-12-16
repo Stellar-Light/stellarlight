@@ -31,6 +31,14 @@ export interface ChangelogEntry {
 /** Latest-first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: "2026-12-17",
+		surfaces: ["api"],
+		version: "spec@1.9.185",
+		type: "added",
+		summary:
+			"/api/lifecycle adds a building section: every project not launched yet (Development or Pre-Release) with dated activity within 180 days, by the same evidence as active, with what shows it and the date. Development says how far along a project is; building says someone is still working on it.",
+	},
+	{
 		date: "2026-12-16",
 		surfaces: ["api"],
 		version: "spec@1.9.184",

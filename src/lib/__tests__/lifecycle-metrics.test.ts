@@ -310,6 +310,40 @@ describe("lifecycleMetrics", () => {
 			row({ slug: "f", scf: true, status: "Development" }),
 		],
 	};
+	it("building lists projects not launched yet with dated activity, apart from active", () => {
+		const date = "2026-12-16";
+		const r = lifecycleMetrics([
+			{
+				date,
+				projects: [
+					row({
+						slug: "dev",
+						status: "Development",
+						lastActivity: "2026-12-01",
+					}),
+					row({
+						slug: "pre",
+						status: "Pre-Release",
+						lastRelease: "2026-11-02",
+					}),
+					row({
+						slug: "stalled",
+						status: "Development",
+						lastActivity: "2025-01-01",
+					}),
+					row({ slug: "draft", status: "Draft", lastActivity: "2026-12-01" }),
+					row({ slug: "live", lastActivity: "2026-12-01" }),
+				],
+			},
+		]);
+		expect(r.building?.projects).toEqual([
+			{ slug: "dev", by: ["repoCommit"], lastActiveAt: "2026-12-01" },
+			{ slug: "pre", by: ["release"], lastActiveAt: "2026-11-02" },
+		]);
+		expect(r.building?.byEvidence.repoCommit).toBe(1);
+		expect(r.active?.projects.map((p) => p.slug)).toEqual(["live"]);
+	});
+
 	it("counts groups and cohorts from the latest snapshot", () => {
 		const r = lifecycleMetrics([day0]);
 		expect(r.groups.all).toEqual({
