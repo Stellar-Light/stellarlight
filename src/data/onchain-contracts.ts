@@ -1127,4 +1127,34 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		},
 		source: "https://stellar.wisdomtree.com/.well-known/stellar.toml",
 	},
+	{
+		// Owner, 2026-12-16: LayerZero is live on Stellar. Its deployments
+		// metadata (chainKey stellar, eid 30600, read 2026-12-16) names its
+		// mainnet EndpointV2 and Executor; USDT0 and USDe cross through them.
+		slug: "layerzero",
+		contracts: [
+			{
+				address: "CCQLLRE5JBAWYCW3KTWOIWLMFDUOKROQVZNSALQMGOSXNW3ERUOWTZGK",
+				label: "LayerZero EndpointV2 (Stellar mainnet)",
+			},
+			{
+				address: "CCEGV7LM6X736RQBPUD4F34HBUUR7OANXLPYUEDQWTPTYX36KSPSAJYM",
+				label: "LayerZero Executor (Stellar mainnet)",
+			},
+		],
+		source: "https://metadata.layerzero-api.com/v1/metadata/deployments",
+	},
+	{
+		// Owner, 2026-12-16: Ethena is live on Stellar. USDE from this issuer is
+		// Ethena's USDe bridged as a LayerZero OFT (the stablecoin registry's
+		// entry gives the identity chain); DefiLlama's adapter counts the same
+		// asset for Ethena on Stellar (read 2026-12-16).
+		slug: "ethena",
+		asset: {
+			code: "USDE",
+			issuer: "GDJ5BNU5NN6NQ54D7OX6NQTUYNBZ42CAT33QGM5BIQ2QIYADAC5ICH47",
+		},
+		source:
+			"https://github.com/DefiLlama/peggedassets-server/blob/master/src/adapters/peggedAssets/ethena-usde/index.ts",
+	},
 ];

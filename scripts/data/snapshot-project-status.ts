@@ -18,8 +18,9 @@
 import "../load-env";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { ACTIVE_GOLDEN } from "../../src/data/active-golden";
+import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
+import { OPERATING_PAGES } from "../../src/data/operating-pages";
 import {
 	instanceKey,
 	readLedgerEntries,
@@ -154,6 +155,35 @@ export async function servedProjects(): Promise<{
  * projects without a release for the day and says so: it never aborts the
  * snapshot, because a missing release only undercounts.
  */
+/** The day each listed company's own page last showed its Stellar product:
+ * today when it answers and still carries the text, or its announcement day. */
+export async function operatingPageDates(
+	today: string,
+): Promise<Map<string, string>> {
+	const out = new Map<string, string>();
+	for (const p of OPERATING_PAGES) {
+		try {
+			const r = await fetch(p.url, {
+				headers: { "User-Agent": "stellarlight-snapshot" },
+				signal: AbortSignal.timeout(30_000),
+			});
+			if (!r.ok) throw new Error(`${r.status}`);
+			if (!(await r.text()).includes(p.match)) {
+				console.log(`  operating: ${p.url} no longer carries "${p.match}"`);
+				continue;
+			}
+			const d = p.at ?? today;
+			if (!out.has(p.slug) || d > (out.get(p.slug) as string))
+				out.set(p.slug, d);
+		} catch (e) {
+			console.log(
+				`  operating: ${p.url} could not be read: ${(e as Error).message}`,
+			);
+		}
+	}
+	return out;
+}
+
 export async function releaseDates(): Promise<Map<string, string>> {
 	const out = new Map<string, string>();
 	const keep = (slug: string, at: unknown) => {
@@ -431,6 +461,11 @@ async function main() {
 	console.log(
 		`releases read: ${releases.size} of ${new Set(APP_RELEASES.map((a) => a.slug)).size} listed projects`,
 	);
+	const operating = await operatingPageDates(today);
+	for (const r of rows) r.lastOperatingPage = operating.get(r.slug) ?? null;
+	console.log(
+		`operating pages read: ${operating.size} of ${new Set(OPERATING_PAGES.map((p) => p.slug)).size} listed projects`,
+	);
 	const writes = await contractWriteDates(rows.filter(isLaunched));
 	for (const r of rows) r.lastContractWrite = writes.get(r.slug) ?? null;
 	console.log(`contract writes read: ${writes.size} projects`);
@@ -471,21 +506,32 @@ async function main() {
 				.join(", ")}`,
 		);
 	const bySlug = new Map(rows.map((r) => [r.slug, r]));
-	const misses = ACTIVE_GOLDEN.filter((c) => {
+	// Launched and active, as the report reads them: retention uses both.
+	const verdict = (c: (typeof ACTIVE_GOLDEN)[number]) => {
 		const r = bySlug.get(c.slug);
-		return (
-			!r || (isLaunched(r) && activeEvidence(r, today) !== null) !== c.active
-		);
-	});
+		if (c.notAProject) return r ? "published as a project" : null;
+		if (!r) return "no row";
+		const launched = isLaunched(r);
+		if (c.launched !== undefined && launched !== c.launched)
+			return `launched ${launched}`;
+		const e = launched ? activeEvidence(r, today) : null;
+		return (e !== null) === c.active ? null : JSON.stringify(e);
+	};
+	const misses = ACTIVE_GOLDEN.filter((c) => verdict(c) !== null);
 	console.log(
 		`  active golden: ${ACTIVE_GOLDEN.length - misses.length} of ${ACTIVE_GOLDEN.length} agree`,
 	);
-	for (const c of misses) {
-		const r = bySlug.get(c.slug);
+	for (const rule of Object.keys(GOLDEN_RULES)) {
+		const cases = ACTIVE_GOLDEN.filter((c) => c.rule === rule);
+		const bad = cases.filter((c) => misses.includes(c)).map((c) => c.slug);
 		console.log(
-			`    MISS ${c.slug}: expected ${c.active ? "active" : "not active"}, rule says ${r ? JSON.stringify(activeEvidence(r, today)) : "no row"} (${c.why})`,
+			`    rule ${rule}: ${cases.length - bad.length} of ${cases.length}${bad.length ? ` (misses ${bad.join(", ")})` : ""}`,
 		);
 	}
+	for (const c of misses)
+		console.log(
+			`    MISS ${c.slug}: expected ${c.launched === false ? "not launched, " : ""}${c.active ? "active" : "not active"}, rule says ${verdict(c)} (${c.why})`,
+		);
 	const use = report.onchainUse;
 	if (use)
 		console.log(

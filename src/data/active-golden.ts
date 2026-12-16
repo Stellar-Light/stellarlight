@@ -5,9 +5,44 @@
  * each miss. A miss means the rule or our links are wrong, never the case.
  * Add a case whenever a call is corrected, with who decided it and on what.
  */
+/**
+ * The rules the cases pin, each learned from a mistake we made. A rule with no
+ * case is a wish: every rule names the case that caught it.
+ */
+export const GOLDEN_RULES = {
+	"token-move":
+		"Anyone holding a token can move it: a transfer is not the project acting. New supply or an operation the issuer sends is. (BRL kept moving after nTokens discontinued it.)",
+	"inactive-wins":
+		"A status a person set to Inactive is not reversed by any signal. (Skyhitz, Orbit.)",
+	"tvl-alone":
+		"Money sitting in a contract does not make a project active on its own. (DeFa, untouched since May.)",
+	"quiet-company":
+		"A live company's asset is active when its issuer acts, however little the token moves. (Franklin's gBENJI, WisdomTree.)",
+	"launch-needs-product":
+		"Launched needs a shipped product: a released app, a working web app or a mainnet deployment. An imported or unverified status is not evidence, and commits on an unshipped product are development. (Ben Wallet, Live since the Lumen Loop import.)",
+	"dead-site":
+		"A product whose domain is gone, parked or serving a starter template is not active. (Spatium, Freelii, Sorosan.)",
+	"not-a-project":
+		"Education and content channels are not projects: never published as one, never launched or active. (Hi Fifo, Roberto Sanz.)",
+	"operating-company":
+		"A company running its Stellar product without public code or contracts of its own (an exchange, a custodian, a neobank, an app on others' contracts) is active while its own pages offer the product. Looking only at repos and contracts missed them. (Bitso, Fireblocks.)",
+	"live-on-stellar":
+		"No proof on record does not mean not on Stellar: a big protocol or company live on Stellar is launched, and the work is finding its proof. (Curve, Ethena, LayerZero, Fireblocks.)",
+	"eventless-use":
+		"Use that emits no event still writes contract state. (Lightecho.)",
+} as const;
+export type GoldenRule = keyof typeof GOLDEN_RULES;
+
 export interface ActiveGoldenCase {
 	slug: string;
 	active: boolean;
+	/** Whether it ever shipped a product: set where the answer is known, since
+	 * a wrong one moves every retention denominator. */
+	launched?: boolean;
+	/** Not a project at all: it must not be published as one. */
+	notAProject?: true;
+	/** The rule this case pins, when it pins one. */
+	rule?: GoldenRule;
 	why: string;
 	/** The primary source the answer rests on, when one page shows it. */
 	source?: string;
@@ -18,6 +53,8 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "franklin-templeton",
 		active: true,
+		launched: true,
+		rule: "quiet-company",
 		why: "Franklin Templeton runs its fund tokens on Stellar; a fund token can sit still for weeks (owner, 2026-12-15).",
 	},
 	{
@@ -28,6 +65,8 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "wisdomtree",
 		active: true,
+		launched: true,
+		rule: "quiet-company",
 		why: "WisdomTree issues its USD token on Stellar (owner, 2026-12-15).",
 	},
 	{
@@ -58,6 +97,8 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "curve-finance",
 		active: true,
+		launched: true,
+		rule: "live-on-stellar",
 		why: "About $1.5M locked on Stellar per DefiLlama (owner: live on Stellar, 2026-12-16).",
 	},
 	{
@@ -78,6 +119,8 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "stable-sea",
 		active: true,
+		launched: true,
+		rule: "operating-company",
 		why: "Stable Sea Terminal added Stellar on 2026-12-15: USDC on Stellar into WisdomTree's tokenized funds and back (owner, 2026-12-16).",
 		source:
 			"https://www.stablesea.com/blog/stable-sea-terminal-adds-native-stellar-support-letting-institutions-move-from-usdc-to-tokenized-money-market-funds-onchain",
@@ -99,11 +142,15 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "brl",
 		active: false,
+		launched: true,
+		rule: "token-move",
 		why: "nTokens' own site says the BRL token is discontinued, with no redemption for reais after 1 Jan 2026; holders still move it.",
 	},
 	{
 		slug: "fxdao",
 		active: false,
+		launched: true,
+		rule: "token-move",
 		why: "USDx, EURx and GBPx still move between holders; the project is not operating (owner, 2026-12-15).",
 	},
 	{
@@ -125,27 +172,32 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "skyhitz",
 		active: false,
+		rule: "inactive-wins",
 		why: "Marked Inactive after a check; a contract event later does not reverse that.",
 	},
 	{
 		slug: "orbitcdp",
 		active: false,
+		rule: "inactive-wins",
 		why: "Marked Inactive after a check; a repo commit later does not reverse that.",
 	},
 	// From our notes, 2026-12-16. Owner calls on the FxDAO coins.
 	{
 		slug: "usdx",
 		active: false,
+		rule: "token-move",
 		why: "Holders still move USDx; FxDAO is not operating (owner, 2026-12-15).",
 	},
 	{
 		slug: "eurx",
 		active: false,
+		rule: "token-move",
 		why: "Holders still move EURx; FxDAO is not operating (owner, 2026-12-15).",
 	},
 	{
 		slug: "gbpx",
 		active: false,
+		rule: "token-move",
 		why: "Holders still move GBPx; FxDAO is not operating (owner, 2026-12-15).",
 	},
 	// From our find-active check of 2026-12-15: each found by one model and
@@ -285,6 +337,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "lightecho",
 		active: true,
+		rule: "eventless-use",
 		why: "Our check of 2026-12-15 found contract activity on 2026-11-24: Lightecho oracle, PRODUCTION base XLM.",
 		source:
 			"https://github.com/bp-ventures/lightecho-stellar-oracle/blob/08a6e45605/README.md",
@@ -305,8 +358,10 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "lumenswap",
 		active: true,
-		why: "Our check of 2026-12-15 found repo activity on 2024-06-02: swap-contract.",
-		source: "https://github.com/lumenswap/swap-contract",
+		launched: true,
+		rule: "operating-company",
+		why: "Its swap app answers on lumenswap.io (read 2026-12-16). LSP trades do not count: anyone can trade a token.",
+		source: "https://lumenswap.io/swap",
 	},
 	{
 		slug: "matrixdock",
@@ -526,6 +581,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "defa-invoicemate",
 		active: false,
+		rule: "tvl-alone",
 		why: "The newest activity our check of 2026-12-15 found is 2026-05-06 (contract: DEFA_LP_M_TOKEN_CONTRACT_ID (Medium Risk Pool)), over 180 days old.",
 		source: "https://app.imdefa.com/",
 	},
@@ -550,6 +606,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "freelii",
 		active: false,
+		rule: "dead-site",
 		why: "The newest activity our check of 2026-12-15 found is 2025-07-28 (repo: Freelii core (USDC business bank account)), over 180 days old.",
 		source: "https://github.com/freelii/freelii-core",
 	},
@@ -778,6 +835,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "spatium",
 		active: false,
+		rule: "dead-site",
 		why: "Our availability check of 2026-11-11: The operator's domain no longer resolves: spatium.net has no address record. Its last archived copy (2025-04-04), which links the record's X handle, offered a Bitcoin wallet and a wallet SDK and links no store listing.",
 		source: "https://spatium.net/",
 	},
@@ -802,7 +860,96 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "ben-wallet",
 		active: false,
+		launched: false,
+		rule: "launch-needs-product",
 		why: "Our availability check of 2026-11-11: The docs say early Android builds ship as APKs under GitHub Releases, and no wallet release is published there; myben.xyz is a pre-launch waitlist ('Almost there! .. we'll let you know when it's ready'), with no app yet.",
 		source: "https://myben.gitbook.io/ben-platform/releases.md",
+	},
+	// The 11 rows Live on an unverified basis, read 2026-12-16.
+	{
+		slug: "sorosan",
+		active: false,
+		rule: "dead-site",
+		why: "sorosan-dapp.vercel.app serves the Next.js starter page, and its repos were last pushed in Feb 2024 (read 2026-12-16).",
+		source: "https://github.com/Sorosan",
+	},
+	{
+		slug: "lumenshade",
+		active: false,
+		launched: false,
+		rule: "launch-needs-product",
+		why: "Its website on record is its SCF page and its GitHub org has no public repos: no shipped product (read 2026-12-16).",
+		source: "https://github.com/amonprivacy",
+	},
+	{
+		slug: "posted-app",
+		active: false,
+		rule: "dead-site",
+		why: "posted.app is a parked domain (read 2026-12-16).",
+		source: "http://posted.app/",
+	},
+	{
+		slug: "stellar-pulse",
+		active: false,
+		rule: "dead-site",
+		why: "stellarpulse.app does not answer over https or http (read 2026-12-16).",
+		source: "https://stellarpulse.app/",
+	},
+	{
+		slug: "hi-fifo",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "A YouTube education channel, not a project (owner, 2026-12-16).",
+	},
+	{
+		slug: "roberto-sanz",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "A YouTube education playlist, not a project (owner, 2026-12-16).",
+	},
+	{
+		slug: "roberto-sanz-criptomonedas",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "A Spanish-language YouTube education channel, not a project (owner, 2026-12-16).",
+	},
+	// Owner calls, 2026-12-16: live on Stellar, each measured its own way.
+	{
+		slug: "bitso",
+		active: true,
+		launched: true,
+		rule: "operating-company",
+		why: "Bitso offers USDC deposits and withdrawals on Stellar on its own page; a private exchange shows no code (owner, 2026-12-16).",
+		source: "https://bitso.com/blog/usdc-stellar/",
+	},
+	{
+		slug: "fireblocks",
+		active: true,
+		launched: true,
+		rule: "operating-company",
+		why: "Fireblocks supports Stellar for custody: its supported-assets page lists XLM (owner: live on Stellar, 2026-12-16).",
+		source: "https://www.fireblocks.com/supported-assets",
+	},
+	{
+		slug: "layerzero",
+		active: true,
+		launched: true,
+		rule: "live-on-stellar",
+		why: "LayerZero's endpoint on Stellar carries USDT0 and USDe across chains (owner: live on Stellar, 2026-12-16).",
+		source: "https://metadata.layerzero-api.com/v1/metadata/deployments",
+	},
+	{
+		slug: "ethena",
+		active: true,
+		launched: true,
+		rule: "live-on-stellar",
+		why: "About $605k of USDe on Stellar, with new supply bridged in on 2026-11-07, 2026-11-20 and 2026-11-21 (owner: live on Stellar, 2026-12-16).",
+		source: "https://stablecoins.llama.fi/stablecoin/146",
 	},
 ];

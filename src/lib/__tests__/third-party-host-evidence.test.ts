@@ -502,6 +502,20 @@ const REGRADED: Record<string, string> = {
 	"stellar-nest": "Inactive",
 };
 
+/** Read again 2026-12-16 (owner calls): Ben Wallet never shipped, and the
+ * YouTube channels and Web3dev's Discord are education content, not
+ * projects; the rest were read again and carry what was found. */
+const REGRADED_1216: Record<string, string> = {
+	"ben-wallet": "Development",
+	"hi-fifo": "Draft",
+	"roberto-sanz": "Draft",
+	"roberto-sanz-criptomonedas": "Draft",
+	"stellar-qt-sdk": "Inactive",
+	lumenshade: "Development",
+	teken: "Development",
+	web3dev: "Draft",
+};
+
 describe("each swept row loses its basis and its source, dated, and keeps its status", () => {
 	it("covers the 35 rows moved to unverified", () => {
 		expect(Object.keys(SWEPT)).toHaveLength(35);
@@ -509,22 +523,23 @@ describe("each swept row loses its basis and its source, dated, and keeps its st
 	for (const [slug, [status, basis, source, host]] of Object.entries(SWEPT))
 		it(slug, () => {
 			const fix = STATUS_FIX[slug];
-			if (slug in REGRADED) {
+			if (slug in REGRADED || slug in REGRADED_1216) {
+				const day = slug in REGRADED ? "2026-12-07" : "2026-12-16";
 				// Read again 2026-12-07: the entry carries what was read, a
 				// person stands behind it, and it writes onto the row the
 				// sweep left (status kept, basis unverified).
 				expect(fix).toMatchObject({
 					from: status,
-					to: REGRADED[slug],
+					to: REGRADED[slug] ?? REGRADED_1216[slug],
 					basis: "human-verified",
-					asOf: "2026-12-07",
+					asOf: day,
 				});
 				// The stored source stays retracted, and the new one is not it,
 				// so the retract (which runs first) never nulls the new source.
 				expect(STATUS_SOURCE_RETRACT[slug]).toBe(source);
 				expect(fix.sourceUrl).toBeTruthy();
 				expect(fix.sourceUrl).not.toBe(source);
-				expect(fix.note).toMatch(/2026-12-07/);
+				expect(fix.note).toMatch(new RegExp(day));
 				expect(fix.note).not.toMatch(/Basis withdrawn|[\u2013\u2014\u00b7]/);
 				expect(
 					statusFixHold(fix, { status, statusBasis: "unverified" }),

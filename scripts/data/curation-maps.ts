@@ -3056,14 +3056,16 @@ export const STATUS_FIX: Record<
 	// site-liveness, and a timeout is no verdict either way — so the basis
 	// drops to unverified and the source is the newest dated thing actually
 	// observed (a Wayback capture), never the label's own claim.
+	// 2026-12-16, owner-approved: read again, still no answer on either port.
+	// The 2026-09-14 reading: the host resolved (143.198.244.116) but ports 80
+	// and 443 timed out; the newest Wayback 200 was 2025-10-13.
 	"stellar-pulse": {
 		from: "Live",
-		to: "Live",
-		asOf: "2026-09-14",
-		sourceUrl:
-			"https://web.archive.org/web/20251013160228/https://stellarpulse.app/",
-		basis: "unverified",
-		note: "Downgrade 2026-09-14: stellarpulse.app resolves (143.198.244.116) but ports 80/443 do not answer (connect timeout), so liveness could not be observed; the newest Wayback 200 is 2025-10-13 (a client-rendered shell titled 'StellarPulse — Offers clarity on the open source Stellar'); the domain is still held by its registrant (RDAP: registered 2023-02-04, expires 2027-02-04); no repo or package matches the product. Basis source-inherited → unverified; a human should decide whether the label is still Live.",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://stellarpulse.app/",
+		note: "stellarpulse.app answers neither https nor http, as on 2026-09-14; the newest archived copy is from 2025-10-13. Read 2026-12-16, owner-approved.",
 	},
 	feeprime: {
 		from: "Live",
@@ -3327,10 +3329,34 @@ export const STATUS_FIX: Record<
 		wasLive: false,
 		note: "Its repository (astroband/astrocore) was last committed 2019-09-20, and its README calls it a work in progress. Read 2026-12-07.",
 	},
-	"ben-wallet": hostBasisWithdrawn(
-		"Live",
-		"its GitBook docs (gitbook.io) answering",
-	),
+	// 2026-12-16, owner-approved: Live on an unverified basis with no product behind it.
+	sorosan: {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://sorosan-dapp.vercel.app/",
+		note: "sorosan-dapp.vercel.app serves the Next.js starter page, and the Sorosan organization's repositories were last pushed 2024-02-23. Read 2026-12-16, owner-approved.",
+	},
+	"posted-app": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "http://posted.app/",
+		note: "posted.app serves a parked page that shows only its own name. Read 2026-12-16, owner-approved.",
+	},
+	// 2026-12-16, owner-approved: its basis was withdrawn on 2026-11-12 but the
+	// status stayed Live; no app has shipped and the team is still building.
+	"ben-wallet": {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://myben.gitbook.io/ben-platform/releases.md",
+		note: "No wallet release is published: the docs say early Android builds ship as APKs under GitHub Releases, and none is there; myben.xyz is a pre-launch waitlist. The org's repos were pushed through 2026-12-10, read 2026-12-16.",
+		wasLive: false,
+	},
 	constellation: {
 		from: "Live",
 		to: "Inactive",
@@ -3358,10 +3384,15 @@ export const STATUS_FIX: Record<
 		replaceNote: true,
 		note: "Its own site, dobprotocol.com, lists assets live on Stellar mainnet that pay out in USDC. Read 2026-12-07.",
 	},
-	"hi-fifo": hostBasisWithdrawn(
-		"Live",
-		"its YouTube channel page (youtube.com) answering",
-	),
+	"hi-fifo": {
+		from: "Live",
+		to: "Draft",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://www.youtube.com/@hififo/about",
+		wasLive: false,
+		note: "Education content (a YouTube channel), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+	},
 	"ios-mac-stellar-sdk": hostBasisWithdrawn(
 		"Live",
 		"its GitHub repository page (github.com) answering",
@@ -3393,11 +3424,15 @@ export const STATUS_FIX: Record<
 		wasLive: false,
 		note: "Its repository was last committed 2024-04-18. Read 2026-12-07.",
 	},
-	lumenshade: hostBasisWithdrawn(
-		"Live",
-		"the stellar.toml at communityfund.stellar.org, the origin of its SCF project page (the fund's own sample, with a testnet passphrase and the fund's accounts)",
-		true,
-	),
+	lumenshade: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/amonprivacy",
+		wasLive: false,
+		note: "Its website on record is its SCF page and its GitHub organization has no public repositories: no product has shipped. Read 2026-12-16, owner-approved.",
+	},
 	"luminary-s-archive": {
 		from: "Live",
 		to: "Inactive",
@@ -3429,14 +3464,24 @@ export const STATUS_FIX: Record<
 		wasLive: false,
 		note: "Its repository was last committed 2025-03-21. Read 2026-12-07.",
 	},
-	"roberto-sanz": hostBasisWithdrawn(
-		"Live",
-		"a YouTube video page (youtube.com) answering",
-	),
-	"roberto-sanz-criptomonedas": hostBasisWithdrawn(
-		"Live",
-		"its YouTube channel page (youtube.com) answering",
-	),
+	"roberto-sanz": {
+		from: "Live",
+		to: "Draft",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://www.youtube.com/@RobertoSanzCriptomonedas/about",
+		wasLive: false,
+		note: "Education content (a YouTube playlist), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+	},
+	"roberto-sanz-criptomonedas": {
+		from: "Live",
+		to: "Draft",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://www.youtube.com/@RobertoSanzCriptomonedas/about",
+		wasLive: false,
+		note: "Education content (a YouTube channel), not a project: owner verdict 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+	},
 	sanctum: {
 		from: "Live",
 		to: "Inactive",
@@ -3533,10 +3578,15 @@ export const STATUS_FIX: Record<
 	),
 	// stellar-qt-sdk's website is a thread on galactictalk.org, a forum the
 	// galactictalk row runs, so the host list cannot carry it: fixed per row.
-	"stellar-qt-sdk": hostBasisWithdrawn(
-		"Live",
-		"a thread on galactictalk.org, the forum another directory project (galactictalk) runs, answering",
-	),
+	"stellar-qt-sdk": {
+		from: "Live",
+		to: "Inactive",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/bnogalm/stellarqtsdk/commits",
+		wasLive: true,
+		note: "An open-source C++ and Qt library that shipped; its repository's last commit is 2025-04-11. Read 2026-12-16, owner-approved.",
+	},
 	"stellar-nest": {
 		from: "Live",
 		to: "Inactive",
@@ -3547,14 +3597,24 @@ export const STATUS_FIX: Record<
 		wasLive: false,
 		note: "Its repository was last committed 2025-04-11. Read 2026-12-07.",
 	},
-	teken: hostBasisWithdrawn(
-		"Live",
-		"its GitHub repository page (github.com) answering",
-	),
-	web3dev: hostBasisWithdrawn(
-		"Live",
-		"its Discord invite page (discord.com) answering",
-	),
+	teken: {
+		from: "Live",
+		to: "Development",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://github.com/moonbite-gmbh/soroban-multisig-contracts",
+		wasLive: false,
+		note: "The only public repository is its multisig contract (pushed 2026-06-17); the multisig UI repository is gone and no app or site for Teken was found. Read 2026-12-16, owner-approved.",
+	},
+	web3dev: {
+		from: "Live",
+		to: "Draft",
+		basis: "human-verified",
+		asOf: "2026-12-16",
+		sourceUrl: "https://discord.com/api/v10/invites/web3dev",
+		wasLive: false,
+		note: "Education content (a Discord community that teaches Web3 development), not a project: owner-approved 2026-12-16. Kept as a hidden record, out of the directory and its counts.",
+	},
 	// Owner call 2026-12-07: two Live rows whose status rested on a site that
 	// no longer answers. stellarscam.report has timed out on 109 runs of the
 	// daily link check; its last archived page (2020-11-01) called itself a

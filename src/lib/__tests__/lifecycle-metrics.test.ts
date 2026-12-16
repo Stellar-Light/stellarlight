@@ -107,6 +107,17 @@ describe("launched and alive definitions", () => {
 			lastActiveAt: "2026-11-30",
 		});
 		expect(isObservedActive(row({ lastRelease: "2026-06-16" }), d)).toBe(false);
+		// A company's own page offering its Stellar product (Bitso, Fireblocks).
+		expect(activeEvidence(row({ lastOperatingPage: "2026-12-14" }), d)).toEqual({
+			by: ["operatingPage"],
+			lastActiveAt: "2026-12-14",
+		});
+		expect(
+			activeEvidence(
+				row({ lastOperatingPage: "2026-12-14", status: "Inactive" }),
+				d,
+			),
+		).toBeNull();
 		// An operation the project's own account sent, dated.
 		expect(
 			activeEvidence(row({ lastAccountActivity: "2026-12-07" }), d),
