@@ -21,6 +21,10 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { ACTIVE_GOLDEN } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import {
+	instanceKey,
+	readLedgerEntries,
+} from "../../src/lib/contract-ownership";
+import {
 	activeEvidence,
 	isLaunched,
 	issuanceDates,
@@ -275,6 +279,43 @@ export async function accountActivityDates(
 	return { dates, read, unread };
 }
 
+/** Per slug, the day its newest contract instance write closed. One
+ * getLedgerEntries pass over every contract the rows hold, then one Horizon
+ * ledger read per distinct newest ledger. Empty when the RPC could not be read:
+ * nothing is claimed. */
+export async function contractWriteDates(
+	rows: SnapshotRow[],
+): Promise<Map<string, string>> {
+	const ids = rows.flatMap((r) =>
+		(r.onchain?.contracts ?? []).map((c) => ({ slug: r.slug, id: c.id })),
+	);
+	const entries = await readLedgerEntries(ids.map((x) => instanceKey(x.id)));
+	if (!entries) {
+		console.log("contract writes: the RPC could not be read, none claimed");
+		return new Map();
+	}
+	const newest = new Map<string, number>();
+	for (const { slug, id } of ids) {
+		const seq = entries.get(instanceKey(id))?.lastModifiedLedgerSeq;
+		if (seq && seq > (newest.get(slug) ?? 0)) newest.set(slug, seq);
+	}
+	const closed = new Map<number, string | null>();
+	const out = new Map<string, string>();
+	for (const [slug, seq] of newest) {
+		if (!closed.has(seq)) {
+			try {
+				const l = await getJson(`https://horizon.stellar.org/ledgers/${seq}`);
+				closed.set(seq, day(l.closed_at));
+			} catch {
+				closed.set(seq, null);
+			}
+		}
+		const at = closed.get(seq);
+		if (at) out.set(slug, at);
+	}
+	return out;
+}
+
 async function listedDates(): Promise<Map<string, string>> {
 	const { getPayload } = await import("payload");
 	const configPromise = (await import("../../src/payload.config")).default;
@@ -370,6 +411,9 @@ async function main() {
 	console.log(
 		`releases read: ${releases.size} of ${new Set(APP_RELEASES.map((a) => a.slug)).size} listed projects`,
 	);
+	const writes = await contractWriteDates(rows.filter(isLaunched));
+	for (const r of rows) r.lastContractWrite = writes.get(r.slug) ?? null;
+	console.log(`contract writes read: ${writes.size} projects`);
 	const issued = issuanceDates([...history, { date: today, projects: rows }]);
 	for (const r of rows) r.lastIssuance = issued.get(r.slug) ?? null;
 	rows.sort((a, b) => a.slug.localeCompare(b.slug));
@@ -409,7 +453,9 @@ async function main() {
 	const bySlug = new Map(rows.map((r) => [r.slug, r]));
 	const misses = ACTIVE_GOLDEN.filter((c) => {
 		const r = bySlug.get(c.slug);
-		return !r || (activeEvidence(r, today) !== null) !== c.active;
+		return (
+			!r || (isLaunched(r) && activeEvidence(r, today) !== null) !== c.active
+		);
 	});
 	console.log(
 		`  active golden: ${ACTIVE_GOLDEN.length - misses.length} of ${ACTIVE_GOLDEN.length} agree`,

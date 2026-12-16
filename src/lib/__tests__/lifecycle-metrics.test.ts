@@ -114,14 +114,21 @@ describe("launched and alive definitions", () => {
 			by: ["accountActivity"],
 			lastActiveAt: "2026-12-07",
 		});
-		// TVL is a state: it counts above the floor, read in the window, and
-		// never dates the activity.
+		// TVL is a state: money left in an untouched contract still shows, so it
+		// backs other evidence and never decides alone.
 		expect(
 			activeEvidence(row({ tvl: 55_000_000, tvlAsOf: "2026-12-14" }), d),
-		).toEqual({
-			by: ["tvl"],
-			lastActiveAt: null,
-		});
+		).toBeNull();
+		expect(
+			activeEvidence(
+				row({
+					tvl: 55_000_000,
+					tvlAsOf: "2026-12-14",
+					lastContractWrite: "2026-11-13",
+				}),
+				d,
+			),
+		).toEqual({ by: ["contractWrite", "tvl"], lastActiveAt: "2026-11-13" });
 		expect(isObservedActive(row({ tvl: 999, tvlAsOf: "2026-12-14" }), d)).toBe(
 			false,
 		);
