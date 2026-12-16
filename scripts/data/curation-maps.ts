@@ -8893,6 +8893,28 @@ export const GITHUB_REPOS_ADD: Record<
 	string,
 	Array<{ owner: string; name: string }>
 > = {
+	// ── 2026-12-16 find-active round 1: each repo found from the row's own
+	// site or org and holding Stellar code, then reproduced by a second
+	// reader (Fable) with its newest commit date. Linked so the repo index
+	// dates these rows' activity.
+	"crypto-link": [{ owner: "crypto-link-payments", name: "crypto-link" }],
+	eara: [{ owner: "LUNARxy", name: "Eara-Stellar-Suite" }],
+	"fermah-pay": [{ owner: "fermah-xyz", name: "fermah-pay-stellar" }],
+	fewticket: [
+		{ owner: "Few-Digital-Services", name: "fewticket-stellar-bridge" },
+	],
+	linq: [
+		{ owner: "Rinku-Labs", name: "linq-stellar" },
+		{ owner: "Rinku-Labs", name: "Linqfrontend" },
+	],
+	proofbridge: [
+		{ owner: "Explore-Beyond-Innovations", name: "proofbridge-contracts" },
+	],
+	stallion: [
+		{ owner: "stallionsassemble", name: "stallion-frontend" },
+		{ owner: "stallionsassemble", name: "stallion-backend" },
+		{ owner: "stallionsassemble", name: "stallion-contract" },
+	],
 	// ── 2026-09-07. Found by reading each row's OWN SITE for the github.com
 	// links it publishes, then requiring the repo to tie back to the row —
 	// never a name search. Of 74 library-typed weak rows with no linked repo,
@@ -9113,6 +9135,8 @@ export const GITHUB_REPOS_SET: Record<
 		orgLogin: "ackrate",
 		repos: [
 			{ owner: "ackrate", name: "ackrate-protocol-contracts" },
+			// 2026-12-16 find-active: REAPP's protocol repo, newest commit 2026-10-06.
+			{ owner: "ackrate", name: "ackrate-protocol" },
 			{ owner: "mks044", name: "reapp-poc" },
 		],
 	},

@@ -43,4 +43,10 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		at: "2026-12-15",
 		what: "Stable Sea's announcement: Stable Sea Terminal supports Stellar, USDC into WisdomTree's tokenized funds and back.",
 	},
+	{
+		slug: "xbull",
+		url: "https://wallet.xbull.io/",
+		match: "The Stellar Pro Wallet",
+		what: "xBull's web wallet (v2, passkeys) answers on its own domain; its build is dated 2026-12-01.",
+	},
 ];
