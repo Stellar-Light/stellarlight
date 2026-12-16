@@ -5207,13 +5207,18 @@ export const STATUS_FIX: Record<
 			"https://www.youtube.com/feeds/videos.xml?channel_id=UCDE_l-fEtKKHfinYKyA67qw",
 		note: "The channel's newest upload is from 2024-06-15 (its YouTube feed, read 2026-12-07).",
 	},
+	// Owner call 2026-12-16: live. The 2026-12-07 read found only the testnet
+	// dashboard; the mainnet contracts were already in the on-chain map.
 	moonlight: {
-		from: "Live",
-		to: "Development",
+		from: "Development",
+		to: "Live",
 		basis: "human-verified",
-		asOf: "2026-12-07",
-		sourceUrl: "https://network-dashboard.fly.storage.tigris.dev/config.js",
-		note: "The network dashboard that moonlightprotocol.io links to runs on testnet: its config sets stellarNetwork to testnet. No mainnet deployment was found. Read 2026-12-07.",
+		asOf: "2026-12-16",
+		sourceUrl:
+			"https://github.com/moonlight-protocol/soroban-core/blob/HEAD/audits/README.md",
+		wasLive: true,
+		replaceNote: true,
+		note: "Live on mainnet (owner call 2026-12-16): its own audits README names the deployed contracts, and four of them were created on mainnet in July 2026 (the on-chain map holds them). Its public network dashboard still points at testnet.",
 	},
 	"net-sdk": hostBasisWithdrawn(
 		"Live",
