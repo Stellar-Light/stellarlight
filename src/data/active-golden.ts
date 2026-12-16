@@ -3008,12 +3008,14 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "anchainai",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2024-06-26 (repo: AnChain.AI Stellar smart contracts catalog (Soroban NFT, SBT, auction, crowdfund), over 180 days old.",
 		source: "https://github.com/anchainai/anchain-stellar-contracts",
 	},
 	{
 		slug: "arcane",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-12-02 (contract: Arcane Stellar Pay private address registry (testnet)), over 180 days old.",
 		source: "https://stellar-pay.arcane.finance/",
 	},
@@ -3027,6 +3029,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "chaincerts",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2024-05-08 (repo: chaincerts-smart-contracts (Soroban vault, VC issuance and deployer contracts)), over 180 days old.",
 		source:
 			"https://github.com/kommitters/chaincerts-smart-contracts/blob/3c47194aa2/README.md",
@@ -3034,6 +3037,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "clear",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2024-07-19 (repo: Clear liquidity pool contract (Soroban)), over 180 days old.",
 		source:
 			"https://github.com/borderless-payments/clear-liquidity-pool-contract",
@@ -3080,6 +3084,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "frost-implementation",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-12-11 (repo: threshold_stellar (FROST threshold signing for Stellar)), over 180 days old.",
 		source:
 			"https://github.com/Fiono11/threshold_stellar/commit/65f7df1ba958c915fa76ade4e80ab2ed507e41c0",
@@ -3087,6 +3092,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "governance-modules-library",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-05-15 (repo: gov-modules-demos), over 180 days old.",
 		source:
 			"https://github.com/BlockScience/gov-modules-demos/blob/571633df29918084abd0b5394e789c2e528ba127/README.md",
@@ -3094,18 +3100,21 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "grantpicks",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-03-10 (repo: GrantPicks), over 180 days old.",
 		source: "https://github.com/PotLock/grantpicks",
 	},
 	{
 		slug: "hedgepay",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-08-31 (repo: stellar_toml), over 180 days old.",
 		source: "https://github.com/hedgepayapp/stellar_toml",
 	},
 	{
 		slug: "hito-wallet",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-01-17 (repo: hito-firmware-rust (Hito hardware wallet firmware, has a Stellar signer module)), over 180 days old.",
 		source:
 			"https://github.com/mishabunte/hito-firmware-rust/tree/c2656bae96/rust-firmware/src/crypto/libcrypt0pro/stellar",
@@ -3119,6 +3128,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "investar",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-04-23 (repo: InveStar Wallet on Stellar (stellar-sdk, Horizon, DEX swap, anchor ramp)), over 180 days old.",
 		source: "https://github.com/farihanrahman/investar/blob/2ff7dff/README.md",
 	},
@@ -3126,6 +3136,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "katagames",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2022-05-27 (repo: experimental-demos (holds a Stellar bridge console demo, tag009/niobe-essai.py)), over 180 days old.",
 		source:
 			"https://github.com/pyved-solution/experimental-demos/blob/6cfae21/tag009/niobe-essai.py",
@@ -3145,18 +3156,21 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "lumen-later",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-02-13 (repo: lumen-later), over 180 days old.",
 		source: "https://github.com/lumenlater/lumen-later",
 	},
 	{
 		slug: "outbounder",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-11-29 (repo: anchor-go (Stellar anchor protocol API client)), over 180 days old.",
 		source: "https://github.com/tryoutbounder/anchor-go/tree/4c4934a34d",
 	},
 	{
 		slug: "perun",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-01-20 (repo: perun-stellar-backend (go-perun backend for Stellar)), over 180 days old.",
 		source:
 			"https://github.com/perun-network/perun-stellar-backend/commit/d4f1eb0e52",
@@ -3179,6 +3193,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "rehoboth",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-04-30 (repo: Easy Escrow SDK), over 180 days old.",
 		source: "https://github.com/Rehoboth-Finance/easy-escrow",
 	},
@@ -3191,12 +3206,14 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "saw",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-05-15 (repo: formal-verso (Formal Verification for Soroban)), over 180 days old.",
 		source: "https://github.com/GaloisInc/formal-verso",
 	},
 	{
 		slug: "siborg",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-12-27 (repo: SiBorg Stellar contracts (Soroban dsponsor suite)), over 180 days old.",
 		source: "https://github.com/siborg-ads/stellar-contracts",
 	},
@@ -3228,6 +3245,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "spydra",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-03-18 (repo: OnchainID for Stellar (Soroban, ERC734/735 in Rust)), over 180 days old.",
 		source: "https://github.com/spydra-tech/onchainid/blob/785e4b9/README.md",
 	},
@@ -3246,12 +3264,14 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "stellar-razor-and-blazor-suite",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-05-18 (repo: Pakana Stellar Razor Components), over 180 days old.",
 		source: "https://github.com/lockb0x-llc/pakana-stellar-razor-components",
 	},
 	{
 		slug: "stellot",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2026-03-02 (repo: Stellot), over 180 days old.",
 		source:
 			"https://github.com/stanbar/stellot/blob/1350c1d13bf425f91375bb9fc4ebb38e2142c65f/web/wrangler.toml",
@@ -3259,6 +3279,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "verseprop",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2025-12-05 (repo: soroban-sc), over 180 days old.",
 		source: "https://github.com/The-Brookes-Project/soroban-sc",
 	},
@@ -3278,12 +3299,14 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 	{
 		slug: "zentra",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2024-01-20 (repo: tide-streaming), over 180 days old.",
 		source: "https://github.com/tosinshada/tide-streaming",
 	},
 	{
 		slug: "zilt",
 		active: false,
+		launched: false,
 		why: "The newest activity our check of 2026-12-15 found is 2024-10-13 (repo: Zilt (mobile money to USDC ramp, Next.js with stellar-sdk)), over 180 days old.",
 		source: "https://github.com/tomrowbo/zilt/blob/27bcbaf/README.md",
 	},
@@ -3449,6 +3472,133 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 		notAProject: true,
 		rule: "not-a-project",
 		why: "dfs.vc home, portfolio and lab pages read 2026-12-15: a venture firm and research lab, no Stellar product offered. GitHub org dfsventures: duluth (newest commit 2026-12-11) is a portfolio management. (owner: list under Community or Content, 2026-12-16)",
+	},
+	{
+		slug: "opengrants",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: opengrants.net is a grants-data standard and API page that lists Stellar Community Fund as a tracked program. Nothing runs on Stellar. (owner: list under Community, 2026-12-16)",
+		source: "https://opengrants.net/",
+	},
+	{
+		slug: "mojoflower",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: mojoflower.io is a software agency page with no mention of Stellar or Soroban. Newest repo push in the org is 2024-07-16. (owner: list under Community, 2026-12-16)",
+		source: "https://mojoflower.io/",
+	},
+	{
+		slug: "blockscience",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: block.science is a research and engineering firm. Its GitHub holds only SCF research notebooks pushed 2026-05-15, no Stellar product. (owner: list under Community, 2026-12-16)",
+		source: "https://block.science/",
+	},
+	{
+		slug: "dfs-labs",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: dfs.vc/lab.html is a venture firm research page with no Stellar mention. (owner: list under Community, 2026-12-16)",
+		source: "https://dfs.vc/lab.html",
+	},
+	{
+		slug: "xcapit",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: xcapit.com presents a development agency with case studies. No Xcapit app is in the App Store and the Google Play id com.xcapit.app answers 404. Its Stellar repos are shelter (last pushed 2025-09-19) and stellar-poc (2025-07-14); the 2026 pushes are on other work. If the row means the old Xcapit wallet, it reads as dead rather than live. (owner: list under Community, 2026-12-16)",
+		source: "https://github.com/xcapit/shelter",
+	},
+	{
+		slug: "edunode",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: edunode.org today titles itself a place to learn blockchain and IT skills with Stellar, Soroban and Ethereum courses. GitHub edunodeorg repos are its website and server. Courses are not projects. (owner: list under Community, 2026-12-16)",
+		source: "https://edunode.org/",
+	},
+	{
+		slug: "nearx",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Confirmed: nearx.com.br is titled as a digital product engineering studio and the nrxschool org holds course repos. A school plus an agency, with no mainnet product of its own found. (owner: list under Community, 2026-12-16)",
+		source: "https://nearx.com.br/",
+	},
+	{
+		slug: "certik",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Confirmed: certik.com shows Stellar only as an ecosystem monitoring grant. An audit and services firm, not a product on Stellar. (owner: list under Community, 2026-12-16)",
+		source: "https://certik.com/",
+	},
+	{
+		slug: "the-aha-company",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Confirmed: theaha.co sells engineering work and lists client deployments run under the clients' names. An agency; its own tools would need their own rows. (owner: list under Community, 2026-12-16)",
+		source: "https://theaha.co/",
+	},
+	{
+		slug: "onboarding-club",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: A builder community, not a product. onboarding.club only serves a login page with no Stellar text. (owner: list under Community, 2026-12-16)",
+		source: "https://github.com/onboardingclub",
+	},
+	{
+		slug: "stake-capital",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: stake.capital presents an investment group and its page has no Stellar, Upshift, vault or curator text. Investors are not projects. (owner: list under Community, 2026-12-16)",
+		source: "https://stake.capital/",
+	},
+	{
+		slug: "cantina",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Cantina is a security vendor. Its one Stellar item is the Aquarius audit competition that ended 18 Jun 2025, read today. No Stellar product of its own. (owner: list under Community, 2026-12-16)",
+		source:
+			"https://cantina.xyz/competitions/990ce947-05da-443e-b397-be38a65f0bff",
+	},
+	{
+		slug: "cheesecake-labs",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Cheesecake Labs is a software agency that builds for clients. Agencies are not projects. (owner: list under Community, 2026-12-16)",
+		source: "https://cheesecakelabs.com/",
+	},
+	{
+		slug: "eqlab",
+		active: false,
+		launched: false,
+		notAProject: true,
+		rule: "not-a-project",
+		why: "find-active round 3, 2026-12-16: Agreed: EQLab is a development studio. Slender's pool is named in the repo's mainnet artifacts and exists, last written 2026-01-13, but slender.fi no longer resolves. Pipeline contracts have commits to 2026-12-03. Track those as their own rows. (owner: list under Community, 2026-12-16)",
+		source: "https://eqlab.io/",
 	},
 	{
 		slug: "easya",
