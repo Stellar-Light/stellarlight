@@ -22,6 +22,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import { OPERATING_PAGES } from "../../src/data/operating-pages";
+import { OWN_ACCOUNTS } from "../../src/data/own-accounts";
 import {
 	instanceKey,
 	readLedgerEntries,
@@ -469,6 +470,11 @@ async function main() {
 		if (!iss) continue;
 		const own = ownAccounts.get(r.slug) ?? [];
 		if (!own.includes(iss)) ownAccounts.set(r.slug, [...own, iss]);
+	}
+	// Accounts a project names as its own that the on-chain map does not hold.
+	for (const a of OWN_ACCOUNTS) {
+		const own = ownAccounts.get(a.slug) ?? [];
+		if (!own.includes(a.address)) ownAccounts.set(a.slug, [...own, a.address]);
 	}
 	const launched = new Map(
 		[...ownAccounts].filter(([slug]) => {

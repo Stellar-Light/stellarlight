@@ -19,16 +19,52 @@ export interface OperatingPage {
 
 export const OPERATING_PAGES: OperatingPage[] = [
 	{
+		slug: "airtm",
+		url: "https://help.airtm.com/en/support/solutions/articles/47001285570-how-to-transfer-usdc-from-billy-wallet-to-airtm-stellar-network-",
+		match: "Network = Stellar",
+		what: "Airtm help article: deposit USDC to Airtm on the Stellar network",
+	},
+	{
+		slug: "ankr",
+		url: "https://www.ankr.com/docs/rpc-service/chains/chains-api/stellar/",
+		match: "Stellar API is available on",
+		what: "Ankr RPC docs: its Stellar API",
+	},
+	{
 		slug: "bitso",
 		url: "https://bitso.com/blog/usdc-stellar/",
 		match: "USDC is Now Available on Stellar",
 		what: "Bitso's own page: send, receive, deposit and withdraw USDC on the Stellar network (published 2026-06-11, updated 2026-07-24).",
 	},
 	{
+		slug: "cex-io",
+		url: "https://trade.cex.io/api/spot/rest-public/get_currencies_info",
+		match: '"currency":"XLM"',
+		what: "CEX.IO spot currencies: XLM deposits and withdrawals",
+	},
+	{
 		slug: "fireblocks",
 		url: "https://www.fireblocks.com/supported-assets",
 		match: "XLM",
 		what: "Fireblocks' supported-assets page lists XLM as a native asset.",
+	},
+	{
+		slug: "ibis",
+		url: "https://docs.usaibis.com/es/glosario/networks-and-stablecoins",
+		match: "Stellar</td>",
+		what: "Ibis docs: the networks its stablecoins run on, Stellar among them",
+	},
+	{
+		slug: "interlinked",
+		url: "https://inl.one/",
+		match: "committed through a Soroban smart contract on the Stellar network",
+		what: "Interlinked home page",
+	},
+	{
+		slug: "k3-labs",
+		url: "https://docs.k3-labs.com/introduction/stellar-blockchain",
+		match: "Why Use Stellar on K3",
+		what: "K3 Labs docs: Stellar on K3",
 	},
 	{
 		slug: "lumenswap",
@@ -42,6 +78,18 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		match: "Stellar",
 		at: "2026-12-15",
 		what: "Stable Sea's announcement: Stable Sea Terminal supports Stellar, USDC into WisdomTree's tokenized funds and back.",
+	},
+	{
+		slug: "stellarx",
+		url: "https://www.stellarx.com/markets",
+		match: "including Bitcoin, ETH, XLM",
+		what: "StellarX markets page",
+	},
+	{
+		slug: "velo",
+		url: "https://www.velo.org/warp",
+		match: "live on BSC and Stellar",
+		what: "Velo Warp bridge page",
 	},
 	{
 		slug: "xbull",
@@ -952,7 +1000,7 @@ export const OPERATING_PAGES: OperatingPage[] = [
 	{
 		slug: "smol",
 		url: "https://smol.xyz/about",
-		match: "minting or trading song collectibles on the Stellar network",
+		match: "AI music platform on Stellar",
 		what: "About SMOL",
 	},
 	{
@@ -1121,6 +1169,12 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		match:
 			"The main EVM chains, Solana, Tron and Stellar, with USDC, USDT and more.",
 		what: "Wirex wallets product page, supported chains",
+	},
+	{
+		slug: "xlmsh",
+		url: "https://xlm.sh/",
+		match: "Gateway for .xlm websites",
+		what: "xlm.sh gateway for .xlm sites",
 	},
 	{
 		slug: "yieldxyz",
