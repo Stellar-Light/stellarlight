@@ -2016,7 +2016,7 @@ export const ACTIVE_GOLDEN: ActiveGoldenCase[] = [
 		active: false,
 		launched: false,
 		rule: "launch-needs-product",
-		why: "The Warmancer web game is live but plays off-chain; its Stellar side was only ever shown on testnet. The developer is still writing Stellar code (Unity toolkit, 2026-09-17), but that is a separate. (owner-approved, 2026-12-16)",
+		why: "Shut down (owner, 2026-12-16). Its Stellar side was only ever shown on testnet; the web game played off-chain, so it never launched on Stellar."
 	},
 	{
 		slug: "ziriz",

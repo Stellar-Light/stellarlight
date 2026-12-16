@@ -2202,14 +2202,15 @@ export const STATUS_FIX: Record<
 	},
 	warmancer: {
 		from: "Live",
-		to: "Development",
+		to: "Inactive",
 		basis: "human-verified",
 		asOf: "2026-12-16",
 		sourceUrl:
 			"https://github.com/towa-hi/warmancer-docs/blob/82a8fac0ec003c25e8a4e48e495bdcaa335c4eeb/devlog.md",
 		wasLive: false,
-		note: "No mainnet product on Stellar shipped (find-active round 2, read 2026-12-16, owner-approved): The Warmancer web game is live but plays off-chain; its Stellar side was only ever shown on testnet. The developer is still writing Stellar code (Unity toolkit, 2026-09-17), but that is a separate tool, not a Warmancer launch on Stellar.",
+		note: "Warmancer has shut down (owner, 2026-12-16). Its Stellar side was only ever shown on testnet; the web game played off-chain, so it never launched on Stellar (find-active round 2).",
 	},
+
 
 	wisdomtree: {
 		from: "Live",
