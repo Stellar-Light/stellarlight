@@ -22,6 +22,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { ACTIVE_GOLDEN, GOLDEN_RULES } from "../../src/data/active-golden";
 import { APP_RELEASES } from "../../src/data/app-releases";
 import { OPERATING_PAGES } from "../../src/data/operating-pages";
+import { OWN_ACCOUNTS } from "../../src/data/own-accounts";
 import {
 	instanceKey,
 	readLedgerEntries,
@@ -29,6 +30,7 @@ import {
 import {
 	activeEvidence,
 	isLaunched,
+	isPreLaunch,
 	issuanceDates,
 	lifecycleMetrics,
 	type Snapshot,
@@ -470,6 +472,11 @@ async function main() {
 		const own = ownAccounts.get(r.slug) ?? [];
 		if (!own.includes(iss)) ownAccounts.set(r.slug, [...own, iss]);
 	}
+	// Accounts a project names as its own that the on-chain map does not hold.
+	for (const a of OWN_ACCOUNTS) {
+		const own = ownAccounts.get(a.slug) ?? [];
+		if (!own.includes(a.address)) ownAccounts.set(a.slug, [...own, a.address]);
+	}
 	const launched = new Map(
 		[...ownAccounts].filter(([slug]) => {
 			const r = rows.find((x) => x.slug === slug);
@@ -553,8 +560,15 @@ async function main() {
 		const launched = isLaunched(r);
 		if (c.launched !== undefined && launched !== c.launched)
 			return `launched ${launched}`;
-		const e = launched ? activeEvidence(r, today) : null;
-		return (e !== null) === c.active ? null : JSON.stringify(e);
+		const e = activeEvidence(r, today);
+		// Not launched: the question is whether it is still being built.
+		if (!launched && c.building !== undefined)
+			return (e !== null && isPreLaunch(r)) === c.building
+				? null
+				: `building ${e !== null && isPreLaunch(r)}`;
+		return ((launched ? e : null) !== null) === c.active
+			? null
+			: JSON.stringify(launched ? e : null);
 	};
 	const misses = ACTIVE_GOLDEN.filter((c) => verdict(c) !== null);
 	console.log(
@@ -569,7 +583,7 @@ async function main() {
 	}
 	for (const c of misses)
 		console.log(
-			`    MISS ${c.slug}: expected ${c.launched === false ? "not launched, " : ""}${c.active ? "active" : "not active"}, rule says ${verdict(c)} (${c.why})`,
+			`    MISS ${c.slug}: expected ${c.launched === false ? "not launched, " : ""}${c.building !== undefined && c.launched === false ? (c.building ? "building" : "not building") : c.active ? "active" : "not active"}, rule says ${verdict(c)} (${c.why})`,
 		);
 	const use = report.onchainUse;
 	if (use)
@@ -591,6 +605,7 @@ async function main() {
 					...r,
 					launched: isLaunched(r),
 					active: isLaunched(r) ? activeEvidence(r, today) : null,
+					building: isPreLaunch(r) ? activeEvidence(r, today) : null,
 				})),
 			),
 		);

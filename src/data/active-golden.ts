@@ -38,6 +38,12 @@ export const GOLDEN_RULES = {
 		"A site or app that still loads on mainnet is launched, not active: it needs something dated, such as a release, a transaction or a page offering the product now. (Ledgerstax, Catalyx.)",
 	"own-product-page":
 		"An operating page must be the company offering its own Stellar product. An audit it wrote for someone else, a press release about a program, or a guide that names Stellar is not one. (Halborn, CV Labs, Chainless.)",
+	"building-by-kind":
+		"Development says how far along a project is, not whether anyone works on it. A project not launched yet is building when it shows dated work the way its kind does: commits and a testnet deployment for a protocol, a beta or testnet app and its own progress posts for an app, testnet issuance or licensing steps for an asset, testnet SEP services for an anchor, pre-release packages for a tool. (Owner call 2026-12-16; Ben Wallet commits on its unshipped wallet.)",
+	"waitlist-is-not-building":
+		"A waitlist, a coming-soon page or a pitch with nothing dated is not building, however good it looks.",
+	"launched-in-development":
+		"A Development row whose product runs on mainnet has launched: the status is what is wrong. (Moonlight, owner call 2026-12-16.)",
 } as const;
 export type GoldenRule = keyof typeof GOLDEN_RULES;
 
@@ -47,6 +53,9 @@ export interface ActiveGoldenCase {
 	/** Whether it ever shipped a product: set where the answer is known, since
 	 * a wrong one moves every retention denominator. */
 	launched?: boolean;
+	/** For a project not launched yet: whether it is still being built
+	 * (dated work within the window, by its kind). */
+	building?: boolean;
 	/** Not a project at all: it must not be published as one. */
 	notAProject?: true;
 	/** The rule this case pins, when it pins one. */
@@ -592,7 +601,6 @@ const ROUND_2_ACTIVE: Array<[slug: string, kind: string, source: string]> = [
 	],
 	["stellar-harness", "repo", "https://github.com/devodii/stellar-harness"],
 	["stellar-index", "repo", "https://github.com/Stellar-Index/StellarIndex"],
-	["stellar-scaffold", "repo", "https://github.com/stellar-scaffold/cli"],
 	[
 		"stellarbeat",
 		"repo",
@@ -3333,8 +3341,9 @@ const ALL_CASES: ActiveGoldenCase[] = [
 		slug: "ben-wallet",
 		active: false,
 		launched: false,
+		building: true,
 		rule: "launch-needs-product",
-		why: "Our availability check of 2026-11-11: The docs say early Android builds ship as APKs under GitHub Releases, and no wallet release is published there; myben.xyz is a pre-launch waitlist ('Almost there! .. we'll let you know when it's ready'), with no app yet.",
+		why: "Our availability check of 2026-11-11: The docs say early Android builds ship as APKs under GitHub Releases, and no wallet release is published there; myben.xyz is a pre-launch waitlist ('Almost there! .. we'll let you know when it's ready'), with no app yet. Its repo had commits on 2026-12-10, so it is building.",
 		source: "https://myben.gitbook.io/ben-platform/releases.md",
 	},
 	// The 11 rows Live on an unverified basis, read 2026-12-16.

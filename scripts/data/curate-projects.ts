@@ -28,6 +28,7 @@ import {
 	AVAILABILITY_SET,
 	type AvailabilityRow,
 	CANONICAL_SET,
+	CATEGORY_SET,
 	DESCRIPTION_FIXES,
 	DOCS_LINKS,
 	GITHUB_LINK_FIX,
@@ -53,7 +54,6 @@ import {
 	TYPE_ADD,
 	TYPES_ADD,
 	TYPES_SET,
-	CATEGORY_SET,
 	VENUE_ROLE,
 	WALLET_AVAILABILITY,
 	WEBSITE_FIXES,
@@ -933,6 +933,10 @@ const DUPE_MERGES: Array<{
 	// globachain.com redirects to zynta.com (read 2026-12-16): one company,
 	// renamed; the SCF record sits on the old name.
 	{ dupe: "globachain", canonical: "zynta", copyScf: true },
+	// Owner call 2026-12-16: one framework, two Lumen Loop seeds. Both rows
+	// link github.com/stellar-scaffold/cli and x.com/theahaco; the releases
+	// and the SCF join sit on scaffold-stellar.
+	{ dupe: "stellar-scaffold", canonical: "scaffold-stellar" },
 	// Both "Wirex", one wirexapp.com; wirex-pay carries the curated name,
 	// site, types and status.
 	{ dupe: "wirex", canonical: "wirex-pay" },
