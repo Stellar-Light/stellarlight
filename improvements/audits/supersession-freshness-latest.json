@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-12-08T19:47:37.381Z",
+	"generatedAt": "2026-12-16T03:13:13.193Z",
 	"basis": "archived repos from the public repos API (isArchived=true), restricted to the curated pool (project-linked or repoScore >= 60), compared against REPO_SUPERSESSIONS keys",
-	"archivedTotal": 317,
-	"archivedInPool": 82,
+	"archivedTotal": 344,
+	"archivedInPool": 84,
 	"covered": 39,
 	"missing": [
 		{
@@ -144,6 +144,12 @@
 			"url": "https://github.com/drips-network/multiplayer"
 		},
 		{
+			"fullName": "fermah-xyz/fermah-pay-stellar",
+			"projectSlug": "fermah-pay",
+			"repoScore": 19,
+			"url": "https://github.com/fermah-xyz/fermah-pay-stellar"
+		},
+		{
 			"fullName": "idos-network/xrpl-credentials-demo",
 			"projectSlug": "idos",
 			"repoScore": 19,
@@ -154,6 +160,12 @@
 			"projectSlug": "alternun",
 			"repoScore": 18,
 			"url": "https://github.com/alternun-development/alternun_deployer"
+		},
+		{
+			"fullName": "ackrate/ackrate-protocol-contracts",
+			"projectSlug": "reapp",
+			"repoScore": 16,
+			"url": "https://github.com/ackrate/ackrate-protocol-contracts"
 		},
 		{
 			"fullName": "dfns/example-scripts",
