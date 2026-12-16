@@ -1657,4 +1657,256 @@ export const ONCHAIN_SEEDS: OnchainSeed[] = [
 		source:
 			"https://github.com/ackrate/ackrate-protocol-contracts/blob/e4a816603794e7e1bb360a118b8f285e47974238/contracts/mainnet-v2/README.md",
 	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "axis",
+		contracts: [
+			{
+				address: "CDEXKHTLZ24O7OIKNCUMA6I4KFINHOQQAHZ3RNYUH3THVKAFDLOGAXIS",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://axis.markets/docs/developers/networks/",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "backyard",
+		contracts: [
+			{
+				address: "CAX6V7IDH3QRUFAXOER32EUVHECNJEICZPC6BZO6KK2LKYOL7XSRCPTU",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CA7Z4KUVURE5WQJVXPXEXCYJA6WPXTJUC23I45CKEAJSLVZRHGRYTQJZ",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://stellar.backyard.finance/assets/globals-Bt6meJe3.js",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "ctx",
+		contracts: [
+			{
+				address: "CBEOYUVIRUCXT7YGY5VFPR7ZV4LRTDWZAGUXTU4BNRP4GV72GN33AVPJ",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://api.cards402.com/v1/.well-known/mpp",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "flashback",
+		contracts: [
+			{
+				address: "CBU6CIN7FXFXPHE33DHSEROODJUVXXZI7OR6DESE5ZFX2NACFHNGDA5C",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/flashbacknetwork/FlashOnStellar/blob/04f2845e46aafd01b1ff03850fb854c388a75dd7/scripts/upgrade_mainnet.sh",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "meridian-yield",
+		contracts: [
+			{
+				address: "CBRAD5MD7CCXNXRLRGTRKG4NNZKR3N643VUEBNJGWB2L6KLZDLFWMXHQ",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CBNKERYAG7VZNBH2V3TF5JBXLD3MXLVQW5GG4AO445EUDCPKP4D2DDP2",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/drydocs/meridian/blob/e72698ba/apps/docs/operations/mainnet-deployment.md",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "micopay",
+		contracts: [
+			{
+				address: "CCM4E3DA6QKAQOJYHH5UQ3AFXIUVYDDTBWTPLKAHYJK6ASATVVZZP3KO",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CBEGY3H4JXQZV5ROWMD2BKT2F2FQPBCBTO6SLICHIOUPH2XTGRTNDPZL",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/Micopay/micopay-protocol/blob/dad46fe18064cb7a9ff184b2546e0a61fa0e3208/README.md",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "noether",
+		contracts: [
+			{
+				address: "CBC2XPFPI2DI7CVGRHDLVIHENIPFJJOGSUPAHLWZ43UTHK5TFJVIHJTC",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CCKLYRVPC7V3N46C22MOPGLPWFLMCBTEZXLFH6USLMOUI34M2TIGBJZG",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://github.com/NoetherDEX/noether-contracts",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "ohloss",
+		contracts: [
+			{
+				address: "CBOM2KGQDK4TMTIULH2UJWNLWEIXG47IM2RND4UDGM7KK5EQUQDFOVAY",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CBBY53VYJSMAWCBZZ7BHJZ5XSZNJUS4ZE6Q4RN7TKZGHPYHMEE467W7Y",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://ohloss.com/assets/index-B6baPp7h.js",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "policywright",
+		contracts: [
+			{
+				address: "CBWOI25DAC7NBM6VAEXTRW5HBXKFKGN6JAV6YYYKPU53XW64FEVWFIXU",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/NectarLabsio/policywright/blob/01d5b64e628a07648c5124b2b126c7bcb2712658/examples/live/2026-12-10/mainnet/README.md",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "principal-protocol",
+		contracts: [
+			{
+				address: "CCM4QQUKTD2CUTRSNNI6OO4JHYEF7MHKBMKSM5JYJNFLKSTAZBQD7QF5",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/principal-protocol-org/principal/blob/15b1ec5354a722b227085d1211e7120a14ae20e3/deployments/mainnet-dapp-manifest.json",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "siborg",
+		contracts: [
+			{
+				address: "CAIFM7W2WMSIIDBPIACGG5FNXZ44DEPEYF7TDKIQ4BRNRT5E6VI33NWR",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CDH3FBNCCBXJXVBME2CF4QZYS27RJFSUVXKRHD5DYVKCKQDCAK6UZBN3",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CCPJBIVAAXV2N3XNUO4IKILPPP3NDMFBBT7TABY2DO6ABOKSDRMKZJDM",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/siborg-ads/stellar-contracts/blob/9de1da88/Makefile",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "spield",
+		contracts: [
+			{
+				address: "CC6JYHXTKPH6K4NO2RG7DDQHGHJ5HTNXUFGA2X2T6SI5T3F5ABKJHEIO",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CD5PCNVOWJPXHDCCV5EG2YUUMGQW5QCQNASHPX5SVUPJJ6GQNVKCW3P2",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CBJJJMYDUXH7V6CNJ5VDNSCZO4TLCRDKLRKAZMKC4YOCZZU47NARVCQU",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source:
+			"https://github.com/Suryashish/spield_protocol/blob/ac1efad4/contract/spield/MAINNETCONTRACTADDRESSES.md",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "warren",
+		contracts: [
+			{
+				address: "CATLK4VHPL5BCYDMVEBDNKMVX2RRBFY3ET3UEWVMUHYWQE2VY7FTKYQU",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CBXXXSC6AZJEILPEVPP6NPVLJAMR3FIIRYS257AQ6YF24I3FKWVA4KOY",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CB7R2RMTDXJBZUNI55ISXCRBFRP77IJMO7UKQIYBSJH5KNTDQT6HWSLG",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CDZEIGSIY3ZSV3HWHOJNX4DACLUTCIE56C537MCLNCSFVZRFZLN5WLGF",
+				label: "mainnet contract its own source names",
+			},
+		],
+		source: "https://stellar.tezoro.io/assets/index-C-TfC7VL.js",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "nila",
+		contracts: [
+			{
+				address: "CAJ2JJLZJ3QDV3BFYP5IH2SO3GYTIW7NLK2MK5YFUNXFDQ6T3ZOCQGZJ",
+				label: "mainnet contract its own source names",
+			},
+			{
+				address: "CDTG4XSKBFJQCSPXEAYXEOUW5HE7BMIHYIXT4X5HJMHGDEJC5ZPT34XM",
+				label: "mainnet contract its own source names",
+			},
+		],
+		asset: {
+			code: "nIN",
+			issuer: "GABG43CGVHEJBZ24ABEULUCY6SZCETNKC6YNFXQNDFN5H4SKEXG6IG5A",
+		},
+		source: "https://nila.land/audit/facts.txt",
+	},
+	{
+		// find-active round 4, 2026-12-16: named on mainnet in the project's
+		// own source, instance read on mainnet RPC by a second reader.
+		slug: "lumenjoule",
+		contracts: [
+			{
+				address: "CBVWPBYEDJ7GYIUHL2HITMEEWM75WAMFINIQCR4ZAFZ62ISDFBVERQCX",
+				label: "LumenJoule token (SAC)",
+				token: "sac",
+			},
+			{
+				address: "CA476VH55QI4BADDLNVZ3UWHUHOIM26ZRS2VMDL5BIMI4XNEDSCQLJDG",
+				label: "mainnet contract its own site names",
+			},
+		],
+		asset: {
+			code: "LumenJoule",
+			issuer: "GBQG67XV2VEKRYZBGT5LZSBOHVVVX7CLTCO7WCGQAA4R2SV2BCJW2VP2",
+		},
+		source: "https://lumenbro.com/.well-known/stellar.toml",
+	},
 ];

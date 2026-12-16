@@ -324,4 +324,50 @@ export const APP_RELEASES: AppRelease[] = [
 		country: "us",
 		source: "https://apps.apple.com/app/id1620597330",
 	},
+	// find-active round 4, 2026-12-16: read from each project's own repo,
+	// site or store listing, reproduced by a second reader.
+	{
+		slug: "cryptomate",
+		store: "npm",
+		name: "@cryptomate/moneygram-stellar",
+		source: "https://github.com/crypto-mate/moneygram-stellar",
+	},
+	{
+		slug: "flashback",
+		store: "npm",
+		name: "@flashbacktech/flashbackclient",
+		source: "https://www.npmjs.com/package/@flashbacktech/flashbackclient",
+	},
+	{
+		slug: "policywright",
+		store: "npm",
+		name: "policywright",
+		source: "https://github.com/NectarLabsio/policywright",
+	},
+	{
+		slug: "pollar",
+		store: "npm",
+		name: "@pollar/core",
+		source: "https://github.com/pollar-xyz/pollar",
+	},
+	{
+		// Linked from getsava.app; listed in the Turkish store.
+		slug: "sava",
+		store: "appstore",
+		id: 6836422065,
+		country: "tr",
+		source: "https://apps.apple.com/tr/app/sava-save-in-usdc/id6836422065",
+	},
+	{
+		slug: "stellar-agent-wallet-skill",
+		store: "github",
+		repo: "mpprouter/stellar-agent-wallet-skill",
+		source: "https://github.com/mpprouter/stellar-agent-wallet-skill/releases",
+	},
+	{
+		slug: "stellar-memory",
+		store: "npm",
+		name: "soroban-memory",
+		source: "https://github.com/duraznito16/stellar-memory",
+	},
 ];

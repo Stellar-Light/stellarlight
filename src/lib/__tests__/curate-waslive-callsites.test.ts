@@ -92,15 +92,15 @@ describe("curate-projects writes lifecycle.wasLive through statusFixWasLive", ()
 			[
 				{
 					id: "n",
-					slug: "noether",
+					slug: "lusty",
 					status: "Pre-Release",
-					lifecycle: { wasLive: true, note: STATUS_FIX.noether.note },
+					lifecycle: { wasLive: true, note: STATUS_FIX.lusty.note },
 				},
 			],
 			false,
 		);
 		expect(lines).toContain(
-			"  noether: already Pre-Release — wasLive cleared (Pre-Release as of 2026-08-25: no record of a launch)",
+			"  lusty: already Pre-Release — wasLive cleared (Pre-Release as of 2026-11-07: no record of a launch)",
 		);
 		expect(state.updates).toEqual([]);
 	});
@@ -176,7 +176,7 @@ describe("curate-projects writes lifecycle.wasLive through statusFixWasLive", ()
 			[
 				{
 					id: "n",
-					slug: "noether",
+					slug: "lusty",
 					status: "Live",
 					lifecycle: { wasLive: true, note: null },
 				},

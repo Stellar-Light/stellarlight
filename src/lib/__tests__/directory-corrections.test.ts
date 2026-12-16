@@ -470,7 +470,8 @@ const VERDICTS: Record<string, string> = {
 	tinyamm: "Pre-Release",
 	switchly: "Pre-Release",
 	xccy: "Pre-Release",
-	axis: "Pre-Release",
+	// axis left Live here, then went back to Live on 2026-12-16 (find-active
+	// round 4 found it on mainnet); VENUE_ROLE_UNRESOLVED says why it has no role.
 	octarine: "Pre-Release",
 	stabble: "Development",
 	starloom: "Development",
@@ -543,9 +544,8 @@ describe("every unclassified Live DEX row ends in one recorded state (sls-113, 2
 			types: ["DEX"],
 			venueRole: null,
 		}));
-		expect(unclassifiedLiveDexRows(before, VENUE_ROLE_UNRESOLVED)).toHaveLength(
-			26,
-		);
+		// Nothing was held unresolved on 2026-11-07 (axis was added 2026-12-16).
+		expect(unclassifiedLiveDexRows(before, {})).toHaveLength(26);
 		const after = UNCLASSIFIED_2026_11_07.map((slug) => ({
 			slug,
 			status: STATUS_FIX[slug]?.to ?? "Live",
@@ -603,10 +603,10 @@ describe("a site-liveness write never re-opens a row this pass retired (sls-113)
 				).not.toBeNull();
 	});
 	it("the verdict itself is a move, so it writes over the earned basis it corrects", () => {
-		// axis is Live on package-release today: a move is a verdict, and the
-		// stronger-basis rule holds only stamps.
+		// tinyamm was Live on package-release that day: a move is a verdict, and
+		// the stronger-basis rule holds only stamps.
 		expect(
-			statusFixHold(STATUS_FIX.axis, {
+			statusFixHold(STATUS_FIX.tinyamm, {
 				status: "Live",
 				statusBasis: "package-release",
 			}),

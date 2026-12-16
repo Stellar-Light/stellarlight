@@ -31,6 +31,24 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "Ankr RPC docs: its Stellar API",
 	},
 	{
+		slug: "asgcard",
+		url: "https://asgcard.dev/openapi.json",
+		match: "x402 with USDC on Stellar mainnet",
+		what: "ASG Card API spec: cards paid by x402 USDC on Stellar mainnet (find-active round 4, 2026-12-16).",
+	},
+	{
+		slug: "axis",
+		url: "https://axis.markets/",
+		match: "Mainnet Live",
+		what: "AXIS orderbook DEX home page: mainnet live (find-active round 4, 2026-12-16).",
+	},
+	{
+		slug: "balance",
+		url: "https://balance.ca/",
+		match: "Stellar Assets",
+		what: "Balance custody home page: Stellar and Stellar assets custodied (find-active round 4, 2026-12-16).",
+	},
+	{
 		slug: "bim-exchange",
 		url: "https://exchange.bim.finance/swap",
 		match: "Stellar wallet",
@@ -65,6 +83,18 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		url: "https://api.crypto.com/exchange/v1/public/get-instruments",
 		match: "XLM_USD",
 		what: "Crypto.com Exchange instruments: XLM_USD (false-positive audit, 2026-12-16).",
+	},
+	{
+		slug: "ctx",
+		url: "https://cards402.com/",
+		match: "Live on Stellar mainnet",
+		what: "Cards402 by CTX: live on Stellar mainnet (find-active round 4, 2026-12-16).",
+	},
+	{
+		slug: "digibank",
+		url: "https://digibankar.com/api/v1/translations",
+		match: "Activate Stellar Disbursement Platform for mass payments",
+		what: "Digibank app strings: Stellar Disbursement Platform for mass payments (find-active round 4, 2026-12-16).",
 	},
 	{
 		slug: "elementpay",
@@ -145,6 +175,12 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		what: "NOWNodes Stellar node page (false-positive audit, 2026-12-16).",
 	},
 	{
+		slug: "nulucre-agents",
+		url: "https://agents.nulucre.com/.well-known/x402",
+		match: "/v2/reputation/stellar/:address",
+		what: "Nulucre agents x402 manifest: Stellar reputation endpoint (find-active round 4, 2026-12-16).",
+	},
+	{
 		slug: "peerpesa",
 		url: "https://docs.peerpesa.co/supported-currencies",
 		match: "onramps and offramps on Stellar and Celo",
@@ -155,6 +191,12 @@ export const OPERATING_PAGES: OperatingPage[] = [
 		url: "https://docs.xwift.africa/networks",
 		match: "STELLAR",
 		what: "Pretium (Xwift) docs: supported networks (false-positive audit, 2026-12-16).",
+	},
+	{
+		slug: "principal-protocol",
+		url: "https://principalmarket.fi/",
+		match: "Live on Stellar Mainnet",
+		what: "Principal home page: live on Stellar mainnet (find-active round 4, 2026-12-16).",
 	},
 	{
 		slug: "range",
