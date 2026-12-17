@@ -1,12 +1,12 @@
 {
  "lane": "operator-toml",
- "generatedAt": "2026-12-16T18:15:46.417Z",
+ "generatedAt": "2026-12-17T14:35:18.405Z",
  "stage": 1,
- "cleanWeeks": 2,
+ "cleanWeeks": 0,
  "stageEntryThresholdWeeks": 2,
  "lastRun": {
-  "id": 49852955233,
-  "at": "2026-12-16T16:58:29Z",
+  "id": 49889349033,
+  "at": "2026-12-16T19:50:23Z",
   "event": "workflow_dispatch",
   "conclusion": "success"
  },
@@ -14,14 +14,6 @@
  "stamps": [
   {
    "slug": "agtrail",
-   "network": "mainnet"
-  },
-  {
-   "slug": "franklin-templeton",
-   "network": "mainnet"
-  },
-  {
-   "slug": "lumexo",
    "network": "mainnet"
   },
   {
@@ -35,13 +27,25 @@
   {
    "slug": "velo",
    "network": "mainnet"
-  },
-  {
-   "slug": "vnx",
-   "network": "mainnet"
   }
  ],
  "upgrades": [],
- "corrections": [],
+ "corrections": [
+  {
+   "slug": "franklin-templeton",
+   "was": "operator-toml/mainnet",
+   "now": "onchain-activity/mainnet"
+  },
+  {
+   "slug": "lumexo",
+   "was": "operator-toml/mainnet",
+   "now": "onchain-activity/mainnet"
+  },
+  {
+   "slug": "vnx",
+   "was": "operator-toml/mainnet",
+   "now": "onchain-activity/mainnet"
+  }
+ ],
  "note": "QUALITY.md §3: Stage 2 (auto-merge for bounded work) opens at 2 consecutive intervention-free weeks. A correction (stamp removed or network changed by a human) resets the counter; an upgrade to human-verified on the same network does not. Only successful SCHEDULED runs advance the counter — the weekly cadence is the clock."
 }

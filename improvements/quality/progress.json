@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T18:15:42.664Z",
+ "generatedAt": "2026-12-17T14:35:09.976Z",
  "source": "QUALITY.md",
  "note": "Phase state is derived from QUALITY.md's own phase list, a phase cannot be marked done here without being done there. 'In progress' and 'not started' render as plainly as 'done'.",
  "phases": [
@@ -65,7 +65,7 @@
   "P4": {
    "bar": "weak bases under 50% of Live rows",
    "origin": 86,
-   "current": 44.7,
+   "current": 42.9,
    "target": 50,
    "unit": "% of Live rows on a weak basis",
    "pct": 1,

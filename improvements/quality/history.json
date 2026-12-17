@@ -1510,5 +1510,19 @@
   "liveRows": 695,
   "liveNoSource": 0,
   "humanVerified": 559
+ },
+ {
+  "date": "2026-12-17",
+  "batteryPass": 93,
+  "batteryFail": 0,
+  "batteryErrors": 0,
+  "parityPass": 49,
+  "openMaps": 0,
+  "honestyDebt": 0,
+  "sampled": 1299,
+  "population": 1299,
+  "liveRows": 692,
+  "liveNoSource": 0,
+  "humanVerified": 580
  }
 ]
