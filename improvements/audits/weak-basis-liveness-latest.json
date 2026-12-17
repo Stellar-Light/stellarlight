@@ -1,29 +1,20 @@
 {
-	"generatedAt": "2026-12-11T01:33:32.092Z",
+	"generatedAt": "2026-12-17T15:05:02.941Z",
 	"source": "scripts/check-weak-basis-liveness.ts",
 	"rule": "A Live row on a weak basis whose every repo is over a year silent is re-probed at the PRODUCT's own URL. Every other Live row is asked one thing only: does its own domain still exist (NXDOMAIN from two public resolvers is a contradiction). Repo staleness is not death and is never judged here; a contradiction is a queue for a human, never an auto-flip.",
 	"tally": {
-		"poolSize": 76,
-		"checked": 51,
-		"holds": 40,
-		"contradicted": 0,
-		"couldNotCheck": 11,
+		"poolSize": 25,
+		"checked": 24,
+		"holds": 17,
+		"contradicted": 1,
+		"couldNotCheck": 6,
 		"domainSweep": {
-			"checked": 699,
+			"checked": 640,
 			"gone": 0,
-			"unknown": 3
+			"unknown": 1
 		}
 	},
 	"rows": [
-		{
-			"slug": "amber",
-			"to": "Live",
-			"sourceUrl": "https://ambergroup.io/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 461 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:44.060Z"
-		},
 		{
 			"slug": "bidali",
 			"to": "Live",
@@ -31,7 +22,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 9030 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:43.948Z"
+			"checkedAt": "2026-12-17T15:04:43.713Z"
 		},
 		{
 			"slug": "bitwage",
@@ -40,7 +31,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4038 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:43.787Z"
+			"checkedAt": "2026-12-17T15:04:43.595Z"
 		},
 		{
 			"slug": "solar-wallet",
@@ -49,34 +40,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1289 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:43.680Z"
-		},
-		{
-			"slug": "rehive",
-			"to": "Live",
-			"sourceUrl": "https://rehive.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 5362 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:44.427Z"
-		},
-		{
-			"slug": "mica",
-			"to": "Live",
-			"sourceUrl": "https://mica.rent/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"Mica Rent\"",
-			"checkedAt": "2026-12-11T01:32:44.474Z"
-		},
-		{
-			"slug": "bes-metaverse",
-			"to": "Live",
-			"sourceUrl": "https://azores.group/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 10481 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:44.904Z"
+			"checkedAt": "2026-12-17T15:04:43.274Z"
 		},
 		{
 			"slug": "paychant",
@@ -85,16 +49,7 @@
 			"httpStatus": 403,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "HTTP 403 — refused this probe, not judged (a 401/405 on a GET is an endpoint's method or auth policy, not a product state)",
-			"checkedAt": "2026-12-11T01:32:44.242Z"
-		},
-		{
-			"slug": "block-time-financial",
-			"to": "Live",
-			"sourceUrl": "https://blocktimefinancial.com/",
-			"httpStatus": 200,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "client-rendered shell (0 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-11T01:32:45.756Z"
+			"checkedAt": "2026-12-17T15:04:42.986Z"
 		},
 		{
 			"slug": "cyvers",
@@ -103,52 +58,16 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1681 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:45.191Z"
-		},
-		{
-			"slug": "stellargpt",
-			"to": "Live",
-			"sourceUrl": "https://stellar-gpt.vercel.app/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"StellarGPT\"",
-			"checkedAt": "2026-12-11T01:32:45.232Z"
+			"checkedAt": "2026-12-17T15:04:43.911Z"
 		},
 		{
 			"slug": "bingtellar",
 			"to": "Live",
 			"sourceUrl": "https://bingtellar.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 7159 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:45.613Z"
-		},
-		{
-			"slug": "okashi",
-			"to": "Live",
-			"sourceUrl": "https://okashi.dev/",
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: UND_ERR_CONNECT_TIMEOUT: Connect Timeout Error (attempted address: okashi.dev:443, timeout: 10000ms)",
-			"checkedAt": "2026-12-11T01:32:56.245Z"
-		},
-		{
-			"slug": "chainlink-oracles-relayer",
-			"to": "Live",
-			"sourceUrl": "https://docs.relink.services/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1617 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:46.157Z"
-		},
-		{
-			"slug": "sorosan",
-			"to": "Live",
-			"sourceUrl": "https://sorosan-dapp.vercel.app/",
-			"httpStatus": 200,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "client-rendered shell whose head names nothing usable (\"Create Next App\") — needs a browser",
-			"checkedAt": "2026-12-11T01:32:46.108Z"
+			"reason": "fetch failed: ERR_TLS_CERT_ALTNAME_INVALID: Hostname/IP does not match certificate's altnames: Host: bingtellar.com. is not in the cert's altnames: DNS:api.bingtellar.com, DNS:app.bingtellar.com: the name exists publicly; the lookup failed on this runner only",
+			"checkedAt": "2026-12-17T15:04:44.272Z"
 		},
 		{
 			"slug": "blockedenxyz",
@@ -157,7 +76,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2705 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:46.178Z"
+			"checkedAt": "2026-12-17T15:04:44.042Z"
 		},
 		{
 			"slug": "chef",
@@ -166,7 +85,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (0 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-11T01:32:56.499Z"
+			"checkedAt": "2026-12-17T15:04:44.039Z"
 		},
 		{
 			"slug": "cryptoconexin",
@@ -175,16 +94,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 13402 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:58.534Z"
-		},
-		{
-			"slug": "smart-deploy",
-			"to": "Live",
-			"sourceUrl": "https://smartdeploy.dev/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"SmartDeploy || Ready. Set. SmartDeploy!\"",
-			"checkedAt": "2026-12-11T01:32:56.713Z"
+			"checkedAt": "2026-12-17T15:04:45.804Z"
 		},
 		{
 			"slug": "mojoflower",
@@ -193,52 +103,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (241 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-11T01:32:56.733Z"
-		},
-		{
-			"slug": "borderless",
-			"to": "Live",
-			"sourceUrl": "https://borderlesspayments.xyz/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"Borderless — Cross-border payments API\"",
-			"checkedAt": "2026-12-11T01:32:59.399Z"
-		},
-		{
-			"slug": "gladius",
-			"to": "Live",
-			"sourceUrl": "https://gladiusclub.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1737 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:58.877Z"
-		},
-		{
-			"slug": "ziriz",
-			"to": "Live",
-			"sourceUrl": "https://ziriz.app/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 5596 chars, no markers",
-			"checkedAt": "2026-12-11T01:32:58.982Z"
-		},
-		{
-			"slug": "rampmedaddy",
-			"to": "Live",
-			"sourceUrl": "https://rampmedaddy.com/",
-			"httpStatus": null,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: EAI_AGAIN: getaddrinfo EAI_AGAIN rampmedaddy.com: domain does not resolve from this runner, and two public resolvers did not confirm it gone (a death signal for a human to confirm, never an auto-flip)",
-			"checkedAt": "2026-12-11T01:33:08.403Z"
-		},
-		{
-			"slug": "quasar",
-			"to": "Live",
-			"sourceUrl": "https://equilibrium.co/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 3676 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:08.531Z"
+			"checkedAt": "2026-12-17T15:04:44.655Z"
 		},
 		{
 			"slug": "stellar-rust-sdk",
@@ -247,7 +112,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 7603 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:08.631Z"
+			"checkedAt": "2026-12-17T15:04:44.501Z"
 		},
 		{
 			"slug": "omnilumen",
@@ -256,7 +121,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"OmniLumen: Streamlining Stellar and Soroban Development\"",
-			"checkedAt": "2026-12-11T01:33:08.807Z"
+			"checkedAt": "2026-12-17T15:04:44.967Z"
 		},
 		{
 			"slug": "sytemap",
@@ -264,53 +129,8 @@
 			"sourceUrl": "https://sytemap.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 12754 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:08.971Z"
-		},
-		{
-			"slug": "domipago",
-			"to": "Live",
-			"sourceUrl": "https://domipago.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 4968 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:09.769Z"
-		},
-		{
-			"slug": "zilt",
-			"to": "Live",
-			"sourceUrl": "https://zilt.vercel.app/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1560 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:09.329Z"
-		},
-		{
-			"slug": "autoaction",
-			"to": "Live",
-			"sourceUrl": "https://57blocks.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 5126 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:09.997Z"
-		},
-		{
-			"slug": "bitgifty",
-			"to": "Live",
-			"sourceUrl": "https://bitgifty.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 9059 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:09.346Z"
-		},
-		{
-			"slug": "legacy-suite",
-			"to": "Live",
-			"sourceUrl": "https://legacysuite.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 10443 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:11.041Z"
+			"reason": "200, 13190 chars, no markers",
+			"checkedAt": "2026-12-17T15:04:46.260Z"
 		},
 		{
 			"slug": "womenbiz",
@@ -319,16 +139,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5698 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:10.364Z"
-		},
-		{
-			"slug": "ortege",
-			"to": "Live",
-			"sourceUrl": "https://ortege.ai/",
-			"httpStatus": null,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR: 409E6A27EF730000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL aler",
-			"checkedAt": "2026-12-11T01:33:10.229Z"
+			"checkedAt": "2026-12-17T15:04:46.049Z"
 		},
 		{
 			"slug": "alula",
@@ -337,16 +148,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4633 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:10.682Z"
-		},
-		{
-			"slug": "neftwerk",
-			"to": "Live",
-			"sourceUrl": "https://neftwerk.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1820 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:11.604Z"
+			"checkedAt": "2026-12-17T15:04:46.034Z"
 		},
 		{
 			"slug": "stellarprodev",
@@ -355,43 +157,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 727 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:11.261Z"
-		},
-		{
-			"slug": "loto-punto",
-			"to": "Live",
-			"sourceUrl": "https://lotopunto.co/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 2131 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:11.653Z"
-		},
-		{
-			"slug": "bondhive",
-			"to": "Live",
-			"sourceUrl": "https://bondhive.xyz/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1706 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:11.561Z"
-		},
-		{
-			"slug": "hatom-protocol",
-			"to": "Live",
-			"sourceUrl": "https://hatom.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"Home - Hatom - The First Liquidity Protocol on MultiversX\"",
-			"checkedAt": "2026-12-11T01:33:12.070Z"
-		},
-		{
-			"slug": "venerez",
-			"to": "Live",
-			"sourceUrl": "https://venerez.com/",
-			"httpStatus": null,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR: 409E6A27EF730000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL aler",
-			"checkedAt": "2026-12-11T01:33:13.603Z"
+			"checkedAt": "2026-12-17T15:04:46.015Z"
 		},
 		{
 			"slug": "trustful",
@@ -400,16 +166,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (65 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-11T01:33:12.058Z"
-		},
-		{
-			"slug": "orally",
-			"to": "Live",
-			"sourceUrl": "https://orally.network/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 7001 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:12.016Z"
+			"checkedAt": "2026-12-17T15:04:46.544Z"
 		},
 		{
 			"slug": "tucambio",
@@ -417,26 +174,8 @@
 			"sourceUrl": "https://tucambio.app/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3523 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:14.326Z"
-		},
-		{
-			"slug": "stellar-qt-sdk",
-			"to": "Live",
-			"sourceUrl": "https://galactictalk.org/d/2300-sdk-for-stellar-qt",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "body is client-rendered, but the served head names the product: \"SDK for Stellar Qt - GalacticTalk - Stellar Forum\"",
-			"checkedAt": "2026-12-11T01:33:14.186Z"
-		},
-		{
-			"slug": "loam",
-			"to": "Live",
-			"sourceUrl": "https://loam.build/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 6187 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:13.853Z"
+			"reason": "200, 3545 chars, no markers",
+			"checkedAt": "2026-12-17T15:04:46.637Z"
 		},
 		{
 			"slug": "tokenops",
@@ -445,25 +184,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 14327 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:13.994Z"
-		},
-		{
-			"slug": "paystreme",
-			"to": "Live",
-			"sourceUrl": "https://walletguru.com/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 1642 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:14.653Z"
-		},
-		{
-			"slug": "ripe",
-			"to": "Live",
-			"sourceUrl": "https://ripe.money/",
-			"httpStatus": null,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE: 409E6A27EF730000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:91",
-			"checkedAt": "2026-12-11T01:33:14.614Z"
+			"checkedAt": "2026-12-17T15:04:46.516Z"
 		},
 		{
 			"slug": "k3-labs",
@@ -472,7 +193,43 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2371 chars, no markers",
-			"checkedAt": "2026-12-11T01:33:15.097Z"
+			"checkedAt": "2026-12-17T15:04:46.963Z"
+		},
+		{
+			"slug": "stellar-metamask",
+			"to": "Live",
+			"sourceUrl": "https://snaps.metamask.io/snap/npm/stellar-snap",
+			"httpStatus": 200,
+			"verdict": "HOLDS",
+			"reason": "200, 2011 chars, no markers",
+			"checkedAt": "2026-12-17T15:04:47.390Z"
+		},
+		{
+			"slug": "coala-pay",
+			"to": "Live",
+			"sourceUrl": "https://coalapay.org/",
+			"httpStatus": 200,
+			"verdict": "HOLDS",
+			"reason": "200, 7986 chars, no markers",
+			"checkedAt": "2026-12-17T15:04:47.283Z"
+		},
+		{
+			"slug": "humantech",
+			"to": "Live",
+			"sourceUrl": "https://human.tech/",
+			"httpStatus": 200,
+			"verdict": "CONTRADICTED",
+			"reason": "fold says \"waitlist\"",
+			"checkedAt": "2026-12-17T15:04:47.947Z"
+		},
+		{
+			"slug": "equitx",
+			"to": "Live",
+			"sourceUrl": "https://equitx.com/",
+			"httpStatus": null,
+			"verdict": "COULD-NOT-CHECK",
+			"reason": "fetch failed: CERT_HAS_EXPIRED: certificate has expired",
+			"checkedAt": "2026-12-17T15:04:47.197Z"
 		}
 	]
 }
