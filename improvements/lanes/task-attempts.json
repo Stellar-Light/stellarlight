@@ -2013,6 +2013,21 @@
 			"pr": null,
 			"costUsd": null,
 			"note": "pushed task/packets-2026-12-17-20261217-1548; gh pr create failed: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)"
+		},
+		{
+			"task": "gap",
+			"unit": "sourced",
+			"items": [
+				"soroban-decompiler",
+				"stellar-command-insights",
+				"mystic"
+			],
+			"date": "2026-12-18",
+			"run": "50330302502",
+			"outcome": "error",
+			"pr": null,
+			"costUsd": 0,
+			"note": "agent run failed: "
 		}
 	]
 }
