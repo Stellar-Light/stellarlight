@@ -326,6 +326,38 @@ export const SCF_SLUG_OVERRIDES: Record<string, string> = {
 	// exact-matches the band-protocol DUPE row by name; the CANONICAL slug is
 	// `band`, which otherwise matches nothing and would keep stale data.
 	"band-protocol-2ob": "band",
+	// SCF #46 (2026-12-18): the 24 round 46 awardees seeded in SEEDS, joined
+	// to their own SCF page by slug, never by name (see the SEEDS block).
+	"trustless-zkps-for-stellar-ledgers-mfq": "trustless-zkps", // amaroo.com
+	"frgmnt-gw8": "frgmnt", // frgmnt.fi
+	"ipsa-get": "ipsa", // github.com
+	"radius-repo-infrastructure-for-tokenized-assets-on-stellar-zop": "radius", // theradius.xyz
+	"flyn-non-custodial-payouts-as-a-service-ulz": "flyn", // flyn.money
+	"trakx-pg1": "trakx", // trakx.io
+	"brickken-qf0": "brickken", // brickken.com
+	"saldo-wallet-cross-border-bill-pay-tm1": "saldo-wallet", // saldo.mx
+	"nora-finance-yzo": "nora-finance", // nora.finance
+	"nostro-643": "nostro", // nostro.finance
+	"blockradar-connecting-global-south-fintechs-to-stellar-ramps-ptd":
+		"blockradar", // blockradar.co
+	"hator-securities-u4v": "hator-securities", // hatorsecurities.com
+	"anyenk-gsk": "anyenk", // anyenk.com
+	"jamgroup-tcp-jam-stellar-ecosystem-integration-5vz": "jamgroup", // jamcard.io
+	"sabai-protocol-ptw": "sabai-protocol", // sabaiprotocol.com
+	"openfi-2ea": "openfi", // openfi.co
+	"zimbo-a-payments-wallet-for-everyday-life-in-the-lusophone-africa-cmu":
+		"zimbo", // zimbo.africa
+	"chatterpay-qx3": "chatterpay", // chatterpay.net
+	"sendzz-sr2": "sendzz", // sendzz.io
+	"genghis-agentic-commerce-checkout-9j9": "genghis", // genghis.pro
+	"kobotai-conversational-commerce-and-financial-infra-for-informal-smes-sd1":
+		"kobotai", // kobotai.co
+	"tazipay-axc": "tazipay", // tazipay.com
+	"xboard-h8h": "xboard", // xboard.run
+	// its own company, not the borderless row (Borderless, #20 and #22):
+	// the 2026-12-16 run had folded it there by name alone
+	"borderless-wallet-d5i": "borderless-wallet", // onborderless.com
+	"stellar-ecosystem-stats-by-skyhitz-hdl": "stellar-ecosystem-stats", // stellarstats.skyhitz.io
 };
 
 /** A directory row as the matcher reads it. */
