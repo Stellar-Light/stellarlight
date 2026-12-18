@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T14:35:09.517Z",
+ "generatedAt": "2026-12-18T14:16:45.124Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 147,
+   "oldestDays": 148,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -331,11 +331,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 16
+    "count": 2
    },
    {
     "bucket": "8–30d",
-    "count": 62
+    "count": 76
    },
    {
     "bucket": "31–60d",
@@ -10152,15 +10152,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1548
+     "count": 1550
     },
     {
      "label": "slowing",
-     "count": 1391
+     "count": 1396
     },
     {
      "label": "active",
-     "count": 1179
+     "count": 1168
     },
     {
      "label": "unknown",
@@ -10168,7 +10168,7 @@
     },
     {
      "label": "archived",
-     "count": 86
+     "count": 90
     }
    ],
    "languageMix": [
