@@ -9277,6 +9277,439 @@ export const SEEDS: Array<{
 			"https://www.stablesea.com/blog/stable-sea-terminal-adds-native-stellar-support-letting-institutions-move-from-usdc-to-tokenized-money-market-funds-onchain",
 		statusBasis: "operator-announcement",
 	},
+	// ── SCF #46 awardees with no row, owner-requested 2026-12-18 ──────────
+	// SDF's recap (medium.com/stellar-community/scf-46-build-award-results-
+	// c5d6d5c42880, 2026-12-17) lists 36 awards. SCF's own listing names 37
+	// pages with lastAwardedRound 46 (the recap omits Stellar Ecosystem Stats).
+	// 13 already join a row by scf.slug; these 24 had none, and Borderless
+	// Wallet's page sat on another company's row (see its entry). Each was checked
+	// absent on 2026-12-18 by scf.slug, by name, by website domain (the same
+	// query found geekpay.co, a positive control) and by slug. Every page was
+	// read with scripts/eval/scf-official.ts readScfPage: each carries its #46
+	// Build award at the recap's amount.
+	//
+	// status: Development for the 24 in the recap. Each team's own submission,
+	// and the recap, describe Stellar as being added ("integrating", "adding
+	// Stellar", "bringing ... to Stellar"): an operator statement that the
+	// Stellar product is not live yet. A find-active pass can promote any of
+	// them on dated evidence of their own Stellar product.
+	{
+		// trustless-zkps-for-stellar-ledgers-mfq: #46 Awarded, $150,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "trustless-zkps",
+		name: "Trustless ZKPs",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Infrastructure"],
+		supportedNetworks: [],
+		shortDescription:
+			"Trustless ZKPs is an open-source prover from Amaroo that makes short zero-knowledge proofs about Stellar ledger data, which a Soroban contract or another network can check onchain.",
+		links: { website: "https://amaroo.com/stellar-zkp-trustless-prover/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/trustless-zkps-for-stellar-ledgers-mfq",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// frgmnt-gw8: #46 Awarded, $132,400. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "frgmnt",
+		name: "Frgmnt",
+		category: "Protocol/Contract",
+		status: "Development",
+		types: ["Yield"],
+		supportedNetworks: [],
+		shortDescription:
+			"Frgmnt is cross-chain asset management that uses Stellar as its hub: managers run vaults on Soroban and reach USDC liquidity on Base and Ethereum.",
+		links: { website: "https://frgmnt.fi/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/frgmnt-gw8",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// ipsa-get: #46 Awarded, $130,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "ipsa",
+		name: "ipsa",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Bridge"],
+		supportedNetworks: [],
+		shortDescription:
+			"ipsa brings IBC v2 to Stellar: Soroban light clients and contracts for cross-chain token transfers and messages without a bridge operator.",
+		links: { github: "https://github.com/amandagonsalves/stellar-ibc" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/ipsa-get",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// radius-repo-infrastructure-for-tokenized-assets-on-stellar-zop: #46 Awarded, $130,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "radius",
+		name: "Radius",
+		category: "Protocol/Contract",
+		status: "Development",
+		types: ["RWA"],
+		supportedNetworks: [],
+		shortDescription:
+			"Radius is infrastructure for repo agreements on tokenized assets on Stellar: two parties trade directly on Soroban while the collateral stays in the holder's own vault under the issuer's controls.",
+		links: { website: "https://theradius.xyz/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/radius-repo-infrastructure-for-tokenized-assets-on-stellar-zop",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// flyn-non-custodial-payouts-as-a-service-ulz: #46 Awarded, $119,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "flyn",
+		name: "Flyn",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Flyn is a non-custodial payouts service on the Stellar Disbursement Platform: companies send branded USDC payouts and keep their own keys through passkey signing.",
+		links: { website: "https://flyn.money/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/flyn-non-custodial-payouts-as-a-service-ulz",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// trakx-pg1: #46 Awarded, $110,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "trakx",
+		name: "Trakx",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["RWA"],
+		supportedNetworks: [],
+		shortDescription:
+			"Trakx is a tokenization platform building compliant rails on Stellar for strategy-based investment products: restricted tokens, a Soroban NAV oracle and USDC subscription escrow.",
+		links: { website: "https://trakx.io/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/trakx-pg1",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// brickken-qf0: #46 Awarded, $147,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "brickken",
+		name: "Brickken",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["RWA"],
+		supportedNetworks: [],
+		shortDescription:
+			"Brickken is a real-world-asset tokenization platform adding Stellar, so issuers can create permissioned tokens on Soroban and settle offerings and distributions in USDC.",
+		links: { website: "https://www.brickken.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/brickken-qf0",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// saldo-wallet-cross-border-bill-pay-tm1: #46 Awarded, $122,900. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "saldo-wallet",
+		name: "Saldo Wallet",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Wallet", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Saldo Wallet is a cross-border bill-pay app for migrant workers adding embedded Stellar USDC wallets, with bill pay, bank transfers and MoneyGram cash in and out.",
+		links: { website: "https://www.saldo.mx" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/saldo-wallet-cross-border-bill-pay-tm1",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// nora-finance-yzo: #46 Awarded, $120,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "nora-finance",
+		name: "Nora Finance",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Stablecoin", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Nora Finance issues BRS, a stablecoin backed by Brazilian reais, and is bringing it to Stellar with minting, redemption, institutional settlement and payouts.",
+		links: { website: "https://www.nora.finance/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/nora-finance-yzo",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// nostro-643: #46 Awarded, $115,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "nostro",
+		name: "Nostro",
+		category: "Anchor",
+		status: "Development",
+		types: ["Anchor", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Nostro is an anchor layer on Stellar that lets West African banks collect cross-border payments and settle them into XOF accounts without holding stablecoins, using SEP-31.",
+		links: { website: "https://nostro.finance/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/nostro-643",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// blockradar-connecting-global-south-fintechs-to-stellar-ramps-ptd: #46 Awarded, $110,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "blockradar",
+		name: "Blockradar",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Wallet", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Blockradar is stablecoin wallet and payments infrastructure for fintechs, connecting Stellar USDC wallets to fiat on and off ramps, including MoneyGram cash and Circle CCTP.",
+		links: { website: "https://www.blockradar.co/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/blockradar-connecting-global-south-fintechs-to-stellar-ramps-ptd",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// hator-securities-u4v: #46 Awarded, $100,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "hator-securities",
+		name: "HATOR Securities",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["RWA"],
+		supportedNetworks: [],
+		shortDescription:
+			"HATOR Securities is piloting Stellar as an issuance and settlement rail for real-world assets, issued as classic Stellar tokens and settled in USDC.",
+		links: { website: "https://hatorsecurities.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/hator-securities-u4v",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// anyenk-gsk: #46 Awarded, $95,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "anyenk",
+		name: "Anyenk",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Anyenk is stablecoin payment infrastructure for Latin American importers and exporters, adding Stellar as a settlement rail with non-custodial wallets and local ramps.",
+		links: { website: "https://anyenk.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/anyenk-gsk",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// jamgroup-tcp-jam-stellar-ecosystem-integration-5vz: #46 Awarded, $95,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "jamgroup",
+		name: "JamGroup",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments", "Wallet"],
+		supportedNetworks: [],
+		shortDescription:
+			"JamGroup runs payroll and a consumer wallet and is integrating Stellar: batch payroll payments through a Soroban contract, and USDC holding, swaps and spending in the JAM wallet.",
+		links: { website: "https://jamcard.io/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/jamgroup-tcp-jam-stellar-ecosystem-integration-5vz",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// sabai-protocol-ptw: #46 Awarded, $95,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "sabai-protocol",
+		name: "Sabai Protocol",
+		category: "Protocol/Contract",
+		status: "Development",
+		types: ["RWA"],
+		supportedNetworks: [],
+		shortDescription:
+			"Sabai Protocol is a real-world-asset issuance and lifecycle stack for mid-market issuers, using Soroban contracts for compliance, primary sales, secondary trading and USDC income payouts.",
+		links: { website: "https://sabaiprotocol.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/sabai-protocol-ptw",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// openfi-2ea: #46 Awarded, $90,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "openfi",
+		name: "OpenFi",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["Payments", "AI"],
+		supportedNetworks: [],
+		shortDescription:
+			"OpenFi connects bank accounts to Stellar so treasuries and AI agents can move USDC under onchain spending rules, with settlement and escrow.",
+		links: { website: "https://openfi.co/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/openfi-2ea",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// zimbo-a-payments-wallet-for-everyday-life-in-the-lusophone-africa-cmu: #46 Awarded, $85,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "zimbo",
+		name: "Zimbo",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Wallet", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Zimbo is a digital account on Stellar for Portuguese-speaking Africa: hold USDC and EURC, send remittances, and cash in and out through MoneyGram.",
+		links: { website: "https://www.zimbo.africa" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/zimbo-a-payments-wallet-for-everyday-life-in-the-lusophone-africa-cmu",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// chatterpay-qx3: #46 Awarded, $80,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "chatterpay",
+		name: "ChatterPay",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Wallet", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"ChatterPay is a WhatsApp wallet adding Stellar, so users can hold, send and swap USDC from a chat and trade it on a peer-to-peer fiat marketplace with onchain escrow.",
+		links: { website: "https://chatterpay.net" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/chatterpay-qx3",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// sendzz-sr2: #46 Awarded, $77,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "sendzz",
+		name: "Sendzz",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Sendzz maps email addresses to Stellar wallets for USDC transfers, bulk payouts through the Stellar Disbursement Platform, email escrow with claimable balances, and MoneyGram cash out.",
+		links: { website: "https://sendzz.io/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/sendzz-sr2",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// genghis-agentic-commerce-checkout-9j9: #46 Awarded, $75,100. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "genghis",
+		name: "Genghis",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments", "AI"],
+		supportedNetworks: [],
+		shortDescription:
+			"Genghis is an agentic-commerce marketplace adding Stellar wallet checkout and an x402 payment endpoint for agents, with orders settled in USDC on Stellar.",
+		links: { website: "https://www.genghis.pro/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/genghis-agentic-commerce-checkout-9j9",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// kobotai-conversational-commerce-and-financial-infra-for-informal-smes-sd1: #46 Awarded, $49,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "kobotai",
+		name: "KobotAI",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments", "AI"],
+		supportedNetworks: [],
+		shortDescription:
+			"KobotAI is a WhatsApp commerce and settlement platform for informal merchants, adding dollar and USDC payments settled on Stellar.",
+		links: { website: "https://kobotai.co" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/kobotai-conversational-commerce-and-financial-infra-for-informal-smes-sd1",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// tazipay-axc: #46 Awarded, $45,600. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "tazipay",
+		name: "TaziPay",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Payments", "Wallet"],
+		supportedNetworks: [],
+		shortDescription:
+			"TaziPay is a crypto-to-cash app for Africa adding a Stellar layer: deposits settle as USDC, with MoneyGram cash out and opt-in DeFindex savings.",
+		links: { website: "https://tazipay.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/tazipay-axc",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// xboard-h8h: #46 Awarded, $30,000. Stellar is being added, per the team's submission and SDF's recap.
+		slug: "xboard",
+		name: "xBoard",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Analytics"],
+		supportedNetworks: [],
+		shortDescription:
+			"xBoard is a non-custodial multichain portfolio app adding Stellar, so users can see their balances and manage their Aquarius and DeFindex positions.",
+		links: { website: "https://xboard.run" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://communityfund.stellar.org/project/xboard-h8h",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// borderless-wallet-d5i: #46 Awarded, $90,000. Not the borderless row:
+		// that one is Borderless (borderlesspayments.xyz, #20 and #22), and the
+		// 2026-12-16 enrich folded this page into it by name alone, with a WARN
+		// that no link confirms one project. This page's site is
+		// onborderless.com (HTTP 200 on 2026-12-18), absent by domain and name.
+		slug: "borderless-wallet",
+		name: "Borderless Wallet",
+		category: "User-Facing App",
+		status: "Development",
+		types: ["Wallet", "Payments"],
+		supportedNetworks: [],
+		shortDescription:
+			"Borderless Wallet is a diaspora co-investment platform adding Stellar as its wallet and settlement layer, with non-custodial wallets, Bridge funding and collective payouts through the Stellar Disbursement Platform.",
+		links: { website: "https://www.onborderless.com/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl:
+			"https://communityfund.stellar.org/project/borderless-wallet-d5i",
+		statusBasis: "operator-announcement",
+	},
+	{
+		// stellar-ecosystem-stats-by-skyhitz-hdl: #46 Awarded, $60,000. Not in SDF's recap; SCF's record awards it. The site serves the product, titled "Stellar Ecosystem Stats" (read 2026-12-18).
+		slug: "stellar-ecosystem-stats",
+		name: "Stellar Ecosystem Stats",
+		category: "Tooling",
+		status: "Live",
+		types: ["Analytics"],
+		supportedNetworks: [],
+		shortDescription:
+			"Stellar Ecosystem Stats is a public site of Stellar ecosystem statistics from the team behind Skyhitz.",
+		links: { website: "https://stellarstats.skyhitz.io/" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-18",
+		statusSourceUrl: "https://stellarstats.skyhitz.io/",
+		statusBasis: "site-liveness",
+	},
 ];
 
 /** sls-035 (#517): DEX-landscape role for the clearest records: makes the
