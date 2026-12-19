@@ -666,9 +666,19 @@ const SCF_FIX: Record<
 	// absent from the #36/#38/#40 recap full lists.
 	surgepay: { awarded: true, totalAwarded: 115000, awardedRounds: [41] },
 	// page joonapay-ego: #41 Awarded, #32/#35 Not Awarded, #30/#31 Prescreen
-	// Failed; #41 recap lists JoonaPay $90,000 = page total $90.0K; absent
-	// from the #30/#31/#32/#35 recap full lists.
-	"joona-pay": { awarded: true, totalAwarded: 90000, awardedRounds: [41] },
+	// Failed; #41 recap lists JoonaPay $90,000. Re-read 2026-12-18: #46
+	// Awarded $60,000 (Build), listed in SDF's SCF #46 recap; page total now
+	// $150.0K. Until this entry carried #46, it held the award off the row.
+	"joona-pay": {
+		awarded: true,
+		totalAwarded: 150000,
+		awardedRounds: [41, 46],
+		roundAwards: [
+			{ round: 41, amountUSD: 90000, awardType: "Build" },
+			{ round: 46, amountUSD: 60000, awardType: "Build" },
+		],
+		page: "joonapay-ego",
+	},
 	// page airgap-3ht: #35 Awarded, #34 Not Awarded, #44 Prescreen Failed
 	// (no #44 recap published yet — the page verdict is the negative);
 	// #35 recap lists AirGap $60,000 = page total $60.0K.
