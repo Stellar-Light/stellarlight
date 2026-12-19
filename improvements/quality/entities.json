@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T11:12:10.196Z",
+ "generatedAt": "2026-12-19T13:31:56.822Z",
  "surfaces": [
   {
    "surface": "code",
@@ -10377,11 +10377,11 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1552
+     "count": 1553
     },
     {
      "label": "slowing",
-     "count": 1406
+     "count": 1405
     },
     {
      "label": "active",
