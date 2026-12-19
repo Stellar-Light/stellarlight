@@ -16,6 +16,10 @@ gates every new version on its own routing evals, and holds the old snapshot
 when a version fails. A routing-text change that captures another provider's
 questions blocks every later change of ours from reaching Raven's agents.
 
+What we are for, and how we level it up, is the core thesis golden set
+(`src/data/thesis-golden.ts`): rules, each named after the case that taught
+it. A rule with no case is a wish; its test fails.
+
 ## The work loop
 
 1. **Queue.** Every known gap is one item in `improvements/TODO.md`. A Now
@@ -26,6 +30,9 @@ questions blocks every later change of ours from reaching Raven's agents.
 2. **Round.** Multi-step or multi-agent work opens a ledger in
    `improvements/rounds/` before it starts: scope, lanes, an append-only log
    with exact commands and results, outcome.
+   A new initiative, track or swarm first answers `START_CHECK` from the
+   thesis set in that ledger. When one ends (shipped, killed or stalled), it
+   becomes a case in the set, with who decided and on what.
 3. **Lanes.** Split work only where pieces can move independently, isolate
    risk, or give an independent check; never just to add agents. One agent
    per lane, with a written brief: the goal, what done means, the files it
