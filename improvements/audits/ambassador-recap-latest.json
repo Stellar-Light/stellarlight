@@ -1,0 +1,1161 @@
+{
+	"generatedAt": "2026-12-19T16:46:49.376Z",
+	"source": "https://stellar.org/sitemap.xml",
+	"directory": "https://stellarlight.xyz/api/projects",
+	"directoryRows": 1326,
+	"recaps": [
+		{
+			"url": "https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+			"named": 38,
+			"found": 1,
+			"unconfirmed": 1,
+			"conflict": 0,
+			"missing": 36
+		},
+		{
+			"url": "https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026",
+			"named": 45,
+			"found": 1,
+			"unconfirmed": 5,
+			"conflict": 1,
+			"missing": 38
+		}
+	],
+	"missing": [
+		{
+			"name": "Empremta",
+			"country": "Argentina 🇦🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "A route through Mendoza's Malvinas War memorials: each QR stop shares a veteran's story, records the visit on Stellar and turns it into a contribution to the veterans' center",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Fonnazo",
+			"country": "Bolivia 🇧🇴",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Travel internet paid per MB in USDC on Stellar: top up and pay only for what you use",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "TrazabiliChain",
+			"country": "Colombia 🇨🇴",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Product traceability: batches, events and certificates in a public QR record, with a fingerprint anchored on Stellar so any later change shows",
+			"stage": null,
+			"links": [
+				"https://trazabilichain.vercel.app/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "BitGate",
+			"country": "Costa Rica 🇨🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Trustless BTC to USDC swaps: USDC held in a smart contract on Stellar is released only when the Writz light client proves the Bitcoin payment arrived",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Wasit",
+			"country": "Indonesia 🇮🇩",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Runs the real x402 payment flow against a live service and verifies settlement onchain, tested on Stellar Testnet and three other networks",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Seyf",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "USDC savings for Mexico: sign in with email, no seed phrase or XLM, with yield through Blend",
+			"stage": null,
+			"links": [
+				"https://www.seyf.app"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Fondealo",
+			"country": "Peru 🇵🇪",
+			"sections": [
+				"spotlight"
+			],
+			"description": "A business passport and an onchain credit score on Stellar, so small businesses without credit history can get financing",
+			"stage": null,
+			"links": [
+				"https://fondealo.vercel.app"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Doqtri",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Document collaboration, verification and onchain recordkeeping on Stellar",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "SprintOS AI Reviewer",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Milestone-based payments: teams define requirements, verify work with evidence and release USDC onchain with human approval",
+			"stage": null,
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Beaver402",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "A security layer for AI agent payments with x402: its Proof of Intent only lets agents pay within the limits their owners approved",
+			"stage": null,
+			"links": [
+				"https://github.com/emirykl/Beaver402"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "MintVerse",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/mintvrs/mintverse"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Kotizi",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/kotizi/kotizi-stellar-meridian"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Niloai",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://nilo-ai.xyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Sororewind",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/Dione-b/sororewind"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "TUSST",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://tusst.xyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "TZID",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/luizoamorim/tzid"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Yield2Pay",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://yield2pay.com"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Kiba",
+			"country": "Colombia 🇨🇴",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://kiba.tools/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Protocolo Raíz",
+			"country": "Colombia 🇨🇴",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://raizapp.xyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Meritlock",
+			"country": "India 🇮🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://meritlock.vercel.app/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Evergreen",
+			"country": "Indonesia 🇮🇩",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://useevergreen.dev/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "PaperPay",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://paperpay.press"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Cumple&Cobra",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/rodyxdev/cumpleycobra"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Mañana Seguro",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/davz7/MananaSeguro"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Salapi",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/salapiapp"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Sendall",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://sendall.xyz/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Baret",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/BuildOnBaret"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Pera Wallet",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://perastellar.xyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "A-Identity",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/ai_dentity"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Corra.Money",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/corra_money"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "eSIM Pay",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/getesimpay"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Ambit",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/ambit-xyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "PayeeCheck",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/payeecheck/payeecheck"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "FairFX",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/fairfxstable"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "ResiliX",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/resilix-stellars"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026"
+			]
+		},
+		{
+			"name": "Tosbi",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/tosbi_PT",
+				"https://github.com/TOSBI-PROJECT"
+			],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Fractachain",
+			"country": "Argentina 🇦🇷",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Tokenized bonds and shares on Stellar that connect SMEs, starting with agricultural producers, to investors.",
+			"stage": "1st place, Argentina Builder Challenge; Instaward.",
+			"links": [
+				"https://x.com/FractaChain"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Changuito",
+			"country": "Argentina 🇦🇷",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "An AI agent builds the cheapest grocery cart from a voice note or photo, with the USDC payment held in a smart contract on Stellar.",
+			"stage": "3rd place, Argentina Builder Challenge; Instaward.",
+			"links": [
+				"https://x.com/appchanguito"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Workville",
+			"country": "Bolivia 🇧🇴",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Job platform with payments protected by an escrow on Stellar.",
+			"stage": "1st place among 46 Stellar Elite graduates.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "AgroTrace Rural",
+			"country": "Colombia 🇨🇴",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Farm-to-customer traceability, with each batch's records anchored on Stellar and readable by QR code.",
+			"stage": "Live on Testnet; Builders 101 top 10.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Meteorito",
+			"country": "Costa Rica 🇨🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Escrow payment links for second-hand sales, paid in USDC and held in a smart contract on Stellar until delivery.",
+			"stage": "Scale Track winner, Pura Vida Ideathon; MVP on Testnet.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "BrickChain",
+			"country": "Costa Rica 🇨🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Splits Costa Rican real estate developments into USD 50 bricks on Stellar, so anyone can invest small amounts and share in rental or sale income.",
+			"stage": "September project spotlight.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "STELLARBOX",
+			"country": "Ghana 🇬🇭",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Non-custodial smart-account wallet that lets AI agents pay within spending limits users set onchain.",
+			"stage": "Top score at Stellar14 Demo Day; five Testnet contracts.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Morapay",
+			"country": "Ghana 🇬🇭",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Crypto payment gateway that settles merchants in local currency.",
+			"stage": "Supports payment links, QR codes and checkout integrations.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "TIFS",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Validates Latin American agri-export batches for buyers in the UAE and the Gulf.",
+			"stage": "Instaward to record each validation on Stellar.",
+			"links": [
+				"https://lading-tifs.vercel.app/en"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "ImportaPay",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"spotlight"
+			],
+			"description": "USDC payout infrastructure for African businesses.",
+			"stage": "Close to $1M in volume since its July 2026 launch.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "KoboX",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"spotlight"
+			],
+			"description": "African neobank combining bank accounts and digital assets.",
+			"stage": "About $200K volume across 5,000+ transactions since its June launch.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Honorarios",
+			"country": "Peru 🇵🇪",
+			"sections": [
+				"spotlight"
+			],
+			"description": "A smart contract on Stellar splits each payment from abroad: 92% to the freelancer, 8% to a tax reserve only they can move.",
+			"stage": "Stellar Odyssey winner.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "StellarYield Bridge",
+			"country": "Peru 🇵🇪",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Moves native USDC from Stellar to an Arbitrum yield vault through CCTP, with no EVM wallet needed.",
+			"stage": "Instaward.",
+			"links": [
+				"https://x.com/StellarYieldl"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Bullet",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Send and claim payments using handles instead of wallet addresses.",
+			"stage": "82 registered users in its first 30-day sprint.",
+			"links": [
+				"https://x.com/sendbulletxyz"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Pacta",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Smart contract escrow on Stellar for medical-tourism payments, settled to lira via SEP-6.",
+			"stage": "1st place, Scale Track, Stellar Pro Hackathon.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Safexy",
+			"country": "Argentina 🇦🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://rental-guarantee-stellar.vercel.app/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Pocket",
+			"country": "Bolivia 🇧🇴",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://pocketgrowth.xyz/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Puls3",
+			"country": "Bolivia 🇧🇴",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/Puls3_ai"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Mercato Capital",
+			"country": "Costa Rica 🇨🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/MercatoWeb3"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "PayVia",
+			"country": "Ghana 🇬🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://getpayvia.app"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Kwanpay",
+			"country": "Ghana 🇬🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://kwanpay.vercel.app/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Kwespay",
+			"country": "Ghana 🇬🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/kwespay"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "SAJI",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://www.usesaji.com/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Wheelers",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://www.wheelersng.com/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Zend Finance",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://zendpay.io"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "SMEPay Africa",
+			"country": "Nigeria 🇳🇬",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://getsmehub.com/"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Propulsor",
+			"country": "Peru 🇵🇪",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://propulsor.lovable.app"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "PrimeLend",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/PrimeLendRow"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Centient",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/buildcentient"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Lantern Wallet",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/lanternwallet"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "PaiFlow",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/usepaiflow"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "PlayGG Guild",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/playggguild"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Orizon Agents",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://x.com/OrizonAgents402"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		},
+		{
+			"name": "Kumbara",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"instaward"
+			],
+			"description": null,
+			"stage": null,
+			"links": [
+				"https://github.com/keyboord01/kumbara-app"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			]
+		}
+	],
+	"conflicts": [
+		{
+			"name": "Velo",
+			"country": "Philippines 🇵🇭",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Developer tooling to create, deploy and run apps on Stellar.",
+			"stage": "Instaward.",
+			"links": [
+				"https://x.com/RunVeloDev"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "velo",
+			"recapIds": [
+				"x:runvelodev"
+			],
+			"rowIds": [
+				"web:velo.org",
+				"x:veloprotocol"
+			]
+		}
+	],
+	"unconfirmed": [
+		{
+			"name": "Cell Protocol",
+			"country": "Vietnam 🇻🇳",
+			"sections": [
+				"spotlight"
+			],
+			"description": "A privacy layer for RWAs on Stellar",
+			"stage": "Instaward, SCF voting round, live on Testnet.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "cell-protocol"
+		},
+		{
+			"name": "PigFi",
+			"country": "Brazil 🇧🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Borrows betting's progress-and-rewards mechanics to make saving in dollars via Pix fun.",
+			"stage": "SCF Build Award; launched on App Store and Google Play.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "pigfi"
+		},
+		{
+			"name": "Writz Protocol",
+			"country": "Colombia 🇨🇴",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Borrow USDC against Bitcoin with no bridges or custodians, with positions kept private by zero-knowledge proofs verified by Stellar Smart Contracts.",
+			"stage": "Full flow on Testnet; second Instaward.",
+			"links": [
+				"https://x.com/WritzProtocol"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "writz-protocol"
+		},
+		{
+			"name": "MicoPay",
+			"country": "Mexico 🇲🇽",
+			"sections": [
+				"spotlight",
+				"instaward"
+			],
+			"description": "Self-custodial cash-in and cash-out network, with a smart contract escrow on Stellar holding funds until cash changes hands.",
+			"stage": "End to end on Testnet; Instaward.",
+			"links": [
+				"https://x.com/weMicoPay"
+			],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "micopay"
+		},
+		{
+			"name": "Koul",
+			"country": "Türkiye 🇹🇷",
+			"sections": [
+				"spotlight"
+			],
+			"description": "Consumer app for conditional lending and trading actions with a passkey wallet.",
+			"stage": "Live on Testnet; integrated with XOXNO lending and Reflector.",
+			"links": [],
+			"recaps": [
+				"https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+			],
+			"slug": "koul"
+		}
+	]
+}

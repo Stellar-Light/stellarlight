@@ -449,6 +449,9 @@ export const MAINTENANCE_MODES = new Set([
 	// A URL that answers but reads as another business or a parked domain:
 	// the same repair on the record, so the same queue.
 	"link-not-the-product",
+	// A project an Ambassador Program recap names that we do not hold: a
+	// curation add after a person reviews it, not a served defect.
+	"recap-project-unlisted",
 	// A source moved past the dated SDK facts table (check-sdk-facts): a
 	// deprecation, a yank, a new major, or release notes to review. The repair
 	// is a table refresh from the named source. Advisory and inherited-range
@@ -511,6 +514,8 @@ const KIND_OF: Record<string, FindingKind> = {
 	"scf-crosscheck|scf-understated": "world", // …or more
 	"scf-crosscheck|scf-round-overclaim": "world",
 	"engine-d-demand|coverage-gap": "world", // real demand for a project we do not hold — a curation add
+	"ambassador-recap|recap-project-unlisted": "world", // a chapter recap names a project we do not hold
+	"ambassador-recap|recap-name-conflict": "world", // a recap project shares a name with a different row
 	// check-gone-repos writes `gone` ONLY on a direct GitHub 404; rate limits,
 	// 5xx and a missing token classify as unchecked and can never produce it.
 	// So this is the repository actually deleted upstream, not our scanner

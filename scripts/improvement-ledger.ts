@@ -168,6 +168,37 @@ const LINK_HEALTH_SPEC: SourceSpec = {
 	],
 };
 
+/** Ambassador recap intake (check-ambassador-recaps, monthly). Projects an
+ *  SDF Ambassador Program recap names that the directory does not hold, and
+ *  names that match a row whose links say it is another project. Unlisted is
+ *  a curation add for a person to review (a recap does not make a project
+ *  Live), so it files in the refresh queue. A name conflict files as a
+ *  defect: a name-only join there would serve one company as another. */
+const AMBASSADOR_RECAP_SPEC: SourceSpec = {
+	source: "ambassador-recap",
+	file: "ambassador-recap-latest.json",
+	dir: join(ROOT, "improvements/audits"),
+	arrays: [
+		{
+			key: "missing",
+			surface: "directory",
+			mode: "recap-project-unlisted",
+			severity: "low",
+			probe: (r) => str(r?.name),
+		},
+		{
+			key: "conflicts",
+			surface: "directory",
+			mode: "recap-name-conflict",
+			severity: "medium",
+			probe: (r) =>
+				str(r?.name) && str(r?.slug)
+					? `${str(r?.name)} vs ${str(r?.slug)}`
+					: undefined,
+		},
+	],
+};
+
 /** Repo-ranking answer key (check-repo-ranking, daily). A written ordering
  *  claim that the LIVE index contradicts. This is a served defect, not a
  *  refresh: an agent asking for the reference implementation is handed the
@@ -240,6 +271,7 @@ const SPECS: SourceSpec[] = [
 	WEAK_BASIS_LIVENESS_SPEC,
 	SUPERSESSION_FRESHNESS_SPEC,
 	LINK_HEALTH_SPEC,
+	AMBASSADOR_RECAP_SPEC,
 	{
 		source: "golden-eval",
 		file: "golden-eval-latest.json",
