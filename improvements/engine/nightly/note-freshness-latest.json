@@ -1,15 +1,15 @@
 {
-	"generatedAt": "2026-12-14T23:40:39.344Z",
+	"generatedAt": "2026-12-19T11:11:22.465Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
 			"probe": "note-stale:dfns/dfns-sdk-ts:npm:@dfns/sdk",
-			"note": "note (asOf 2026-09-03) cites 0.8.29; registry latest is 0.8.38 (published 2026-11-25)",
+			"note": "note (asOf 2026-09-03) cites 0.8.29; registry latest is 0.8.39 (published 2026-12-16)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:idos-network/idos-sdk-js:npm:@idos-network/client",
-			"note": "note (asOf 2026-08-11) cites 1.5.0; registry latest is 5.0.4 (published 2026-12-08)",
+			"note": "note (asOf 2026-08-11) cites 1.5.0; registry latest is 5.0.5 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
@@ -24,7 +24,7 @@
 		},
 		{
 			"probe": "note-stale:dfns/dfns-sdk-python:pypi:dfns-sdk",
-			"note": "note (asOf 2026-09-13) cites 0.0.4; registry latest is 1.0.7 (published 2026-11-26)",
+			"note": "note (asOf 2026-09-13) cites 0.0.4; registry latest is 1.0.8 (published 2026-12-18)",
 			"surface": "code"
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-14 (published 2026-12-14)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-18 (published 2026-12-18)",
 			"surface": "code"
 		},
 		{
@@ -104,7 +104,7 @@
 		},
 		{
 			"probe": "note-stale:openzeppelin/openzeppelin-adapters:npm:@openzeppelin/adapter-stellar",
-			"note": "note (asOf 2026-09-13) cites 6.0.0; registry latest is 7.1.0 (published 2026-12-10)",
+			"note": "note (asOf 2026-09-13) cites 6.0.0; registry latest is 7.1.1 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
@@ -199,12 +199,12 @@
 		},
 		{
 			"probe": "note-stale:stellar/stellar-cli:crates:stellar-cli",
-			"note": "note (asOf 2026-09-01) cites 28.0.0; registry latest is 30.0.1 (published 2026-11-03)",
+			"note": "note (asOf 2026-09-01) cites 28.0.0; registry latest is 30.1.0 (published 2026-12-16)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:stellar/stellar-rpc:docker:stellar/stellar-rpc",
-			"note": "note (asOf 2026-09-01) cites 2026-08-27; registry latest is 2026-11-12 (published 2026-11-12)",
+			"note": "note (asOf 2026-09-01) cites 2026-08-27; registry latest is 2026-12-18 (published 2026-12-18)",
 			"surface": "code"
 		},
 		{
@@ -220,6 +220,11 @@
 		{
 			"probe": "note-stale:stellar/js-stellar-sdk:npm:@stellar/stellar-sdk",
 			"note": "note (asOf 2026-09-14) cites 17.1.0; registry latest is 17.5.0 (published 2026-12-02)",
+			"surface": "code"
+		},
+		{
+			"probe": "note-stale:stellar/freighter:npm:@stellar/freighter-api",
+			"note": "note (asOf 2026-09-01) cites 6.0.1; registry latest is 6.0.2 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
@@ -294,7 +299,7 @@
 		},
 		{
 			"probe": "note-stale:winsznx/routedock:npm:@routedock/routedock",
-			"note": "note (asOf 2026-09-14) cites 0.1.2; registry latest is 0.6.0 (published 2026-11-30)",
+			"note": "note (asOf 2026-09-14) cites 0.1.2; registry latest is 0.7.0 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
@@ -309,7 +314,7 @@
 		},
 		{
 			"probe": "note-stale:stellar-registry/cli:crates:stellar-registry-cli",
-			"note": "note (asOf 2026-09-14) cites 0.1.1; registry latest is 0.3.2 (published 2026-12-03)",
+			"note": "note (asOf 2026-09-14) cites 0.1.1; registry latest is 0.3.3 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
@@ -319,12 +324,12 @@
 		},
 		{
 			"probe": "note-stale:BlaineHeffron/soroban-sdk-tools:crates:soroban-sdk-tools",
-			"note": "note (asOf 2026-09-14) cites 0.1.3; registry latest is 0.1.5 (published 2026-12-07)",
+			"note": "note (asOf 2026-09-14) cites 0.1.3; registry latest is 0.1.6 (published 2026-12-17)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:nirvana-labs/nirvana-typescript:npm:@nirvana-labs/nirvana",
-			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.6.0 (published 2026-12-10)",
+			"note": "note (asOf 2026-09-14) cites 2.0.1; registry latest is 3.6.2 (published 2026-12-18)",
 			"surface": "code"
 		},
 		{
@@ -378,6 +383,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-repo-gone:bosun-josh121/clevercon",
+			"note": "public note asOf 2026-09-01; github.com/bosun-josh121/clevercon is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
 			"probe": "note-repo-gone:HelixLabsDev/helix-mongolian-spring",
 			"note": "public note asOf 2026-09-14; github.com/HelixLabsDev/helix-mongolian-spring is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
@@ -420,6 +430,11 @@
 		{
 			"probe": "note-predates-archival:stellar/mcp-stellar-xdr",
 			"note": "public note asOf 2026-09-14; repo archived 2026-09-24 — the note describes a live repo",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:clevercon-protocol/clevercon",
+			"note": "public note asOf 2026-09-14; github.com/clevercon-protocol/clevercon is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{
@@ -520,6 +535,11 @@
 		{
 			"probe": "note-repo-gone:axis-markets/demo-server",
 			"note": "public note asOf 2026-09-14; github.com/axis-markets/demo-server is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:perspectivefi/spectra-subgraph",
+			"note": "public note asOf 2026-09-14; github.com/perspectivefi/spectra-subgraph is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{

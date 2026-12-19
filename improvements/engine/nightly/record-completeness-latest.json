@@ -1,10 +1,50 @@
 {
-	"generatedAt": "2026-12-14T23:34:24.954Z",
+	"generatedAt": "2026-12-19T11:05:19.954Z",
 	"detector": "record-completeness",
 	"failures": [
 		{
+			"probe": "venueRole null: noether",
+			"note": "Live DEX row with no venueRole: classify it in VENUE_ROLE, correct its type or status, or give a dated reason in VENUE_ROLE_UNRESOLVED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "venueRole null: lunar-finance",
+			"note": "Live DEX row with no venueRole: classify it in VENUE_ROLE, correct its type or status, or give a dated reason in VENUE_ROLE_UNRESOLVED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "deployment provenance: wowmax",
+			"note": "supportedNetworks does not list stellar. Record the evidence (scripts/data/backfill-deployment.ts) or retract the claim with a dated reason in DEPLOYMENT_VERIFIED (scripts/data/curation-maps.ts)"
+		},
+		{
 			"probe": "deployment provenance: helix",
 			"note": "supportedNetworks does not list stellar. Record the evidence (scripts/data/backfill-deployment.ts) or retract the claim with a dated reason in DEPLOYMENT_VERIFIED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: borderless-wallet",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: tazipay",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: chatterpay",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: zimbo",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: jamgroup",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: blockradar",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
+		},
+		{
+			"probe": "wallet coverage: saldo-wallet",
+			"note": "Wallet row with no recorded productKind or availability: classify it in PRODUCT_KIND or give a dated reason in PRODUCT_KIND_UNRESOLVED; add dated rows to WALLET_AVAILABILITY or a dated check to AVAILABILITY_CHECKED (scripts/data/curation-maps.ts)"
 		}
 	]
 }

@@ -99,12 +99,12 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7983604669570923,
+      "topScore": 0.8000006675720215,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
       "uniqueOk": null,
-      "thin": false,
+      "thin": true,
       "junk": 0,
       "badTitle": 0,
       "sample": "Assets Overview & Comparison"
@@ -171,7 +171,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8310695886611938,
+      "topScore": 0.8310980796813965,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -233,7 +233,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Tezoro"
+      "sample": "Blend"
     },
     {
       "id": "consensus-scp",
@@ -261,7 +261,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8361495733261108,
+      "topScore": 0.8393363952636719,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -333,7 +333,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7720946073532104,
+      "topScore": 0.7690494656562805,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -351,7 +351,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8458904027938843,
+      "topScore": 0.8463366627693176,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -485,7 +485,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "stellar-experimental/who-ate-gerald"
+      "sample": "cyphras/cyphras-contracts"
     },
     {
       "id": "repos-x402",
@@ -621,7 +621,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7094414234161377,
+      "topScore": 0.7096958756446838,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -639,7 +639,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7954822182655334,
+      "topScore": 0.7956764698028564,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -667,7 +667,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Scopuly Release 2.1.0 - A More Secure Stellar Wallet, USDC P"
+      "sample": "Software Versions"
     },
     {
       "id": "recent-mainnet-upgrade",
@@ -677,7 +677,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.6870589256286621,
+      "topScore": 0.6920202970504761,
       "urlOk": true,
       "scoreOk": true,
       "top1Ok": null,
@@ -923,7 +923,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Debugging Contract Errors"
+      "sample": "Interact with smart contracts"
     },
     {
       "id": "soroban-storage-ttl-cap",
@@ -962,5 +962,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-14T23:33:38Z"
+  "generatedAt": "2026-12-19T11:04:39Z"
 }
