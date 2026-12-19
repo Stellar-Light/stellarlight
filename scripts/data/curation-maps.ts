@@ -9710,6 +9710,44 @@ export const SEEDS: Array<{
 		statusSourceUrl: "https://stellarstats.skyhitz.io/",
 		statusBasis: "site-liveness",
 	},
+	// ── Ambassador recap, September and October 2026 (read 2026-12-19) ─────
+	// Two zero-knowledge builders SDF's recap names that the directory did not
+	// serve, checked absent by name, website domain and repo against
+	// /api/projects on 2026-12-19. Both run on testnet only, so Development,
+	// each citing the team's own announcement.
+	{
+		slug: "writz-protocol",
+		name: "Writz Protocol",
+		category: "Protocol/Contract",
+		status: "Development",
+		types: ["Lending"],
+		supportedNetworks: [],
+		shortDescription:
+			"Writz Protocol lends USDC on Stellar against native Bitcoin that stays on Bitcoin, checked by a Bitcoin light client in a Soroban contract: no bridge, custodian or wrapped token, with zero-knowledge proofs keeping positions private.",
+		links: {
+			website: "https://writz.xyz",
+			github: "https://github.com/WritzProtocol/writz",
+		},
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-19",
+		statusSourceUrl: "https://github.com/WritzProtocol/writz",
+		statusBasis: "operator-announcement",
+	},
+	{
+		slug: "cell-protocol",
+		name: "Cell Protocol",
+		category: "Infrastructure",
+		status: "Development",
+		types: ["RWA", "Security"],
+		supportedNetworks: [],
+		shortDescription:
+			"Cell Protocol is building a privacy layer for tokenized real-world assets on Stellar. Its first product, Cell Channel, won an Instaward and runs on testnet; Cell Seal is next.",
+		links: { website: "https://www.cellprivate.com" },
+		provenance: { source: "AdminEdit" },
+		statusAsOf: "2026-12-19",
+		statusSourceUrl: "https://x.com/cellprotocol_/status/2118896741328224280",
+		statusBasis: "operator-announcement",
+	},
 ];
 
 /** sls-035 (#517): DEX-landscape role for the clearest records: makes the
