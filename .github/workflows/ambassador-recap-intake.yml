@@ -1,0 +1,64 @@
+name: Ambassador recap intake
+
+# Reads every Stellar Ambassador Program recap in stellar.org's sitemap and
+# checks the projects it names against the directory (public API, no store
+# credentials). Unlisted projects and name conflicts go to the improvement
+# ledger through the committed artifact; a person reviews them and seeds the
+# real ones as Development. This lane never creates or changes a row.
+#
+# Recaps come out monthly, so it runs monthly. "Check" is continue-on-error,
+# so the red is carried by the propagate step, which the declaration names.
+# workflow-health: signal-steps: ^(Check|Propagate the check's exit code)$
+
+on:
+  schedule:
+    - cron: "23 8 8 * *" # monthly, the 8th at 08:23 UTC, off the top of the hour
+  workflow_dispatch:
+
+permissions: { contents: write }
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: "pnpm" }
+      - run: pnpm install --frozen-lockfile
+      - name: Check
+        id: check
+        continue-on-error: true
+        # Trinary: 1 = projects to review (a finding), 2 = blind (the sitemap,
+        # a recap or the directory did not answer, or a recap parsed to
+        # nothing). A blind run writes no artifact, so the last real one stays.
+        shell: bash
+        run: |
+          set +e
+          pnpm exec tsx scripts/check-ambassador-recaps.ts --json
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Commit the artifact if it changed
+        run: |
+          set -euo pipefail
+          git config user.name "stellarlight-bot"
+          git config user.email "bot@stellarlight.xyz"
+          git add improvements/audits/ambassador-recap-latest.json
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "data(quality): ambassador recap intake [skip ci]"
+          git pull --rebase origin main
+          git push
+      - name: Propagate the check's exit code
+        if: steps.check.outcome == 'failure'
+        run: |
+          if [ "${{ steps.check.outputs.code }}" = "2" ]; then
+            echo "BLIND: a source did not answer or a recap parsed to nothing, so this run checked nothing."
+            echo "That is a could-not-check, NOT a finding."
+          else
+            echo "FINDING: recap projects the directory does not hold, or a name that matches another company's row."
+            echo "A review queue, not a defect: see the Check step for the list."
+          fi
+          exit 1
