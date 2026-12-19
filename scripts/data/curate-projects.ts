@@ -2876,11 +2876,24 @@ async function main() {
 				]),
 			);
 		const raInSync = raTuple(cur.roundAwards ?? []) === raTuple(wantRA);
+		// A fix that adds a round must move the page's last awarded round with
+		// it, never lower it: JoonaPay served lastAwardedRound 41 beside a #46
+		// award (2026-12-19). A null stays null (an admission, not a claim to
+		// fill in), and an unlink drops the page linkage, so null.
+		const curLast =
+			typeof cur.lastAwardedRound === "number" ? cur.lastAwardedRound : null;
+		const wantLast = fix.unlink
+			? null
+			: curLast !== null && fix.awardedRounds.length
+				? Math.max(curLast, ...fix.awardedRounds)
+				: (cur.lastAwardedRound ?? null);
+		const lastInSync = (cur.lastAwardedRound ?? null) === wantLast;
 		if (
 			cur.awarded === fix.awarded &&
 			cur.totalAwarded === fix.totalAwarded &&
 			(cur.awardedRounds ?? []).join(",") === fix.awardedRounds.join(",") &&
 			raInSync &&
+			lastInSync &&
 			(!fix.unlink || (cur.slug == null && cur.paid == null)) &&
 			(!fix.page ||
 				(cur.slug === fix.page && cur.sourceUrl === SCF_PAGE + fix.page)) &&
@@ -2893,7 +2906,7 @@ async function main() {
 			continue;
 		}
 		console.log(
-			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}${fix.unlink ? ` page=${cur.slug ?? null}→null` : ""}${raInSync ? "" : ` roundAwards=${(cur.roundAwards ?? []).length}→${wantRA.length}`}`,
+			`  ${slug}: scf awarded=${cur.awarded}→${fix.awarded} total=${cur.totalAwarded}→${fix.totalAwarded} rounds=[${(cur.awardedRounds ?? []).join(",")}]→[${fix.awardedRounds.join(",")}]${fix.page ? ` source=${cur.sourceUrl ?? null}→${SCF_PAGE}${fix.page}` : ""}${fix.unlink ? ` page=${cur.slug ?? null}→null` : ""}${raInSync ? "" : ` roundAwards=${(cur.roundAwards ?? []).length}→${wantRA.length}`}${lastInSync ? "" : ` lastAwardedRound=${cur.lastAwardedRound ?? null}→${wantLast}`}`,
 		);
 		const { unlink, page, ...scfFix } = fix;
 		writes.push({
@@ -2903,6 +2916,7 @@ async function main() {
 				scf: {
 					...cur,
 					...scfFix,
+					lastAwardedRound: wantLast,
 					roundAwards: wantRA,
 					// the page's payment record goes with the page (the SCF sync
 					// writes paid: null with a stranded award for the same reason)
