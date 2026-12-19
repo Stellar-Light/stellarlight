@@ -863,6 +863,15 @@
    "pr": null,
    "costUsd": 0,
    "note": "agent run failed: "
+  },
+  {
+   "rowId": "nightly-completeness:deployment-provenance-helix",
+   "date": "2026-12-19",
+   "run": "50500075299",
+   "outcome": "error",
+   "pr": null,
+   "costUsd": 0,
+   "note": "agent run failed: "
   }
  ]
 }
