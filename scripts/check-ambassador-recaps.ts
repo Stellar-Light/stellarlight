@@ -193,7 +193,10 @@ async function main() {
 	return missing.length || conflicts.length ? 1 : 0;
 }
 
-main().then(exitAfterFlush, (e) => {
-	console.error(e);
-	exitAfterFlush(2);
-});
+main().then(
+	(code) => exitAfterFlush(code),
+	(e) => {
+		console.error(e);
+		exitAfterFlush(2);
+	},
+);
