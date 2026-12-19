@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-18T11:23:52.209Z",
+	"generatedAt": "2026-12-19T10:51:50.881Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-18",
+	"latestSnapshot": "2026-12-19",
 	"historyStart": "2026-10-02",
-	"snapshots": 76,
+	"snapshots": 77,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -14,20 +14,20 @@
 	},
 	"groups": {
 		"all": {
-			"listed": 1074,
-			"launched": 795,
-			"markedLive": 643,
+			"listed": 1099,
+			"launched": 796,
+			"markedLive": 644,
 			"liveOnStrongEvidence": 378,
 			"observedActive": 473,
-			"noActivityData": 185
+			"noActivityData": 186
 		},
 		"scf": {
-			"listed": 712,
-			"launched": 489,
-			"markedLive": 366,
+			"listed": 737,
+			"launched": 490,
+			"markedLive": 367,
 			"liveOnStrongEvidence": 214,
 			"observedActive": 265,
-			"noActivityData": 111
+			"noActivityData": 112
 		},
 		"nonScf": {
 			"listed": 362,
@@ -69,12 +69,12 @@
 			},
 			{
 				"cohort": "rounds 46+",
-				"listed": 11,
-				"launched": 7,
-				"markedLive": 7,
+				"listed": 36,
+				"launched": 8,
+				"markedLive": 8,
 				"liveOnStrongEvidence": 2,
 				"observedActive": 5,
-				"noActivityData": 2
+				"noActivityData": 3
 			},
 			{
 				"cohort": "round unknown",
@@ -194,6 +194,7 @@
 			"stable-sea",
 			"stellar-agent-wallet-skill",
 			"stellar-atlas",
+			"stellar-ecosystem-stats",
 			"stellar-harness",
 			"stellar-index",
 			"stellar-memory",
@@ -3439,7 +3440,7 @@
 		"note": "Ledgers with an event between two weekly on-chain readings, per project. A contract used only through sub-calls emits no event, so 'no event or movement seen' is not 'not used'. 'could not check' until a project has two readings at least six days apart, and for good on a project with a contract whose ledger count the index never reports (it can show use, never its absence)."
 	},
 	"active": {
-		"asOf": "2026-12-18",
+		"asOf": "2026-12-19",
 		"byEvidence": {
 			"repoCommit": 256,
 			"contractEvent": 90,
@@ -3449,7 +3450,7 @@
 			"operatingPage": 161,
 			"accountActivity": 59,
 			"tvl": 12,
-			"mainnetDeployment": 114
+			"mainnetDeployment": 121
 		},
 		"projects": [
 			{
@@ -3457,7 +3458,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "57blocks",
@@ -3511,7 +3512,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "akuna",
@@ -3519,7 +3520,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "albedo",
@@ -3534,7 +3535,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "allbridge",
@@ -3552,7 +3553,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "alloy",
@@ -3569,7 +3570,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "alula",
@@ -3593,7 +3594,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "anchorage-digital",
@@ -3601,7 +3602,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "anclap",
@@ -3616,7 +3617,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "aquarius",
@@ -3629,7 +3630,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "archax",
@@ -3663,14 +3664,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "arst",
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ascend",
@@ -3685,7 +3686,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "astrolabe",
@@ -3693,7 +3694,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "attest",
@@ -3726,7 +3727,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "axelar",
@@ -3741,9 +3742,10 @@
 					"operatingPage",
 					"contractEvent",
 					"repoCommit",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "azza",
@@ -3755,17 +3757,18 @@
 			{
 				"slug": "backyard",
 				"by": [
+					"contractWrite",
 					"contractEvent",
-					"contractWrite"
+					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-10-16"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "balance",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "balanced-network",
@@ -3796,7 +3799,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bim-exchange",
@@ -3804,14 +3807,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "binance",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bitbond",
@@ -3825,42 +3828,42 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bithumb",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bitso",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bitstamp",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bitwage",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bitwave",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blaze",
@@ -3868,7 +3871,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blend",
@@ -3886,7 +3889,7 @@
 				"by": [
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-15"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blink",
@@ -3901,7 +3904,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blnt",
@@ -3912,7 +3915,7 @@
 					"repoCommit",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blockaid",
@@ -3927,14 +3930,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blockedenxyz",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blockroll",
@@ -3948,7 +3951,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "blux",
@@ -3988,14 +3991,14 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bridge",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "bvnk",
@@ -4003,7 +4006,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "canary-protocol",
@@ -4011,7 +4014,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "cashlink",
@@ -4025,7 +4028,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "catlog",
@@ -4040,7 +4043,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "centrifuge",
@@ -4062,7 +4065,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "chainlink",
@@ -4089,7 +4092,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "cinko",
@@ -4097,7 +4100,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "circle",
@@ -4127,7 +4130,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "coca",
@@ -4148,28 +4151,28 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "coindisco",
 				"by": [
 					"release"
 				],
-				"lastActiveAt": "2026-12-04"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "coinme",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "coinone",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "coins-ph",
@@ -4222,7 +4225,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "crediolabs-ai",
@@ -4255,7 +4258,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "cryptomate",
@@ -4269,9 +4272,10 @@
 				"by": [
 					"operatingPage",
 					"contractEvent",
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "cubist",
@@ -4287,7 +4291,7 @@
 					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "cushion",
@@ -4346,7 +4350,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "devasign",
@@ -4374,7 +4378,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "digitpay-finance",
@@ -4403,14 +4407,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "earnbit",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ebioro",
@@ -4425,14 +4429,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "elsa",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "empowch",
@@ -4449,7 +4453,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ethena",
@@ -4468,7 +4472,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "eurau",
@@ -4484,14 +4488,14 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "extractor",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "fastbuka",
@@ -4508,7 +4512,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "fiatsend",
@@ -4516,7 +4520,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "figo",
@@ -4537,7 +4541,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "flashback",
@@ -4573,14 +4577,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "fordefi",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "franklin-templeton",
@@ -4588,7 +4592,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "freedom-pay-wallet",
@@ -4596,7 +4600,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "freighter",
@@ -4637,14 +4641,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "gate-io",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "gatewayfm",
@@ -4659,7 +4663,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "giveth",
@@ -4687,7 +4691,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "grantfox",
@@ -4709,7 +4713,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "hitz-protocol",
@@ -4737,14 +4741,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "htx",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "huma",
@@ -4777,14 +4781,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "idos",
 				"by": [
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-11"
+				"lastActiveAt": "2026-12-16"
 			},
 			{
 				"slug": "inferara",
@@ -4812,14 +4816,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "interlinked",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ios-stellar-sdk",
@@ -4863,7 +4867,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "jumpa",
@@ -4886,14 +4890,14 @@
 					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "k3-labs",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kaiko",
@@ -4903,7 +4907,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kale",
@@ -4913,7 +4917,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kalien",
@@ -4934,7 +4938,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kindfi",
@@ -4952,7 +4956,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kmp-stellar-sdk",
@@ -4980,14 +4984,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kraken",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kryptos",
@@ -4995,14 +4999,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "kucoin",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lantern",
@@ -5032,7 +5036,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lend",
@@ -5077,7 +5081,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "link",
@@ -5091,7 +5095,7 @@
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "liquify",
@@ -5125,7 +5129,7 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lomi",
@@ -5175,13 +5179,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lumenjoule",
 				"by": [
 					"contractEvent",
-					"accountActivity"
+					"accountActivity",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-07-18"
 			},
@@ -5190,7 +5195,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lumenwipe",
@@ -5213,14 +5218,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lumx",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "lunar-finance",
@@ -5244,7 +5249,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "marketnode",
@@ -5273,7 +5278,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "meridian-yield",
@@ -5290,21 +5295,21 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "merkle-science",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mesh",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "metamask",
@@ -5313,7 +5318,7 @@
 					"repoCommit",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mgusd",
@@ -5338,14 +5343,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mobula-labs",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "moneygram",
@@ -5371,7 +5376,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mozart-pay",
@@ -5386,7 +5391,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mpp-router",
@@ -5411,7 +5416,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "myaza",
@@ -5419,7 +5424,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "mykobo",
@@ -5435,7 +5440,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "nectar-network",
@@ -5503,14 +5508,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "nodies",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "noether",
@@ -5535,7 +5540,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "nulucre-agents",
@@ -5545,7 +5550,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "obsrvr",
@@ -5564,7 +5569,8 @@
 			{
 				"slug": "ohloss",
 				"by": [
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-02"
 			},
@@ -5573,7 +5579,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ondo",
@@ -5594,7 +5600,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "openzeppelin",
@@ -5609,14 +5615,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "owlting",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "pagcrypto",
@@ -5666,7 +5672,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "paykit",
@@ -5688,7 +5694,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "peerpesa",
@@ -5696,7 +5702,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "pen",
@@ -5704,7 +5710,7 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "peridot-finance",
@@ -5745,7 +5751,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "pods",
@@ -5786,7 +5792,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "principal",
@@ -5803,9 +5809,10 @@
 				"by": [
 					"operatingPage",
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "prism",
@@ -5822,14 +5829,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "public-node",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "pyth",
@@ -5837,7 +5844,7 @@
 					"operatingPage",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "python-stellar-sdk",
@@ -5851,7 +5858,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "rail402",
@@ -5875,7 +5882,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "rango",
@@ -5916,7 +5923,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "refractor",
@@ -5946,14 +5953,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "rivool-finance",
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-07"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "routedock",
@@ -6030,7 +6037,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "scout",
@@ -6052,7 +6059,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "seidar",
@@ -6068,7 +6075,7 @@
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "sentora",
@@ -6079,14 +6086,14 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "shift-markets",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "sikadesk",
@@ -6094,7 +6101,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "simbolik",
@@ -6117,7 +6124,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "smart-account-kit",
@@ -6141,7 +6148,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "socketfi",
@@ -6254,7 +6261,8 @@
 				"slug": "spield",
 				"by": [
 					"contractEvent",
-					"contractWrite"
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-11"
 			},
@@ -6279,7 +6287,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "stable-sea",
@@ -6501,7 +6509,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "stellarport",
@@ -6509,7 +6517,7 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "stellarterm",
@@ -6523,7 +6531,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "strata",
@@ -6562,7 +6570,7 @@
 					"accountActivity",
 					"release"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-18"
 			},
 			{
 				"slug": "sushi",
@@ -6573,7 +6581,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "swift-wallet-sdk",
@@ -6595,7 +6603,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "tansu",
@@ -6630,7 +6638,7 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "terwa",
@@ -6659,14 +6667,14 @@
 					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "token-terminal",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "tokeshare",
@@ -6675,7 +6683,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "tradable",
@@ -6726,7 +6734,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "turbolong",
@@ -6745,17 +6753,17 @@
 			{
 				"slug": "ultra-stellar",
 				"by": [
-					"release",
-					"accountActivity"
+					"accountActivity",
+					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "uniblock",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "unstoppable-wallet",
@@ -6777,7 +6785,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "upesa",
@@ -6786,7 +6794,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "upshift",
@@ -6797,7 +6805,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "usdc",
@@ -6812,7 +6820,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "usdm1",
@@ -6848,14 +6856,14 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "validation-cloud",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "vaquita",
@@ -6887,14 +6895,14 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "veridise",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "verso",
@@ -6917,7 +6925,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "volta-circuit",
@@ -6925,7 +6933,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "vottun",
@@ -6956,14 +6964,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "webacy-inc",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "websoroban-ide",
@@ -6980,14 +6988,14 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "whitebit",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "wirex-pay",
@@ -6997,7 +7005,7 @@
 					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "wisdomtree",
@@ -7005,7 +7013,7 @@
 					"accountActivity",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "wowmax",
@@ -7030,21 +7038,21 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "xbull",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "xlmsh",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "xoxno",
@@ -7054,7 +7062,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "xycloo-labs",
@@ -7069,7 +7077,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "yieldblox",
@@ -7086,7 +7094,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "ylds",
@@ -7100,11 +7108,11 @@
 			{
 				"slug": "zarf",
 				"by": [
-					"contractEvent",
 					"contractWrite",
+					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-12"
+				"lastActiveAt": "2026-12-18"
 			},
 			{
 				"slug": "zebec",
@@ -7142,12 +7150,12 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-19"
 			}
 		]
 	},
 	"building": {
-		"asOf": "2026-12-18",
+		"asOf": "2026-12-19",
 		"byEvidence": {
 			"repoCommit": 74,
 			"contractEvent": 2,
