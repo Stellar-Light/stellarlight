@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T13:31:57.268Z",
+ "generatedAt": "2026-12-20T13:41:37.034Z",
  "source": "QUALITY.md",
  "note": "Phase state is derived from QUALITY.md's own phase list, a phase cannot be marked done here without being done there. 'In progress' and 'not started' render as plainly as 'done'.",
  "phases": [
