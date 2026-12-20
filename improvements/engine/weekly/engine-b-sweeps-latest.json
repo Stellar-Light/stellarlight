@@ -1,41 +1,11 @@
 {
   "s1_prose_structure_divergence": {
-    "count": 61,
+    "count": 38,
     "sample": [
       {
         "slug": "circle",
         "field": "supportedNetworks",
         "prose": "base",
-        "missing": "evm"
-      },
-      {
-        "slug": "hito-wallet",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
-        "missing": "evm"
-      },
-      {
-        "slug": "hito-wallet",
-        "field": "supportedNetworks",
-        "prose": "solana",
-        "missing": "solana"
-      },
-      {
-        "slug": "hito-wallet",
-        "field": "supportedNetworks",
-        "prose": "bitcoin",
-        "missing": "bitcoin"
-      },
-      {
-        "slug": "hito-wallet",
-        "field": "supportedNetworks",
-        "prose": "near",
-        "missing": "near"
-      },
-      {
-        "slug": "boundless",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
         "missing": "evm"
       },
       {
@@ -49,18 +19,6 @@
         "field": "supportedNetworks",
         "prose": "polkadot",
         "missing": "polkadot"
-      },
-      {
-        "slug": "minisend",
-        "field": "supportedNetworks",
-        "prose": "evm",
-        "missing": "evm"
-      },
-      {
-        "slug": "minisend",
-        "field": "supportedNetworks",
-        "prose": "solana",
-        "missing": "solana"
       },
       {
         "slug": "apay",
@@ -79,36 +37,6 @@
         "field": "supportedNetworks",
         "prose": "base",
         "missing": "evm"
-      },
-      {
-        "slug": "trustline",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
-        "missing": "evm"
-      },
-      {
-        "slug": "trustline",
-        "field": "supportedNetworks",
-        "prose": "solana",
-        "missing": "solana"
-      },
-      {
-        "slug": "simbolik",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
-        "missing": "evm"
-      },
-      {
-        "slug": "agnostic",
-        "field": "supportedNetworks",
-        "prose": "evm",
-        "missing": "evm"
-      },
-      {
-        "slug": "pollar",
-        "field": "supportedNetworks",
-        "prose": "solana",
-        "missing": "solana"
       },
       {
         "slug": "styx",
@@ -151,59 +79,156 @@
         "field": "supportedNetworks",
         "prose": "base",
         "missing": "evm"
+      },
+      {
+        "slug": "sorted",
+        "field": "supportedNetworks",
+        "prose": "polygon",
+        "missing": "evm"
+      },
+      {
+        "slug": "rift",
+        "field": "supportedNetworks",
+        "prose": "base",
+        "missing": "evm"
+      },
+      {
+        "slug": "blink-wallet",
+        "field": "supportedNetworks",
+        "prose": "base",
+        "missing": "evm"
+      },
+      {
+        "slug": "blink-wallet",
+        "field": "supportedNetworks",
+        "prose": "solana",
+        "missing": "solana"
+      },
+      {
+        "slug": "blink-wallet",
+        "field": "supportedNetworks",
+        "prose": "tron",
+        "missing": "tron"
+      },
+      {
+        "slug": "micopay",
+        "field": "supportedNetworks",
+        "prose": "xrpl",
+        "missing": "xrpl"
+      },
+      {
+        "slug": "nulucre-agents",
+        "field": "supportedNetworks",
+        "prose": "base",
+        "missing": "evm"
+      },
+      {
+        "slug": "lumosdao",
+        "field": "supportedNetworks",
+        "prose": "xrpl",
+        "missing": "xrpl"
+      },
+      {
+        "slug": "snnac",
+        "field": "supportedNetworks",
+        "prose": "near",
+        "missing": "near"
+      },
+      {
+        "slug": "whalestack",
+        "field": "supportedNetworks",
+        "prose": "ethereum",
+        "missing": "evm"
+      },
+      {
+        "slug": "whalestack",
+        "field": "supportedNetworks",
+        "prose": "bitcoin",
+        "missing": "bitcoin"
+      },
+      {
+        "slug": "xlmeme",
+        "field": "supportedNetworks",
+        "prose": "ethereum",
+        "missing": "evm"
       }
     ]
   },
   "s2_field_population": {
     "Infrastructure": {
-      "shortDescription": "98% (202/206)",
-      "types": "99% (204/206)",
-      "supportedNetworks": "69% (142/206)",
-      "logoUrl": "76% (157/206)"
+      "shortDescription": "100% (213/214)",
+      "types": "96% (206/214)",
+      "supportedNetworks": "64% (136/214)",
+      "logoUrl": "64% (138/214)"
     },
     "Tooling": {
-      "shortDescription": "98% (187/191)",
-      "types": "100% (191/191)",
-      "logoUrl": "84% (161/191)"
-    },
-    "User-Facing App": {
-      "shortDescription": "99% (408/413)",
-      "types": "100% (411/413)",
-      "supportedNetworks": "85% (353/413)",
-      "logoUrl": "85% (350/413)"
-    },
-    "Asset": {
-      "shortDescription": "33% (12/36)",
-      "types": "100% (36/36)",
-      "supportedNetworks": "72% (26/36)",
-      "logoUrl": "81% (29/36)"
-    },
-    "Protocol/Contract": {
-      "shortDescription": "100% (159/159)",
-      "types": "99% (158/159)",
-      "supportedNetworks": "87% (139/159)",
-      "logoUrl": "83% (132/159)",
-      "tvlUSD": "9% (15/159)"
-    },
-    "Anchor": {
-      "shortDescription": "93% (14/15)",
-      "types": "100% (15/15)",
-      "supportedNetworks": "73% (11/15)",
-      "logoUrl": "87% (13/15)"
+      "shortDescription": "98% (189/193)",
+      "types": "98% (190/193)",
+      "logoUrl": "81% (157/193)"
     },
     "Partner Integration": {
       "shortDescription": "100% (1/1)",
       "types": "100% (1/1)",
       "logoUrl": "0% (0/1)"
+    },
+    "User-Facing App": {
+      "shortDescription": "100% (444/446)",
+      "types": "99% (441/446)",
+      "supportedNetworks": "85% (377/446)",
+      "logoUrl": "80% (357/446)"
+    },
+    "Asset": {
+      "shortDescription": "35% (13/37)",
+      "types": "100% (37/37)",
+      "supportedNetworks": "78% (29/37)",
+      "logoUrl": "78% (29/37)"
+    },
+    "Protocol/Contract": {
+      "shortDescription": "100% (195/195)",
+      "types": "94% (184/195)",
+      "supportedNetworks": "82% (160/195)",
+      "logoUrl": "71% (139/195)",
+      "tvlUSD": "9% (17/195)"
+    },
+    "Anchor": {
+      "shortDescription": "100% (15/15)",
+      "types": "100% (15/15)",
+      "supportedNetworks": "80% (12/15)",
+      "logoUrl": "87% (13/15)"
+    },
+    "Community": {
+      "shortDescription": "100% (42/42)",
+      "types": "90% (38/42)",
+      "logoUrl": "71% (30/42)"
+    },
+    "Content": {
+      "shortDescription": "75% (6/8)",
+      "types": "100% (8/8)",
+      "logoUrl": "100% (8/8)"
     }
   },
   "s3_duplicates": {
-    "count": 0,
+    "count": 1,
     "resolved": 0,
-    "groups": []
+    "groups": [
+      [
+        {
+          "slug": "freighter",
+          "name": "Varial",
+          "canonicalSlug": null,
+          "scfAwarded": false
+        },
+        {
+          "slug": "varial",
+          "name": "Varial",
+          "canonicalSlug": null,
+          "scfAwarded": false
+        }
+      ]
+    ]
   },
   "s3b_domain_duplicates": {
-    "count": 7,
+    "count": 12,
     "groups": [
       {
         "apex": "jsr.io",
@@ -224,18 +249,8 @@
         "apex": "57blocks.com",
         "records": [
           {
-            "slug": "soroban-timelock-contract",
-            "name": "Soroban Timelock Contract",
-            "scfAwarded": true
-          },
-          {
             "slug": "soroban-resource-usage-reporter",
             "name": "Soroban Resource Usage Reporter",
-            "scfAwarded": true
-          },
-          {
-            "slug": "autoaction",
-            "name": "AutoAction",
             "scfAwarded": true
           },
           {
@@ -247,65 +262,70 @@
             "slug": "agentsmith-x402",
             "name": "AgentSmith x402",
             "scfAwarded": true
-          }
-        ]
-      },
-      {
-        "apex": "youtube.com",
-        "records": [
+          },
           {
-            "slug": "roberto-sanz-criptomonedas",
-            "name": "Roberto Sanz Criptomonedas",
+            "slug": "soroban-timelock-contract",
+            "name": "Soroban Timelock Contract",
             "scfAwarded": true
           },
           {
-            "slug": "roberto-sanz",
-            "name": "Roberto Sanz",
-            "scfAwarded": false
+            "slug": "autoaction",
+            "name": "AutoAction",
+            "scfAwarded": true
           },
           {
-            "slug": "5x-crypto",
-            "name": "5x Crypto",
-            "scfAwarded": false
-          },
-          {
-            "slug": "hi-fifo",
-            "name": "Hi Fifo",
-            "scfAwarded": false
-          },
-          {
-            "slug": "luminary-s-archive",
-            "name": "Luminary's Archive",
+            "slug": "57blocks",
+            "name": "57Blocks",
             "scfAwarded": false
           }
         ]
       },
       {
-        "apex": "loopfinance.io",
+        "apex": "metamask.io",
         "records": [
           {
-            "slug": "loop",
-            "name": "Loop",
+            "slug": "stellar-metamask",
+            "name": "Stellar-MetaMask",
             "scfAwarded": true
           },
           {
-            "slug": "loop-finance",
-            "name": "Loop Finance",
+            "slug": "metamask",
+            "name": "MetaMask",
             "scfAwarded": false
           }
         ]
       },
       {
-        "apex": "bossmoney.com",
+        "apex": "borderlesspayments.xyz",
         "records": [
           {
-            "slug": "boss-revolution",
-            "name": "Boss Revolution",
+            "slug": "borderless",
+            "name": "Borderless",
             "scfAwarded": true
           },
           {
-            "slug": "boss-pay",
-            "name": "Boss Pay",
+            "slug": "borderless-payments",
+            "name": "Borderless Payments",
+            "scfAwarded": false
+          },
+          {
+            "slug": "clear",
+            "name": "Clear",
+            "scfAwarded": true
+          }
+        ]
+      },
+      {
+        "apex": "useblinkapp.com",
+        "records": [
+          {
+            "slug": "blink-wallet",
+            "name": "Blink Wallet",
+            "scfAwarded": true
+          },
+          {
+            "slug": "blink-labs",
+            "name": "Blink Labs",
             "scfAwarded": false
           }
         ]
@@ -326,6 +346,71 @@
         ]
       },
       {
+        "apex": "interstellar.exchange",
+        "records": [
+          {
+            "slug": "interstellar",
+            "name": "Interstellar",
+            "scfAwarded": true
+          },
+          {
+            "slug": "interstellar-exchange",
+            "name": "Interstellar Exchange",
+            "scfAwarded": false
+          }
+        ]
+      },
+      {
+        "apex": "bossmoney.com",
+        "records": [
+          {
+            "slug": "boss-revolution",
+            "name": "Boss Revolution",
+            "scfAwarded": true
+          },
+          {
+            "slug": "boss-money",
+            "name": "BOSS Money",
+            "scfAwarded": false
+          },
+          {
+            "slug": "boss-pay",
+            "name": "Boss Pay",
+            "scfAwarded": false
+          }
+        ]
+      },
+      {
+        "apex": "youtube.com",
+        "records": [
+          {
+            "slug": "5x-crypto",
+            "name": "5x Crypto",
+            "scfAwarded": false
+          },
+          {
+            "slug": "luminary-s-archive",
+            "name": "Luminary's Archive",
+            "scfAwarded": false
+          },
+          {
+            "slug": "roberto-sanz-criptomonedas",
+            "name": "Roberto Sanz Criptomonedas",
+            "scfAwarded": true
+          },
+          {
+            "slug": "roberto-sanz",
+            "name": "Roberto Sanz",
+            "scfAwarded": false
+          },
+          {
+            "slug": "hi-fifo",
+            "name": "Hi Fifo",
+            "scfAwarded": false
+          }
+        ]
+      },
+      {
         "apex": "crebitpay.com",
         "records": [
           {
@@ -339,24 +424,54 @@
             "scfAwarded": false
           }
         ]
+      },
+      {
+        "apex": "imdefa.com",
+        "records": [
+          {
+            "slug": "defa",
+            "name": "DeFa",
+            "scfAwarded": false
+          },
+          {
+            "slug": "defa-invoicemate",
+            "name": "DeFa by InvoiceMate",
+            "scfAwarded": false
+          }
+        ]
+      },
+      {
+        "apex": "dfs.vc",
+        "records": [
+          {
+            "slug": "dfs-labs",
+            "name": "DFS Labs",
+            "scfAwarded": true
+          },
+          {
+            "slug": "dfs-ventures",
+            "name": "DFS Ventures",
+            "scfAwarded": false
+          }
+        ]
       }
     ]
   },
   "s4_staleness": {
-    "liveNoDatedSignal": 366,
-    "liveStale365": 133,
+    "liveNoDatedSignal": 308,
+    "liveStale365": 55,
     "sample": [
       {
         "slug": "nodies",
         "name": "Nodies",
-        "ageDays": 643,
+        "ageDays": 657,
         "hasDated": true,
         "tvlUSD": null
       },
       {
         "slug": "band",
         "name": "Band",
-        "ageDays": 1011,
+        "ageDays": 1025,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -398,20 +513,13 @@
       {
         "slug": "lightecho",
         "name": "Lightecho",
-        "ageDays": 454,
+        "ageDays": 468,
         "hasDated": true,
         "tvlUSD": null
       },
       {
         "slug": "infstones",
         "name": "InfStones",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
-        "slug": "alchemy",
-        "name": "Alchemy",
         "ageDays": null,
         "hasDated": false,
         "tvlUSD": null
@@ -452,13 +560,6 @@
         "tvlUSD": null
       },
       {
-        "slug": "circle-cctp-cross-chain-transfer-protocol",
-        "name": "Circle CCTP (Cross-Chain Transfer Protocol)",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
         "slug": "stronghold",
         "name": "Stronghold",
         "ageDays": null,
@@ -485,9 +586,23 @@
         "ageDays": null,
         "hasDated": false,
         "tvlUSD": null
+      },
+      {
+        "slug": "exaion",
+        "name": "Exaion",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
+      },
+      {
+        "slug": "ankr",
+        "name": "Ankr",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
       }
     ]
   },
-  "generatedAt": "2026-12-06T17:51:38Z",
+  "generatedAt": "2026-12-20T15:18:21Z",
   "evalKey": "engine-b-sweeps"
 }

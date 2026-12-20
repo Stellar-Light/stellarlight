@@ -1,18 +1,24 @@
 {
-	"generatedAt": "2026-12-06T17:51:37.798Z",
+	"generatedAt": "2026-12-20T15:18:20.931Z",
 	"gateway": "https://agents.stellar.buzz/mcp",
 	"frame": {
 		"graded": 47,
-		"passed": 46,
-		"failed": 1
+		"passed": 45,
+		"failed": 2
 	},
-	"okRate": 0.98,
+	"okRate": 0.96,
 	"misses": [
 		{
-			"query": "Effective 7 MAY 2026 SDF consolidated bug bounty single HackerOne Immunefi deprecated",
+			"query": "latest soroban release",
 			"mode": "research",
 			"failureMode": "mismatch",
-			"expected": "hackerone | immunefi | 2026-05-07|7 may 2026|may 7,? 2026 | openzeppelin"
+			"expected": "protocol\\s*(2[6-9]|30)|zipper|bell"
+		},
+		{
+			"query": "custody with staking",
+			"mode": "projects",
+			"failureMode": "mismatch",
+			"expected": "cobo|bitgo|dfns|mpcvault|fordefi"
 		}
 	],
 	"demand": {

@@ -153,7 +153,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.801143229007721,
+      "topScore": 0.8002796173095703,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -351,7 +351,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8463366627693176,
+      "topScore": 0.8459134101867676,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -387,7 +387,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8153647184371948,
+      "topScore": 0.815064549446106,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -449,7 +449,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Live network value — served by adapters/RPC, not the static research corpus."
+      "sample": "Live network value \u2014 served by adapters/RPC, not the static research corpus."
     },
     {
       "id": "soroban-sdk-version",
@@ -467,7 +467,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Today's pinned version is a live fact (crates.io) — not the static corpus's job."
+      "sample": "Today's pinned version is a live fact (crates.io) \u2014 not the static corpus's job."
     },
     {
       "id": "repos-zk",
@@ -659,7 +659,7 @@
         "protocol\\s*(2[6-9]|30)|zipper|bell"
       ],
       "forbiddenHits": [],
-      "topScore": 0.7087222879174802,
+      "topScore": 0.7088154559058838,
       "urlOk": null,
       "scoreOk": true,
       "top1Ok": null,
@@ -749,7 +749,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7343026399612427,
+      "topScore": 0.7344355583190918,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -785,7 +785,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.6948015689849854,
+      "topScore": 0.6950868368148804,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -821,7 +821,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8621789216995239,
+      "topScore": 0.86220782995224,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -962,5 +962,6 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-20T11:16:02Z"
+  "generatedAt": "2026-12-20T15:18:21Z",
+  "evalKey": "golden-eval"
 }

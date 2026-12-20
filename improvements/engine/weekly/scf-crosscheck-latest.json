@@ -1,13 +1,38 @@
 {
-  "generatedAt": "2026-12-06T17:51:37Z",
+  "generatedAt": "2026-12-20T15:18:21Z",
   "frame": {
-    "scf": 531,
-    "directory": 1021,
-    "matched": 345,
-    "roundsChecked": 345
+    "scf": 565,
+    "directory": 1151,
+    "matched": 368,
+    "roundsChecked": 365
   },
   "overstated": [],
-  "understated": [],
+  "understated": [
+    {
+      "slug": "blink",
+      "name": "Blink",
+      "scfRounds": [
+        "44"
+      ],
+      "url": "https://communityfund.stellar.org/project/blink-4xa"
+    },
+    {
+      "slug": "boundless",
+      "name": "Boundless",
+      "scfRounds": [
+        "40"
+      ],
+      "url": "https://communityfund.stellar.org/project/boundless-xqk"
+    },
+    {
+      "slug": "principal",
+      "name": "Principal",
+      "scfRounds": [
+        "45"
+      ],
+      "url": "https://communityfund.stellar.org/project/principal-vzt"
+    }
+  ],
   "roundsBackfill": [],
   "roundsOverstated": [],
   "roundsUnverifiable": [
@@ -117,6 +142,126 @@
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
     {
+      "slug": "hator-securities",
+      "name": "HATOR Securities",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/hator-securities-u4v",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "nostro",
+      "name": "Nostro",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/nostro-643",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "borderless-wallet",
+      "name": "Borderless Wallet",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/borderless-wallet-d5i",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "chatterpay",
+      "name": "ChatterPay",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/chatterpay-qx3",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "geekpay",
+      "name": "GeekPay",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/geekpay-w02",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "anyenk",
+      "name": "Anyenk",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/anyenk-gsk",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "sendzz",
+      "name": "Sendzz",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/sendzz-sr2",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "xboard",
+      "name": "xBoard",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/xboard-h8h",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "bullring-finance",
+      "name": "Bullring Finance",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/bullring-finance-9kz",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "metrik",
+      "name": "Metrik",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/metrik-5fi",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "kuvarsend",
+      "name": "KuvarSend",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/kuvarsend-tec",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "tazipay",
+      "name": "TaziPay",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/tazipay-axc",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
       "slug": "swiftex",
       "name": "SwiftEx",
       "ourRounds": [
@@ -136,6 +281,76 @@
         "45"
       ],
       "url": "https://communityfund.stellar.org/project/minisend-7tt",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "alloy",
+      "name": "Alloy",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/alloy-f1e",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "openfi",
+      "name": "OpenFi",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/openfi-2ea",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "rift",
+      "name": "Rift",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/rift-ylp",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "brickken",
+      "name": "Brickken",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/brickken-qf0",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "nora-finance",
+      "name": "Nora Finance",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/nora-finance-yzo",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "sabai-protocol",
+      "name": "Sabai Protocol",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/sabai-protocol-ptw",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "frgmnt",
+      "name": "Frgmnt",
+      "ourRounds": [
+        "46"
+      ],
+      "url": "https://communityfund.stellar.org/project/frgmnt-gw8",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },

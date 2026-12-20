@@ -1,11 +1,11 @@
 {
   "base": "https://stellarlight.xyz",
-  "generatedAt": "2026-12-06T17:51:37Z",
-  "specVersion": "1.9.173",
+  "generatedAt": "2026-12-20T15:18:21Z",
+  "specVersion": "1.9.186",
   "frame": {
     "ops": 44,
     "paramsProbed": 47,
-    "fieldsChecked": 1197,
+    "fieldsChecked": 1208,
     "postChecked": 5,
     "skipped": [
       "GET /api/hackathons/builds/{id} (no sample for path params)",
@@ -121,6 +121,11 @@
     },
     {
       "op": "GET /api/projects/search",
+      "field": "meta.anchorProfileBasis",
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/projects/search?q=wallet&limit=200) \u2014 allowed by the schema (conditional/unreached), not drift"
+    },
+    {
+      "op": "GET /api/projects/search",
       "field": "projects[].placementRank",
       "evidence": "documented optional item property absent from all 100 sampled rows (https://stellarlight.xyz/api/projects/search?q=wallet&limit=200) \u2014 allowed by the schema, not drift"
     },
@@ -212,82 +217,137 @@
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.filters",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.hints",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.warnings",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.partial",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.failedReads",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "meta.counts",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "hackathon.profile",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/{slug}",
       "field": "hackathon.coverage",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "hackathon.notes",
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema (conditional/unreached), not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "submissions[].winnerSource",
+      "evidence": "documented optional item property absent from all 200 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "submissions[].entryBasis",
+      "evidence": "documented optional item property absent from all 200 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "submissions[].contracts",
+      "evidence": "documented optional item property absent from all 200 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "tracks[].kind",
+      "evidence": "documented optional item property absent from all 1 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "tracks[].description",
+      "evidence": "documented optional item property absent from all 1 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/{slug}",
+      "field": "tracks[].totalPrizeUSD",
+      "evidence": "documented optional item property absent from all 1 sampled rows (https://stellarlight.xyz/api/hackathons/stellar-hacks-full-orbit) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/compare",
+      "field": "hackathons[].coverage",
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/compare",
+      "field": "hackathons[].prizePerWinnerUSD",
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "hackathons[].stillActiveCount",
-      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema, not drift"
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "hackathons[].liveCount",
-      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema, not drift"
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "hackathons[].activeRatePct",
-      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema, not drift"
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/compare",
+      "field": "hackathons[].profile",
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
+    },
+    {
+      "op": "GET /api/hackathons/compare",
+      "field": "hackathons[].notes",
+      "evidence": "documented optional item property absent from all 2 sampled rows (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "deltas.submissionCount",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "deltas.prizePerWinnerUSD",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "deltas.hackersCount",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "deltas.activeRatePct",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/compare",
       "field": "deltas.facetShifts",
-      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=blockchain-innovation-challenge-waterloo-2026,hackmeridian-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
+      "evidence": "documented optional field absent from this sample (https://stellarlight.xyz/api/hackathons/compare?slugs=stellar-hacks-full-orbit,blockchain-innovation-challenge-waterloo-2026) \u2014 allowed by the schema (conditional/unreached), not drift"
     },
     {
       "op": "GET /api/hackathons/builds",
@@ -302,12 +362,12 @@
     {
       "op": "GET /api/hackathons/builds",
       "field": "builds[].security",
-      "evidence": "documented optional item property absent from all 98 sampled rows (https://stellarlight.xyz/api/hackathons/builds?q=wallet&limit=200) \u2014 allowed by the schema, not drift"
+      "evidence": "documented optional item property absent from all 100 sampled rows (https://stellarlight.xyz/api/hackathons/builds?q=wallet&limit=200) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/builds",
       "field": "builds[].similarity",
-      "evidence": "documented optional item property absent from all 98 sampled rows (https://stellarlight.xyz/api/hackathons/builds?q=wallet&limit=200) \u2014 allowed by the schema, not drift"
+      "evidence": "documented optional item property absent from all 100 sampled rows (https://stellarlight.xyz/api/hackathons/builds?q=wallet&limit=200) \u2014 allowed by the schema, not drift"
     },
     {
       "op": "GET /api/hackathons/analyze",

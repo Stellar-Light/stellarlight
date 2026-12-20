@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:51:37Z",
+  "generatedAt": "2026-12-20T15:18:21Z",
   "total": 21,
   "ok": 21,
   "failed": 0,
@@ -180,7 +180,7 @@
       "source": "security-program",
       "url": "https://hackerone.com/stellar",
       "ingestedBy": "ingest-security-program.ts",
-      "chunkCount": 9,
+      "chunkCount": 10,
       "missingSignatures": [],
       "status": "OK"
     },

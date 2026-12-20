@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T17:51:38Z",
+  "generatedAt": "2026-12-20T15:18:21Z",
   "base": "https://stellarlight.xyz",
   "board": [
     {
       "bucket": "P-KNOWN",
-      "ok": 1021,
-      "total": 1021,
+      "ok": 1151,
+      "total": 1151,
       "unchecked": 0,
       "rate": 100,
       "floor": 90,
@@ -31,8 +31,8 @@
     },
     {
       "bucket": "P-PHRASE",
-      "ok": 1021,
-      "total": 1021,
+      "ok": 1151,
+      "total": 1151,
       "unchecked": 0,
       "rate": 100,
       "floor": 60,
@@ -40,8 +40,8 @@
     },
     {
       "bucket": "P-ATTR",
-      "ok": 42,
-      "total": 42,
+      "ok": 43,
+      "total": 43,
       "unchecked": 0,
       "rate": 100,
       "floor": 70,

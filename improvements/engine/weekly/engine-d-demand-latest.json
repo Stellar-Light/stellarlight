@@ -1,19 +1,31 @@
 {
   "windowDays": 14,
   "frame": {
-    "loggedHits": 69061,
-    "realHits": 23838,
-    "distinctQueries": 12318,
+    "loggedHits": 61018,
+    "realHits": 16544,
+    "distinctQueries": 9181,
     "replayed": 250
   },
   "okRate": 99,
   "misses": [
     {
+      "endpoint": "/api/repos/search",
+      "query": "flurbomatic quantifold widgetron on stellar",
+      "hits": 16,
+      "lastSeen": "2026-12-20T13:40:33.492Z",
+      "days": 13,
+      "buckets": [
+        "other"
+      ],
+      "class": "EMPTY",
+      "evidence": "0 results"
+    },
+    {
       "endpoint": "/api/research",
       "query": "test",
-      "hits": 34,
-      "lastSeen": "2026-12-06T14:46:11.306Z",
-      "days": 14,
+      "hits": 16,
+      "lastSeen": "2026-12-20T11:16:20.228Z",
+      "days": 13,
       "buckets": [
         "other"
       ],
@@ -21,18 +33,18 @@
       "evidence": "top confidence 0.4"
     },
     {
-      "endpoint": "/api/repos/search",
-      "query": "flurbomatic quantifold widgetron on stellar",
-      "hits": 13,
-      "lastSeen": "2026-12-06T16:31:46.546Z",
-      "days": 13,
+      "endpoint": "/api/projects/search",
+      "query": "pesos argentinos",
+      "hits": 12,
+      "lastSeen": "2026-12-15T22:13:41.364Z",
+      "days": 1,
       "buckets": [
         "other"
       ],
-      "class": "EMPTY",
-      "evidence": "0 results"
+      "class": "WEAK",
+      "evidence": "top confidence 0.43"
     }
   ],
-  "generatedAt": "2026-12-06T17:51:37Z",
+  "generatedAt": "2026-12-20T15:18:21Z",
   "evalKey": "engine-d-demand"
 }
