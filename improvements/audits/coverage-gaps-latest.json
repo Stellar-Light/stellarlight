@@ -1,30 +1,26 @@
 {
-  "asOf": "2026-12-15T04:09:56.435Z",
+  "asOf": "2026-12-21T17:20:31.069Z",
   "source": "scripts/report-coverage-gaps.ts",
   "scf": {
-    "total": 564,
-    "absent": 32,
-    "served": 532,
-    "absentAwarded": 32,
+    "total": 565,
+    "absent": 11,
+    "served": 554,
+    "absentAwarded": 11,
     "absentSubmittedOnly": 0,
     "sample": [
       {
-        "scfSlug": "trustless-zkps-for-stellar-ledgers-mfq",
+        "scfSlug": "globachain-lbs",
         "rounds": [
-          "46"
+          "36",
+          "29"
         ],
-        "notAwardedRounds": [],
-        "awarded": true,
-        "url": "https://communityfund.stellar.org/project/trustless-zkps-for-stellar-ledgers-mfq"
-      },
-      {
-        "scfSlug": "blockradar-connecting-global-south-fintechs-to-stellar-ramps-ptd",
-        "rounds": [
-          "46"
+        "notAwardedRounds": [
+          "35",
+          "34",
+          "31"
         ],
-        "notAwardedRounds": [],
         "awarded": true,
-        "url": "https://communityfund.stellar.org/project/blockradar-connecting-global-south-fintechs-to-stellar-ramps-ptd"
+        "url": "https://communityfund.stellar.org/project/globachain-lbs"
       },
       {
         "scfSlug": "passkey-ui-sj6",
@@ -43,15 +39,6 @@
         "notAwardedRounds": [],
         "awarded": true,
         "url": "https://communityfund.stellar.org/project/soroban-disassembler-working-title-ply"
-      },
-      {
-        "scfSlug": "wirex-vottun-stellar-sdk-a-scalable-development-framework-icl",
-        "rounds": [
-          "41"
-        ],
-        "notAwardedRounds": [],
-        "awarded": true,
-        "url": "https://communityfund.stellar.org/project/wirex-vottun-stellar-sdk-a-scalable-development-framework-icl"
       },
       {
         "scfSlug": "soroban-security-portal-7ea",
@@ -94,20 +81,40 @@
         "url": "https://communityfund.stellar.org/project/soroban-and-stellar-content-g7j"
       },
       {
-        "scfSlug": "flyn-non-custodial-payouts-as-a-service-ulz",
+        "scfSlug": "liquid-by-upesa-dvq",
         "rounds": [
-          "46"
+          "42"
+        ],
+        "notAwardedRounds": [
+          "41"
+        ],
+        "awarded": true,
+        "url": "https://communityfund.stellar.org/project/liquid-by-upesa-dvq"
+      },
+      {
+        "scfSlug": "autowhale-ys0",
+        "rounds": [
+          "34"
         ],
         "notAwardedRounds": [],
         "awarded": true,
-        "url": "https://communityfund.stellar.org/project/flyn-non-custodial-payouts-as-a-service-ulz"
+        "url": "https://communityfund.stellar.org/project/autowhale-ys0"
+      },
+      {
+        "scfSlug": "stellar-integration-in-adamik-api-piy",
+        "rounds": [
+          "37"
+        ],
+        "notAwardedRounds": [],
+        "awarded": true,
+        "url": "https://communityfund.stellar.org/project/stellar-integration-in-adamik-api-piy"
       }
     ]
   },
   "defillama": {
-    "stellarListed": 51,
-    "matched": 35,
-    "missing": 2,
+    "stellarListed": 52,
+    "matched": 36,
+    "missing": 1,
     "belowFloor": 1
   },
   "corroboratedAbsent": [],
@@ -238,9 +245,9 @@
       "domain": "youtube.com/@robertosanzcriptomonedas"
     },
     {
-      "scf": "zimbo-a-payments-wallet-for-everyday-life-in-the-lusophone-africa-cmu",
-      "slug": "stellar-passport",
-      "domain": "stellarpassport.xyz"
+      "scf": "flyn-non-custodial-payouts-as-a-service-ulz",
+      "slug": "flyn",
+      "domain": "flyn.money"
     },
     {
       "scf": "bexo-wallet-usdc-payments-cross-border-transfers-qr-merchant-payments-for-latin-america-uyu",
@@ -264,8 +271,8 @@
     },
     {
       "scf": "institutional-liquidity-infrastructure-for-stellar-k5c",
-      "slug": "lobster",
-      "domain": "lobster-protocol.com"
+      "slug": "trakx",
+      "domain": "trakx.io"
     },
     {
       "scf": "ibis-stablecoin-neobank-ramp-api-infrastructure-g4c",
@@ -301,11 +308,6 @@
       "scf": "institutional-treasury-xlm-wyu",
       "slug": "arrel",
       "domain": "arreltech.com"
-    },
-    {
-      "scf": "radius-repo-infrastructure-for-tokenized-assets-on-stellar-zop",
-      "slug": "m1x-global",
-      "domain": "m1xglobal.com"
     },
     {
       "scf": "lendxyz-7xc",
@@ -389,11 +391,11 @@
     }
   ],
   "reviewedAbsent": [],
-  "unreviewedAbsent": 32,
+  "unreviewedAbsent": 11,
   "summary": {
-    "missingDefillama": 2,
-    "missingScf": 32,
-    "missingScfAwarded": 32,
+    "missingDefillama": 1,
+    "missingScf": 11,
+    "missingScfAwarded": 11,
     "partnerDocsWithoutOwnContent": 3,
     "staleCollections": 1,
     "staleOrEmptyResearchSources": 0,
