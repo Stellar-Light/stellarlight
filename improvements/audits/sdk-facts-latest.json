@@ -1,10 +1,10 @@
 {
-	"generatedAt": "2026-12-15T01:48:49.716Z",
+	"generatedAt": "2026-12-21T15:26:48.480Z",
 	"source": "scripts/check-sdk-facts.ts",
 	"factsAsOf": "2026-11-12",
 	"rule": "Every advisory, package deprecation, yank, latest major and inherited range in src/data/sdk-facts.ts is re-read from its own source; renamed and moved statements and idiom source pages are not. A row is drift between the source and the list. A source that could not be read is listed under unchecked, adds no row, and keeps the rows the previous run held for it (carriedFrom).",
 	"tally": {
-		"drift": 2,
+		"drift": 4,
 		"carried": 0,
 		"unchecked": 0,
 		"advisoriesRead": 7,
@@ -26,6 +26,20 @@
 			"detail": "registry latest major 30, listed 29",
 			"url": "https://crates.io/crates/soroban-sdk-macros",
 			"source": "crates.io:soroban-sdk-macros"
+		},
+		{
+			"kind": "deprecation-unlisted",
+			"subject": "npm:@stellar/freighter-api",
+			"detail": "the registry marks it deprecated: @stellar/freighter-api is deprecated. Use @stellar/varial-sdk for new features. Bug fixes continue for now.",
+			"url": "https://www.npmjs.com/package/@stellar/freighter-api",
+			"source": "npm:@stellar/freighter-api"
+		},
+		{
+			"kind": "idiom-review",
+			"subject": "stellar/stellar-cli v30.1.0",
+			"detail": "released 2026-12-15T21:51:09Z, not before the idioms were reviewed (2026-11-12T18:24:50Z); its notes mention a deprecation",
+			"url": "https://github.com/stellar/stellar-cli/releases/tag/v30.1.0",
+			"source": "releases:stellar/stellar-cli"
 		}
 	]
 }
