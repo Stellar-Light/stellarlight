@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T13:45:31.625Z",
+ "generatedAt": "2026-12-21T17:06:00.494Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 151,
+   "oldestDays": 152,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -362,11 +362,11 @@
    },
    {
     "bucket": "8–30d",
-    "count": 69
+    "count": 68
    },
    {
     "bucket": "31–60d",
-    "count": 12
+    "count": 13
    },
    {
     "bucket": ">60d",
@@ -427,9 +427,9 @@
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 275,
-     "recurred": 171,
-     "ratePct": 62.2
+     "newFindings": 271,
+     "recurred": 168,
+     "ratePct": 62
     },
     "lifetime": {
      "newFindings": 1307,
@@ -446,8 +446,8 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 275,
-     "repeats": 275,
+     "newFindings": 271,
+     "repeats": 271,
      "ratePct": 100
     },
     "lifetime": {
