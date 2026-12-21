@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-20T11:23:03.660Z",
+	"generatedAt": "2026-12-21T13:44:39.127Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-18 (published 2026-12-18)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-21 (published 2026-12-21)",
 			"surface": "code"
 		},
 		{
@@ -294,7 +294,7 @@
 		},
 		{
 			"probe": "note-stale:RozoAI/rozo-checkout-skill:npm:@rozoai/checkout",
-			"note": "note (asOf 2026-09-14) cites 0.1.10; registry latest is 0.1.38 (published 2026-12-07)",
+			"note": "note (asOf 2026-09-14) cites 0.1.10; registry latest is 0.1.39 (published 2026-12-20)",
 			"surface": "code"
 		},
 		{

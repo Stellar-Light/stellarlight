@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T13:41:36.534Z",
+ "generatedAt": "2026-12-21T13:45:31.625Z",
  "surfaces": [
   {
    "surface": "code",
@@ -18,8 +18,22 @@
   {
    "surface": "retrieval",
    "means": "search and ranking across projects, repos, research",
-   "openFindings": 3,
+   "openFindings": 4,
    "clearedFindings": 347,
+   "verifiedFindings": 0
+  },
+  {
+   "surface": "scf",
+   "means": "SCF round and award data",
+   "openFindings": 3,
+   "clearedFindings": 15,
+   "verifiedFindings": 0
+  },
+  {
+   "surface": "consumer",
+   "means": "questions real consumers asked that we answered weakly",
+   "openFindings": 2,
+   "clearedFindings": 21,
    "verifiedFindings": 0
   },
   {
@@ -28,20 +42,6 @@
    "openFindings": 1,
    "clearedFindings": 40,
    "verifiedFindings": 7
-  },
-  {
-   "surface": "consumer",
-   "means": "questions real consumers asked that we answered weakly",
-   "openFindings": 1,
-   "clearedFindings": 21,
-   "verifiedFindings": 0
-  },
-  {
-   "surface": "scf",
-   "means": "SCF round and award data",
-   "openFindings": 0,
-   "clearedFindings": 16,
-   "verifiedFindings": 0
   },
   {
    "surface": "corpus",
@@ -53,8 +53,8 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1303,
-  "open": 119,
+  "total": 1307,
+  "open": 124,
   "refreshQueue": 259,
   "blockedUpstream": 17,
   "blockedBy": {
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 150,
+   "oldestDays": 151,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,17 +79,17 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 901,
+  "cleared": 900,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 362,
-    "total": 792
+    "open": 365,
+    "total": 794
    },
    "instrument": {
-    "open": 33,
-    "total": 511
+    "open": 35,
+    "total": 513
    }
   },
   "byFailureMode": [
@@ -131,7 +131,7 @@
    },
    {
     "mode": "demand-miss",
-    "open": 0,
+    "open": 1,
     "refresh": 0,
     "blocked": 0,
     "cleared": 53,
@@ -167,10 +167,10 @@
    },
    {
     "mode": "scf-round-overclaim",
-    "open": 0,
+    "open": 1,
     "refresh": 0,
     "blocked": 0,
-    "cleared": 16,
+    "cleared": 15,
     "verified": 0,
     "surface": "scf"
    },
@@ -256,6 +256,15 @@
     "surface": "contract"
    },
    {
+    "mode": "raven-consumer-miss",
+    "open": 2,
+    "refresh": 0,
+    "blocked": 0,
+    "cleared": 2,
+    "verified": 0,
+    "surface": "consumer"
+   },
+   {
     "mode": "link-not-the-product",
     "open": 0,
     "refresh": 4,
@@ -274,15 +283,6 @@
     "surface": "directory"
    },
    {
-    "mode": "raven-consumer-miss",
-    "open": 1,
-    "refresh": 0,
-    "blocked": 0,
-    "cleared": 2,
-    "verified": 0,
-    "surface": "consumer"
-   },
-   {
     "mode": "stamp-contradicted",
     "open": 3,
     "refresh": 0,
@@ -290,6 +290,15 @@
     "cleared": 0,
     "verified": 0,
     "surface": "directory"
+   },
+   {
+    "mode": "scf-understated",
+    "open": 2,
+    "refresh": 0,
+    "blocked": 0,
+    "cleared": 0,
+    "verified": 0,
+    "surface": "scf"
    },
    {
     "mode": "ambiguous-contract",
@@ -349,22 +358,28 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 36
+    "count": 40
    },
    {
     "bucket": "8–30d",
-    "count": 70
+    "count": 69
    },
    {
     "bucket": "31–60d",
-    "count": 11
+    "count": 12
    },
    {
     "bucket": ">60d",
-    "count": 2
+    "count": 3
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "Effective 7 MAY 2026 SDF consolidated bug bounty single HackerOne Immunefi deprecated",
+    "surface": "consumer",
+    "failureMode": "raven-consumer-miss",
+    "clearedAt": "2026-12-21"
+   },
    {
     "probe": "KaruG1999/stellar-inside-LaPlata",
     "surface": "code",
@@ -406,12 +421,6 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-12-19"
-   },
-   {
-    "probe": "https://x.com/airswifttech",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-19"
    }
   ],
   "closure": {
@@ -419,17 +428,17 @@
    "recurredAfterSilence": {
     "last30d": {
      "newFindings": 275,
-     "recurred": 173,
-     "ratePct": 62.9
+     "recurred": 171,
+     "ratePct": 62.2
     },
     "lifetime": {
-     "newFindings": 1303,
-     "recurred": 628,
+     "newFindings": 1307,
+     "recurred": 630,
      "ratePct": 48.2
     }
    },
    "reopened": {
-    "count": 24,
+    "count": 26,
     "shareOfClosures": 0.03,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -442,15 +451,15 @@
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1303,
-     "repeats": 1296,
+     "newFindings": 1307,
+     "repeats": 1300,
      "ratePct": 99.5
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
       "total": 645,
-      "open": 282,
+      "open": 283,
       "firstSeen": "2026-07-22"
      },
      {
@@ -461,14 +470,14 @@
      },
      {
       "class": "taxonomy-coverage",
-      "total": 116,
-      "open": 0,
+      "total": 117,
+      "open": 1,
       "firstSeen": "2026-07-22"
      },
      {
       "class": "unclassified",
-      "total": 87,
-      "open": 81,
+      "total": 90,
+      "open": 84,
       "firstSeen": "2026-10-26"
      },
      {
@@ -10417,11 +10426,11 @@
     },
     {
      "label": "slowing",
-     "count": 1404
+     "count": 1409
     },
     {
      "label": "active",
-     "count": 1158
+     "count": 1153
     },
     {
      "label": "unknown",
@@ -11569,7 +11578,7 @@
     "id": "s:engine-d-demand",
     "label": "engine-d-demand",
     "column": 0,
-    "value": 116
+    "value": 117
    },
    {
     "id": "s:nightly-note-freshness",
@@ -11617,7 +11626,7 @@
     "id": "s:scf-crosscheck",
     "label": "scf-crosscheck",
     "column": 0,
-    "value": 16
+    "value": 18
    },
    {
     "id": "s:engine-e-contract",
@@ -11647,7 +11656,7 @@
     "id": "s:raven-loop",
     "label": "raven-loop",
     "column": 0,
-    "value": 4
+    "value": 5
    },
    {
     "id": "s:nightly-field-population",
@@ -11671,7 +11680,7 @@
     "id": "f:retrieval",
     "label": "retrieval",
     "column": 1,
-    "value": 350
+    "value": 351
    },
    {
     "id": "f:directory",
@@ -11701,25 +11710,25 @@
     "id": "f:consumer",
     "label": "consumer",
     "column": 1,
-    "value": 22
+    "value": 23
    },
    {
     "id": "f:scf",
     "label": "scf",
     "column": 1,
-    "value": 16
+    "value": 18
    },
    {
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 901
+    "value": 900
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 395
+    "value": 400
    },
    {
     "id": "o:verified",
@@ -11741,14 +11750,14 @@
     "target": 28,
     "sourceId": "f:retrieval",
     "targetId": "o:open",
-    "value": 3
+    "value": 4
    },
    {
     "source": 3,
     "target": 20,
     "sourceId": "s:engine-d-demand",
     "targetId": "f:retrieval",
-    "value": 53
+    "value": 54
    },
    {
     "source": 20,
@@ -11769,14 +11778,21 @@
     "target": 26,
     "sourceId": "s:scf-crosscheck",
     "targetId": "f:scf",
-    "value": 16
+    "value": 18
+   },
+   {
+    "source": 26,
+    "target": 28,
+    "sourceId": "f:scf",
+    "targetId": "o:open",
+    "value": 3
    },
    {
     "source": 26,
     "target": 27,
     "sourceId": "f:scf",
     "targetId": "o:cleared",
-    "value": 16
+    "value": 15
    },
    {
     "source": 12,
@@ -11818,7 +11834,7 @@
     "target": 28,
     "sourceId": "f:consumer",
     "targetId": "o:open",
-    "value": 18
+    "value": 19
    },
    {
     "source": 16,
@@ -11951,7 +11967,7 @@
     "target": 25,
     "sourceId": "s:raven-loop",
     "targetId": "f:consumer",
-    "value": 3
+    "value": 4
    },
    {
     "source": 23,
