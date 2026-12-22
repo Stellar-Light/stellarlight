@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T13:11:55.384Z",
+ "generatedAt": "2026-12-22T15:16:28.865Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 152,
+   "oldestDays": 153,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -380,11 +380,11 @@
    },
    {
     "bucket": "8–30d",
-    "count": 70
+    "count": 67
    },
    {
     "bucket": "31–60d",
-    "count": 13
+    "count": 16
    },
    {
     "bucket": ">60d",
@@ -445,9 +445,9 @@
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 274,
-     "recurred": 169,
-     "ratePct": 61.7
+     "newFindings": 271,
+     "recurred": 166,
+     "ratePct": 61.3
     },
     "lifetime": {
      "newFindings": 1310,
@@ -464,8 +464,8 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 274,
-     "repeats": 274,
+     "newFindings": 271,
+     "repeats": 271,
      "ratePct": 100
     },
     "lifetime": {
@@ -9410,11 +9410,11 @@
   "deploymentMix": [
    {
     "network": "unknown",
-    "count": 967
+    "count": 964
    },
    {
     "network": "mainnet",
-    "count": 181
+    "count": 184
    },
    {
     "network": "testnet",
@@ -9422,9 +9422,9 @@
    }
   ],
   "deploymentSplit": {
-   "unknown": 967,
-   "applicableUnknown": 204,
-   "notApplicable": 763,
+   "unknown": 964,
+   "applicableUnknown": 202,
+   "notApplicable": 762,
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
@@ -9440,9 +9440,9 @@
    "livePopulation": 693,
    "weakLiveOnly": 298,
    "weakLiveRows": 342,
-   "onchainEligible": 40,
-   "appOnly": 302,
-   "deploymentStrongStatusWeak": 31,
+   "onchainEligible": 41,
+   "appOnly": 301,
+   "deploymentStrongStatusWeak": 32,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
@@ -10440,15 +10440,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1545
+     "count": 1547
     },
     {
      "label": "slowing",
-     "count": 1404
+     "count": 1403
     },
     {
      "label": "active",
-     "count": 1183
+     "count": 1182
     },
     {
      "label": "unknown",
@@ -12070,10 +12070,10 @@
    {
     "entity": "project",
     "field": "deployment evidence",
-    "missing": 967,
+    "missing": 964,
     "of": 1151,
-    "share": 84,
-    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 967 unknown rows, 204 are on-chain product types where the question applies and an agent will ask it; the other 763 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
+    "share": 83.8,
+    "whyItMatters": "sls-079: 'Live' says a product operates for users somewhere; it does NOT say which network it is deployed on. Of the 964 unknown rows, 202 are on-chain product types where the question applies and an agent will ask it; the other 762 are SDKs, wallets, security and analytics rows where unknown is the honest answer, not a gap.",
     "closedBy": "Evidence only: a verified mainnet contract join, an on-chain activity reading, or a human-verified operator artifact (DEPLOYMENT_VERIFIED).",
     "exampleSource": "Live on-chain-product rows (DEX/DeFi/Lending/Derivatives/Oracle/Bridge/Stablecoin/RWA) with prominence >= 60 whose deployment is unknown — the rows an agent asks 'is this on mainnet?' about",
     "examplePoolSize": 3,
@@ -12091,7 +12091,7 @@
     "missing": 342,
     "of": 1151,
     "share": 29.7,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 40 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 302 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 41 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 301 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,

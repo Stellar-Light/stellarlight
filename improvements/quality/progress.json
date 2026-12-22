@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T17:06:01.198Z",
+ "generatedAt": "2026-12-22T15:16:29.565Z",
  "source": "QUALITY.md",
  "note": "Phase state is derived from QUALITY.md's own phase list, a phase cannot be marked done here without being done there. 'In progress' and 'not started' render as plainly as 'done'.",
  "phases": [
@@ -56,10 +56,10 @@
   "P3": {
    "bar": "every lane that writes to production has earned the intervention-free threshold",
    "origin": 0,
-   "current": 15,
+   "current": 14,
    "target": 83,
    "unit": "lanes",
-   "pct": 0.2289156626506024,
+   "pct": 0.21686746987951808,
    "note": "Weeks measure the absence of correction, not effect — the second condition (a lane asserts its own end state) is not yet counted here because most lanes do not report one."
   },
   "P4": {
@@ -74,10 +74,10 @@
   "P5": {
    "bar": "the curated-pool note floor, examined or noted",
    "origin": 0,
-   "current": 405,
-   "target": 456,
+   "current": 412,
+   "target": 463,
    "unit": "curated-pool repos",
-   "pct": 0.8881578947368421,
+   "pct": 0.8898488120950324,
    "note": "Counts a repo examined and recorded as yielding no durable public fact — a judged repo is not a gap."
   }
  },
