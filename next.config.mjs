@@ -87,6 +87,11 @@ const nextConfig = {
 
 		return webpackConfig;
 	},
+	// Stellar Wrapped 2026 is a static site in public/wrapped (its <base> is /wrapped/).
+	// Without a trailing slash /wrapped is a folder, not a file, so serve its page.
+	async rewrites() {
+		return [{ source: "/wrapped", destination: "/wrapped/index.html" }];
+	},
 	async redirects() {
 		// One host. www.stellarlight.xyz served the whole site as a second copy
 		// (200, no redirect), so every page existed twice for crawlers and for

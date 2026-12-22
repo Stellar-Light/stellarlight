@@ -1,0 +1,337 @@
+{
+ "what": "Three real questions asked of Stellar Raven through its MCP connector (raven.stellar.org), recorded exactly. The screen plays these recordings; it never calls Raven. Every extract below is copied from what came back.",
+ "asked": "2 December 2026",
+ "families": [
+  "LUMEN LOOP",
+  "STELLAR LIGHT",
+  "STELLAR DOCS",
+  "STELLAR.ORG",
+  "SKILLS"
+ ],
+ "questions": [
+  {
+   "id": "quantum",
+   "kind": "protocol, from the developer docs",
+   "ask": "Is Stellar quantum safe yet?",
+   "head": "IT HAS STARTED.",
+   "body": "Since 23 November, smart contracts can check post-quantum signatures. SDF expects every account to have the option by the end of 2027.",
+   "lit": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "cites": [
+    [
+     "developers.stellar.org",
+     "Authorization, ML-DSA"
+    ],
+    [
+     "lumenloop.com",
+     "Weekly Roundup, 27 Nov"
+    ],
+    [
+     "stellarlight.xyz",
+     "found SDF's quantum plan"
+    ],
+    [
+     "stellar.org",
+     "Quantum Preparedness Plan"
+    ]
+   ],
+   "supports": [
+    {
+     "line": "Since 23 November",
+     "by": "lumenloop",
+     "text": "Protocol 30 \"Bell\" activated on Stellar mainnet on November 23 with post-quantum ML-DSA signature verification, muxed contract addresses, and millisecond-resolution timestamps."
+    },
+    {
+     "line": "smart contracts can check post-quantum signatures",
+     "by": "stellarDocs",
+     "text": "From Protocol 30 (CAP-87), a contract can verify ML-DSA signatures. ML-DSA is the post-quantum signature scheme that NIST standardized in FIPS 204."
+    },
+    {
+     "line": "SDF expects every account to have the option by the end of 2027",
+     "by": "stellarOrg",
+     "text": "By the end of 2027, in addition to the structural advantage Stellar has with account identity being separate from signing keys, every Stellar account is expected to be able to add a quantum-safe signer through a native protocol upgrade, keeping the same address and the same history."
+    }
+   ],
+   "recorded": {
+    "tool": "execute",
+    "at": "2026-12-02T19:27:57.108Z",
+    "observedAt": "2026-12-02T19:27:58.326Z",
+    "calls": [
+     {
+      "op": "stellarDocs.search_docs",
+      "args": {
+       "query": "ML-DSA and post-quantum signatures Protocol 30",
+       "hitsPerPage": 1,
+       "includeContent": true
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "Authorization",
+        "url": "https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization"
+       }
+      ]
+     },
+     {
+      "op": "lumenloop.search_content_semantic",
+      "args": {
+       "query": "Bell Protocol 30 activated on mainnet November 23 post-quantum",
+       "types": [
+        "research"
+       ],
+       "limit": 1,
+       "response_format": "concise"
+      },
+      "status": "ok (caveat: unverified-match)",
+      "returned": [
+       {
+        "title": "Stellar Weekly Roundup: Week of Nov 27, 2026",
+        "date": "2026-11-27T16:23:01.855Z",
+        "url": "https://lumenloop.com/research/stellar-weekly-roundup-week-nov-27-2026",
+        "urlNote": "this call returned no url; scout.searchResearch returned it for the same title at 19:23:53Z"
+       }
+      ]
+     },
+     {
+      "op": "scout.searchResearch",
+      "args": {
+       "q": "quantum preparedness plan every Stellar account quantum-safe signer",
+       "source": "sdf-blog",
+       "limit": 1
+      },
+      "status": "ok (caveat: unverified-match)",
+      "returned": [
+       {
+        "title": "Introducing the Quantum Preparedness Plan",
+        "published": "2026-06-09",
+        "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+       }
+      ]
+     },
+     {
+      "op": "stellarOrg.get_page",
+      "args": {
+       "path": "/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "Introducing the Quantum Preparedness Plan",
+        "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+       }
+      ]
+     }
+    ]
+   },
+   "checkedAtSource": [
+    "https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization",
+    "https://lumenloop.com/research/stellar-weekly-roundup-week-nov-27-2026",
+    "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+    "https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide (\"Protocol 30 is now live on Mainnet (November 23, 2026)\")"
+   ]
+  },
+  {
+   "id": "fund",
+   "kind": "what is live",
+   "ask": "Which tokenized fund is biggest?",
+   "head": "SPIKO'S SAFO.",
+   "body": "SDF calls it the largest in the world, with more than $1.6 billion of it on Stellar. Nine in ten of its investors hold their shares here.",
+   "lit": [
+    1,
+    3
+   ],
+   "cites": [
+    [
+     "stellarlight.xyz",
+     "Spiko, live"
+    ],
+    [
+     "stellar.org",
+     "Q3 2026 report, 16 Nov"
+    ]
+   ],
+   "supports": [
+    {
+     "line": "all of it",
+     "by": "stellarOrg",
+     "text": "Spiko's SAFO, launched with Amundi, became the largest tokenized fund in the world, with more than $1.6 billion of it on Stellar and nine in ten of its investors holding their shares here."
+    },
+    {
+     "line": "it is live here",
+     "by": "scout",
+     "text": "Spiko, status Live; its contract Spiko Dollar (SAFO) CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX last emitted an event at 2026-12-01T18:30:16Z."
+    }
+   ],
+   "recorded": {
+    "tool": "execute",
+    "at": "2026-12-02T19:27:57.403Z",
+    "observedAt": "2026-12-02T19:27:58.721Z",
+    "calls": [
+     {
+      "op": "scout.searchResearch",
+      "args": {
+       "q": "largest tokenized fund in the world SAFO Spiko Amundi on Stellar",
+       "source": "sdf-blog",
+       "limit": 1
+      },
+      "status": "ok (caveat: unverified-match)",
+      "returned": [
+       {
+        "title": "Q3 2026: The rail, put to work",
+        "published": "2026-11-16",
+        "url": "https://stellar.org/blog/foundation-news/q3-2026-the-rail-put-to-work"
+       }
+      ]
+     },
+     {
+      "op": "scout.searchProjects",
+      "args": {
+       "q": "Spiko",
+       "limit": 1
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "Spiko",
+        "url": "https://stellarlight.xyz/project/spiko"
+       }
+      ]
+     },
+     {
+      "op": "stellarOrg.get_page",
+      "args": {
+       "path": "/blog/foundation-news/q3-2026-the-rail-put-to-work"
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "Q3 2026: The rail, put to work",
+        "url": "https://stellar.org/blog/foundation-news/q3-2026-the-rail-put-to-work"
+       }
+      ]
+     }
+    ]
+   },
+   "checkedAtSource": [
+    "https://stellar.org/blog/foundation-news/q3-2026-the-rail-put-to-work"
+   ]
+  },
+  {
+   "id": "agents",
+   "kind": "ecosystem",
+   "ask": "How do AI agents pay for things?",
+   "head": "ONE REQUEST AT A TIME.",
+   "body": "With x402, an open protocol. Cards402, which issues Visa cards to agents, won Stellar Hacks: Agents. RenderGate, third, sells them a web browser by the render.",
+   "lit": [
+    2,
+    1
+   ],
+   "cites": [
+    [
+     "developers.stellar.org",
+     "x402 on Stellar"
+    ],
+    [
+     "stellarlight.xyz",
+     "Stellar Hacks: Agents"
+    ]
+   ],
+   "supports": [
+    {
+     "line": "One request at a time, with x402, an open protocol",
+     "by": "stellarDocs",
+     "text": "x402 is an open protocol, created at Coinbase and now stewarded by the x402 Foundation at the Linux Foundation, that enables programmatic, per request payments over HTTP, designed especially for AI agents and APIs."
+    },
+    {
+     "line": "Cards402, which issues Visa cards to agents, won Stellar Hacks: Agents",
+     "by": "scout",
+     "text": "Cards402.com, 1st Place, Stellar Hacks: Agents. Stellar powered OWS wallets for Agents with full spend management and instant real Visa card issuance."
+    },
+    {
+     "line": "RenderGate, third, sells them a web browser by the render",
+     "by": "scout",
+     "text": "RenderGate, 3rd Place, Stellar Hacks: Agents. Pay-per-render headless browser API for agents powered by x402 micropayments on Stellar"
+    }
+   ],
+   "recorded": {
+    "tool": "execute",
+    "at": "2026-12-02T19:27:57.105Z",
+    "observedAt": "2026-12-02T19:27:57.659Z",
+    "calls": [
+     {
+      "op": "stellarDocs.search_docs",
+      "args": {
+       "query": "What is x402 per request payments AI agents",
+       "hitsPerPage": 1,
+       "includeContent": true
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "x402 on Stellar, What is x402?",
+        "url": "https://developers.stellar.org/docs/build/agentic-payments/x402#what-is-x402"
+       }
+      ]
+     },
+     {
+      "op": "scout.searchHackathonBuilds",
+      "args": {
+       "hackathon": "stellar-agents-x402-stripe-mpp",
+       "winnersOnly": "1",
+       "limit": 5
+      },
+      "status": "ok",
+      "returned": [
+       {
+        "title": "Cards402.com, 1st Place",
+        "url": "https://dorahacks.io/buidl/42819"
+       },
+       {
+        "title": "clevercon, 2nd Place",
+        "url": "https://dorahacks.io/buidl/42656"
+       },
+       {
+        "title": "RenderGate, 3rd Place",
+        "url": "https://dorahacks.io/buidl/42807"
+       },
+       {
+        "title": "x402-mcp-stellar-template, 4th Place",
+        "url": "https://dorahacks.io/buidl/42579"
+       },
+       {
+        "title": "TollPay, 5th Place",
+        "url": "https://dorahacks.io/buidl/42585"
+       }
+      ]
+     }
+    ]
+   },
+   "checkedAtSource": [
+    "https://developers.stellar.org/docs/build/agentic-payments/x402",
+    "https://dorahacks.io/buidl/42819",
+    "https://dorahacks.io/buidl/42807",
+    "https://cards402.com (\"Virtual Visa cards, issued to agents\")",
+    "https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp/winner (placements: its page asks for a human check, so they were read in a web search's copy of it and in Stellar Light's stored copy, not on the page itself)"
+   ]
+  }
+ ],
+ "number": {
+  "value": "1.5M",
+  "label": "QUESTIONS",
+  "sub": "“we've already answered 1.5 million questions.”",
+  "source": "TYLER VAN DER HOEVEN, SDF, MERIDIAN 2026",
+  "url": "https://www.youtube.com/watch?v=qTQiQ_6sYWs",
+  "said": "so, who's all using it? Again, we launched it over the summer. [...] of those 600, we've already answered 1.5 million questions. You can do some of the math there and realize pretty quickly it's not just like one agent asking one question. and one agent's going to be asking loads of questions",
+  "slide": "People actually use it. ~600 unique users",
+  "definition": "The talk defines neither a user nor a question further. The remark right after it says one agent asks many questions, so these are the agents' questions, not typed ones. Counted from the launch in the summer to the talk (Meridian, Lisbon, late October 2026; published 6 November).",
+  "title": [
+   "PEOPLE",
+   "ACTUALLY USE IT."
+  ],
+  "onScreen": "The title is the headline of the talk's slide, word for word. The line under the number is a word for word part of the sentence spoken at 9:02. The slide's '~600 unique users' is left off the screen."
+ }
+}
