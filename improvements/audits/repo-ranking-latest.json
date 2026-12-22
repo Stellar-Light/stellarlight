@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-21T13:49:58.882Z",
+	"generatedAt": "2026-12-22T13:11:58.111Z",
 	"source": "scripts/check-repo-ranking.ts",
 	"rule": "Written ordering claims about repoScore, graded against the live index. An inversion is a finding for a human; a missing repo is never a pass.",
 	"tally": {
@@ -38,7 +38,7 @@
 			"lower": "OneKeyHQ/app-monorepo",
 			"why": "The Soroban Rust SDK over a multi-chain wallet monorepo the scanner found no Stellar code in.",
 			"higherScore": 87,
-			"lowerScore": 43,
+			"lowerScore": 50,
 			"verdict": "holds"
 		},
 		{
@@ -85,7 +85,7 @@
 			"higher": "smartcontractkit/chainlink-stellar",
 			"lower": "iancoleman/bip39",
 			"why": "Chainlink's official Stellar integration — 167 commits in 90 days, tests, CI, releases, 48 contract methods, 0 stars because the repo is new under a large org — over a generic mnemonic tool with 4,314 stars and no Stellar code. Zero stars is not zero evidence when we have read the code.",
-			"higherScore": 42,
+			"higherScore": 55,
 			"lowerScore": 19,
 			"verdict": "holds"
 		},
