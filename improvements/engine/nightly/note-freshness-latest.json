@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-21T13:44:39.127Z",
+	"generatedAt": "2026-12-22T13:10:50.329Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,17 +54,17 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-21 (published 2026-12-21)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-22 (published 2026-12-22)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:noir-lang/noir:npm:@noir-lang/noir_js",
-			"note": "note (asOf 2026-09-13) cites 1.0.0-rc.1; registry latest is 1.0.0 (published 2026-10-29)",
+			"note": "note (asOf 2026-09-13) cites 1.0.0-rc.1; registry latest is 1.1.0 (published 2026-12-21)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:noir-lang/noir:npm:@noir-lang/noir_wasm",
-			"note": "note (asOf 2026-09-13) cites 1.0.0-rc.1; registry latest is 1.0.0 (published 2026-10-29)",
+			"note": "note (asOf 2026-09-13) cites 1.0.0-rc.1; registry latest is 1.1.0 (published 2026-12-21)",
 			"surface": "code"
 		},
 		{
@@ -294,7 +294,7 @@
 		},
 		{
 			"probe": "note-stale:RozoAI/rozo-checkout-skill:npm:@rozoai/checkout",
-			"note": "note (asOf 2026-09-14) cites 0.1.10; registry latest is 0.1.39 (published 2026-12-20)",
+			"note": "note (asOf 2026-09-14) cites 0.1.10; registry latest is 0.1.40 (published 2026-12-22)",
 			"surface": "code"
 		},
 		{
@@ -445,6 +445,11 @@
 		{
 			"probe": "note-repo-gone:CaBsCrypto/ficha-onchain",
 			"note": "public note asOf 2026-09-14; github.com/CaBsCrypto/ficha-onchain is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-predates-archival:reclaimprotocol/stellar-sdk-onchain-integration",
+			"note": "public note asOf 2026-09-14; repo archived 2026-12-22 — the note describes a live repo",
 			"surface": "code"
 		},
 		{
