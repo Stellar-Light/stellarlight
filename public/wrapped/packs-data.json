@@ -1,0 +1,1356 @@
+{
+ "read": "2026-12-02",
+ "packs": [
+  {
+   "id": "born",
+   "name": "Born in 2026",
+   "title": [
+    "Born in",
+    "2026"
+   ],
+   "cards": [
+    {
+     "name": "Moonlight",
+     "line": "Private payments, built on Stellar.",
+     "num": "30 JULY",
+     "note": "first contract on mainnet",
+     "back": "The 24th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from Moonlight's GitHub. Date from Stellar's history archive.",
+     "url": "https://moonlight-10.gitbook.io/moonlight-docs",
+     "id": 0
+    },
+    {
+     "name": "ACTA",
+     "line": "Credentials that anyone can check.",
+     "num": "30 JUNE",
+     "note": "first contract on mainnet",
+     "back": "The 22nd of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from ACTA's GitHub. Date from Stellar's history archive.",
+     "url": "https://acta.build/",
+     "id": 1
+    },
+    {
+     "name": "Spectra",
+     "line": "Lock in a fixed rate, or trade it.",
+     "num": "27 MAY",
+     "note": "first contract on mainnet",
+     "back": "The 16th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from Spectra's docs. Date from Stellar's history archive.",
+     "url": "https://www.spectra.finance/",
+     "id": 2
+    },
+    {
+     "name": "Upshift",
+     "line": "Vaults that put deposits to work.",
+     "num": "18 MAY",
+     "note": "first contract on mainnet",
+     "back": "The 14th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from Upshift's docs. Date from Stellar's history archive.",
+     "url": "https://www.upshift.finance/",
+     "id": 3
+    },
+    {
+     "name": "Stellar 8004",
+     "rare": true,
+     "rank": 2,
+     "line": "An ID and a track record for AI agents.",
+     "num": "11 APRIL",
+     "note": "on mainnet before its hackathon ended",
+     "back": "An ID and a track record for AI agents. It was on mainnet on 11 April, before its hackathon had ended, and still got new code 90 days later.",
+     "source": "Stellar Light and GitHub, 2 December 2026.",
+     "url": "https://github.com/trionlabs/stellar-8004",
+     "id": 4
+    },
+    {
+     "name": "Chainlink",
+     "line": "Price feeds for contracts.",
+     "num": "14 SEPT",
+     "note": "first contract on mainnet",
+     "back": "The 29th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://chain.link/",
+     "id": 5,
+     "tier": "uncommon"
+    },
+    {
+     "name": "NebulaVRF",
+     "line": "Provably fair randomness for contracts.",
+     "num": "12 FEB",
+     "note": "first contract on mainnet",
+     "back": "The third of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from NebulaVRF's GitHub. Date from Stellar's history archive.",
+     "url": "https://github.com/nebulavrf",
+     "id": 6
+    },
+    {
+     "name": "SoroPass",
+     "line": "Passkeys for Stellar smart accounts.",
+     "num": "23 AUG",
+     "note": "first contract on mainnet",
+     "back": "The 25th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from SoroPass's GitHub. Date from Stellar's history archive.",
+     "url": "https://soropass.dev/",
+     "id": 7
+    },
+    {
+     "name": "Fundable",
+     "line": "Payouts and payment streams for global teams.",
+     "num": "15 SEPT",
+     "note": "first contract on mainnet",
+     "back": "The 30th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Address from Fundable's GitHub. Date from Stellar's history archive.",
+     "url": "https://www.fundable.finance/",
+     "id": 8
+    },
+    {
+     "name": "Dobprotocol",
+     "line": "Shares out the revenue of real-world assets.",
+     "num": "17 JAN",
+     "note": "first contract on mainnet",
+     "back": "Shares out the revenue of real-world assets. 34 projects put their first own contract on mainnet this year. Dobprotocol was the first of them all, on 17 January.",
+     "source": "Address from Dobprotocol's GitHub. Date from Stellar's history archive.",
+     "rare": true,
+     "rank": 4,
+     "url": "https://linktr.ee/dobprotocol",
+     "id": 9
+    },
+    {
+     "id": 31,
+     "name": "XOXNO",
+     "line": "Lend, borrow, and one pool for all of it.",
+     "num": "8 SEPT",
+     "note": "live on mainnet, in beta",
+     "back": "Lending and borrowing, live on mainnet in beta since 8 September. Everybody lends into one shared pool, and everybody borrows from it.",
+     "source": "XOXNO, 8 September 2026. Its site, read 2 December.",
+     "url": "https://xoxno.com/",
+     "rare": true,
+     "rank": 11
+    },
+    {
+     "id": 32,
+     "name": "Zenex",
+     "rare": true,
+     "rank": 8,
+     "line": "Perpetual futures, on Stellar.",
+     "num": "2 OCT",
+     "note": "open for trading",
+     "back": "Perpetual futures. Zenex calls itself the first perpetuals exchange on Stellar. It opened on 2 October, three days after its contracts went up.",
+     "source": "Zenex, 2 October 2026. Lumen Loop, the same week.",
+     "url": "https://zenex.trade/"
+    },
+    {
+     "id": 33,
+     "name": "Arka.fund",
+     "line": "Onchain funds that never hold your money for you.",
+     "num": "11 JUNE",
+     "note": "first contract on mainnet",
+     "back": "The 18th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://arka.fund/"
+    },
+    {
+     "id": 34,
+     "name": "ROZO",
+     "line": "Stablecoin payments from any chain.",
+     "num": "18 JAN",
+     "note": "first contract on mainnet",
+     "back": "The second of the 34 projects we found that put their first own contract on mainnet this year. It missed being the first by a day.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://rozo.ai/"
+    },
+    {
+     "id": 51,
+     "name": "Matrixdock",
+     "line": "Gold and silver, as tokens.",
+     "num": "17 JUNE",
+     "note": "first contract on mainnet",
+     "back": "The 19th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://www.matrixdock.com/"
+    },
+    {
+     "id": 52,
+     "name": "Soundness",
+     "line": "Wallets made to withstand quantum computers.",
+     "num": "11 JUNE",
+     "note": "first contract on mainnet",
+     "back": "The 17th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://github.com/soundnesslabs"
+    },
+    {
+     "id": 53,
+     "name": "Skyhitz",
+     "line": "Music, shared and sold onchain.",
+     "num": "25 APRIL",
+     "note": "first contract on mainnet",
+     "back": "The 10th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://skyhitz.io/"
+    },
+    {
+     "id": 54,
+     "name": "Boundless",
+     "line": "Crowdfunding, grants and hackathons.",
+     "num": "27 JUNE",
+     "note": "first contract on mainnet",
+     "back": "The 21st of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://github.com/boundlessfi"
+    },
+    {
+     "id": 55,
+     "name": "Flashback",
+     "line": "Cloud storage spread over many providers.",
+     "num": "27 FEB",
+     "note": "first contract on mainnet",
+     "back": "The fourth of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://flashback.tech/"
+    },
+    {
+     "id": 56,
+     "name": "Liqvid",
+     "line": "Private assets such as credit and property, as tokens.",
+     "num": "20 MARCH",
+     "note": "first contract on mainnet",
+     "back": "The sixth of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://liqvid.xyz/"
+    },
+    {
+     "id": 57,
+     "name": "Bousol",
+     "line": "A wallet for low-cost payments across borders.",
+     "num": "28 APRIL",
+     "note": "first contract on mainnet",
+     "back": "The 11th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://bousolapp.com/"
+    },
+    {
+     "id": 58,
+     "name": "ApiCharge",
+     "line": "Pay for an API one call at a time.",
+     "num": "4 MAY",
+     "note": "first contract on mainnet",
+     "back": "The 12th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://apicharge.com/"
+    },
+    {
+     "id": 59,
+     "name": "Peridot",
+     "line": "Lending and borrowing across chains.",
+     "num": "4 MAY",
+     "note": "first contract on mainnet",
+     "back": "The 13th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://peridot.finance/"
+    },
+    {
+     "id": 60,
+     "name": "LumAgg",
+     "line": "Finds the best swap across Stellar's exchanges.",
+     "num": "18 MAY",
+     "note": "first contract on mainnet",
+     "back": "The 15th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://github.com/lum-agg/stellar-dex-agg"
+    },
+    {
+     "id": 61,
+     "name": "SAFU",
+     "line": "A shared pool that pays out if a wallet is drained.",
+     "num": "10 SEPT",
+     "note": "first contract on mainnet",
+     "back": "The 27th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://safustaking.com/"
+    },
+    {
+     "id": 62,
+     "name": "Lobster",
+     "line": "Automated strategies for liquidity pools.",
+     "num": "29 SEPT",
+     "note": "first contract on mainnet",
+     "back": "The 31st of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://www.lobster-protocol.com/"
+    },
+    {
+     "id": 63,
+     "name": "Litemint",
+     "line": "An NFT marketplace on Stellar.",
+     "num": "1 OCT",
+     "note": "first contract on mainnet",
+     "back": "The 32nd of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://litemint.com/"
+    },
+    {
+     "id": 64,
+     "name": "BLNT",
+     "line": "A lending protocol with open pools.",
+     "num": "25 OCT",
+     "note": "first contract on mainnet",
+     "back": "The 34th of the 34 projects we found that put their first own contract on Stellar mainnet this year.",
+     "source": "Stellar Light's list. Date from Stellar's history archive.",
+     "url": "https://blnt.trade/"
+    },
+    {
+     "id": 65,
+     "name": "Ideatón",
+     "tier": "uncommon",
+     "line": "The last ideas of the old year, from Chile.",
+     "num": "67",
+     "note": "ideas, sent in by January",
+     "back": "Ideatón Fin de Año, by Stellar Chile. It opened before Christmas and closed on 6 January.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 66,
+     "name": "Mulheres Que Codam",
+     "tier": "uncommon",
+     "line": "Women who code, in Brazil.",
+     "num": "6",
+     "note": "ideas, in January",
+     "back": "The smallest sticker on the laptop, and one of the first.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 67,
+     "name": "ZK Gaming",
+     "tier": "uncommon",
+     "line": "Games that can keep a secret.",
+     "num": "99",
+     "note": "builds, in February",
+     "back": "Stellar Hacks: ZK Gaming. It came weeks after the X-Ray upgrade, which made the tools for it.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 68,
+     "name": "Hecho en Chile",
+     "tier": "uncommon",
+     "line": "Build on Stellar Chile had its own ideathon.",
+     "num": "42",
+     "note": "ideas, in March",
+     "back": "The second one from Chile in the first three months of the year.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 69,
+     "name": "Hack+ Alebrije",
+     "tier": "uncommon",
+     "line": "Mexico City's hackathon.",
+     "num": "28",
+     "note": "builds, in March",
+     "back": "Named after the bright paper creatures of Mexican folk art.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 70,
+     "name": "Agents",
+     "tier": "uncommon",
+     "line": "Stellar Hacks: AI agents that can pay.",
+     "num": "262",
+     "note": "builds, in April",
+     "back": "CleverCon came second in this one, and it was still getting new code 232 days later.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 71,
+     "name": "PULSO",
+     "tier": "uncommon",
+     "line": "Brazil, Argentina and Colombia, at once.",
+     "num": "70",
+     "note": "teams, in June",
+     "back": "Three countries, one hackathon. The top three from each flew to São Paulo.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 72,
+     "name": "Real-World ZK",
+     "tier": "uncommon",
+     "line": "Stellar Hacks: proofs for real problems.",
+     "num": "344",
+     "note": "builds, in July",
+     "back": "The biggest of the ten hackathons on the laptop.",
+     "source": "DoraHacks, its own count of what was sent in."
+    },
+    {
+     "id": 73,
+     "name": "Istanbul",
+     "tier": "uncommon",
+     "line": "The Stellar Pro Hackathon.",
+     "num": "85",
+     "note": "projects, in one weekend",
+     "back": "Pacta won the Scale Track here, in September.",
+     "source": "Stellar Development Foundation, ambassador report."
+    },
+    {
+     "id": 74,
+     "name": "HackMeridian",
+     "tier": "uncommon",
+     "line": "27 hours in Lisbon, before Meridian.",
+     "num": "165",
+     "note": "projects, in October",
+     "back": "338 builders came, from 36 countries.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money on Stellar",
+   "title": [
+    "Money on",
+    "Stellar"
+   ],
+   "cards": [
+    {
+     "name": "Circle CCTP",
+     "line": "Moves USDC between chains, with no wrapped copies.",
+     "num": "29",
+     "note": "other chains it connects",
+     "back": "Since 19 May, USDC can move between Stellar and other chains. By 15 December there were 29. It is burned on one side and minted on the other.",
+     "source": "Stellar Development Foundation, 19 May 2026. Circle's docs, read 15 December 2026.",
+     "url": "https://developers.circle.com/cctp/concepts/supported-chains-and-domains",
+     "id": 10,
+     "tier": "uncommon"
+    },
+    {
+     "name": "USDT0",
+     "line": "USDT, made to move between chains.",
+     "num": "$12.6M",
+     "note": "on Stellar, 15 December",
+     "back": "Live on Stellar since 2 September, with ten apps and exchanges ready on day one.",
+     "source": "Stellar Development Foundation, 2 September 2026. Amount from the ledger.",
+     "id": 11
+    },
+    {
+     "name": "MGUSD",
+     "line": "MoneyGram's own dollar.",
+     "num": "$25.4M",
+     "note": "on Stellar, 15 December",
+     "back": "MoneyGram launched it on 2 June, on Stellar. Bridge issues it on MoneyGram's behalf.",
+     "source": "MoneyGram, 2 June 2026. Amount from the ledger.",
+     "id": 12
+    },
+    {
+     "name": "BENJI",
+     "line": "Franklin Templeton's money market fund.",
+     "num": "$1.39B",
+     "note": "on Stellar, end of November",
+     "back": "It doubled in one month: from $681M at the end of October to $1.39B at the end of November.",
+     "source": "The ledger, all four share classes added up.",
+     "id": 13,
+     "tier": "uncommon"
+    },
+    {
+     "name": "SAFO",
+     "rare": true,
+     "rank": 1,
+     "line": "A cash fund by Spiko and Amundi.",
+     "num": "$2.02B",
+     "note": "on Stellar, 2 December",
+     "back": "A cash fund by Spiko and Amundi, with $2.02 billion on Stellar. In October it passed BlackRock's BUIDL and Circle's USYC. Now it's the largest tokenized fund in the world.",
+     "source": "Spiko, 29 October 2026. Amount from the ledger.",
+     "id": 14
+    },
+    {
+     "name": "USDC",
+     "line": "Circle's dollar.",
+     "num": "$428.5M",
+     "note": "on Stellar, 15 December",
+     "back": "The biggest plain dollar in this Wrapped. Only USDY holds more, and that one is a note that pays yield.",
+     "source": "Stellar Light, read from the ledger.",
+     "id": 15
+    },
+    {
+     "name": "PYUSD",
+     "line": "PayPal's dollar.",
+     "num": "$68.0M",
+     "note": "on Stellar, 15 December",
+     "back": "Since 28 July you can also move it in and out of Kraken on Stellar.",
+     "source": "Kraken, 28 July 2026. Amount from the ledger.",
+     "id": 16
+    },
+    {
+     "name": "EURCV",
+     "line": "Societe Generale's euro.",
+     "num": "€15.0M",
+     "note": "on Stellar, 15 December",
+     "back": "Live on Stellar since 10 March, after Ethereum, Solana and the XRP Ledger.",
+     "source": "SG-FORGE, 10 March 2026. Amount from the ledger.",
+     "id": 17
+    },
+    {
+     "name": "YLDS",
+     "line": "Figure's dollar, and it pays yield.",
+     "num": "$25.4M",
+     "note": "on Stellar, 15 December",
+     "back": "Figure brought it to Stellar on 5 May. It is registered with the SEC in the United States.",
+     "source": "Stellar Development Foundation, 5 May 2026. Amount from the ledger.",
+     "id": 18
+    },
+    {
+     "name": "JQQQ",
+     "line": "A fund that follows the Nasdaq-100.",
+     "num": "27 OCT",
+     "note": "launched only on Stellar",
+     "back": "A fund that follows the Nasdaq-100. Janus Henderson and Centrifuge call it the first one made for a blockchain. They launched it on 27 October, only on Stellar.",
+     "source": "Janus Henderson and Centrifuge, 27 October 2026. Not open to U.S. persons.",
+     "rare": true,
+     "rank": 5,
+     "id": 19
+    },
+    {
+     "id": 35,
+     "name": "MoneyGram",
+     "rare": true,
+     "rank": 9,
+     "line": "Turns the dollars on your phone into cash.",
+     "num": "170+",
+     "note": "countries where you can pick it up",
+     "back": "Turns the digital dollars on your phone into cash in your hand, in more than 170 countries and territories. No card in these packs reaches further.",
+     "source": "MoneyGram, read 2 December 2026.",
+     "url": "https://xramps.moneygram.com/"
+    },
+    {
+     "id": 36,
+     "name": "USDY",
+     "line": "Ondo's dollar note, and it pays yield.",
+     "num": "$542.3M",
+     "note": "on Stellar, 15 December",
+     "back": "About $1M of it was on Stellar at New Year. By the end of May it was $525M.",
+     "source": "The ledger, at Ondo's own price."
+    },
+    {
+     "id": 37,
+     "name": "EURC",
+     "line": "Circle's euro.",
+     "num": "€3.9M",
+     "note": "on Stellar, 15 December",
+     "back": "At the end of 2023 there was just over €970,000 of it on Stellar.",
+     "source": "Stellar Development Foundation, Q4 2023 report. Amount from the ledger."
+    },
+    {
+     "id": 38,
+     "name": "AUDD",
+     "line": "Novatti's Australian dollar.",
+     "num": "A$2.8M",
+     "note": "on Stellar, 15 December",
+     "back": "The only Australian dollar in this Wrapped.",
+     "source": "Stellar Light, read from the ledger."
+    },
+    {
+     "id": 76,
+     "name": "SWEEP",
+     "line": "State Street and Galaxy's cash fund.",
+     "num": "29 SEPT",
+     "note": "live on Stellar",
+     "back": "Money goes in and comes out in stablecoins, at any hour of any day. It's for large investors only.",
+     "source": "Stellar Development Foundation, 29 September 2026."
+    },
+    {
+     "id": 77,
+     "name": "DTCC",
+     "tier": "uncommon",
+     "line": "It holds the stocks and bonds of America's markets.",
+     "num": "2027",
+     "note": "when it plans to connect",
+     "back": "On 27 May it picked Stellar for its tokenization service. The plan is for the first half of next year.",
+     "source": "DTCC, 27 May 2026."
+    },
+    {
+     "id": 78,
+     "name": "Tradable",
+     "line": "Private loans, as tokens.",
+     "num": "$1B",
+     "note": "agreed for Stellar, at most",
+     "back": "In July, Tradable agreed to bring up to that much private credit to Stellar.",
+     "source": "Stellar Development Foundation, 15 July 2026."
+    },
+    {
+     "id": 79,
+     "name": "EURAU",
+     "line": "AllUnity's euro.",
+     "num": "€17,200",
+     "note": "on Stellar, 15 December",
+     "back": "The smallest pile of money in this pack, so far. It came to Stellar on 13 April.",
+     "source": "Stellar Development Foundation, 13 April 2026. Amount from the ledger."
+    },
+    {
+     "id": 80,
+     "name": "Spiko",
+     "line": "T-bills of Europe, America and Britain.",
+     "num": "$293M",
+     "note": "on Stellar, 2 December",
+     "back": "Three funds, added up: EUTBL, USTBL and UKTBL. SAFO, its biggest, has a card of its own.",
+     "source": "The ledger, all three added up."
+    },
+    {
+     "id": 81,
+     "name": "Etherfuse",
+     "tier": "uncommon",
+     "line": "Mexico's government bonds, as tokens.",
+     "num": "15 JUNE",
+     "note": "Anchorage began to keep them",
+     "back": "CETES is its token of Mexican government debt. Anchorage Digital looks after it for big investors now.",
+     "source": "Anchorage Digital, 15 June 2026."
+    },
+    {
+     "id": 82,
+     "name": "Airtm",
+     "line": "Turns digital dollars into local money.",
+     "num": "3,765",
+     "note": "people it helped to pay",
+     "back": "When GiveDirectly sent aid to Venezuela over Stellar, Airtm's cashiers turned it into bolívares.",
+     "source": "GiveDirectly and Decaf, October 2026."
+    },
+    {
+     "id": 83,
+     "name": "Abroad",
+     "line": "Pix in Brazil, Bre-B in Colombia.",
+     "num": "5 AUG",
+     "note": "Pix in, as well as out",
+     "back": "Reais come in by Pix, cross Stellar as USDC and go out as pesos by Bre-B.",
+     "source": "Abroad's own docs and code, read 2 December 2026."
+    },
+    {
+     "id": 84,
+     "name": "Fonbnk",
+     "line": "Mobile money in, digital dollars out, and back.",
+     "num": "20",
+     "note": "markets, most of them in Africa",
+     "back": "In Kenya that means M-Pesa.",
+     "source": "Fonbnk, read 2 December 2026."
+    },
+    {
+     "id": 85,
+     "name": "OwlPay",
+     "tier": "uncommon",
+     "line": "Pays people where they bank.",
+     "num": "91",
+     "note": "countries on its list",
+     "back": "Dollars go in from an American bank, and come out by InstaPay in the Philippines, Pix in Brazil or SPEI in Mexico.",
+     "source": "OwlPay Harbor's docs, counted 2 December 2026."
+    },
+    {
+     "id": 86,
+     "name": "Ramp Network",
+     "line": "Digital dollars, bought with a card.",
+     "num": "30",
+     "note": "currencies you can buy with",
+     "back": "It had USDT0 on Stellar from the first day, 2 September.",
+     "source": "Ramp Network's list, counted 2 December 2026. SDF, 2 September."
+    },
+    {
+     "id": 87,
+     "name": "BVNK",
+     "line": "Stablecoin payments for businesses.",
+     "num": "130+",
+     "note": "countries it works in",
+     "back": "A Mastercard company. It added Stellar on 22 September.",
+     "source": "Stellar Development Foundation, 22 September 2026."
+    },
+    {
+     "id": 88,
+     "name": "Stripe",
+     "line": "Pays people in USDC, over Stellar too.",
+     "num": "160+",
+     "note": "markets it pays wallets in",
+     "back": "Stellar is one of the nine networks it can use for that. It's a preview, for businesses in the United States.",
+     "source": "Stripe's docs, read 2 December 2026."
+    },
+    {
+     "id": 89,
+     "name": "Pontoro",
+     "line": "A way out of funds that are hard to sell.",
+     "num": "ALP",
+     "note": "Pontoro's Automated Liquidity Pool",
+     "back": "It pairs private funds with money market funds, so there's always something to swap them for. Launched with Archax at Meridian.",
+     "source": "Stellar Development Foundation, 28 October 2026."
+    },
+    {
+     "id": 90,
+     "name": "Archax",
+     "line": "Government bills you can use as collateral.",
+     "num": "28 OCT",
+     "note": "its euro token was announced",
+     "back": "The dollar one, GOVY, has been on Stellar since June.",
+     "source": "Stellar Development Foundation, 28 October 2026."
+    },
+    {
+     "id": 91,
+     "name": "GiveDirectly",
+     "tier": "uncommon",
+     "line": "Sends money to people who need it.",
+     "num": "$340",
+     "note": "each, to 3,765 people",
+     "back": "After the earthquakes in Venezuela, over Stellar. Of the people it asked, 97% said the money came at the right time.",
+     "source": "GiveDirectly, 14 October 2026."
+    },
+    {
+     "id": 92,
+     "name": "Hope for Haiti",
+     "tier": "uncommon",
+     "line": "Cash for mothers in southern Haiti.",
+     "num": "$195K",
+     "note": "sent to 325 mothers",
+     "back": "$100 a month for six months, straight to their phones, over Stellar.",
+     "source": "Hope for Haiti, 17 November 2026."
+    },
+    {
+     "id": 75,
+     "name": "Rare DTCC",
+     "of": "DTCC",
+     "rare": true,
+     "rank": 13,
+     "line": "It holds the stocks and bonds of America's markets.",
+     "num": "2027",
+     "note": "when it plans to connect",
+     "back": "It holds the stocks and bonds of America's markets. On 27 May it picked Stellar for its tokenization service, and it plans to connect in the first half of next year.",
+     "source": "DTCC, 27 May 2026."
+    },
+    {
+     "id": 113,
+     "name": "Rare Etherfuse",
+     "of": "Etherfuse",
+     "rare": true,
+     "rank": 15,
+     "line": "Mexico's government bonds, as tokens.",
+     "num": "15 JUNE",
+     "note": "Anchorage began to keep them",
+     "back": "Mexico's government bonds, as tokens. Since 15 June Anchorage Digital looks after them for big investors.",
+     "source": "Anchorage Digital, 15 June 2026."
+    }
+   ]
+  },
+  {
+   "id": "builders",
+   "name": "Builders",
+   "title": [
+    "The",
+    "builders"
+   ],
+   "cards": [
+    {
+     "name": "Pacta",
+     "line": "Holds a clinic's deposit until you arrive.",
+     "num": "1ST",
+     "note": "in the Scale Track, Istanbul",
+     "back": "Won the Scale Track at the Stellar Pro Hackathon in Istanbul, where 85 projects were built in a weekend.",
+     "source": "Stellar Development Foundation, ambassador report for September and October.",
+     "id": 20
+    },
+    {
+     "name": "Reflector",
+     "line": "The prices that Stellar's apps read.",
+     "num": "5 MIN",
+     "note": "between price updates",
+     "back": "Its three feeds carry 92 prices and refresh every five minutes. It won an i³ award at Meridian.",
+     "source": "Reflector's contracts, read 2 December 2026. Meridian closing talk.",
+     "id": 21
+    },
+    {
+     "name": "Tansu",
+     "line": "Open-source projects vote here, onchain.",
+     "num": "23 of 24",
+     "note": "proposals passed in the Q4 vote",
+     "back": "The Community Fund's Public Goods Award voted onchain on Tansu. About $581,000 was approved.",
+     "source": "Build on Stellar, 5 November and 4 December 2026.",
+     "id": 22
+    },
+    {
+     "name": "Stellar Passport",
+     "line": "A passkey wallet with no seed phrase.",
+     "num": "29 OCT",
+     "note": "won an i³ award in Lisbon",
+     "back": "Stellar Passport was one of three projects given an i³ award at Meridian, with Tansu and Reflector.",
+     "source": "Meridian closing talk, 29 October 2026.",
+     "id": 23
+    },
+    {
+     "name": "CleverCon",
+     "rare": true,
+     "rank": 3,
+     "line": "Spending limits an AI agent can't break.",
+     "num": "232",
+     "note": "days after its hackathon, still shipping",
+     "back": "Spending limits an AI agent can't break. It came 2nd of 262 in its hackathon, and 232 days later it still got new code, on 18 days in November alone.",
+     "source": "Stellar Light and GitHub, 2 December 2026.",
+     "id": 24
+    },
+    {
+     "name": "Blend",
+     "line": "Lending pools that anyone can open.",
+     "num": "$94.6M",
+     "note": "locked in it, 1 December",
+     "back": "Its biggest day was 1 October, with $173.1M locked in it.",
+     "source": "DefiLlama, read 2 December 2026.",
+     "id": 25,
+     "tier": "uncommon"
+    },
+    {
+     "name": "Decaf",
+     "line": "A wallet that got aid into people's hands.",
+     "num": "$1.28M",
+     "note": "to 3,765 people in Venezuela",
+     "back": "After the earthquakes, Decaf helped GiveDirectly send emergency cash. It moved as USDC on Stellar.",
+     "source": "Decaf, 15 October 2026.",
+     "id": 26,
+     "tier": "uncommon"
+    },
+    {
+     "name": "Varial",
+     "line": "Freighter, with a new name.",
+     "num": "29 OCT",
+     "note": "the day it was renamed",
+     "back": "The foundation's own wallet. It now has swaps, price charts and a directory of apps.",
+     "source": "Stellar Development Foundation, 29 October 2026.",
+     "id": 27,
+     "tier": "uncommon"
+    },
+    {
+     "name": "LOBSTR",
+     "line": "Bitcoin, Stellar and XRP in one wallet.",
+     "num": "1ST",
+     "note": "live with WalletConnect Pay on Stellar",
+     "back": "The first wallet to pay with WalletConnect Pay on Stellar, named on 29 October.",
+     "source": "Stellar Development Foundation, 29 October 2026.",
+     "id": 28,
+     "tier": "uncommon"
+    },
+    {
+     "id": 39,
+     "name": "Lumen Loop",
+     "rare": true,
+     "rank": 7,
+     "line": "All of Stellar's news, talks and events, in one place.",
+     "num": "754",
+     "note": "articles published in a year",
+     "back": "All of Stellar's news, talks and events, in one place: 754 articles, 568 events on its calendar, and a roundup every Friday since May. Lumen Loop v2 is coming soon.",
+     "source": "Lumen Loop's own data, read 2 December 2026.",
+     "url": "https://lumenloop.com/"
+    },
+    {
+     "id": 40,
+     "name": "Aquarius",
+     "line": "Where Stellar swaps one coin for another.",
+     "num": "$524M",
+     "note": "swapped there this year",
+     "back": "That beats all the time before. From July 2024, when its count starts, to the end of 2025 it was $363M.",
+     "source": "Aquarius's own statistics, read 2 December 2026.",
+     "url": "https://aqua.network/",
+     "tier": "uncommon"
+    },
+    {
+     "id": 41,
+     "name": "GrantFox",
+     "line": "Pays for work on open-source projects.",
+     "num": "1,824",
+     "note": "people in its first campaign",
+     "back": "1,403 of them sent in code, for 232 projects.",
+     "source": "Stellar Development Foundation, reports for Q2 and Q3 2026.",
+     "tier": "uncommon"
+    },
+    {
+     "id": 42,
+     "name": "Stellar Raven",
+     "rare": true,
+     "rank": 10,
+     "line": "Answers for AI agents, with the sources.",
+     "num": "1.5M",
+     "note": "questions answered by late October",
+     "back": "Answers for AI agents, with the sources. It opened in the summer, and by late October it had answered 1.5 million questions for about 600 users.",
+     "source": "Tyler van der Hoeven, SDF, at Meridian 2026.",
+     "url": "https://raven.stellar.org/"
+    },
+    {
+     "id": 45,
+     "name": "MetaMask",
+     "rare": true,
+     "rank": 12,
+     "line": "The fox now speaks Stellar.",
+     "num": "29 OCT",
+     "note": "Stellar became a default network",
+     "back": "Since 29 October every MetaMask account has a Stellar address, about 30 million of them, made from the recovery phrase people already had.",
+     "source": "Stellar Development Foundation, 29 October 2026 and Q3 review.",
+     "url": "https://metamask.io/"
+    },
+    {
+     "id": 46,
+     "name": "Curve",
+     "line": "Swaps between coins that are worth the same.",
+     "num": "29 OCT",
+     "note": "live on Stellar",
+     "back": "Stellar is the first chain outside the Ethereum family that Curve has built on natively.",
+     "source": "Stellar Development Foundation and Curve, 29 October 2026.",
+     "url": "https://www.curve.finance/",
+     "tier": "uncommon"
+    },
+    {
+     "id": 47,
+     "name": "Sushi",
+     "line": "Swaps and liquidity, now on Stellar.",
+     "num": "10 FEB",
+     "note": "live on Stellar",
+     "back": "$16.2M was locked in it on 1 December.",
+     "source": "Sushi, 10 February 2026. DefiLlama, read 2 December 2026.",
+     "url": "https://www.sushi.com/"
+    },
+    {
+     "id": 48,
+     "name": "Templar",
+     "line": "Borrow USDC against your XLM.",
+     "num": "$10.7M",
+     "note": "locked in it, 1 December",
+     "back": "It was $2.9M at New Year. Since April you can also borrow against tokenized bonds and credit funds.",
+     "source": "Stellar Development Foundation, Q1 2026 report. DefiLlama, read 2 December 2026."
+    },
+    {
+     "id": 49,
+     "name": "DeFindex",
+     "line": "Savings vaults that a wallet can build in.",
+     "num": "$17.8M",
+     "note": "locked in it, 1 December",
+     "back": "In the middle of February it was $1.3M.",
+     "source": "DefiLlama, read 2 December 2026."
+    },
+    {
+     "id": 50,
+     "name": "Lumx",
+     "line": "Turns reais into USDC for Brazilian companies.",
+     "num": "4 AUG",
+     "note": "opened on Stellar",
+     "back": "The money comes in by Pix and lands on Stellar as USDC. It is for banks, fintechs and payment companies.",
+     "source": "Lumx, 4 August 2026.",
+     "url": "https://lumx.io/"
+    },
+    {
+     "id": 93,
+     "name": "Alloy",
+     "line": "Fund tokens of real-world assets.",
+     "num": "1ST",
+     "note": "in the Scale path, HackMeridian",
+     "back": "165 projects were built there in 27 hours. This one came first in its path.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    },
+    {
+     "id": 94,
+     "name": "Nest",
+     "line": "All of Stellar DeFi, on Raven.",
+     "num": "1ST",
+     "note": "in the Genesis path, HackMeridian",
+     "back": "Built in 27 hours in Lisbon, on top of Stellar Raven.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    },
+    {
+     "id": 95,
+     "name": "Booker Bob",
+     "line": "A search engine for agents that shop.",
+     "num": "2ND",
+     "note": "in the Genesis path, HackMeridian",
+     "back": "Built in 27 hours in Lisbon.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    },
+    {
+     "id": 96,
+     "name": "4ward",
+     "line": "Locks in today's exchange rate.",
+     "num": "3RD",
+     "note": "in the Genesis path, HackMeridian",
+     "back": "Built in 27 hours in Lisbon.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    },
+    {
+     "id": 97,
+     "name": "ZKross",
+     "line": "A private bridge for USDC.",
+     "num": "4TH",
+     "note": "in the Genesis path, HackMeridian",
+     "back": "Built in 27 hours in Lisbon.",
+     "source": "hackmeridian.com, read 2 December 2026."
+    },
+    {
+     "id": 98,
+     "name": "OBSRVR",
+     "line": "Watches the network, and helps to run it.",
+     "num": "14 JULY",
+     "note": "joined the Tier 1 validators",
+     "back": "It took SatoshiPay's place among the organizations that keep Stellar going.",
+     "source": "Stellar's own validator list, 14 July 2026."
+    },
+    {
+     "id": 99,
+     "name": "Range",
+     "line": "Keeps an eye on money that moves onchain.",
+     "num": "$8.3M",
+     "note": "raised in June",
+     "back": "In July it was named a Tier 1 validator, together with MoneyGram and Figure.",
+     "source": "Range, 18 June 2026. SDF, 16 July."
+    },
+    {
+     "id": 100,
+     "name": "Blockdaemon",
+     "line": "One of the ten that keep Stellar going.",
+     "num": "31",
+     "note": "validators, run by the ten",
+     "back": "They are the Tier 1 organizations. All 31 machines follow the same rule: seven of the ten have to agree.",
+     "source": "OBSRVR's radar, 2 December 2026."
+    },
+    {
+     "id": 101,
+     "name": "Public Node",
+     "line": "One of the ten that keep Stellar going.",
+     "num": "7 of 10",
+     "note": "have to agree",
+     "back": "So three of the Tier 1 organizations can drop out and Stellar carries on. In January it was two.",
+     "source": "OBSRVR's radar, 2 December 2026."
+    },
+    {
+     "id": 102,
+     "name": "Creit",
+     "line": "Makes the xBull wallet, and runs validators.",
+     "num": "1 of 10",
+     "note": "Tier 1 organizations",
+     "back": "Creit Technologies was already one of them on the first day of the year.",
+     "source": "Stellar's own validator list, 2 December 2026."
+    },
+    {
+     "id": 103,
+     "name": "DeFi Hub",
+     "line": "Vaults looked after by professionals.",
+     "num": "$63.0M",
+     "note": "locked in it, 1 December",
+     "back": "In the middle of July there was next to nothing in it.",
+     "source": "DefiLlama, read 2 December 2026."
+    },
+    {
+     "id": 104,
+     "name": "Gami Labs",
+     "line": "Vaults for USDC and XLM.",
+     "num": "$35.5M",
+     "note": "locked in it, 1 December",
+     "back": "At the beginning of August it was $23.1M.",
+     "source": "DefiLlama, read 2 December 2026."
+    },
+    {
+     "id": 105,
+     "name": "Axelar",
+     "line": "Connects Stellar to other chains.",
+     "num": "16 FEB",
+     "note": "connected to Stellar",
+     "back": "Squid, Stronghold and Solv used it from the first day.",
+     "source": "Axelar, 16 February 2026."
+    },
+    {
+     "id": 106,
+     "name": "x402",
+     "tier": "uncommon",
+     "line": "Lets a program pay for what it asks for.",
+     "num": "10 MARCH",
+     "note": "live on Stellar",
+     "back": "An AI agent can pay for a single request, in stablecoins, in under five seconds.",
+     "source": "Stellar Development Foundation, 10 March 2026."
+    },
+    {
+     "id": 107,
+     "name": "X-Ray",
+     "tier": "uncommon",
+     "line": "Prove it without showing it.",
+     "num": "22 JAN",
+     "note": "Protocol 25 went live",
+     "back": "It brought zero-knowledge tools to Stellar, the first upgrade of the year.",
+     "source": "Stellar Development Foundation. Date from the ledger."
+    },
+    {
+     "id": 108,
+     "name": "Yardstick",
+     "tier": "uncommon",
+     "line": "Validators can vote to freeze stolen money.",
+     "num": "6 MAY",
+     "note": "Protocol 26 went live",
+     "back": "They first used it in June, on the accounts of an attacker who had drained a lending pool in February.",
+     "source": "Stellar Development Foundation. Date from the ledger."
+    },
+    {
+     "id": 109,
+     "name": "Zipper",
+     "tier": "uncommon",
+     "line": "One account can let another sign for it.",
+     "num": "8 JULY",
+     "note": "Protocol 27 went live",
+     "back": "Good for teams, for apps and for anyone who'd rather not hold every key.",
+     "source": "Stellar Development Foundation. Date from the ledger."
+    },
+    {
+     "id": 110,
+     "name": "Bell",
+     "tier": "uncommon",
+     "line": "Signatures made to withstand quantum computers.",
+     "num": "23 NOV",
+     "note": "Protocol 30 went live",
+     "back": "Contracts can check them now. SDF expects every account to have the option by the end of 2027.",
+     "source": "Stellar Development Foundation. Date from the ledger."
+    },
+    {
+     "id": 111,
+     "name": "Thruput",
+     "rare": true,
+     "rank": 14,
+     "line": "SDF's test of how fast Stellar could go.",
+     "num": "7.02M",
+     "note": "payments a second, on eight machines",
+     "back": "SDF's test of how fast Stellar could go: 7.02 million payments a second, on eight machines. It's a preview of the technology, not the network you use today.",
+     "source": "Stellar Development Foundation, 28 October 2026."
+    },
+    {
+     "id": 112,
+     "name": "Ambassadors",
+     "tier": "uncommon",
+     "line": "They grow Stellar where they live.",
+     "num": "17",
+     "note": "chapters around the world",
+     "back": "SDF announced the program on 3 August. Look for their quilt in the story.",
+     "source": "Stellar Development Foundation, 3 August 2026."
+    },
+    {
+     "id": 29,
+     "name": "Rare Blend",
+     "of": "Blend",
+     "rare": true,
+     "rank": 6,
+     "line": "Lending pools that anyone can open.",
+     "num": "$94.6M",
+     "note": "locked in it, 1 December",
+     "back": "Lending pools that anyone can open. $94.6M was locked in it on 1 December. Its biggest day was 1 October, with $173.1M.",
+     "source": "DefiLlama, read 2 December 2026."
+    },
+    {
+     "id": 114,
+     "name": "Rare Aquarius",
+     "of": "Aquarius",
+     "rare": true,
+     "rank": 16,
+     "line": "Where Stellar swaps one coin for another.",
+     "num": "$524M",
+     "note": "swapped there this year",
+     "back": "Where Stellar swaps one coin for another: $524M this year. That beats all the time before, from July 2024, when its count starts, to the end of 2025: $363M.",
+     "source": "Aquarius's own statistics, read 2 December 2026.",
+     "url": "https://aqua.network/"
+    },
+    {
+     "id": 115,
+     "name": "Mexico",
+     "tier": "uncommon",
+     "line": "Three days, four universities, in Puebla.",
+     "back": "For many it was the first time they'd met a blockchain. The ambassadors who taught it build on Stellar themselves. Fernanda Tello leads them.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/mexico-chapter"
+    },
+    {
+     "id": 116,
+     "name": "Costa Rica",
+     "tier": "uncommon",
+     "line": "Its ideathon was called Pura Vida.",
+     "back": "The ambassadors there held it in October. One winner swaps bitcoin for USDC with no bridge. Alejandra Vargas leads them.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/costa-rica-chapter"
+    },
+    {
+     "id": 117,
+     "name": "Colombia",
+     "tier": "uncommon",
+     "line": "Five weeks, from what a blockchain is to an app.",
+     "back": "482 people signed up and 217 got in. The ten best showed their work, and nobody won. That was the point. Laura Estupiñan leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/colombia-chapter"
+    },
+    {
+     "id": 118,
+     "name": "Peru",
+     "tier": "uncommon",
+     "line": "One week, one hackathon for the whole country.",
+     "back": "Honorarios came first. It puts 8% of every payment from abroad aside for a freelancer's taxes. Eduardo Ruiz leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/peru-chapter"
+    },
+    {
+     "id": 119,
+     "name": "Bolivia",
+     "tier": "uncommon",
+     "line": "Six weeks of class, around school and work.",
+     "back": "A week later, at an ideathon, one winner was a lesson given by a llama, in Spanish, Aymara and Quechua. Emilia Aguilar leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/bolivia-chapter"
+    },
+    {
+     "id": 120,
+     "name": "Brazil",
+     "tier": "uncommon",
+     "line": "It went a long way from São Paulo and Rio.",
+     "back": "Nearly all of Brazil's Web3 events are in those two, so the ambassadors took one to Parnaíba, a city of about 150,000. Caio Mattos leads them.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/brazil-chapter"
+    },
+    {
+     "id": 121,
+     "name": "Chile",
+     "tier": "uncommon",
+     "line": "Classes in Temuco, and a new hub in Santiago.",
+     "back": "The hub opened on 4 September. In Temuco there was something nearly every week from August on. Bastian Koh leads the ambassadors there.",
+     "source": "The chapter's page and its calendar on Luma, read 2 December 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/chile-chapter"
+    },
+    {
+     "id": 122,
+     "name": "Argentina",
+     "tier": "uncommon",
+     "line": "A builder challenge that began in four cities.",
+     "back": "The top three went from an idea to a first grant in less than a month. Daniela Henao leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/argentina-chapter"
+    },
+    {
+     "id": 123,
+     "name": "Nigeria",
+     "tier": "uncommon",
+     "line": "It grew out of the very first chapter.",
+     "back": "Stellar West Africa was the first group of ambassadors. This one has been from Lagos to Nsukka, and to a café in Asaba. David Ogoegbunem leads it.",
+     "source": "The chapter's page, and events on Luma, read 2 December 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/africa/nigeria-chapter"
+    },
+    {
+     "id": 124,
+     "name": "Ghana",
+     "tier": "uncommon",
+     "line": "A day about payments, in a bank's head office.",
+     "back": "Then Stellar's ambassadors there ran fourteen days of building. All three judges had STELLARBOX in their top two.",
+     "source": "Stellar Development Foundation, 6 November 2026.",
+     "url": "https://stellar.org/blog/ecosystem/stellar-ambassador-program-september-october-2026"
+    },
+    {
+     "id": 125,
+     "name": "Kenya",
+     "tier": "uncommon",
+     "line": "From campus to campus.",
+     "back": "Stellar's ambassadors there went to Kisii in January, Egerton in February, Maseno and JKUAT in April. They took a bootcamp to Kakuma too.",
+     "source": "The chapter's calendar on Luma, read 2 December 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/africa/kenya-chapter"
+    },
+    {
+     "id": 126,
+     "name": "South Africa",
+     "tier": "uncommon",
+     "line": "It wants to be Stellar's hub in the region.",
+     "back": "Stellar has a chapter of ambassadors there, and you can already ask to join. Who is on the team is still to come.",
+     "source": "The chapter's page, read 2 December 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/africa/south-africa-chapter"
+    },
+    {
+     "id": 127,
+     "name": "Türkiye",
+     "tier": "uncommon",
+     "line": "The most Stellar builders ever in one place there.",
+     "back": "In October, 15 of its projects got $75K in first grants between them. İrem Koçi leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/europe-and-middle-east/turkiye-chapter"
+    },
+    {
+     "id": 128,
+     "name": "India",
+     "tier": "uncommon",
+     "line": "From Goa to the Himalayas.",
+     "back": "Its builders are making Spield and Stello Fi, two new ways to earn on what you hold. Sahitya Roy leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page, and Luma.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/asia-pacific/india-chapter"
+    },
+    {
+     "id": 129,
+     "name": "Vietnam",
+     "tier": "uncommon",
+     "line": "It took the Mid-Autumn Festival onchain.",
+     "back": "Ten projects from Vietnam ran it together, from 31 August to 26 September. Tiffany Hoang leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/asia-pacific/vietnam-chapter"
+    },
+    {
+     "id": 130,
+     "name": "Philippines",
+     "tier": "uncommon",
+     "line": "First grants, for teams close to home.",
+     "back": "The first nine teams had 30 days each, then showed what they'd made, working. Nelson Lumbres leads the ambassadors there.",
+     "source": "Stellar Development Foundation, 6 November 2026. The chapter's page.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/asia-pacific/philippines-chapter"
+    },
+    {
+     "id": 131,
+     "name": "Indonesia",
+     "tier": "uncommon",
+     "line": "It wants to reach the whole archipelago.",
+     "back": "Bootcamps in Jakarta in April and Bandung in July, then a meetup in Malang in November. Kenny Rivaldi leads the ambassadors there.",
+     "source": "The chapter's page and Lumen Loop's calendar, read 2 December 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/asia-pacific/indonesia-chapter"
+    },
+    {
+     "id": 132,
+     "name": "Rare Brazil",
+     "of": "Brazil",
+     "rare": true,
+     "rank": 17,
+     "line": "It went a long way from São Paulo and Rio.",
+     "back": "Stellar's ambassadors in Brazil. Three of the teams they sent on, PigFi, Haven and BwB, won $343.1K in round 45 of the Stellar Community Fund.",
+     "source": "Stellar Development Foundation, 6 November 2026.",
+     "url": "https://stellar.gitbook.io/ambassador-program/chapters/latin-america/brazil-chapter"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": 30,
+   "name": "Tomer Weller",
+   "short": "Tomer",
+   "who": "tomer",
+   "art": "assets/tomer-art.png",
+   "line": "Chief Product Officer, SDF",
+   "back": "He is in about one pack in nine, in place of an ordinary card, and you will have him by your fifteenth. Only Jed and Raph are as rare.",
+   "source": "Our own odds."
+  },
+  {
+   "id": 43,
+   "name": "Raph",
+   "short": "Raph",
+   "who": "raph",
+   "art": "assets/raph-art.png",
+   "line": "Founder, Lumen Loop",
+   "back": "He is in about one pack in nine, in place of an ordinary card, and you will have him by your fifteenth. Only Jed and Tomer are as rare.",
+   "source": "Our own odds.",
+   "box": [
+    170,
+    926,
+    616,
+    150
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Jed McCaleb",
+   "short": "Jed",
+   "who": "jed",
+   "art": "assets/jed-art.png",
+   "box": [
+    268,
+    926,
+    418,
+    150
+   ],
+   "line": "Co-founder, Stellar",
+   "back": "He is in about one pack in nine, in place of an ordinary card, and you will have him by your fifteenth. Only Raph and Tomer are as rare.",
+   "source": "Our own odds."
+  }
+ ]
+}

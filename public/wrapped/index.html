@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<base href="/wrapped/">
+<meta name="description" content="Your year on Stellar: the numbers, the launches, the people. Then open your pack of cards.">
+<link rel="canonical" href="https://stellarlight.xyz/wrapped">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stellar Light">
+<meta property="og:title" content="Stellar Wrapped 2026">
+<meta property="og:description" content="Your year on Stellar: the numbers, the launches, the people. Then open your pack of cards.">
+<meta property="og:url" content="https://stellarlight.xyz/wrapped">
+<meta property="og:image" content="https://stellarlight.xyz/wrapped/og/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stellar Wrapped 2026">
+<meta name="twitter:description" content="Your year on Stellar: the numbers, the launches, the people. Then open your pack of cards.">
+<meta name="twitter:image" content="https://stellarlight.xyz/wrapped/og/cover.jpg">
+<meta name="theme-color" content="#0d0c0b">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Stellar Wrapped 2026</title>
+<style>
+@font-face{font-family:"Intern";font-weight:100 900;src:url(fonts/Intern-var.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(fonts/IBMPlexMono-Regular.ttf)}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;src:url(fonts/IBMPlexMono-SemiBold.ttf)}
+:root{--ink:#161514;--paper:#f5f3ec;--yellow:#fdda24}
+html,body{margin:0;height:100%;background:#0d0c0b;color:var(--paper);overflow:hidden;font-family:Intern,system-ui,sans-serif;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#bar{display:flex;gap:4px;width:calc(var(--sw,min(100vw - 8px,568px)) - 16px);padding:8px 0} /* as wide as the card under it, 8px in from each edge (--sw: player.js) */
+#bar i{flex:1;height:4px;border-radius:2px;background:#ffffff2e;overflow:hidden}@keyframes row{from{opacity:0;transform:translateX(14px)}}#bar.in{animation:row .45s cubic-bezier(.2,.8,.2,1)}@media (prefers-reduced-motion:reduce){#bar.in{animation:none}}#bar b{display:block;height:100%;background:var(--yellow);transform:translateX(-100%);will-change:transform}
+/* the picture is always 9 by 16, as big as the room there is between the bar and the buttons; nothing may ever pull it out of shape */
+#room{width:100%;height:100%;min-height:0;display:grid;place-items:center;container-type:size}
+#stage{position:relative;width:min(100cqw,100cqh*9/16);aspect-ratio:9/16;touch-action:none;cursor:grab;border-radius:12px;overflow:hidden}
+@supports not (width:1cqw){#room{--h:calc(100vh - 92px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}#stage{width:min(100vw,var(--h)*9/16)}}
+#stage:active{cursor:grabbing}canvas{display:block;width:100%;height:100%;object-fit:contain}
+#visit{position:absolute;border-radius:99px;cursor:pointer}#visit:focus-visible{outline:4px solid #4b33b5;outline-offset:4px}#visit[hidden]{display:none}
+#ctl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:min(100% - 24px,560px);padding:8px 0}
+button{touch-action:manipulation;white-space:nowrap;font:700 15px Intern,system-ui,sans-serif;color:var(--paper);background:#ffffff1c;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+button:focus-visible{outline:3px solid #cbbcf6;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+#next{background:#ffffff1c;transition:background-color .5s,color .5s}#next.on{background:var(--yellow);color:var(--ink)}#next.wait{opacity:.45}
+#mid{display:grid;place-items:center;text-align:center;min-width:0}
+#mid{position:relative;height:44px}#say{position:absolute;inset:1px 0 auto;font-weight:600;font-size:14px;line-height:20px;color:#ffffffa6;pointer-events:none;animation:say .6s;white-space:nowrap}@keyframes say{from{opacity:0}}#mid:not([data-say]) #say{display:none}
+/* always there: the chapter you are in, and an arrow that says the others are behind it */
+#name{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;font-weight:700;font-size:15px;background:none;min-height:44px;padding:0 10px;color:var(--paper)}#name span{overflow:hidden;text-overflow:ellipsis}#name svg{flex:none;width:12px;height:8px;transition:transform .2s}#name[aria-expanded=true] svg{transform:rotate(180deg)}#name:disabled{opacity:1}#name:disabled svg{display:none}
+#mid[data-say] #name{align-items:flex-end;padding-bottom:3px;font-size:13px;color:#ffffffe0}#mid[data-say] #name svg{margin-bottom:4px;width:10px;height:7px}
+#turn{display:none}
+@media (orientation:landscape) and (max-height:500px){#app{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#bar{grid-column:1/-1;padding:6px 0}#room{grid-area:2/2;width:auto;aspect-ratio:9/16}#stage{width:min(100cqw,100cqh*9/16)}#ctl{display:contents}#back{grid-area:2/1;place-self:end start;margin:0 0 10px 12px}#next{grid-area:2/3;place-self:end;margin:0 12px 10px 0}#mid{grid-area:2/3;align-self:center;padding:0 12px}#turn{display:block;grid-area:2/1;align-self:center;padding:0 12px;text-align:center;font-weight:600;font-size:15px;color:#ffffffa6}}
+#menu{touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;position:fixed;inset:auto 0 0;margin:0 auto;border:0;padding:0;width:min(100%,600px);height:auto;max-width:none;max-height:min(76vh,720px);max-height:min(76svh,720px);border-radius:26px 26px 0 0;background:#1c1a18;color:var(--paper)}#menu::backdrop{background:#000000a6}#menu[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}@media (prefers-reduced-motion:reduce){#menu[open]{animation:none}}
+#menu .in{padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#menu header{position:sticky;top:0;z-index:1;background:#1c1a18;padding:16px 0 12px;display:flex;gap:10px;justify-content:space-between;align-items:center}#menu h1{font-size:26px;margin:0;letter-spacing:-.02em}
+#menu h2{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffffff99;margin:22px 0 8px}
+#menu ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#menu li button[aria-current=true]{background:var(--yellow);color:var(--ink)}
+.row{display:flex;gap:8px}.row.wrap{flex-wrap:wrap}
+#share{-webkit-user-select:none;user-select:none;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;position:fixed;inset:auto 0 0;margin:0 auto;border:0;padding:0;width:min(100%,600px);height:auto;max-width:none;max-height:70vh;max-height:70svh;border-radius:26px 26px 0 0;background:#1c1a18;color:var(--paper)}#share::backdrop{background:none}#share[open]{animation:sheet .3s cubic-bezier(.2,.8,.2,1)}@keyframes sheet{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){#share[open]{animation:none}}
+#share .in{padding:16px 20px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}#share [hidden]{display:none!important}
+#share header{display:flex;gap:10px;justify-content:space-between;align-items:center}#share h1{outline:none;font-size:24px;line-height:1.15;margin:0;letter-spacing:-.02em;text-wrap:balance}
+#which{display:flex;flex:1;max-width:340px;padding:3px;border-radius:99px;background:#ffffff14}#which button{flex:1;min-height:44px;padding:0 8px;border:0;border-radius:99px;background:none;color:#ffffffc8;font-weight:700;font-size:15px;white-space:nowrap}#which button[aria-pressed=true]{background:var(--paper);color:var(--ink)}#what.off,#share label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#by{-webkit-user-select:text;user-select:text;box-sizing:border-box;width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:2px solid #ffffff38;background:#ffffff12;color:var(--paper);font:700 18px Intern,system-ui,sans-serif}#by:focus-visible{outline:none;border-color:var(--yellow)}
+#share p{margin:4px 0 12px;font-size:15px;line-height:1.35;color:#ffffffb8}#told{min-height:1.35em;margin:10px 0 0!important}#ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#ways>*{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:99px;background:#ffffff1c;color:var(--paper);font-weight:700;font-size:15px;text-decoration:none}#ways a:focus-visible{outline:3px solid #cbbcf6;outline-offset:2px}#copy.first~#see{grid-column:1/-1}#ways #send,#ways .first{grid-column:1/-1;min-height:54px;font-size:17px;background:var(--yellow);color:var(--ink)}
+/* narrow screens (14 Dec): the chapter name and the hint shrink with an ellipsis instead of running under Next; the panel header wraps instead of pushing Close off screen */
+#name{min-width:0;overflow:hidden}#name span{min-width:0}#say{overflow:hidden;text-overflow:ellipsis}#menu header{flex-wrap:wrap}#menu .row{display:flex;gap:8px;margin-left:auto}
+@media (max-width:359px){#ctl{gap:6px;width:calc(100% - 16px)}#back,#next{padding:0 13px}#name{font-size:14px;padding:0 4px;gap:5px}#say{font-size:12.5px}#menu .in{padding-left:16px;padding-right:16px}#menu h1{font-size:22px}#menu .row button{padding:0 14px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter><filter id="goo-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6"/></filter></svg>
+<div id="app">
+	<div id="bar" aria-hidden="true"></div>
+	<div id="room"><div id="stage"><canvas id="c" width="1080" height="1920" role="img" aria-label="Stellar Wrapped 2026"></canvas><a id="visit" target="_blank" rel="noopener noreferrer" hidden></a></div></div>
+	<div id="turn">Better with your phone upright</div>
+	<div id="ctl"><button id="back">Back</button><div id="mid"><div id="say" aria-live="polite"></div><button id="name" aria-haspopup="dialog" aria-expanded="false" aria-label="Chapters"><span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="next">Next</button></div>
+</div>
+<dialog id="share"><div class="in"><header><h1 id="what" tabindex="-1" autofocus></h1><div id="which" hidden><button></button><button></button></div><button id="shut">Close</button></header><p id="why" aria-live="polite"></p><label for="by">Your X handle, or your name</label><input id="by" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourhandle, or your name" aria-describedby="why"><div id="ways"><button id="send">Send it</button><button id="copy">Copy the link</button><a id="post" target="_blank" rel="noopener noreferrer">Post on X</a><button id="save">Save the picture</button><a id="see" target="_blank" rel="noopener noreferrer">See the page</a></div><p id="told" aria-live="polite"></p></div></dialog>
+<dialog id="menu" aria-label="Chapters"><div class="in"><header><h1>Chapters</h1><div class="row"><button id="mute" aria-pressed="true">Sound on</button><button id="close">Close</button></div></header><div id="list"></div></div></dialog>
+<script type="module" src="player.js"></script>
