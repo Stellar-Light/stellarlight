@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-12-16T03:13:13.193Z",
+	"generatedAt": "2026-12-22T15:19:06.854Z",
 	"basis": "archived repos from the public repos API (isArchived=true), restricted to the curated pool (project-linked or repoScore >= 60), compared against REPO_SUPERSESSIONS keys",
-	"archivedTotal": 344,
-	"archivedInPool": 84,
+	"archivedTotal": 357,
+	"archivedInPool": 97,
 	"covered": 39,
 	"missing": [
 		{
@@ -18,6 +18,18 @@
 			"url": "https://github.com/MetaMask/snap-stellar-wallet"
 		},
 		{
+			"fullName": "stellarchain/soroban-auditor",
+			"projectSlug": "stellarchain",
+			"repoScore": 47,
+			"url": "https://github.com/stellarchain/soroban-auditor"
+		},
+		{
+			"fullName": "boundless-xyz/boundless",
+			"projectSlug": "boundless",
+			"repoScore": 46,
+			"url": "https://github.com/boundless-xyz/boundless"
+		},
+		{
 			"fullName": "gateway-fm/open-privacy-suite",
 			"projectSlug": "gatewayfm",
 			"repoScore": 45,
@@ -30,6 +42,12 @@
 			"url": "https://github.com/stellar/devrel-discord-bot"
 		},
 		{
+			"fullName": "stellarchain/v4",
+			"projectSlug": "stellarchain",
+			"repoScore": 43,
+			"url": "https://github.com/stellarchain/v4"
+		},
+		{
 			"fullName": "stellar/mcp-stellar-xdr",
 			"projectSlug": "stellar-development-foundation",
 			"repoScore": 41,
@@ -40,6 +58,12 @@
 			"projectSlug": "wadzzo",
 			"repoScore": 37,
 			"url": "https://github.com/Wadzzo2023/brand-wadzzo"
+		},
+		{
+			"fullName": "stellarchain/v4-api",
+			"projectSlug": "stellarchain",
+			"repoScore": 37,
+			"url": "https://github.com/stellarchain/v4-api"
 		},
 		{
 			"fullName": "Wadzzo2023/wadzz0",
@@ -60,6 +84,12 @@
 			"url": "https://github.com/boundless-xyz/signal-on-stellar"
 		},
 		{
+			"fullName": "ContentDAO/public",
+			"projectSlug": "content-dao",
+			"repoScore": 32,
+			"url": "https://github.com/ContentDAO/public"
+		},
+		{
 			"fullName": "alternun-development/alternun-ui",
 			"projectSlug": "alternun",
 			"repoScore": 32,
@@ -70,6 +100,12 @@
 			"projectSlug": "boundless",
 			"repoScore": 31,
 			"url": "https://github.com/boundless-xyz/stellar-risc0-verifier"
+		},
+		{
+			"fullName": "ackrate/ackrate-protocol",
+			"projectSlug": "reapp",
+			"repoScore": 30,
+			"url": "https://github.com/ackrate/ackrate-protocol"
 		},
 		{
 			"fullName": "RozoAI/rozo-stellar-demo-wallet",
@@ -102,6 +138,18 @@
 			"url": "https://github.com/alternun-development/alternun-sc-staking"
 		},
 		{
+			"fullName": "AquariusDeFi/airdrop-2-utils",
+			"projectSlug": "aquarius",
+			"repoScore": 23,
+			"url": "https://github.com/AquariusDeFi/airdrop-2-utils"
+		},
+		{
+			"fullName": "AquariusDeFi/airdrop-checker-frontend",
+			"projectSlug": "aquarius",
+			"repoScore": 23,
+			"url": "https://github.com/AquariusDeFi/airdrop-checker-frontend"
+		},
+		{
 			"fullName": "Wadzzo2023/wadzzoWebAR-public",
 			"projectSlug": "wadzzo",
 			"repoScore": 23,
@@ -120,6 +168,18 @@
 			"url": "https://github.com/equilibriumco/nebula"
 		},
 		{
+			"fullName": "AquariusDeFi/aqua-airdrop-utils",
+			"projectSlug": "aquarius",
+			"repoScore": 22,
+			"url": "https://github.com/AquariusDeFi/aqua-airdrop-utils"
+		},
+		{
+			"fullName": "AquariusDeFi/aqua-airdrop-checker",
+			"projectSlug": "aquarius",
+			"repoScore": 22,
+			"url": "https://github.com/AquariusDeFi/aqua-airdrop-checker"
+		},
+		{
 			"fullName": "dfns/edwards-schnorr",
 			"projectSlug": "dfns",
 			"repoScore": 21,
@@ -136,6 +196,12 @@
 			"projectSlug": "assemblyscript-soroban-sdk",
 			"repoScore": 21,
 			"url": "https://github.com/Soneso/as-soroban-sdk"
+		},
+		{
+			"fullName": "AquariusDeFi/aqua-airdrop-2-checker-api",
+			"projectSlug": "aquarius",
+			"repoScore": 20,
+			"url": "https://github.com/AquariusDeFi/aqua-airdrop-2-checker-api"
 		},
 		{
 			"fullName": "drips-network/multiplayer",
@@ -198,6 +264,12 @@
 			"url": "https://github.com/bidalihq/commerce-sdk-ios"
 		},
 		{
+			"fullName": "stellarbeat/stellarbeat",
+			"projectSlug": "stellarbeat",
+			"repoScore": 11,
+			"url": "https://github.com/stellarbeat/stellarbeat"
+		},
+		{
 			"fullName": "drips-network/ecosystems",
 			"projectSlug": "drips",
 			"repoScore": 11,
@@ -226,6 +298,12 @@
 			"projectSlug": "etherfuse",
 			"repoScore": 8,
 			"url": "https://github.com/etherfuse/superteach"
+		},
+		{
+			"fullName": "diadata-org/bridgestate-ocw",
+			"projectSlug": "dia",
+			"repoScore": 7,
+			"url": "https://github.com/diadata-org/bridgestate-ocw"
 		},
 		{
 			"fullName": "inventure/Forex_Rate_Service",
