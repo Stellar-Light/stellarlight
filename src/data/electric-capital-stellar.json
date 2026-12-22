@@ -2,37 +2,33 @@
   "source": "Electric Capital's Open Dev Data",
   "sourceUrl": "https://www.developerreport.com/ecosystems/stellar",
   "ecosystem": "Stellar",
-  "asOf": "2026-12-13",
-  "refreshedAt": "2026-12-21T22:20:27.989383+00:00",
+  "asOf": "2026-12-14",
+  "refreshedAt": "2026-12-22T20:39:38.829519+00:00",
   "mad": {
-    "total": 4003,
-    "exclusive": 2841,
-    "multichain": 1162,
-    "thirtyDaysAgo": 4221,
-    "ninetyDaysAgo": 4081,
-    "oneYearAgo": 1245,
+    "total": 3997,
+    "exclusive": 2840,
+    "multichain": 1157,
+    "thirtyDaysAgo": 4109,
+    "ninetyDaysAgo": 4063,
+    "oneYearAgo": 1242,
     "allTimePeak": 5069,
     "allTimePeakDay": "2026-10-21"
   },
   "commits28d": {
-    "total": 104942,
-    "thirtyDaysAgo": 98850
+    "total": 103333,
+    "thirtyDaysAgo": 93114
   },
   "tenure": {
-    "fullTime": 562,
-    "partTime": 3203,
+    "fullTime": 616,
+    "partTime": 3143,
     "oneTime": 238
   },
   "experience": {
-    "lessThan1Year": 3111,
-    "oneToTwoYears": 369,
-    "twoYearsPlus": 523
+    "lessThan1Year": 3108,
+    "oneToTwoYears": 365,
+    "twoYearsPlus": 524
   },
   "series365d": [
-    {
-      "date": "2025-12-13",
-      "mad": 1245
-    },
     {
       "date": "2025-12-14",
       "mad": 1242
@@ -1492,12 +1488,16 @@
     {
       "date": "2026-12-13",
       "mad": 4003
+    },
+    {
+      "date": "2026-12-14",
+      "mad": 3997
     }
   ],
   "geo": {
-    "totalActive28d": 4003,
-    "located": 616,
-    "unknown": 3387,
+    "totalActive28d": 3997,
+    "located": 612,
+    "unknown": 3385,
     "topCountries": [
       {
         "country": "Nigeria",
@@ -1505,19 +1505,15 @@
       },
       {
         "country": "United States",
-        "devs": 65
+        "devs": 64
       },
       {
         "country": "India",
-        "devs": 52
+        "devs": 51
       },
       {
         "country": "France",
         "devs": 22
-      },
-      {
-        "country": "Brazil",
-        "devs": 13
       },
       {
         "country": "Canada",
@@ -1530,6 +1526,10 @@
       {
         "country": "United Kingdom",
         "devs": 12
+      },
+      {
+        "country": "Brazil",
+        "devs": 11
       },
       {
         "country": "Czechia",
@@ -1545,12 +1545,8 @@
     {
       "id": 2,
       "name": "Ethereum",
-      "current": 7977,
+      "current": 7889,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 14949
-        },
         {
           "date": "2025-12-14",
           "mad": 14937
@@ -3010,18 +3006,18 @@
         {
           "date": "2026-12-13",
           "mad": 7977
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 7889
         }
       ]
     },
     {
       "id": 391,
       "name": "Solana",
-      "current": 2605,
+      "current": 2575,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 5320
-        },
         {
           "date": "2025-12-14",
           "mad": 5305
@@ -4481,18 +4477,18 @@
         {
           "date": "2026-12-13",
           "mad": 2605
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 2575
         }
       ]
     },
     {
       "id": 1,
       "name": "Bitcoin",
-      "current": 2781,
+      "current": 2754,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 3596
-        },
         {
           "date": "2025-12-14",
           "mad": 3608
@@ -5952,18 +5948,18 @@
         {
           "date": "2026-12-13",
           "mad": 2781
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 2754
         }
       ]
     },
     {
       "id": 2692,
       "name": "Polygon",
-      "current": 1005,
+      "current": 989,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 2717
-        },
         {
           "date": "2025-12-14",
           "mad": 2696
@@ -7423,18 +7419,18 @@
         {
           "date": "2026-12-13",
           "mad": 1005
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 989
         }
       ]
     },
     {
       "id": 2817,
       "name": "NEAR",
-      "current": 580,
+      "current": 576,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 818
-        },
         {
           "date": "2025-12-14",
           "mad": 813
@@ -8894,18 +8890,18 @@
         {
           "date": "2026-12-13",
           "mad": 580
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 576
         }
       ]
     },
     {
       "id": 8,
       "name": "Cardano",
-      "current": 587,
+      "current": 579,
       "series": [
-        {
-          "date": "2025-12-13",
-          "mad": 1093
-        },
         {
           "date": "2025-12-14",
           "mad": 1092
@@ -10365,6 +10361,10 @@
         {
           "date": "2026-12-13",
           "mad": 587
+        },
+        {
+          "date": "2026-12-14",
+          "mad": 579
         }
       ]
     }
