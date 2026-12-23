@@ -1,9 +1,9 @@
 {
-	"generatedAt": "2026-12-22T12:49:19.779Z",
+	"generatedAt": "2026-12-23T12:25:49.264Z",
 	"source": "data/snapshots/projects/*.json.gz",
-	"latestSnapshot": "2026-12-22",
+	"latestSnapshot": "2026-12-23",
 	"historyStart": "2026-10-02",
-	"snapshots": 80,
+	"snapshots": 81,
 	"definitions": {
 		"launched": "Reached live: status Live now, or Inactive with a record that it was live before. Development and pre-release projects have not launched.",
 		"markedLive": "Status Live, on any evidence.",
@@ -17,7 +17,7 @@
 			"listed": 1101,
 			"launched": 796,
 			"markedLive": 644,
-			"liveOnStrongEvidence": 378,
+			"liveOnStrongEvidence": 408,
 			"observedActive": 484,
 			"noActivityData": 176
 		},
@@ -25,17 +25,17 @@
 			"listed": 737,
 			"launched": 490,
 			"markedLive": 367,
-			"liveOnStrongEvidence": 214,
-			"observedActive": 269,
-			"noActivityData": 108
+			"liveOnStrongEvidence": 224,
+			"observedActive": 268,
+			"noActivityData": 109
 		},
 		"nonScf": {
 			"listed": 364,
 			"launched": 306,
 			"markedLive": 277,
-			"liveOnStrongEvidence": 164,
-			"observedActive": 215,
-			"noActivityData": 68
+			"liveOnStrongEvidence": 184,
+			"observedActive": 216,
+			"noActivityData": 67
 		}
 	},
 	"cohorts": {
@@ -45,7 +45,7 @@
 				"listed": 124,
 				"launched": 87,
 				"markedLive": 40,
-				"liveOnStrongEvidence": 24,
+				"liveOnStrongEvidence": 25,
 				"observedActive": 24,
 				"noActivityData": 31
 			},
@@ -54,7 +54,7 @@
 				"listed": 268,
 				"launched": 178,
 				"markedLive": 111,
-				"liveOnStrongEvidence": 65,
+				"liveOnStrongEvidence": 66,
 				"observedActive": 68,
 				"noActivityData": 48
 			},
@@ -63,16 +63,16 @@
 				"listed": 302,
 				"launched": 210,
 				"markedLive": 201,
-				"liveOnStrongEvidence": 116,
-				"observedActive": 166,
-				"noActivityData": 26
+				"liveOnStrongEvidence": 123,
+				"observedActive": 165,
+				"noActivityData": 27
 			},
 			{
 				"cohort": "rounds 46+",
 				"listed": 36,
 				"launched": 8,
 				"markedLive": 8,
-				"liveOnStrongEvidence": 2,
+				"liveOnStrongEvidence": 3,
 				"observedActive": 6,
 				"noActivityData": 2
 			},
@@ -92,7 +92,7 @@
 				"listed": 90,
 				"launched": 80,
 				"markedLive": 67,
-				"liveOnStrongEvidence": 37,
+				"liveOnStrongEvidence": 42,
 				"observedActive": 41,
 				"noActivityData": 31
 			},
@@ -101,9 +101,9 @@
 				"listed": 274,
 				"launched": 226,
 				"markedLive": 210,
-				"liveOnStrongEvidence": 127,
-				"observedActive": 174,
-				"noActivityData": 37
+				"liveOnStrongEvidence": 142,
+				"observedActive": 175,
+				"noActivityData": 36
 			}
 		]
 	},
@@ -358,22 +358,23 @@
 			"2026-11-24T17:24:57.062Z",
 			"2026-12-02T01:54:54.276Z",
 			"2026-12-08T18:00:03.734Z",
-			"2026-12-16T20:05:01.561Z"
+			"2026-12-16T20:05:01.561Z",
+			"2026-12-22T13:48:04.106Z"
 		],
 		"minWindowDays": 6,
 		"counts": {
-			"events in window": 35,
-			"asset moved in window": 19,
-			"no event or movement seen": 24,
-			"could not check": 158
+			"events in window": 37,
+			"asset moved in window": 20,
+			"no event or movement seen": 23,
+			"could not check": 159
 		},
 		"projects": [
 			{
 				"slug": "acta",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
@@ -385,7 +386,7 @@
 				"slug": "agentsmith",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -398,8 +399,8 @@
 				"slug": "agtrail",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -411,8 +412,8 @@
 				"slug": "allbridge",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
@@ -424,7 +425,7 @@
 				"slug": "alloy",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -437,8 +438,8 @@
 				"slug": "alula",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -450,21 +451,21 @@
 				"slug": "anclap",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 2,
-				"trustlinesChange": 14,
+				"holdersChange": 1,
+				"trustlinesChange": 17,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "apicharge",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -476,20 +477,20 @@
 				"slug": "aquarius",
 				"contractsTotal": 6,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 16109,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 28484,
 				"contractsCompared": 6,
 				"assetMovedInWindow": true,
-				"holdersChange": -13,
-				"trustlinesChange": -40,
+				"holdersChange": -41,
+				"trustlinesChange": -156,
 				"verdict": "events in window"
 			},
 			{
 				"slug": "archax",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -502,8 +503,8 @@
 				"slug": "arkafund",
 				"contractsTotal": 21,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 8,
 				"assetMovedInWindow": null,
@@ -515,20 +516,20 @@
 				"slug": "ars",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 1,
-				"trustlinesChange": 24,
+				"holdersChange": 0,
+				"trustlinesChange": 36,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "arst",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -541,8 +542,8 @@
 				"slug": "astrograph",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -554,8 +555,8 @@
 				"slug": "attest",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -567,20 +568,20 @@
 				"slug": "audd",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 2,
-				"trustlinesChange": 7,
+				"holdersChange": 5,
+				"trustlinesChange": 6,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "axis",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -593,7 +594,7 @@
 				"slug": "backyard",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -606,7 +607,7 @@
 				"slug": "balanced-network",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -619,8 +620,8 @@
 				"slug": "band",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -632,21 +633,21 @@
 				"slug": "benji",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 0,
-				"trustlinesChange": 9,
+				"holdersChange": 2,
+				"trustlinesChange": 18,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "binance",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -658,8 +659,8 @@
 				"slug": "bitgo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -671,8 +672,8 @@
 				"slug": "bitstamp",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -684,9 +685,9 @@
 				"slug": "blend",
 				"contractsTotal": 15,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 22500,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 35305,
 				"contractsCompared": 14,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -695,23 +696,23 @@
 			},
 			{
 				"slug": "blnt",
-				"contractsTotal": 9,
+				"contractsTotal": 10,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 4951,
-				"contractsCompared": 9,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 8201,
+				"contractsCompared": 10,
 				"assetMovedInWindow": true,
-				"holdersChange": 1,
-				"trustlinesChange": 8,
+				"holdersChange": -2,
+				"trustlinesChange": 16,
 				"verdict": "events in window"
 			},
 			{
 				"slug": "bondhive",
 				"contractsTotal": 20,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 18,
 				"assetMovedInWindow": null,
@@ -723,9 +724,9 @@
 				"slug": "boundless-bounties",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 22,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 30,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -736,8 +737,8 @@
 				"slug": "bousol",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -749,34 +750,34 @@
 				"slug": "brale",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
-				"assetMovedInWindow": false,
-				"holdersChange": 0,
+				"assetMovedInWindow": true,
+				"holdersChange": -1,
 				"trustlinesChange": 0,
-				"verdict": "no event or movement seen"
+				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "brl",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": -1,
-				"trustlinesChange": -1,
+				"holdersChange": 1,
+				"trustlinesChange": 1,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "bybit",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -788,9 +789,9 @@
 				"slug": "centrifuge",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 1476,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 1490,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -801,8 +802,8 @@
 				"slug": "cex-io",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -814,9 +815,9 @@
 				"slug": "chainlink",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 2922,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 4526,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -827,8 +828,8 @@
 				"slug": "chimpdao",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
@@ -840,22 +841,22 @@
 				"slug": "circle",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 27370,
-				"trustlinesChange": 9423,
+				"holdersChange": 25298,
+				"trustlinesChange": 12530,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "circle-cctp-cross-chain-transfer-protocol",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 20801,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 34694,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -866,8 +867,8 @@
 				"slug": "city-states",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -879,8 +880,8 @@
 				"slug": "clickspesa",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -892,8 +893,8 @@
 				"slug": "coinbase",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -918,8 +919,8 @@
 				"slug": "coopstable-v2-yield-sharing-stablecoin",
 				"contractsTotal": 5,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 5,
 				"assetMovedInWindow": false,
@@ -928,10 +929,23 @@
 				"verdict": "no event or movement seen"
 			},
 			{
+				"slug": "cosmos-pay",
+				"contractsTotal": 1,
+				"from": null,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": null,
+				"ledgersWithEvents": null,
+				"contractsCompared": 0,
+				"assetMovedInWindow": null,
+				"holdersChange": null,
+				"trustlinesChange": null,
+				"verdict": "could not check"
+			},
+			{
 				"slug": "crediolabs-ai",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -944,8 +958,8 @@
 				"slug": "crypto-com",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -957,7 +971,7 @@
 				"slug": "ctx",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -970,7 +984,7 @@
 				"slug": "curve-finance",
 				"contractsTotal": 5,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -983,7 +997,7 @@
 				"slug": "cushion",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -996,8 +1010,8 @@
 				"slug": "cyberbrawl",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1009,7 +1023,7 @@
 				"slug": "cyphras",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1022,8 +1036,8 @@
 				"slug": "dcm",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1035,8 +1049,8 @@
 				"slug": "decaf",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1048,9 +1062,9 @@
 				"slug": "defindex",
 				"contractsTotal": 10,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 3379,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 7914,
 				"contractsCompared": 10,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1061,8 +1075,8 @@
 				"slug": "depay",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1074,8 +1088,8 @@
 				"slug": "dobprotocol",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -1087,8 +1101,8 @@
 				"slug": "dogstar",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1100,7 +1114,7 @@
 				"slug": "etesia",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1113,7 +1127,7 @@
 				"slug": "ethena",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1126,20 +1140,20 @@
 				"slug": "etherfuse",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 0,
-				"trustlinesChange": 18,
+				"holdersChange": 2,
+				"trustlinesChange": 26,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "eurau",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1152,21 +1166,21 @@
 				"slug": "eurckobo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
 				"holdersChange": 3,
-				"trustlinesChange": -2,
+				"trustlinesChange": 1,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "eurs",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
@@ -1178,8 +1192,8 @@
 				"slug": "eurx",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1191,7 +1205,7 @@
 				"slug": "fermah-pay",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1204,8 +1218,8 @@
 				"slug": "flashback",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -1217,8 +1231,8 @@
 				"slug": "flutterwave",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1230,7 +1244,7 @@
 				"slug": "franklin-templeton",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1243,9 +1257,9 @@
 				"slug": "fundable",
 				"contractsTotal": 6,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 9,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 28,
 				"contractsCompared": 6,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1256,8 +1270,8 @@
 				"slug": "fuul",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
@@ -1269,8 +1283,8 @@
 				"slug": "fxdao",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1282,8 +1296,8 @@
 				"slug": "gate-io",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1295,8 +1309,8 @@
 				"slug": "gbpx",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1308,8 +1322,8 @@
 				"slug": "glo-dollar",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1321,8 +1335,8 @@
 				"slug": "glousd",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1334,21 +1348,21 @@
 				"slug": "gyen",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
 				"holdersChange": -1,
-				"trustlinesChange": -4,
+				"trustlinesChange": -2,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "helix",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -1360,7 +1374,7 @@
 				"slug": "highrable",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1373,7 +1387,7 @@
 				"slug": "hot-protocol",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1386,8 +1400,8 @@
 				"slug": "huma",
 				"contractsTotal": 9,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 4,
 				"contractsCompared": 7,
 				"assetMovedInWindow": null,
@@ -1399,8 +1413,8 @@
 				"slug": "humanitylink",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1412,7 +1426,7 @@
 				"slug": "humantech",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1425,7 +1439,7 @@
 				"slug": "janus-henderson",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1438,7 +1452,7 @@
 				"slug": "k2-lend",
 				"contractsTotal": 4,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1451,7 +1465,7 @@
 				"slug": "kaiko",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1464,21 +1478,21 @@
 				"slug": "kale",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 126189,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 218523,
 				"contractsCompared": 1,
 				"assetMovedInWindow": true,
-				"holdersChange": -6,
-				"trustlinesChange": -12,
+				"holdersChange": -27,
+				"trustlinesChange": -17,
 				"verdict": "events in window"
 			},
 			{
 				"slug": "kalien",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1490,7 +1504,7 @@
 				"slug": "kchng",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1503,8 +1517,8 @@
 				"slug": "kes",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1516,8 +1530,8 @@
 				"slug": "keybase",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1529,8 +1543,8 @@
 				"slug": "kindfi",
 				"contractsTotal": 6,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 6,
 				"assetMovedInWindow": null,
@@ -1542,8 +1556,8 @@
 				"slug": "kraken",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1555,8 +1569,8 @@
 				"slug": "kucoin",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1568,7 +1582,7 @@
 				"slug": "layerzero",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1581,7 +1595,7 @@
 				"slug": "lend",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1594,9 +1608,9 @@
 				"slug": "lifi",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 72,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 130,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1607,8 +1621,8 @@
 				"slug": "lightecho",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1620,8 +1634,8 @@
 				"slug": "lightsail",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1633,8 +1647,8 @@
 				"slug": "liqvidxyz",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
@@ -1644,11 +1658,11 @@
 			},
 			{
 				"slug": "litemint",
-				"contractsTotal": 3,
+				"contractsTotal": 4,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 8,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 14,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1659,8 +1673,8 @@
 				"slug": "lobster",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
@@ -1672,8 +1686,8 @@
 				"slug": "lobstr",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1685,7 +1699,7 @@
 				"slug": "loop",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1698,8 +1712,8 @@
 				"slug": "lucent",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1711,9 +1725,9 @@
 				"slug": "lumagg",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 104,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 149,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1724,7 +1738,7 @@
 				"slug": "lumenia",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1737,7 +1751,7 @@
 				"slug": "lumenjoule",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1750,8 +1764,8 @@
 				"slug": "lumenswap",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1763,8 +1777,8 @@
 				"slug": "lumexo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1776,7 +1790,7 @@
 				"slug": "manatee-wallet",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1789,9 +1803,9 @@
 				"slug": "matrixdock",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 235,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 328,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1802,8 +1816,8 @@
 				"slug": "mbrl",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1815,7 +1829,7 @@
 				"slug": "meridian-yield",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1828,7 +1842,7 @@
 				"slug": "mgusd",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1841,7 +1855,7 @@
 				"slug": "micopay",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1854,8 +1868,8 @@
 				"slug": "moneygram",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1867,8 +1881,8 @@
 				"slug": "moonlight",
 				"contractsTotal": 4,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
@@ -1880,8 +1894,8 @@
 				"slug": "mugglepay",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -1893,8 +1907,8 @@
 				"slug": "mxne",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": false,
@@ -1906,21 +1920,21 @@
 				"slug": "mykobo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
 				"holdersChange": 3,
-				"trustlinesChange": -2,
+				"trustlinesChange": 1,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "nauta-land",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1932,8 +1946,8 @@
 				"slug": "nebulavrf",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1945,8 +1959,8 @@
 				"slug": "neko",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1958,7 +1972,7 @@
 				"slug": "ngnc",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -1971,9 +1985,9 @@
 				"slug": "nila",
 				"contractsTotal": 9,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 323,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 329,
 				"contractsCompared": 9,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -1984,8 +1998,8 @@
 				"slug": "nobak",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -1997,10 +2011,23 @@
 				"slug": "noether",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
+				"assetMovedInWindow": null,
+				"holdersChange": null,
+				"trustlinesChange": null,
+				"verdict": "could not check"
+			},
+			{
+				"slug": "nora-finance",
+				"contractsTotal": 0,
+				"from": null,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": null,
+				"ledgersWithEvents": null,
+				"contractsCompared": 0,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
 				"trustlinesChange": null,
@@ -2010,8 +2037,8 @@
 				"slug": "normal",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2023,7 +2050,7 @@
 				"slug": "ohloss",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2036,8 +2063,8 @@
 				"slug": "ondo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2049,8 +2076,8 @@
 				"slug": "orbitcdp",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2062,8 +2089,8 @@
 				"slug": "owny",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2075,7 +2102,7 @@
 				"slug": "pagfinance",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2088,7 +2115,7 @@
 				"slug": "paxos",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2101,21 +2128,21 @@
 				"slug": "pen",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 2,
-				"trustlinesChange": 13,
+				"holdersChange": 1,
+				"trustlinesChange": 16,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "peridot-finance",
 				"contractsTotal": 9,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 8,
 				"assetMovedInWindow": null,
@@ -2127,9 +2154,9 @@
 				"slug": "phoenix",
 				"contractsTotal": 31,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 547,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 967,
 				"contractsCompared": 30,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2137,10 +2164,23 @@
 				"verdict": "events in window"
 			},
 			{
+				"slug": "pipeline",
+				"contractsTotal": 1,
+				"from": null,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": null,
+				"ledgersWithEvents": null,
+				"contractsCompared": 0,
+				"assetMovedInWindow": null,
+				"holdersChange": null,
+				"trustlinesChange": null,
+				"verdict": "could not check"
+			},
+			{
 				"slug": "policywright",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2153,7 +2193,7 @@
 				"slug": "principal",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2166,7 +2206,7 @@
 				"slug": "principal-protocol",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2179,8 +2219,8 @@
 				"slug": "prism",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2192,7 +2232,7 @@
 				"slug": "pyth",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2205,7 +2245,7 @@
 				"slug": "pyusd",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2218,8 +2258,8 @@
 				"slug": "rabet",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2231,8 +2271,8 @@
 				"slug": "rail402",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2244,8 +2284,8 @@
 				"slug": "rampmedaddy",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2257,7 +2297,7 @@
 				"slug": "reapp",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2270,8 +2310,8 @@
 				"slug": "reclaim",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2283,9 +2323,9 @@
 				"slug": "redstone-finance",
 				"contractsTotal": 19,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 46867,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 77871,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2296,9 +2336,9 @@
 				"slug": "reflector",
 				"contractsTotal": 7,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 16146,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 27217,
 				"contractsCompared": 7,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2309,8 +2349,8 @@
 				"slug": "reyts",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": false,
@@ -2322,8 +2362,8 @@
 				"slug": "rivool-finance",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2335,9 +2375,9 @@
 				"slug": "rozo",
 				"contractsTotal": 4,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 17,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 23,
 				"contractsCompared": 4,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2348,8 +2388,8 @@
 				"slug": "rwf",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2361,8 +2401,8 @@
 				"slug": "safu",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2374,8 +2414,8 @@
 				"slug": "scopuly",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2387,8 +2427,8 @@
 				"slug": "seevcash",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2400,7 +2440,7 @@
 				"slug": "seidar",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2413,7 +2453,7 @@
 				"slug": "sentora",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2426,7 +2466,7 @@
 				"slug": "siborg",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2439,9 +2479,9 @@
 				"slug": "simplytokenized",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 8,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 10,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2452,9 +2492,9 @@
 				"slug": "skyhitz",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 40,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 73,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2465,21 +2505,21 @@
 				"slug": "slender",
 				"contractsTotal": 7,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 0,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 22,
 				"contractsCompared": 4,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
 				"trustlinesChange": null,
-				"verdict": "could not check"
+				"verdict": "events in window"
 			},
 			{
 				"slug": "smart-treasury",
 				"contractsTotal": 6,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 6,
 				"assetMovedInWindow": null,
@@ -2491,8 +2531,8 @@
 				"slug": "socketfi",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2504,8 +2544,8 @@
 				"slug": "sodax",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2517,9 +2557,9 @@
 				"slug": "solv-protocol",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 40049,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 69346,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2530,14 +2570,14 @@
 				"slug": "soroban-domains",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
 				"trustlinesChange": null,
-				"verdict": "could not check"
+				"verdict": "events in window"
 			},
 			{
 				"slug": "soroban-governor",
@@ -2556,8 +2596,8 @@
 				"slug": "soropass",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2569,9 +2609,9 @@
 				"slug": "soroswap",
 				"contractsTotal": 10,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 2273,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 2847,
 				"contractsCompared": 9,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2582,8 +2622,8 @@
 				"slug": "soundness",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2595,8 +2635,8 @@
 				"slug": "spectra-finance",
 				"contractsTotal": 15,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 10,
 				"contractsCompared": 13,
 				"assetMovedInWindow": null,
@@ -2608,7 +2648,7 @@
 				"slug": "spield",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2621,9 +2661,9 @@
 				"slug": "spiko",
 				"contractsTotal": 11,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 3933,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 6672,
 				"contractsCompared": 11,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2634,7 +2674,7 @@
 				"slug": "stbl",
 				"contractsTotal": 6,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2647,8 +2687,8 @@
 				"slug": "stellar-8004",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2660,8 +2700,8 @@
 				"slug": "stellar-carbon",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2673,7 +2713,7 @@
 				"slug": "stellar-defi-hub",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2686,8 +2726,8 @@
 				"slug": "stellar-development-foundation",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2699,8 +2739,8 @@
 				"slug": "stellar-expert",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2712,8 +2752,8 @@
 				"slug": "stellar-router-sdk",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2725,8 +2765,8 @@
 				"slug": "stellarbroker",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2738,8 +2778,8 @@
 				"slug": "stellarmint",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2751,21 +2791,21 @@
 				"slug": "stellarport",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": -1,
-				"trustlinesChange": 3,
+				"holdersChange": 3,
+				"trustlinesChange": -1,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "stellarscamreport",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2777,8 +2817,8 @@
 				"slug": "stellarterm",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2790,8 +2830,8 @@
 				"slug": "stellarx",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2803,8 +2843,8 @@
 				"slug": "stronghold",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2816,7 +2856,7 @@
 				"slug": "sub-rosa",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2829,8 +2869,8 @@
 				"slug": "surgepay",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2842,9 +2882,9 @@
 				"slug": "sushi",
 				"contractsTotal": 26,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 2646,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 4210,
 				"contractsCompared": 26,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2855,8 +2895,8 @@
 				"slug": "syklo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2868,8 +2908,8 @@
 				"slug": "sytemap",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2881,9 +2921,9 @@
 				"slug": "tansu",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 2,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -2894,8 +2934,8 @@
 				"slug": "templar-protocol",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2907,8 +2947,8 @@
 				"slug": "tender",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -2920,8 +2960,8 @@
 				"slug": "terwa",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2933,8 +2973,8 @@
 				"slug": "the-signal",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -2946,7 +2986,7 @@
 				"slug": "tinkazo",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2959,7 +2999,7 @@
 				"slug": "tokeshare",
 				"contractsTotal": 2,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2972,7 +3012,7 @@
 				"slug": "tradable",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2985,7 +3025,7 @@
 				"slug": "trustline",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -2998,7 +3038,7 @@
 				"slug": "trustswap",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3011,8 +3051,8 @@
 				"slug": "tzs",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3024,8 +3064,8 @@
 				"slug": "ultra-stellar",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3037,8 +3077,8 @@
 				"slug": "untangled",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -3050,8 +3090,8 @@
 				"slug": "upbit",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3063,8 +3103,8 @@
 				"slug": "upesa",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3076,9 +3116,9 @@
 				"slug": "upshift",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 2013,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 8617,
 				"contractsCompared": 2,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -3089,21 +3129,21 @@
 				"slug": "usdc",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 27367,
-				"trustlinesChange": 9404,
+				"holdersChange": 25295,
+				"trustlinesChange": 12527,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "usdc-swap",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3115,8 +3155,8 @@
 				"slug": "usdm1",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
@@ -3128,21 +3168,21 @@
 				"slug": "usdt0",
 				"contractsTotal": 2,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 27,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 38,
 				"contractsCompared": 2,
 				"assetMovedInWindow": true,
-				"holdersChange": 12,
-				"trustlinesChange": 4021,
+				"holdersChange": 24,
+				"trustlinesChange": 6105,
 				"verdict": "events in window"
 			},
 			{
 				"slug": "usdx",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3154,21 +3194,21 @@
 				"slug": "usdy",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": -4,
-				"trustlinesChange": 24,
+				"holdersChange": -2,
+				"trustlinesChange": 27,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "utoken",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3180,7 +3220,7 @@
 				"slug": "vaquita",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3193,8 +3233,8 @@
 				"slug": "vchf",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": false,
@@ -3206,13 +3246,13 @@
 				"slug": "velo",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": 27,
-				"trustlinesChange": 106,
+				"holdersChange": 121,
+				"trustlinesChange": 288,
 				"verdict": "asset moved in window"
 			},
 			{
@@ -3232,7 +3272,7 @@
 				"slug": "vnx",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3245,8 +3285,8 @@
 				"slug": "vrf-soroban",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 2,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
@@ -3258,7 +3298,7 @@
 				"slug": "warren",
 				"contractsTotal": 4,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3271,7 +3311,7 @@
 				"slug": "whalehub",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3284,8 +3324,8 @@
 				"slug": "whitebit",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3297,8 +3337,8 @@
 				"slug": "wirex-pay",
 				"contractsTotal": 4,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3310,7 +3350,7 @@
 				"slug": "wisdomtree",
 				"contractsTotal": 0,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3323,7 +3363,7 @@
 				"slug": "wowmax",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3336,8 +3376,8 @@
 				"slug": "x402-mcp-stellar-template",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": 0,
 				"contractsCompared": 1,
 				"assetMovedInWindow": null,
@@ -3349,8 +3389,8 @@
 				"slug": "xbid-ai",
 				"contractsTotal": 1,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": null,
@@ -3362,9 +3402,9 @@
 				"slug": "xoxno",
 				"contractsTotal": 8,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 475,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 801,
 				"contractsCompared": 7,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -3375,9 +3415,9 @@
 				"slug": "yieldblox",
 				"contractsTotal": 3,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
-				"ledgersWithEvents": 19,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
+				"ledgersWithEvents": 22,
 				"contractsCompared": 3,
 				"assetMovedInWindow": null,
 				"holdersChange": null,
@@ -3388,20 +3428,20 @@
 				"slug": "ylds",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
 				"holdersChange": 1,
-				"trustlinesChange": 13,
+				"trustlinesChange": 22,
 				"verdict": "asset moved in window"
 			},
 			{
 				"slug": "zarf",
 				"contractsTotal": 3,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3414,7 +3454,7 @@
 				"slug": "zenith-protocols",
 				"contractsTotal": 1,
 				"from": null,
-				"to": "2026-12-16T20:05:01.561Z",
+				"to": "2026-12-22T13:48:04.106Z",
 				"days": null,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
@@ -3427,12 +3467,12 @@
 				"slug": "zusd",
 				"contractsTotal": 0,
 				"from": "2026-12-08T18:00:03.734Z",
-				"to": "2026-12-16T20:05:01.561Z",
-				"days": 8.1,
+				"to": "2026-12-22T13:48:04.106Z",
+				"days": 13.8,
 				"ledgersWithEvents": null,
 				"contractsCompared": 0,
 				"assetMovedInWindow": true,
-				"holdersChange": -1,
+				"holdersChange": 1,
 				"trustlinesChange": -1,
 				"verdict": "asset moved in window"
 			}
@@ -3440,17 +3480,17 @@
 		"note": "Ledgers with an event between two weekly on-chain readings, per project. A contract used only through sub-calls emits no event, so 'no event or movement seen' is not 'not used'. 'could not check' until a project has two readings at least six days apart, and for good on a project with a contract whose ledger count the index never reports (it can show use, never its absence)."
 	},
 	"active": {
-		"asOf": "2026-12-22",
+		"asOf": "2026-12-23",
 		"byEvidence": {
 			"repoCommit": 282,
 			"contractEvent": 90,
-			"contractWrite": 105,
-			"assetIssuance": 12,
+			"contractWrite": 106,
+			"assetIssuance": 16,
 			"release": 41,
-			"operatingPage": 161,
+			"operatingPage": 157,
 			"accountActivity": 59,
 			"tvl": 21,
-			"mainnetDeployment": 122
+			"mainnetDeployment": 124
 		},
 		"projects": [
 			{
@@ -3458,7 +3498,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "57blocks",
@@ -3512,15 +3552,15 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "akuna",
 				"by": [
-					"operatingPage",
-					"release"
+					"release",
+					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "albedo",
@@ -3535,7 +3575,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "allbridge",
@@ -3553,7 +3593,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "alloy",
@@ -3570,7 +3610,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "alula",
@@ -3594,7 +3634,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "anchorage-digital",
@@ -3602,7 +3642,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "anclap",
@@ -3617,7 +3657,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "aquarius",
@@ -3630,7 +3670,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "archax",
@@ -3664,14 +3704,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "arst",
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ascend",
@@ -3686,7 +3726,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "astrolabe",
@@ -3694,7 +3734,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "attest",
@@ -3727,7 +3767,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "axelar",
@@ -3745,7 +3785,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "azza",
@@ -3757,8 +3797,8 @@
 			{
 				"slug": "backyard",
 				"by": [
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-19"
@@ -3768,7 +3808,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "balanced-network",
@@ -3778,7 +3818,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-21"
 			},
 			{
 				"slug": "band",
@@ -3807,14 +3847,14 @@
 					"accountActivity",
 					"assetIssuance"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bidali",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bim-exchange",
@@ -3822,14 +3862,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "binance",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bitbond",
@@ -3843,42 +3883,42 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bithumb",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bitso",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bitstamp",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bitwage",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bitwave",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blaze",
@@ -3886,18 +3926,18 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blend",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"contractWrite",
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "blindpay",
@@ -3919,18 +3959,18 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blnt",
 				"by": [
 					"contractWrite",
-					"repoCommit",
 					"contractEvent",
 					"assetIssuance",
+					"repoCommit",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blockaid",
@@ -3945,14 +3985,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blockedenxyz",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blockroll",
@@ -3966,7 +4006,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "blux",
@@ -4006,14 +4046,14 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bridge",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "bvnk",
@@ -4021,7 +4061,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "canary-protocol",
@@ -4029,14 +4069,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "catalyx",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "catlog",
@@ -4051,15 +4091,15 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "centrifuge",
 				"by": [
-					"contractWrite",
-					"contractEvent"
+					"contractEvent",
+					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "certora",
@@ -4073,16 +4113,16 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "chainlink",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "chimpdao",
@@ -4100,7 +4140,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "cinko",
@@ -4108,7 +4148,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "circle",
@@ -4116,27 +4156,20 @@
 					"assetIssuance",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-08"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "circle-cctp-cross-chain-transfer-protocol",
 				"by": [
 					"contractEvent"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "clickspesa",
 				"by": [
 					"accountActivity",
 					"mainnetDeployment"
-				],
-				"lastActiveAt": "2026-12-22"
-			},
-			{
-				"slug": "cobo",
-				"by": [
-					"operatingPage"
 				],
 				"lastActiveAt": "2026-12-22"
 			},
@@ -4159,7 +4192,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "coindisco",
@@ -4173,14 +4206,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "coinone",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "coins-ph",
@@ -4217,7 +4250,9 @@
 			{
 				"slug": "cosmos-pay",
 				"by": [
-					"repoCommit"
+					"repoCommit",
+					"contractWrite",
+					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-20"
 			},
@@ -4226,7 +4261,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "crediolabs-ai",
@@ -4259,7 +4294,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "cryptomate",
@@ -4276,7 +4311,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "cubist",
@@ -4293,7 +4328,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "cushion",
@@ -4352,7 +4387,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "devasign",
@@ -4380,7 +4415,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "digitpay-finance",
@@ -4409,7 +4444,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "eara",
@@ -4423,7 +4458,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ebioro",
@@ -4438,14 +4473,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "elsa",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "empowch",
@@ -4462,7 +4497,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ethena",
@@ -4481,7 +4516,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "eurau",
@@ -4497,21 +4532,21 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "exaion",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "extractor",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "fastbuka",
@@ -4528,7 +4563,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "fiatsend",
@@ -4536,7 +4571,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "figo",
@@ -4557,7 +4592,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "flashback",
@@ -4587,22 +4622,23 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "fordefi",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "franklin-templeton",
 				"by": [
 					"accountActivity",
+					"assetIssuance",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "freedom-pay-wallet",
@@ -4610,7 +4646,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "freighter",
@@ -4629,12 +4665,12 @@
 			{
 				"slug": "fundable",
 				"by": [
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "fuul",
@@ -4659,7 +4695,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "gami-labs",
@@ -4674,7 +4710,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "gatewayfm",
@@ -4689,7 +4725,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "giveth",
@@ -4701,9 +4737,10 @@
 			{
 				"slug": "glo-dollar",
 				"by": [
+					"assetIssuance",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "go-stellar-sdk",
@@ -4717,7 +4754,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "grantfox",
@@ -4739,7 +4776,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "hitz-protocol",
@@ -4753,7 +4790,7 @@
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "horizon-as-a-service",
@@ -4782,14 +4819,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "htx",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "hubble",
@@ -4831,7 +4868,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "idos",
@@ -4859,14 +4896,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "interlinked",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ios-stellar-sdk",
@@ -4910,7 +4947,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "jumpa",
@@ -4924,7 +4961,7 @@
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "k2-lend",
@@ -4934,14 +4971,14 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-20"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "k3-labs",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kaiko",
@@ -4951,7 +4988,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kale",
@@ -4961,7 +4998,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kalien",
@@ -4983,7 +5020,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kindfi",
@@ -4998,10 +5035,9 @@
 			{
 				"slug": "klever",
 				"by": [
-					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-11-27"
 			},
 			{
 				"slug": "kmp-stellar-sdk",
@@ -5029,14 +5065,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kraken",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kryptos",
@@ -5044,14 +5080,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kucoin",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "kuvarsend",
@@ -5074,7 +5110,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "ledger",
@@ -5088,7 +5124,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lend",
@@ -5108,11 +5144,11 @@
 			{
 				"slug": "lifi",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "lightecho",
@@ -5133,7 +5169,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "link",
@@ -5169,12 +5205,12 @@
 			{
 				"slug": "litemint",
 				"by": [
-					"repoCommit",
 					"contractEvent",
 					"contractWrite",
+					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "lobstr",
@@ -5182,7 +5218,7 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lomi",
@@ -5203,8 +5239,8 @@
 			{
 				"slug": "lucent",
 				"by": [
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"accountActivity"
 				],
 				"lastActiveAt": "2026-12-17"
@@ -5219,12 +5255,12 @@
 			{
 				"slug": "lumagg",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-21"
 			},
 			{
 				"slug": "lumen-loop",
@@ -5232,7 +5268,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lumenjoule",
@@ -5248,7 +5284,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lumenwipe",
@@ -5271,14 +5307,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lumx",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "lunar-finance",
@@ -5302,7 +5338,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "marketnode",
@@ -5317,7 +5353,7 @@
 					"contractEvent",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "mercury",
@@ -5331,7 +5367,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "meridian-yield",
@@ -5348,21 +5384,21 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "merkle-science",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mesh",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "metamask",
@@ -5371,7 +5407,7 @@
 					"repoCommit",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mgusd",
@@ -5396,14 +5432,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mobula-labs",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "moneygram",
@@ -5429,7 +5465,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mozart-pay",
@@ -5444,7 +5480,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mpp-router",
@@ -5469,7 +5505,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "myaza",
@@ -5477,7 +5513,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "mykobo",
@@ -5494,7 +5530,7 @@
 					"repoCommit",
 					"tvl"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "nectar-network",
@@ -5509,7 +5545,7 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-05"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "neon-wallet",
@@ -5542,13 +5578,13 @@
 			{
 				"slug": "nila",
 				"by": [
-					"repoCommit",
 					"contractWrite",
+					"repoCommit",
 					"contractEvent",
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "nirium",
@@ -5562,14 +5598,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "nodies",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "noether",
@@ -5594,7 +5630,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "nulucre-agents",
@@ -5632,7 +5668,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ondo",
@@ -5654,7 +5690,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "openzeppelin",
@@ -5669,14 +5705,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "owlting",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "pagcrypto",
@@ -5722,11 +5758,19 @@
 				"lastActiveAt": "2026-07-31"
 			},
 			{
+				"slug": "paxos",
+				"by": [
+					"assetIssuance",
+					"mainnetDeployment"
+				],
+				"lastActiveAt": "2026-12-22"
+			},
+			{
 				"slug": "paychant",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "paykit",
@@ -5748,7 +5792,7 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "peerpesa",
@@ -5756,7 +5800,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "pen",
@@ -5764,7 +5808,7 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "peridot-finance",
@@ -5792,7 +5836,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "pigfi",
@@ -5806,7 +5850,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "pods",
@@ -5847,7 +5891,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "principal",
@@ -5857,7 +5901,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "principal-protocol",
@@ -5867,7 +5911,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "prism",
@@ -5884,14 +5928,14 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "public-node",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "pyth",
@@ -5899,7 +5943,7 @@
 					"operatingPage",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "python-stellar-sdk",
@@ -5909,11 +5953,18 @@
 				"lastActiveAt": "2026-12-09"
 			},
 			{
+				"slug": "pyusd",
+				"by": [
+					"assetIssuance"
+				],
+				"lastActiveAt": "2026-12-22"
+			},
+			{
 				"slug": "quicknode",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "rahat",
@@ -5944,7 +5995,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "rango",
@@ -5975,17 +6026,17 @@
 				"by": [
 					"contractEvent"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "reflector",
 				"by": [
 					"contractWrite",
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "refractor",
@@ -6015,7 +6066,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "rivool-finance",
@@ -6034,12 +6085,12 @@
 			{
 				"slug": "rozo",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "rubic",
@@ -6106,7 +6157,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "scout",
@@ -6128,7 +6179,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "seidar",
@@ -6144,14 +6195,13 @@
 				"by": [
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "sentora",
 				"by": [
-					"contractWrite",
 					"contractEvent",
-					"operatingPage",
+					"contractWrite",
 					"tvl",
 					"mainnetDeployment"
 				],
@@ -6162,7 +6212,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "sikadesk",
@@ -6170,7 +6220,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "simbolik",
@@ -6182,18 +6232,18 @@
 			{
 				"slug": "simplytokenized",
 				"by": [
+					"contractEvent",
 					"contractWrite",
-					"repoCommit",
-					"contractEvent"
+					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "sly",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "smart-account-kit",
@@ -6217,7 +6267,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "socketfi",
@@ -6248,7 +6298,7 @@
 					"contractEvent",
 					"contractWrite"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "soneso",
@@ -6264,7 +6314,7 @@
 					"contractEvent",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-17"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "soroban-rust-sdk",
@@ -6300,13 +6350,13 @@
 			{
 				"slug": "soroswap",
 				"by": [
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"repoCommit",
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-19"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "sorted",
@@ -6318,13 +6368,13 @@
 			{
 				"slug": "spectra-finance",
 				"by": [
+					"contractWrite",
 					"repoCommit",
 					"contractEvent",
-					"contractWrite",
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-18"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "spield",
@@ -6342,7 +6392,7 @@
 					"contractEvent",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "spinach",
@@ -6357,7 +6407,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "stable-sea",
@@ -6456,7 +6506,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "stellar-development-foundation",
@@ -6592,7 +6642,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "stellarport",
@@ -6600,7 +6650,7 @@
 					"operatingPage",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "stellarterm",
@@ -6614,7 +6664,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "strata",
@@ -6653,7 +6703,7 @@
 					"accountActivity",
 					"release"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "sushi",
@@ -6664,7 +6714,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "swift-wallet-sdk",
@@ -6686,7 +6736,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "tansu",
@@ -6712,7 +6762,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-08"
+				"lastActiveAt": "2026-12-21"
 			},
 			{
 				"slug": "tender",
@@ -6721,7 +6771,7 @@
 					"accountActivity",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "terwa",
@@ -6747,8 +6797,8 @@
 				"slug": "tinkazo",
 				"by": [
 					"repoCommit",
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-21"
@@ -6758,7 +6808,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "tokeshare",
@@ -6767,7 +6817,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "tradable",
@@ -6825,7 +6875,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "turbolong",
@@ -6848,14 +6898,14 @@
 					"release",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "uniblock",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "unstoppable-wallet",
@@ -6878,7 +6928,7 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "upesa",
@@ -6887,7 +6937,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "upshift",
@@ -6898,7 +6948,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "usdc",
@@ -6906,14 +6956,14 @@
 					"assetIssuance",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-08"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "usdc-swap",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "usdm1",
@@ -6932,7 +6982,7 @@
 					"contractWrite",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "usdy",
@@ -6941,7 +6991,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-02"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "utoken",
@@ -6949,21 +6999,21 @@
 					"operatingPage",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "validation-cloud",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "vaquita",
 				"by": [
+					"contractEvent",
 					"contractWrite",
 					"repoCommit",
-					"contractEvent",
 					"tvl",
 					"mainnetDeployment"
 				],
@@ -6989,14 +7039,7 @@
 					"operatingPage",
 					"accountActivity"
 				],
-				"lastActiveAt": "2026-12-22"
-			},
-			{
-				"slug": "veridise",
-				"by": [
-					"operatingPage"
-				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "verso",
@@ -7010,7 +7053,7 @@
 				"by": [
 					"release"
 				],
-				"lastActiveAt": "2026-11-30"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "vnx",
@@ -7019,7 +7062,7 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "volta-circuit",
@@ -7027,7 +7070,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "vottun",
@@ -7059,14 +7102,14 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "webacy-inc",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "websoroban-ide",
@@ -7083,24 +7126,24 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "whitebit",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "wirex-pay",
 				"by": [
 					"operatingPage",
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "wisdomtree",
@@ -7108,7 +7151,7 @@
 					"accountActivity",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "wowmax",
@@ -7133,21 +7176,21 @@
 					"accountActivity",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "xbull",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "xlmsh",
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "xoxno",
@@ -7158,7 +7201,7 @@
 					"tvl",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-19"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "xycloo-labs",
@@ -7173,7 +7216,7 @@
 					"operatingPage",
 					"repoCommit"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "yieldblox",
@@ -7182,7 +7225,7 @@
 					"contractWrite",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-19"
 			},
 			{
 				"slug": "yieldxyz",
@@ -7191,7 +7234,7 @@
 					"repoCommit",
 					"release"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			},
 			{
 				"slug": "ylds",
@@ -7205,8 +7248,8 @@
 			{
 				"slug": "zarf",
 				"by": [
-					"contractWrite",
 					"contractEvent",
+					"contractWrite",
 					"mainnetDeployment"
 				],
 				"lastActiveAt": "2026-12-21"
@@ -7234,7 +7277,7 @@
 					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-16"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "zig3v2",
@@ -7248,22 +7291,22 @@
 				"by": [
 					"operatingPage"
 				],
-				"lastActiveAt": "2026-12-22"
+				"lastActiveAt": "2026-12-23"
 			}
 		]
 	},
 	"building": {
-		"asOf": "2026-12-22",
+		"asOf": "2026-12-23",
 		"byEvidence": {
 			"repoCommit": 76,
-			"contractEvent": 2,
+			"contractEvent": 3,
 			"contractWrite": 0,
 			"assetIssuance": 0,
 			"release": 1,
 			"operatingPage": 0,
 			"accountActivity": 0,
 			"tvl": 0,
-			"mainnetDeployment": 4
+			"mainnetDeployment": 5
 		},
 		"projects": [
 			{
@@ -7504,11 +7547,11 @@
 			{
 				"slug": "lumenia",
 				"by": [
-					"repoCommit",
 					"contractEvent",
+					"repoCommit",
 					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "lusty",
@@ -7598,9 +7641,11 @@
 			{
 				"slug": "pipeline",
 				"by": [
-					"repoCommit"
+					"contractEvent",
+					"repoCommit",
+					"mainnetDeployment"
 				],
-				"lastActiveAt": "2026-12-21"
+				"lastActiveAt": "2026-12-22"
 			},
 			{
 				"slug": "pipeops",
