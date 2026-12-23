@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T15:16:28.865Z",
+ "generatedAt": "2026-12-23T12:52:33.372Z",
  "surfaces": [
   {
    "surface": "code",
@@ -18,7 +18,7 @@
   {
    "surface": "retrieval",
    "means": "search and ranking across projects, repos, research",
-   "openFindings": 4,
+   "openFindings": 5,
    "clearedFindings": 347,
    "verifiedFindings": 0
   },
@@ -30,18 +30,18 @@
    "verifiedFindings": 0
   },
   {
+   "surface": "contract",
+   "means": "the OpenAPI contract and its generated artifacts",
+   "openFindings": 2,
+   "clearedFindings": 40,
+   "verifiedFindings": 7
+  },
+  {
    "surface": "consumer",
    "means": "questions real consumers asked that we answered weakly",
    "openFindings": 2,
    "clearedFindings": 21,
    "verifiedFindings": 0
-  },
-  {
-   "surface": "contract",
-   "means": "the OpenAPI contract and its generated artifacts",
-   "openFindings": 1,
-   "clearedFindings": 40,
-   "verifiedFindings": 7
   },
   {
    "surface": "corpus",
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1310,
-  "open": 124,
-  "refreshQueue": 261,
+  "total": 1331,
+  "open": 126,
+  "refreshQueue": 280,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -84,12 +84,12 @@
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 367,
-    "total": 797
+    "open": 386,
+    "total": 816
    },
    "instrument": {
-    "open": 35,
-    "total": 513
+    "open": 37,
+    "total": 515
    }
   },
   "byFailureMode": [
@@ -114,7 +114,7 @@
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 29,
+    "refresh": 32,
     "blocked": 0,
     "cleared": 170,
     "verified": 0,
@@ -185,7 +185,7 @@
    },
    {
     "mode": "golden-fail",
-    "open": 3,
+    "open": 4,
     "refresh": 0,
     "blocked": 0,
     "cleared": 5,
@@ -195,7 +195,7 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 109,
+    "refresh": 112,
     "blocked": 0,
     "cleared": 8,
     "verified": 0,
@@ -229,6 +229,15 @@
     "surface": "consumer"
    },
    {
+    "mode": "claim-blocker",
+    "open": 1,
+    "refresh": 0,
+    "blocked": 0,
+    "cleared": 4,
+    "verified": 0,
+    "surface": "contract"
+   },
+   {
     "mode": "silent-param",
     "open": 0,
     "refresh": 0,
@@ -245,15 +254,6 @@
     "cleared": 4,
     "verified": 0,
     "surface": "code"
-   },
-   {
-    "mode": "claim-blocker",
-    "open": 0,
-    "refresh": 0,
-    "blocked": 0,
-    "cleared": 4,
-    "verified": 0,
-    "surface": "contract"
    },
    {
     "mode": "raven-consumer-miss",
@@ -330,7 +330,7 @@
    {
     "mode": "supersession-unrecorded",
     "open": 0,
-    "refresh": 45,
+    "refresh": 58,
     "blocked": 0,
     "cleared": 0,
     "verified": 0,
@@ -376,7 +376,7 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 38
+    "count": 40
    },
    {
     "bucket": "8–30d",
@@ -392,6 +392,12 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://github.com/amandagonsalves/stellar-ibc",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-23"
+   },
    {
     "probe": "https://github.com/edanteuu",
     "surface": "directory",
@@ -433,30 +439,24 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-12-19"
-   },
-   {
-    "probe": "https://x.com/spaceandtimedb",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-19"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 271,
-     "recurred": 166,
-     "ratePct": 61.3
+     "newFindings": 292,
+     "recurred": 174,
+     "ratePct": 59.6
     },
     "lifetime": {
-     "newFindings": 1310,
-     "recurred": 631,
-     "ratePct": 48.2
+     "newFindings": 1331,
+     "recurred": 639,
+     "ratePct": 48
     }
    },
    "reopened": {
-    "count": 26,
+    "count": 27,
     "shareOfClosures": 0.03,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -464,26 +464,26 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 271,
-     "repeats": 271,
+     "newFindings": 292,
+     "repeats": 292,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1310,
-     "repeats": 1303,
+     "newFindings": 1331,
+     "repeats": 1324,
      "ratePct": 99.5
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 646,
-      "open": 283,
+      "total": 665,
+      "open": 302,
       "firstSeen": "2026-07-22"
      },
      {
       "class": "identity",
-      "total": 333,
-      "open": 20,
+      "total": 334,
+      "open": 21,
       "firstSeen": "2026-07-22"
      },
      {
@@ -506,8 +506,8 @@
      },
      {
       "class": "contract-completeness",
-      "total": 41,
-      "open": 1,
+      "total": 42,
+      "open": 2,
       "firstSeen": "2026-07-22"
      },
      {
@@ -522,7 +522,7 @@
  },
  "projects": {
   "read": 1151,
-  "population": 1326,
+  "population": 1327,
   "servedPopulation": 1151,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
@@ -541,10 +541,8 @@
    {
     "slug": "writz-protocol",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Development"
    },
    {
@@ -604,10 +602,8 @@
    {
     "slug": "sendzz",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Development"
    },
    {
@@ -694,10 +690,8 @@
    {
     "slug": "nora-finance",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Development"
    },
    {
@@ -936,10 +930,8 @@
    {
     "slug": "alloy",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -961,9 +953,8 @@
    {
     "slug": "zenith-protocols",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1025,10 +1016,8 @@
    {
     "slug": "tradable",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -1104,9 +1093,8 @@
    {
     "slug": "soneso",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1161,9 +1149,8 @@
    {
     "slug": "principal",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1241,9 +1228,8 @@
    {
     "slug": "near-intents",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1331,9 +1317,8 @@
    {
     "slug": "layerzero",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1357,10 +1342,8 @@
    {
     "slug": "janus-henderson",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -1494,9 +1477,8 @@
    {
     "slug": "curve-finance",
     "prominence": 0,
-    "factsPresent": 3,
+    "factsPresent": 4,
     "missing": [
-     "strongBasis",
      "typed"
     ],
     "status": "Live"
@@ -1708,10 +1690,8 @@
    {
     "slug": "fermah-pay",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2024,10 +2004,8 @@
    {
     "slug": "upesa",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2715,19 +2693,15 @@
    {
     "slug": "mgusd",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
     "slug": "pyusd",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2740,10 +2714,8 @@
    {
     "slug": "eurau",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2812,10 +2784,8 @@
    {
     "slug": "lucent",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -2990,10 +2960,8 @@
    {
     "slug": "stbl",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3287,10 +3255,8 @@
    {
     "slug": "archax",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3342,10 +3308,8 @@
    {
     "slug": "lend",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3576,10 +3540,8 @@
    {
     "slug": "zarf",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3837,10 +3799,8 @@
    {
     "slug": "pagfinance",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -3966,10 +3926,8 @@
    {
     "slug": "k2-lend",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -6560,10 +6518,8 @@
    {
     "slug": "humantech",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -6587,10 +6543,8 @@
    {
     "slug": "horizon-as-a-service",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -7755,10 +7709,8 @@
    {
     "slug": "alula",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -8050,10 +8002,8 @@
    {
     "slug": "kes",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -8094,10 +8044,8 @@
    {
     "slug": "arst",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -8592,10 +8540,8 @@
    {
     "slug": "clickspesa",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -9004,10 +8950,8 @@
    {
     "slug": "balanced-network",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -9157,19 +9101,15 @@
    {
     "slug": "stellarbeat",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
     "slug": "stellar-dashboard",
     "prominence": 0,
-    "factsPresent": 4,
-    "missing": [
-     "strongBasis"
-    ],
+    "factsPresent": 5,
+    "missing": [],
     "status": "Live"
    },
    {
@@ -9428,51 +9368,51 @@
    "means": "rows with deployment unknown, split by whether the question applies: on-chain product types (DEX, DeFi, Lending, Derivatives, Oracle, Bridge, Stablecoin, RWA) vs SDKs, wallets, security, analytics and other apps where 'unknown' is the correct answer."
   },
   "strongByBasis": {
-   "human-verified": 575,
-   "onchain-activity": 74,
-   "product-integration": 54,
-   "repo-activity": 99,
+   "human-verified": 576,
+   "onchain-activity": 110,
+   "product-integration": 49,
+   "repo-activity": 100,
    "package-release": 7
   },
   "strongBasisSplit": {
    "population": 1151,
    "populationMeans": "every project row this artifact scored, all statuses — weakLiveRows is counted over exactly this set, despite its historical name",
    "livePopulation": 693,
-   "weakLiveOnly": 298,
-   "weakLiveRows": 342,
-   "onchainEligible": 41,
-   "appOnly": 301,
-   "deploymentStrongStatusWeak": 32,
+   "weakLiveOnly": 268,
+   "weakLiveRows": 309,
+   "onchainEligible": 15,
+   "appOnly": 294,
+   "deploymentStrongStatusWeak": 10,
    "means": "weak-basis rows split by whether any on-chain footprint exists (issued asset, joined contract, or known deployment). onchainEligible can earn onchain-activity from dated evidence; appOnly can only reach a strong basis through human verification. deploymentStrongStatusWeak is a different thing entirely: rows whose DEPLOYMENT record carries a strong basis while the STATUS record this board scores does not. scripts/basis-from-deployment.ts propagates the ones whose deployment basis is backed by a citable artifact of a kind that can support that tier, and reports the rest as could-not-propagate — so what remains here is the un-citable residue, not a queue of receipted evidence waiting to be copied."
   },
   "basisMix": [
    {
     "basis": "human-verified",
-    "count": 575
+    "count": 576
    },
    {
     "basis": "site-liveness",
-    "count": 252
-   },
-   {
-    "basis": "repo-activity",
-    "count": 99
+    "count": 224
    },
    {
     "basis": "onchain-activity",
-    "count": 74
+    "count": 110
+   },
+   {
+    "basis": "repo-activity",
+    "count": 100
    },
    {
     "basis": "product-integration",
-    "count": 54
-   },
-   {
-    "basis": "operator-announcement",
     "count": 49
    },
    {
+    "basis": "operator-announcement",
+    "count": 45
+   },
+   {
     "basis": "source-inherited",
-    "count": 37
+    "count": 36
    },
    {
     "basis": "package-release",
@@ -9484,7 +9424,7 @@
    }
   ],
   "weakestReturned": 40,
-  "weakestTotal": 391,
+  "weakestTotal": 364,
   "weakestTruncated": true,
   "weakest": [
    {
@@ -9605,25 +9545,6 @@
     ]
    },
    {
-    "slug": "curve-finance",
-    "name": "Curve Finance",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ]
-   },
-   {
     "slug": "haciendo-stellar",
     "name": "Haciendo Stellar",
     "status": "Live",
@@ -9683,25 +9604,6 @@
     ]
    },
    {
-    "slug": "layerzero",
-    "name": "LayerZero",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ]
-   },
-   {
     "slug": "mystic",
     "name": "Mystic",
     "status": "Development",
@@ -9720,25 +9622,6 @@
     "missing": [
      "strongBasis",
      "sourced"
-    ]
-   },
-   {
-    "slug": "near-intents",
-    "name": "NEAR Intents",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
     ]
    },
    {
@@ -9788,25 +9671,6 @@
     "deploymentNetwork": "unknown",
     "deploymentBasis": null,
     "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ]
-   },
-   {
-    "slug": "principal",
-    "name": "Principal",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
     "deploymentApplies": false,
     "types": [],
     "score": 60,
@@ -9895,25 +9759,6 @@
     "missing": [
      "strongBasis",
      "linked"
-    ]
-   },
-   {
-    "slug": "soneso",
-    "name": "Soneso",
-    "status": "Live",
-    "statusBasis": "site-liveness",
-    "prominence": 0,
-    "deploymentNetwork": "unknown",
-    "deploymentBasis": null,
-    "hasOnchainFootprint": false,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
     ]
    },
    {
@@ -10183,25 +10028,6 @@
     ]
    },
    {
-    "slug": "zenith-protocols",
-    "name": "Zenith Protocols",
-    "status": "Live",
-    "statusBasis": "source-inherited",
-    "prominence": 0,
-    "deploymentNetwork": "mainnet",
-    "deploymentBasis": "onchain-activity",
-    "hasOnchainFootprint": true,
-    "deploymentApplies": false,
-    "types": [],
-    "score": 60,
-    "factsPresent": 3,
-    "factsTotal": 5,
-    "missing": [
-     "strongBasis",
-     "typed"
-    ]
-   },
-   {
     "slug": "yellow-card",
     "name": "Yellow Card",
     "status": "Live",
@@ -10282,12 +10108,135 @@
     "missing": [
      "strongBasis"
     ]
+   },
+   {
+    "slug": "zettablock",
+    "name": "ZettaBlock",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 68,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Indexer",
+     "Analytics"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
+   },
+   {
+    "slug": "cactus-link",
+    "name": "Cactus Link",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 55,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Wallet"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
+   },
+   {
+    "slug": "exaion",
+    "name": "Exaion",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 55,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "RPC"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
+   },
+   {
+    "slug": "21x",
+    "name": "21X",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": true,
+    "types": [
+     "RWA"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
+   },
+   {
+    "slug": "agentsmith",
+    "name": "AgentSmith",
+    "status": "Live",
+    "statusBasis": "site-liveness",
+    "prominence": 0,
+    "deploymentNetwork": "mainnet",
+    "deploymentBasis": "onchain-activity",
+    "hasOnchainFootprint": true,
+    "deploymentApplies": false,
+    "types": [
+     "AI",
+     "Payments"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
+   },
+   {
+    "slug": "agentsmith-x402",
+    "name": "AgentSmith x402",
+    "status": "Development",
+    "statusBasis": "operator-announcement",
+    "prominence": 0,
+    "deploymentNetwork": "unknown",
+    "deploymentBasis": null,
+    "hasOnchainFootprint": false,
+    "deploymentApplies": false,
+    "types": [
+     "Payments",
+     "AI"
+    ],
+    "score": 80,
+    "factsPresent": 4,
+    "factsTotal": 5,
+    "missing": [
+     "strongBasis"
+    ]
    }
   ],
   "missingCounts": [
    {
     "field": "strongBasis",
-    "count": 342
+    "count": 309
    },
    {
     "field": "dated",
@@ -10319,8 +10268,8 @@
    "curatedIndex": {
     "repos": 4567,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 4082,
-    "depthPct": 89
+    "withCodeDepth": 4178,
+    "depthPct": 91
    },
    "tail": {
     "repos": 14747,
@@ -10388,9 +10337,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 9202,
+    "pool": 9261,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 291
+    "joined": 296
    }
   },
   "curatedShape": {
@@ -10440,19 +10389,19 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1547
+     "count": 1558
     },
     {
      "label": "slowing",
-     "count": 1403
+     "count": 1408
     },
     {
      "label": "active",
-     "count": 1182
+     "count": 1263
     },
     {
      "label": "unknown",
-     "count": 338
+     "count": 241
     },
     {
      "label": "archived",
@@ -10462,23 +10411,23 @@
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1576
+     "count": 1636
     },
     {
      "label": "unknown",
-     "count": 853
+     "count": 760
     },
     {
      "label": "Rust",
-     "count": 631
+     "count": 645
     },
     {
      "label": "JavaScript",
-     "count": 483
+     "count": 494
     },
     {
      "label": "Python",
-     "count": 174
+     "count": 179
     },
     {
      "label": "Go",
@@ -10503,9 +10452,9 @@
    ],
    "languageOther": 51
   },
-  "withCodeDepth": 16399,
+  "withCodeDepth": 16495,
   "withNotes": 1119,
-  "withMainnet": 291,
+  "withMainnet": 296,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11034,24 +10983,24 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
-    "mainnetJoined": false
+    "codeDepth": 91,
+    "deployable": true,
+    "mainnetJoined": true
    },
    {
     "fullName": "viniciorm/trama-stellar",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 100,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11060,11 +11009,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "dormant",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11073,11 +11022,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "C",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 46,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11099,11 +11048,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 36,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11112,11 +11061,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 77,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11125,12 +11074,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "GDScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 89,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11138,12 +11087,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 56,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11164,12 +11113,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 67,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11177,11 +11126,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 67,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11190,11 +11139,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Python",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11203,11 +11152,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 48,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11216,11 +11165,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 68,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11229,12 +11178,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 39,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11242,12 +11191,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 74,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11255,12 +11204,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 79,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11268,12 +11217,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 79,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11281,12 +11230,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 68,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11294,11 +11243,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 0,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11307,11 +11256,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 79,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11320,12 +11269,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 95,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11333,12 +11282,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 93,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11346,12 +11295,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 99,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11359,12 +11308,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 63,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11372,12 +11321,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 84,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11385,12 +11334,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 57,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11411,12 +11360,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 83,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11424,11 +11373,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "JavaScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 39,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11450,12 +11399,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 71,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11476,12 +11425,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 84,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11489,12 +11438,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 52,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11502,12 +11451,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 91,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -11515,11 +11464,11 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
+    "codeDepth": 59,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11541,12 +11490,12 @@
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": null,
-    "language": null,
+    "activity": "active",
+    "language": "Rust",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": null,
-    "deployable": false,
+    "codeDepth": 44,
+    "deployable": true,
     "mainnetJoined": false
    }
   ]
@@ -11554,8 +11503,8 @@
  "knownLimitations": [
   {
    "area": "project status",
-   "limit": "25% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
-   "measurement": "289 of 1151 rows (census)",
+   "limit": "23% of lifecycle statuses rest on the weakest honest bases: a page answered (site-liveness) or a value inherited from a source (source-inherited).",
+   "measurement": "260 of 1151 rows (census)",
    "instead": "Weigh statusBasis and statusAsOf on every row; treat human-verified and onchain-activity as the strong tiers, and verify a Live claim against the row's statusSourceUrl before repeating it."
   },
   {
@@ -11590,17 +11539,17 @@
     "id": "s:link-health",
     "label": "link-health",
     "column": 0,
-    "value": 207
-   },
-   {
-    "id": "s:engine-d-demand",
-    "label": "engine-d-demand",
-    "column": 0,
-    "value": 117
+    "value": 210
    },
    {
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
+    "column": 0,
+    "value": 120
+   },
+   {
+    "id": "s:engine-d-demand",
+    "label": "engine-d-demand",
     "column": 0,
     "value": 117
    },
@@ -11614,7 +11563,7 @@
     "id": "s:supersession-freshness",
     "label": "supersession-freshness",
     "column": 0,
-    "value": 45
+    "value": 58
    },
    {
     "id": "s:nightly-completeness",
@@ -11656,7 +11605,7 @@
     "id": "s:golden-eval",
     "label": "golden-eval",
     "column": 0,
-    "value": 8
+    "value": 9
    },
    {
     "id": "s:weak-basis-liveness",
@@ -11677,14 +11626,14 @@
     "value": 5
    },
    {
-    "id": "s:nightly-field-population",
-    "label": "nightly-field-population",
-    "column": 0,
-    "value": 4
-   },
-   {
     "id": "s:nightly-claims",
     "label": "nightly-claims",
+    "column": 0,
+    "value": 5
+   },
+   {
+    "id": "s:nightly-field-population",
+    "label": "nightly-field-population",
     "column": 0,
     "value": 4
    },
@@ -11698,7 +11647,7 @@
     "id": "f:retrieval",
     "label": "retrieval",
     "column": 1,
-    "value": 351
+    "value": 352
    },
    {
     "id": "f:directory",
@@ -11716,7 +11665,7 @@
     "id": "f:contract",
     "label": "contract",
     "column": 1,
-    "value": 48
+    "value": 49
    },
    {
     "id": "f:corpus",
@@ -11746,7 +11695,7 @@
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 402
+    "value": 423
    },
    {
     "id": "o:verified",
@@ -11761,17 +11710,17 @@
     "target": 20,
     "sourceId": "s:golden-eval",
     "targetId": "f:retrieval",
-    "value": 8
+    "value": 9
    },
    {
     "source": 20,
     "target": 28,
     "sourceId": "f:retrieval",
     "targetId": "o:open",
-    "value": 4
+    "value": 5
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 20,
     "sourceId": "s:engine-d-demand",
     "targetId": "f:retrieval",
@@ -11869,7 +11818,7 @@
     "value": 174
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 21,
     "sourceId": "s:engine-d-demand",
     "targetId": "f:directory",
@@ -11904,7 +11853,7 @@
     "value": 29
    },
    {
-    "source": 17,
+    "source": 18,
     "target": 22,
     "sourceId": "s:nightly-field-population",
     "targetId": "f:code",
@@ -11918,39 +11867,39 @@
     "value": 40
    },
    {
-    "source": 18,
+    "source": 17,
     "target": 23,
     "sourceId": "s:nightly-claims",
     "targetId": "f:contract",
-    "value": 4
+    "value": 5
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 22,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 117
+    "value": 120
    },
    {
     "source": 22,
     "target": 28,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 255
+    "value": 271
    },
    {
     "source": 2,
     "target": 21,
     "sourceId": "s:link-health",
     "targetId": "f:directory",
-    "value": 207
+    "value": 210
    },
    {
     "source": 21,
     "target": 28,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 120
+    "value": 123
    },
    {
     "source": 1,
@@ -11964,7 +11913,7 @@
     "target": 22,
     "sourceId": "s:supersession-freshness",
     "targetId": "f:code",
-    "value": 45
+    "value": 58
    },
    {
     "source": 14,
@@ -11992,7 +11941,7 @@
     "target": 28,
     "sourceId": "f:contract",
     "targetId": "o:open",
-    "value": 1
+    "value": 2
    },
    {
     "source": 19,
@@ -12046,7 +11995,7 @@
     "missing": 380,
     "of": 450,
     "share": 84.4,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8752 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8811 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 380,
@@ -12088,10 +12037,10 @@
    {
     "entity": "project",
     "field": "strongBasis",
-    "missing": 342,
+    "missing": 309,
     "of": 1151,
-    "share": 29.7,
-    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 41 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 301 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
+    "share": 26.8,
+    "whyItMatters": "site-liveness means only that a page answered. source-inherited means the value came from elsewhere. Neither is observation of the product. Of the weak rows, 15 hold an on-chain footprint (an issued asset, a joined contract, or a known deployment) and can earn onchain-activity from evidence; the other 294 are app-only and can only move through human verification — the ceiling of this row is people, not lanes.",
     "closedBy": "Any strong basis: human verification with a receipt, an on-chain activity reading, an observed product integration, or, for a library, recent repo activity or a recent package release. An operator announcement is weak and does not close it.",
     "exampleSource": "prominence >= 70 only, the rows a consumer is most likely to hit",
     "examplePoolSize": 4,
@@ -12107,28 +12056,28 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2915,
+    "missing": 2819,
     "of": 19314,
-    "share": 15.1,
+    "share": 14.6,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2915,
+    "examplePoolSize": 2819,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "DiegoPoveda01/countersign",
-     "viniciorm/trama-stellar",
-     "Dione-b/start-kit",
-     "alexanderkoh/star-key",
      "sergiotechx/StellarBuilderDayMedV1",
-     "sergiotechx/Cash-now",
-     "fazzatti/rattle-soroban",
-     "ThaisFReis/lighthouse-store",
-     "davedumto/hiy",
      "delfinacorr/datarelay",
-     "vicentewolde/proof-of-run",
-     "samjay8/tessera-agent-pay"
+     "manukyancloud/Astro-la-Vista",
+     "Fatihmaull/tempa",
+     "teethaking/Nyx",
+     "r0bops/AI-BORA--STELLAR",
+     "RTavera3/StackUp",
+     "abeluciano/aegis",
+     "busrauflaz/tilscan",
+     "Alouzious/stellar-project",
+     "tamaraortega/be-energy",
+     "tamaraortega/samehere"
     ]
    },
    {

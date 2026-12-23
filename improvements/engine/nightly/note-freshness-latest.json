@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-22T13:10:50.329Z",
+	"generatedAt": "2026-12-23T12:51:53.228Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-22 (published 2026-12-22)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-23 (published 2026-12-23)",
 			"surface": "code"
 		},
 		{
@@ -149,12 +149,12 @@
 		},
 		{
 			"probe": "note-stale:soneso/kmp-stellar-sdk:maven:com.soneso.stellar:stellar-sdk",
-			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.20.0 (published 2026-12-11)",
+			"note": "note (asOf 2026-09-01) cites 1.12.0; registry latest is 1.21.0 (published 2026-12-22)",
 			"surface": "code"
 		},
 		{
 			"probe": "note-stale:soneso/stellar_flutter_sdk:pub:stellar_flutter_sdk",
-			"note": "note (asOf 2026-09-01) cites 3.6.0; registry latest is 3.14.0 (published 2026-12-10)",
+			"note": "note (asOf 2026-09-01) cites 3.6.0; registry latest is 3.15.0 (published 2026-12-23)",
 			"surface": "code"
 		},
 		{
@@ -309,7 +309,7 @@
 		},
 		{
 			"probe": "note-stale:Soneso/stellar_wallet_flutter_sdk:pub:stellar_wallet_flutter_sdk",
-			"note": "note (asOf 2026-09-14) cites 1.1.4; registry latest is 1.1.11 (published 2026-12-11)",
+			"note": "note (asOf 2026-09-14) cites 1.1.4; registry latest is 1.1.12 (published 2026-12-23)",
 			"surface": "code"
 		},
 		{
@@ -400,6 +400,11 @@
 		{
 			"probe": "note-repo-gone:soroswap/docs",
 			"note": "public note asOf 2026-09-14; github.com/soroswap/docs is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:RozoAI/rozo-rewards-miniapp",
+			"note": "public note asOf 2026-09-14; github.com/RozoAI/rozo-rewards-miniapp is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{
@@ -538,6 +543,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-repo-gone:RozoAI/rozo-banana",
+			"note": "public note asOf 2026-09-14; github.com/RozoAI/rozo-banana is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
 			"probe": "note-repo-gone:axis-markets/demo-server",
 			"note": "public note asOf 2026-09-14; github.com/axis-markets/demo-server is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
@@ -550,6 +560,11 @@
 		{
 			"probe": "note-repo-gone:Beans-BV/beans-gitflow",
 			"note": "public note asOf 2026-09-14; github.com/Beans-BV/beans-gitflow is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:RozoAI/rozo-app-mobile",
+			"note": "public note asOf 2026-09-14; github.com/RozoAI/rozo-app-mobile is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{

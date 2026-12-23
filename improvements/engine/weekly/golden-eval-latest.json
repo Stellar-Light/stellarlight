@@ -27,7 +27,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8490300178527832,
+      "topScore": 0.8488998413085938,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -135,7 +135,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8239376544952393,
+      "topScore": 0.8234420418739319,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -333,7 +333,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7687610387802124,
+      "topScore": 0.7690494656562805,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -585,7 +585,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7978682518005371,
+      "topScore": 0.7964655160903931,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -593,7 +593,7 @@
       "thin": true,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Smart Contract Asset Interoperability with Wrapper"
+      "sample": "Cross-Chain USDC Transfers with CCTP"
     },
     {
       "id": "bridge-solana-to-stellar",
@@ -799,11 +799,15 @@
       "id": "security-program-consolidation",
       "category": "security-program",
       "mode": "research",
-      "status": "PASS",
-      "matched": true,
-      "missingRegexes": [],
+      "status": "FAIL",
+      "matched": false,
+      "missingRegexes": [
+        "hackerone",
+        "immunefi",
+        "2026-05-07|7 may 2026|may 7,? 2026"
+      ],
       "forbiddenHits": [],
-      "topScore": 0.8535006046295166,
+      "topScore": 0.6754000186920166,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -811,7 +815,7 @@
       "thin": false,
       "junk": 0,
       "badTitle": 0,
-      "sample": "Stellar Weekly Roundup: Week of Dec 4, 2026"
+      "sample": "Stellar Developer Meeting 2026-12-17"
     },
     {
       "id": "q-org-sdf-structure-mandate",
@@ -839,7 +843,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8150138854980469,
+      "topScore": 0.8020375967025757,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -857,7 +861,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8307696580886841,
+      "topScore": 0.8303985595703125,
       "urlOk": true,
       "scoreOk": null,
       "top1Ok": null,
@@ -915,7 +919,7 @@
         "LimitExceeded"
       ],
       "forbiddenHits": [],
-      "topScore": 0.7704063057899475,
+      "topScore": 0.7707438468933105,
       "urlOk": true,
       "scoreOk": true,
       "top1Ok": null,
@@ -962,5 +966,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-22T13:03:20Z"
+  "generatedAt": "2026-12-23T12:45:28Z"
 }

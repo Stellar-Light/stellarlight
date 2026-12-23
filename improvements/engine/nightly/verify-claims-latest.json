@@ -1,5 +1,10 @@
 {
-	"generatedAt": "2026-12-22T13:03:35.560Z",
+	"generatedAt": "2026-12-23T12:45:42.483Z",
 	"detector": "verify-claims",
-	"failures": []
+	"failures": [
+		{
+			"probe": "https://stellarlight.xyz/api/skills/smart-contracts",
+			"note": "HTTP 404 (expected 200)"
+		}
+	]
 }
