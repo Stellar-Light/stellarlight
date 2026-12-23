@@ -899,6 +899,15 @@
    "pr": null,
    "costUsd": 0,
    "note": "agent run failed: "
+  },
+  {
+   "rowId": "nightly-claims:https-stellarlight-xyz-api-skills-smart-contract",
+   "date": "2026-12-23",
+   "run": "51375618803",
+   "outcome": "error",
+   "pr": null,
+   "costUsd": 0,
+   "note": "agent run failed: "
   }
  ]
 }
