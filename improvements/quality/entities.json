@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T12:52:33.372Z",
+ "generatedAt": "2026-12-23T15:06:13.093Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 153,
+   "oldestDays": 154,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -10389,7 +10389,7 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1558
+     "count": 1559
     },
     {
      "label": "slowing",
@@ -10397,7 +10397,7 @@
     },
     {
      "label": "active",
-     "count": 1263
+     "count": 1262
     },
     {
      "label": "unknown",
