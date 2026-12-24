@@ -1,15 +1,15 @@
 {
-	"generatedAt": "2026-12-17T15:05:02.941Z",
+	"generatedAt": "2026-12-24T15:42:40.135Z",
 	"source": "scripts/check-weak-basis-liveness.ts",
 	"rule": "A Live row on a weak basis whose every repo is over a year silent is re-probed at the PRODUCT's own URL. Every other Live row is asked one thing only: does its own domain still exist (NXDOMAIN from two public resolvers is a contradiction). Repo staleness is not death and is never judged here; a contradiction is a queue for a human, never an auto-flip.",
 	"tally": {
-		"poolSize": 25,
-		"checked": 24,
-		"holds": 17,
-		"contradicted": 1,
-		"couldNotCheck": 6,
+		"poolSize": 24,
+		"checked": 23,
+		"holds": 18,
+		"contradicted": 0,
+		"couldNotCheck": 5,
 		"domainSweep": {
-			"checked": 640,
+			"checked": 642,
 			"gone": 0,
 			"unknown": 1
 		}
@@ -22,7 +22,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 9030 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:43.713Z"
+			"checkedAt": "2026-12-24T15:42:20.240Z"
 		},
 		{
 			"slug": "bitwage",
@@ -31,7 +31,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4038 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:43.595Z"
+			"checkedAt": "2026-12-24T15:42:20.212Z"
 		},
 		{
 			"slug": "solar-wallet",
@@ -40,7 +40,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1289 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:43.274Z"
+			"checkedAt": "2026-12-24T15:42:20.217Z"
 		},
 		{
 			"slug": "paychant",
@@ -49,7 +49,7 @@
 			"httpStatus": 403,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "HTTP 403 — refused this probe, not judged (a 401/405 on a GET is an endpoint's method or auth policy, not a product state)",
-			"checkedAt": "2026-12-17T15:04:42.986Z"
+			"checkedAt": "2026-12-24T15:42:19.684Z"
 		},
 		{
 			"slug": "cyvers",
@@ -58,16 +58,16 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 1681 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:43.911Z"
+			"checkedAt": "2026-12-24T15:42:20.591Z"
 		},
 		{
 			"slug": "bingtellar",
 			"to": "Live",
 			"sourceUrl": "https://bingtellar.com/",
-			"httpStatus": null,
-			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ERR_TLS_CERT_ALTNAME_INVALID: Hostname/IP does not match certificate's altnames: Host: bingtellar.com. is not in the cert's altnames: DNS:api.bingtellar.com, DNS:app.bingtellar.com: the name exists publicly; the lookup failed on this runner only",
-			"checkedAt": "2026-12-17T15:04:44.272Z"
+			"httpStatus": 200,
+			"verdict": "HOLDS",
+			"reason": "200, 9929 chars, no markers",
+			"checkedAt": "2026-12-24T15:42:20.932Z"
 		},
 		{
 			"slug": "blockedenxyz",
@@ -76,7 +76,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2705 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:44.042Z"
+			"checkedAt": "2026-12-24T15:42:20.850Z"
 		},
 		{
 			"slug": "chef",
@@ -85,7 +85,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (0 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-17T15:04:44.039Z"
+			"checkedAt": "2026-12-24T15:42:20.621Z"
 		},
 		{
 			"slug": "cryptoconexin",
@@ -94,7 +94,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 13402 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:45.804Z"
+			"checkedAt": "2026-12-24T15:42:22.015Z"
 		},
 		{
 			"slug": "mojoflower",
@@ -103,7 +103,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (241 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-17T15:04:44.655Z"
+			"checkedAt": "2026-12-24T15:42:21.471Z"
 		},
 		{
 			"slug": "stellar-rust-sdk",
@@ -112,7 +112,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 7603 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:44.501Z"
+			"checkedAt": "2026-12-24T15:42:21.166Z"
 		},
 		{
 			"slug": "omnilumen",
@@ -121,7 +121,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"OmniLumen: Streamlining Stellar and Soroban Development\"",
-			"checkedAt": "2026-12-17T15:04:44.967Z"
+			"checkedAt": "2026-12-24T15:42:21.523Z"
 		},
 		{
 			"slug": "sytemap",
@@ -129,8 +129,8 @@
 			"sourceUrl": "https://sytemap.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 13190 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.260Z"
+			"reason": "200, 12069 chars, no markers",
+			"checkedAt": "2026-12-24T15:42:22.375Z"
 		},
 		{
 			"slug": "womenbiz",
@@ -139,16 +139,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5698 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.049Z"
-		},
-		{
-			"slug": "alula",
-			"to": "Live",
-			"sourceUrl": "https://alula.finance/",
-			"httpStatus": 200,
-			"verdict": "HOLDS",
-			"reason": "200, 4633 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.034Z"
+			"checkedAt": "2026-12-24T15:42:22.308Z"
 		},
 		{
 			"slug": "stellarprodev",
@@ -157,7 +148,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 727 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.015Z"
+			"checkedAt": "2026-12-24T15:42:22.332Z"
 		},
 		{
 			"slug": "trustful",
@@ -166,7 +157,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "client-rendered shell (65 chars readable, no head to read) — needs a browser",
-			"checkedAt": "2026-12-17T15:04:46.544Z"
+			"checkedAt": "2026-12-24T15:42:22.387Z"
 		},
 		{
 			"slug": "tucambio",
@@ -174,8 +165,8 @@
 			"sourceUrl": "https://tucambio.app/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3545 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.637Z"
+			"reason": "200, 5271 chars, no markers",
+			"checkedAt": "2026-12-24T15:42:23.030Z"
 		},
 		{
 			"slug": "tokenops",
@@ -184,7 +175,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 14327 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.516Z"
+			"checkedAt": "2026-12-24T15:42:22.738Z"
 		},
 		{
 			"slug": "k3-labs",
@@ -193,7 +184,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2371 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:46.963Z"
+			"checkedAt": "2026-12-24T15:42:23.294Z"
 		},
 		{
 			"slug": "stellar-metamask",
@@ -202,7 +193,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2011 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:47.390Z"
+			"checkedAt": "2026-12-24T15:42:22.882Z"
 		},
 		{
 			"slug": "coala-pay",
@@ -211,16 +202,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 7986 chars, no markers",
-			"checkedAt": "2026-12-17T15:04:47.283Z"
-		},
-		{
-			"slug": "humantech",
-			"to": "Live",
-			"sourceUrl": "https://human.tech/",
-			"httpStatus": 200,
-			"verdict": "CONTRADICTED",
-			"reason": "fold says \"waitlist\"",
-			"checkedAt": "2026-12-17T15:04:47.947Z"
+			"checkedAt": "2026-12-24T15:42:24.029Z"
 		},
 		{
 			"slug": "equitx",
@@ -229,7 +211,16 @@
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "fetch failed: CERT_HAS_EXPIRED: certificate has expired",
-			"checkedAt": "2026-12-17T15:04:47.197Z"
+			"checkedAt": "2026-12-24T15:42:23.447Z"
+		},
+		{
+			"slug": "veridise",
+			"to": "Live",
+			"sourceUrl": "https://veridise.com/",
+			"httpStatus": 200,
+			"verdict": "HOLDS",
+			"reason": "200, 14886 chars, no markers",
+			"checkedAt": "2026-12-24T15:42:23.740Z"
 		}
 	]
 }
