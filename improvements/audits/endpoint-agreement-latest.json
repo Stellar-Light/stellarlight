@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-23T12:53:46.676Z",
+	"generatedAt": "2026-12-24T12:57:47.087Z",
 	"source": "scripts/check-endpoint-agreement.ts",
 	"rule": "Resolution facts — is this alive, what replaced it — must be served on every agent-reachable path to an entity, not only the curated one.",
 	"tally": {
