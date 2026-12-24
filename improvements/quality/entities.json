@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T15:06:13.093Z",
+ "generatedAt": "2026-12-24T15:02:28.411Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 154,
+   "oldestDays": 155,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -10393,11 +10393,11 @@
     },
     {
      "label": "slowing",
-     "count": 1408
+     "count": 1423
     },
     {
      "label": "active",
-     "count": 1262
+     "count": 1247
     },
     {
      "label": "unknown",
@@ -10415,7 +10415,7 @@
     },
     {
      "label": "unknown",
-     "count": 760
+     "count": 759
     },
     {
      "label": "Rust",
@@ -10987,7 +10987,7 @@
     "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 91,
+    "codeDepth": 96,
     "deployable": true,
     "mainnetJoined": true
    },
@@ -11130,7 +11130,7 @@
     "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 67,
+    "codeDepth": 74,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -11299,7 +11299,7 @@
     "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 99,
+    "codeDepth": 100,
     "deployable": true,
     "mainnetJoined": false
    },
