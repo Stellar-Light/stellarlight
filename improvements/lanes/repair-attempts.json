@@ -917,6 +917,15 @@
    "pr": null,
    "costUsd": 0,
    "note": "agent run failed: "
+  },
+  {
+   "rowId": "nightly-completeness:venuerole-null-noether",
+   "date": "2026-12-25",
+   "run": "51810830346",
+   "outcome": "error",
+   "pr": null,
+   "costUsd": 0,
+   "note": "agent run failed: "
   }
  ]
 }
