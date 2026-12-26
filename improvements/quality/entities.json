@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T15:02:48.909Z",
+ "generatedAt": "2026-12-26T14:25:31.247Z",
  "surfaces": [
   {
    "surface": "code",
@@ -376,15 +376,15 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 40
+    "count": 7
    },
    {
     "bucket": "8–30d",
-    "count": 67
+    "count": 88
    },
    {
     "bucket": "31–60d",
-    "count": 16
+    "count": 28
    },
    {
     "bucket": ">60d",
@@ -445,9 +445,9 @@
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 283,
-     "recurred": 170,
-     "ratePct": 60.1
+     "newFindings": 267,
+     "recurred": 155,
+     "ratePct": 58.1
     },
     "lifetime": {
      "newFindings": 1331,
@@ -464,8 +464,8 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 283,
-     "repeats": 283,
+     "newFindings": 267,
+     "repeats": 267,
      "ratePct": 100
     },
     "lifetime": {
@@ -10337,9 +10337,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 9264,
+    "pool": 9266,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 296
+    "joined": 299
    }
   },
   "curatedShape": {
@@ -10393,11 +10393,11 @@
     },
     {
      "label": "slowing",
-     "count": 1424
+     "count": 1427
     },
     {
      "label": "active",
-     "count": 1244
+     "count": 1241
     },
     {
      "label": "unknown",
@@ -10454,7 +10454,7 @@
   },
   "withCodeDepth": 16495,
   "withNotes": 1119,
-  "withMainnet": 296,
+  "withMainnet": 299,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11995,7 +11995,7 @@
     "missing": 380,
     "of": 450,
     "share": 84.4,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8814 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8816 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 380,
