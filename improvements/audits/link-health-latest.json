@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-25T09:12:13.444Z",
- "asOf": "2026-12-25T09:12:13.444Z",
+ "generatedAt": "2026-12-26T08:50:42.814Z",
+ "asOf": "2026-12-26T08:50:42.814Z",
  "source": "scripts/check-links.ts",
  "rule": "A URL is listed here only when a probe PROVED it broken (404/410/DNS/refused). A bot wall, a 5xx or a timeout proves nothing and is never listed — those escalate on their own streak. Each entry names the records that cite it, because the repair is on the record, not the URL.",
- "checked": 3568,
+ "checked": 3572,
  "brokenSplit": "broken = cited by at least one row that is not already retired, so somebody has to look. brokenOnRetired = every citing row is already Inactive or Draft: the dead link agrees with the verdict we already published, so it is corroboration, not a defect. Only `broken` reaches the improvement ledger.",
  "broken": [
   {
@@ -306,6 +306,17 @@
    ]
   },
   {
+   "url": "https://No",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "builders/6b1256ed0e854b3930bb0855.website_url"
+   ],
+   "citedByStatus": [
+    "6b1256ed0e854b3930bb0855: n/a"
+   ]
+  },
+  {
    "url": "https://padparadscho.com",
    "httpStatus": null,
    "reason": "fetch failed",
@@ -327,6 +338,17 @@
    "citedByStatus": [
     "spacewalk: Live",
     "pendulum: n/a"
+   ]
+  },
+  {
+   "url": "https://raissacillero",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "builders/6acdc8edda8e6b8575dde141.website_url"
+   ],
+   "citedByStatus": [
+    "6acdc8edda8e6b8575dde141: n/a"
    ]
   },
   {
@@ -542,6 +564,17 @@
    ],
    "citedByStatus": [
     "token-tails: Inactive"
+   ]
+  },
+  {
+   "url": "https://https",
+   "httpStatus": null,
+   "reason": "fetch failed",
+   "targets": [
+    "projects/borderdollar.links.twitter"
+   ],
+   "citedByStatus": [
+    "borderdollar: Inactive"
    ]
   },
   {
