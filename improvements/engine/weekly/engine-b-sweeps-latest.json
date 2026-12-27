@@ -1,6 +1,6 @@
 {
   "s1_prose_structure_divergence": {
-    "count": 38,
+    "count": 40,
     "sample": [
       {
         "slug": "circle",
@@ -19,6 +19,12 @@
         "field": "supportedNetworks",
         "prose": "polkadot",
         "missing": "polkadot"
+      },
+      {
+        "slug": "near-intents",
+        "field": "supportedNetworks",
+        "prose": "near",
+        "missing": "near"
       },
       {
         "slug": "apay",
@@ -117,6 +123,12 @@
         "missing": "xrpl"
       },
       {
+        "slug": "cosmos-pay",
+        "field": "supportedNetworks",
+        "prose": "cosmos",
+        "missing": "cosmos"
+      },
+      {
         "slug": "nulucre-agents",
         "field": "supportedNetworks",
         "prose": "base",
@@ -139,18 +151,6 @@
         "field": "supportedNetworks",
         "prose": "ethereum",
         "missing": "evm"
-      },
-      {
-        "slug": "whalestack",
-        "field": "supportedNetworks",
-        "prose": "bitcoin",
-        "missing": "bitcoin"
-      },
-      {
-        "slug": "xlmeme",
-        "field": "supportedNetworks",
-        "prose": "ethereum",
-        "missing": "evm"
       }
     ]
   },
@@ -158,7 +158,7 @@
     "Infrastructure": {
       "shortDescription": "100% (213/214)",
       "types": "96% (206/214)",
-      "supportedNetworks": "64% (136/214)",
+      "supportedNetworks": "64% (137/214)",
       "logoUrl": "64% (138/214)"
     },
     "Tooling": {
@@ -174,7 +174,7 @@
     "User-Facing App": {
       "shortDescription": "100% (444/446)",
       "types": "99% (441/446)",
-      "supportedNetworks": "85% (377/446)",
+      "supportedNetworks": "85% (378/446)",
       "logoUrl": "80% (357/446)"
     },
     "Asset": {
@@ -188,7 +188,7 @@
       "types": "94% (184/195)",
       "supportedNetworks": "82% (160/195)",
       "logoUrl": "71% (139/195)",
-      "tvlUSD": "9% (17/195)"
+      "tvlUSD": "12% (24/195)"
     },
     "Anchor": {
       "shortDescription": "100% (15/15)",
@@ -458,40 +458,19 @@
     ]
   },
   "s4_staleness": {
-    "liveNoDatedSignal": 308,
-    "liveStale365": 55,
+    "liveNoDatedSignal": 285,
+    "liveStale365": 56,
     "sample": [
       {
         "slug": "nodies",
         "name": "Nodies",
-        "ageDays": 657,
-        "hasDated": true,
-        "tvlUSD": null
-      },
-      {
-        "slug": "band",
-        "name": "Band",
-        "ageDays": 1025,
+        "ageDays": 664,
         "hasDated": true,
         "tvlUSD": null
       },
       {
         "slug": "circle",
         "name": "Circle",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
-        "slug": "hubble",
-        "name": "Hubble",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
-        "slug": "friendbot",
-        "name": "Friendbot",
         "ageDays": null,
         "hasDated": false,
         "tvlUSD": null
@@ -513,7 +492,7 @@
       {
         "slug": "lightecho",
         "name": "Lightecho",
-        "ageDays": 468,
+        "ageDays": 475,
         "hasDated": true,
         "tvlUSD": null
       },
@@ -534,13 +513,6 @@
       {
         "slug": "bitgo",
         "name": "BitGo",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
-        "slug": "stellar-disbursement-platform-sdp",
-        "name": "Stellar Disbursement Platform (SDP)",
         "ageDays": null,
         "hasDated": false,
         "tvlUSD": null
@@ -581,13 +553,6 @@
         "tvlUSD": null
       },
       {
-        "slug": "walletconnect",
-        "name": "WalletConnect",
-        "ageDays": null,
-        "hasDated": false,
-        "tvlUSD": null
-      },
-      {
         "slug": "exaion",
         "name": "Exaion",
         "ageDays": null,
@@ -600,9 +565,44 @@
         "ageDays": null,
         "hasDated": false,
         "tvlUSD": null
+      },
+      {
+        "slug": "cactus-link",
+        "name": "Cactus Link",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
+      },
+      {
+        "slug": "uniblock",
+        "name": "Uniblock",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
+      },
+      {
+        "slug": "balance",
+        "name": "Balance",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
+      },
+      {
+        "slug": "xlmsh",
+        "name": "xlm.sh",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
+      },
+      {
+        "slug": "webacy-inc",
+        "name": "Webacy Inc.",
+        "ageDays": null,
+        "hasDated": false,
+        "tvlUSD": null
       }
     ]
   },
-  "generatedAt": "2026-12-20T15:18:21Z",
+  "generatedAt": "2026-12-27T16:07:45Z",
   "evalKey": "engine-b-sweeps"
 }

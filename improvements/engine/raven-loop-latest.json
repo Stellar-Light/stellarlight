@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-20T15:18:20.931Z",
+	"generatedAt": "2026-12-27T16:07:45.219Z",
 	"gateway": "https://agents.stellar.buzz/mcp",
 	"frame": {
 		"graded": 47,
@@ -22,8 +22,8 @@
 		}
 	],
 	"demand": {
-		"checked": 0,
-		"parityHeld": 0,
+		"checked": 1,
+		"parityHeld": 1,
 		"deadends": 0,
 		"goneNow": 0
 	},

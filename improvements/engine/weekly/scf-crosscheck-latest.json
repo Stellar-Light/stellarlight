@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T15:18:21Z",
+  "generatedAt": "2026-12-27T16:07:45Z",
   "frame": {
     "scf": 565,
     "directory": 1151,
@@ -112,22 +112,22 @@
       "reason": "no submission verdict found for round(s) #41"
     },
     {
-      "slug": "canary-protocol",
-      "name": "Canary Protocol",
-      "ourRounds": [
-        "45"
-      ],
-      "url": "https://communityfund.stellar.org/project/canary-protocol-y4l",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
       "slug": "pods",
       "name": "Pods",
       "ourRounds": [
         "45"
       ],
       "url": "https://communityfund.stellar.org/project/pods-dxl",
+      "officialAwardedRounds": [],
+      "reason": "no parseable submission cards on the page \u2014 never accuse"
+    },
+    {
+      "slug": "canary-protocol",
+      "name": "Canary Protocol",
+      "ourRounds": [
+        "45"
+      ],
+      "url": "https://communityfund.stellar.org/project/canary-protocol-y4l",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
@@ -162,16 +162,6 @@
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
     {
-      "slug": "borderless-wallet",
-      "name": "Borderless Wallet",
-      "ourRounds": [
-        "46"
-      ],
-      "url": "https://communityfund.stellar.org/project/borderless-wallet-d5i",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
       "slug": "chatterpay",
       "name": "ChatterPay",
       "ourRounds": [
@@ -182,12 +172,12 @@
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
     {
-      "slug": "geekpay",
-      "name": "GeekPay",
+      "slug": "borderless-wallet",
+      "name": "Borderless Wallet",
       "ourRounds": [
         "46"
       ],
-      "url": "https://communityfund.stellar.org/project/geekpay-w02",
+      "url": "https://communityfund.stellar.org/project/borderless-wallet-d5i",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
@@ -228,16 +218,6 @@
         "46"
       ],
       "url": "https://communityfund.stellar.org/project/bullring-finance-9kz",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
-      "slug": "metrik",
-      "name": "Metrik",
-      "ourRounds": [
-        "46"
-      ],
-      "url": "https://communityfund.stellar.org/project/metrik-5fi",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
@@ -285,32 +265,12 @@
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
     {
-      "slug": "alloy",
-      "name": "Alloy",
-      "ourRounds": [
-        "46"
-      ],
-      "url": "https://communityfund.stellar.org/project/alloy-f1e",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
       "slug": "openfi",
       "name": "OpenFi",
       "ourRounds": [
         "46"
       ],
       "url": "https://communityfund.stellar.org/project/openfi-2ea",
-      "officialAwardedRounds": [],
-      "reason": "no parseable submission cards on the page \u2014 never accuse"
-    },
-    {
-      "slug": "rift",
-      "name": "Rift",
-      "ourRounds": [
-        "46"
-      ],
-      "url": "https://communityfund.stellar.org/project/rift-ylp",
       "officialAwardedRounds": [],
       "reason": "no parseable submission cards on the page \u2014 never accuse"
     },
