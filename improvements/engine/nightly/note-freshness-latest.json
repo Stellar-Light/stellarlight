@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-23T12:51:53.228Z",
+	"generatedAt": "2026-12-27T12:18:26.669Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-23 (published 2026-12-23)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-24 (published 2026-12-24)",
 			"surface": "code"
 		},
 		{
@@ -89,7 +89,7 @@
 		},
 		{
 			"probe": "note-stale:stellar-scaffold/cli:crates:stellar-scaffold-cli",
-			"note": "note (asOf 2026-09-02) cites 0.0.27; registry latest is 0.0.34 (published 2026-10-25)",
+			"note": "note (asOf 2026-09-02) cites 0.0.27; registry latest is 0.0.35 (published 2026-12-24)",
 			"surface": "code"
 		},
 		{
@@ -184,7 +184,7 @@
 		},
 		{
 			"probe": "note-stale:rahul-soshte/rs-soroban-client:crates:soroban-client",
-			"note": "note (asOf 2026-09-07) cites 0.6.0; registry latest is 0.7.1 (published 2026-11-11)",
+			"note": "note (asOf 2026-09-07) cites 0.6.0; registry latest is 0.8.0 (published 2026-12-25)",
 			"surface": "code"
 		},
 		{
@@ -395,6 +395,11 @@
 		{
 			"probe": "note-repo-gone:stellar-expert/tx-meta-effects-parser",
 			"note": "public note asOf 2026-09-14; github.com/stellar-expert/tx-meta-effects-parser is 404 — the note describes a repo that no longer exists",
+			"surface": "code"
+		},
+		{
+			"probe": "note-repo-gone:mpprouter/rozo-mpprouter",
+			"note": "public note asOf 2026-09-14; github.com/mpprouter/rozo-mpprouter is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{

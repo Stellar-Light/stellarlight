@@ -1,57 +1,57 @@
 {
-	"generatedAt": "2026-12-23T12:52:25.693Z",
-	"total": 1331,
-	"open": 126,
-	"refreshQueue": 280,
+	"generatedAt": "2026-12-27T12:18:56.543Z",
+	"total": 1361,
+	"open": 149,
+	"refreshQueue": 282,
 	"blockedUpstream": 17,
 	"lagPastGrace": {
 		"count": 11,
 		"graceDays": 20,
-		"oldestDays": 153,
+		"oldestDays": 157,
 		"probes": [
 			{
 				"id": "raven-routing:reflector-oracle-on-stellar",
-				"days": 153
+				"days": 157
 			},
 			{
 				"id": "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
-				"days": 153
+				"days": 157
 			},
 			{
 				"id": "raven-routing:how-does-the-blend-lending-pool-calculate-intere",
-				"days": 117
+				"days": 121
 			},
 			{
 				"id": "raven-routing:who-gives-out-grants-for-building-on-stellar",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:show-me-some-example-stellar-projects-i-can-copy",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:which-stellar-wallets-support-soroban-contracts",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:which-stellar-projects-had-a-smart-contract-audi",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:how-does-blend-calculate-interest-accrual",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:which-anchors-actually-implement-sep-24",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:how-much-has-the-stellar-community-fund-awarded-",
-				"days": 109
+				"days": 113
 			},
 			{
 				"id": "raven-routing:which-verticals-on-stellar-have-the-least-compet",
-				"days": 109
+				"days": 113
 			}
 		]
 	},
@@ -59,48 +59,48 @@
 		"raven-scorer": 6,
 		"raven-catalog-lag": 11
 	},
-	"closed": 908,
+	"closed": 913,
 	"verified": 7,
-	"cleared": 901,
+	"cleared": 906,
 	"clearedByReprobe": 216,
-	"clearedOnSilence": 685,
-	"closingRate": 0.17,
+	"clearedOnSilence": 690,
+	"closingRate": 0.16,
 	"silenceShare": 0.51,
 	"recurrence": {
-		"reopened": 27,
+		"reopened": 26,
 		"reopenedShareOfClosures": 0.03,
 		"regressedFromVerified": 0,
 		"recurredAfterSilence": {
 			"last30d": {
-				"newFindings": 292,
-				"recurred": 174,
-				"ratePct": 59.6
+				"newFindings": 294,
+				"recurred": 181,
+				"ratePct": 61.6
 			},
 			"lifetime": {
-				"newFindings": 1331,
-				"recurred": 639,
-				"ratePct": 48
+				"newFindings": 1361,
+				"recurred": 668,
+				"ratePct": 49.1
 			}
 		}
 	},
-	"oldestOpenDays": 154,
+	"oldestOpenDays": 158,
 	"inWave": 0,
-	"highOpen": 111,
-	"staleHighOpen": 18,
+	"highOpen": 135,
+	"staleHighOpen": 30,
 	"bySurface": [
 		{
 			"surface": "code",
-			"open": 97,
-			"total": 445
+			"open": 123,
+			"total": 472
 		},
 		{
 			"surface": "directory",
-			"open": 17,
-			"total": 398
+			"open": 16,
+			"total": 401
 		},
 		{
 			"surface": "retrieval",
-			"open": 5,
+			"open": 3,
 			"total": 352
 		},
 		{
@@ -129,29 +129,15 @@
 		{
 			"source": "raven-routing",
 			"open": 17,
-			"days": 100
+			"days": 104
 		}
 	],
 	"topOpen": [
-		{
-			"id": "golden-eval:latest-protocol-release",
-			"surface": "retrieval",
-			"source": "golden-eval",
-			"probe": "latest-protocol-release",
-			"severity": "high"
-		},
 		{
 			"id": "golden-eval:capability-custody-identity",
 			"surface": "retrieval",
 			"source": "golden-eval",
 			"probe": "capability-custody-identity",
-			"severity": "high"
-		},
-		{
-			"id": "packet-recheck:one-click-http-404",
-			"surface": "directory",
-			"source": "packet-recheck",
-			"probe": "one-click — HTTP 404",
 			"severity": "high"
 		},
 		{
@@ -187,6 +173,20 @@
 			"surface": "consumer",
 			"source": "raven-loop",
 			"probe": "latest soroban release",
+			"severity": "high"
+		},
+		{
+			"id": "gone-repos:ceciliaromao-stellar-anchor-skill",
+			"surface": "code",
+			"source": "gone-repos",
+			"probe": "ceciliaromao/stellar-anchor-skill",
+			"severity": "high"
+		},
+		{
+			"id": "gone-repos:dione-b-stellar-notify",
+			"surface": "code",
+			"source": "gone-repos",
+			"probe": "Dione-b/Stellar-Notify",
 			"severity": "high"
 		}
 	]
