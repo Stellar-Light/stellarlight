@@ -407,6 +407,7 @@ describe("every curated venue role is pinned (sls-113)", () => {
 			lumagg: "aggregator-router",
 			lifi: "aggregator-router",
 			sodax: "aggregator-router",
+			"lunar-finance": "aggregator-router",
 			swiftex: "wallet-integrated",
 			aida: "trading-ui",
 			"balanced-network": "trading-ui",

@@ -51,6 +51,23 @@ describe("unclassifiedLiveDexRows", () => {
 	});
 });
 
+describe("the rows the nightly sweep filed are classified", () => {
+	// Each entry is a Live DEX row the live search API still served with
+	// venueRole null, with the types and status it was served with.
+	const FILED: { slug: string; types: string[]; seen: string }[] = [
+		// nightly-completeness:venuerole-null-lunar-finance, served Live with
+		// types ["DEX","Bridge"] and venueRole null on 2026-12-27.
+		{ slug: "lunar-finance", types: ["DEX", "Bridge"], seen: "2026-12-27" },
+	];
+	for (const { slug, types, seen } of FILED)
+		it(`${slug} (filed ${seen}) ends in a recorded state`, () => {
+			const served = row(slug, { types, venueRole: VENUE_ROLE[slug] ?? null });
+			expect(unclassifiedLiveDexRows([served], VENUE_ROLE_UNRESOLVED)).toEqual(
+				[],
+			);
+		});
+});
+
 describe("VENUE_ROLE_UNRESOLVED", () => {
 	// Empty on 2026-11-07, when every row had a recorded state; this holds the
 	// next entry to the same shape.
