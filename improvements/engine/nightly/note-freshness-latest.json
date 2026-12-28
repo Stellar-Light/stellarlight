@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-27T12:18:26.669Z",
+	"generatedAt": "2026-12-28T15:03:38.969Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-24 (published 2026-12-24)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-28 (published 2026-12-28)",
 			"surface": "code"
 		},
 		{
@@ -395,11 +395,6 @@
 		{
 			"probe": "note-repo-gone:stellar-expert/tx-meta-effects-parser",
 			"note": "public note asOf 2026-09-14; github.com/stellar-expert/tx-meta-effects-parser is 404 — the note describes a repo that no longer exists",
-			"surface": "code"
-		},
-		{
-			"probe": "note-repo-gone:mpprouter/rozo-mpprouter",
-			"note": "public note asOf 2026-09-14; github.com/mpprouter/rozo-mpprouter is 404 — the note describes a repo that no longer exists",
 			"surface": "code"
 		},
 		{

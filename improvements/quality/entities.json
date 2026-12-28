@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-27T14:46:04.090Z",
+ "generatedAt": "2026-12-28T15:04:37.729Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
    "openFindings": 123,
-   "clearedFindings": 174,
+   "clearedFindings": 176,
    "verifiedFindings": 0
   },
   {
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 16,
-   "clearedFindings": 278,
+   "clearedFindings": 277,
    "verifiedFindings": 0
   },
   {
@@ -53,7 +53,7 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1361,
+  "total": 1362,
   "open": 149,
   "refreshQueue": 282,
   "blockedUpstream": 17,
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 158,
+   "oldestDays": 159,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -79,13 +79,13 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 906,
+  "cleared": 907,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
     "open": 413,
-    "total": 846
+    "total": 847
    },
    "instrument": {
     "open": 35,
@@ -107,16 +107,16 @@
     "open": 123,
     "refresh": 0,
     "blocked": 0,
-    "cleared": 161,
+    "cleared": 162,
     "verified": 0,
     "surface": "code"
    },
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 33,
+    "refresh": 34,
     "blocked": 0,
-    "cleared": 171,
+    "cleared": 170,
     "verified": 0,
     "surface": "directory"
    },
@@ -195,9 +195,9 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 113,
+    "refresh": 112,
     "blocked": 0,
-    "cleared": 8,
+    "cleared": 9,
     "verified": 0,
     "surface": "code"
    },
@@ -376,11 +376,11 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 32
+    "count": 28
    },
    {
     "bucket": "8–30d",
-    "count": 86
+    "count": 90
    },
    {
     "bucket": "31–60d",
@@ -392,6 +392,24 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "lightgatehq/relaygo",
+    "surface": "code",
+    "failureMode": "repo-gone",
+    "clearedAt": "2026-12-28"
+   },
+   {
+    "probe": "https://github.com/mpprouter/rozo-mpprouter",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-28"
+   },
+   {
+    "probe": "note-repo-gone:mpprouter/rozo-mpprouter",
+    "surface": "code",
+    "failureMode": "note-stale",
+    "clearedAt": "2026-12-28"
+   },
    {
     "probe": "latest-protocol-release",
     "surface": "retrieval",
@@ -405,21 +423,9 @@
     "clearedAt": "2026-12-27"
    },
    {
-    "probe": "https://raissacillero",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-27"
-   },
-   {
     "probe": "humantech",
     "surface": "directory",
     "failureMode": "status-contradicted",
-    "clearedAt": "2026-12-27"
-   },
-   {
-    "probe": "https://No",
-    "surface": "directory",
-    "failureMode": "broken-link",
     "clearedAt": "2026-12-27"
    },
    {
@@ -433,30 +439,24 @@
     "surface": "directory",
     "failureMode": "broken-link",
     "clearedAt": "2026-12-22"
-   },
-   {
-    "probe": "Effective 7 MAY 2026 SDF consolidated bug bounty single HackerOne Immunefi deprecated",
-    "surface": "consumer",
-    "failureMode": "raven-consumer-miss",
-    "clearedAt": "2026-12-21"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 294,
-     "recurred": 181,
-     "ratePct": 61.6
+     "newFindings": 289,
+     "recurred": 177,
+     "ratePct": 61.2
     },
     "lifetime": {
-     "newFindings": 1361,
-     "recurred": 668,
+     "newFindings": 1362,
+     "recurred": 669,
      "ratePct": 49.1
     }
    },
    "reopened": {
-    "count": 26,
+    "count": 28,
     "shareOfClosures": 0.03,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -464,19 +464,19 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 294,
-     "repeats": 294,
+     "newFindings": 289,
+     "repeats": 289,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1361,
-     "repeats": 1354,
+     "newFindings": 1362,
+     "repeats": 1355,
      "ratePct": 99.5
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 694,
+      "total": 695,
       "open": 329,
       "firstSeen": "2026-07-22"
      },
@@ -10337,9 +10337,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 9267,
+    "pool": 9268,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 299
+    "joined": 300
    }
   },
   "curatedShape": {
@@ -10393,11 +10393,11 @@
     },
     {
      "label": "slowing",
-     "count": 1426
+     "count": 1437
     },
     {
      "label": "active",
-     "count": 1239
+     "count": 1228
     },
     {
      "label": "unknown",
@@ -10454,7 +10454,7 @@
   },
   "withCodeDepth": 16495,
   "withNotes": 1119,
-  "withMainnet": 299,
+  "withMainnet": 300,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11533,7 +11533,7 @@
     "id": "s:gone-repos",
     "label": "gone-repos",
     "column": 0,
-    "value": 284
+    "value": 285
    },
    {
     "id": "s:link-health",
@@ -11653,13 +11653,13 @@
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 297
+    "value": 299
    },
    {
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 294
+    "value": 293
    },
    {
     "id": "f:contract",
@@ -11689,7 +11689,7 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 906
+    "value": 907
    },
    {
     "id": "o:open",
@@ -11815,7 +11815,7 @@
     "target": 27,
     "sourceId": "f:code",
     "targetId": "o:cleared",
-    "value": 174
+    "value": 176
    },
    {
     "source": 4,
@@ -11829,7 +11829,7 @@
     "target": 27,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 278
+    "value": 277
    },
    {
     "source": 9,
@@ -11885,7 +11885,7 @@
     "target": 28,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 298
+    "value": 297
    },
    {
     "source": 2,
@@ -11899,14 +11899,14 @@
     "target": 28,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 123
+    "value": 124
    },
    {
     "source": 1,
     "target": 21,
     "sourceId": "s:gone-repos",
     "targetId": "f:code",
-    "value": 284
+    "value": 285
    },
    {
     "source": 6,
@@ -11995,7 +11995,7 @@
     "missing": 380,
     "of": 450,
     "share": 84.4,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8817 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8818 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 380,
