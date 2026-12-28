@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-21T17:20:31.069Z",
+  "asOf": "2026-12-28T18:15:58.981Z",
   "source": "scripts/report-coverage-gaps.ts",
   "scf": {
     "total": 565,
@@ -112,8 +112,8 @@
     ]
   },
   "defillama": {
-    "stellarListed": 52,
-    "matched": 36,
+    "stellarListed": 51,
+    "matched": 35,
     "missing": 1,
     "belowFloor": 1
   },
