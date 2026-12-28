@@ -407,6 +407,7 @@ describe("every curated venue role is pinned (sls-113)", () => {
 			lumagg: "aggregator-router",
 			lifi: "aggregator-router",
 			sodax: "aggregator-router",
+			"lunar-finance": "aggregator-router",
 			swiftex: "wallet-integrated",
 			aida: "trading-ui",
 			"balanced-network": "trading-ui",
@@ -553,6 +554,25 @@ describe("every unclassified Live DEX row ends in one recorded state (sls-113, 2
 			venueRole: VENUE_ROLE[slug] ?? null,
 		}));
 		expect(unclassifiedLiveDexRows(after, VENUE_ROLE_UNRESOLVED)).toEqual([]);
+	});
+});
+
+describe("the Live DEX residual of 2026-12-28 ends in a recorded state (sls-113)", () => {
+	// The search API still served lunar-finance as Live, types ["DEX","Bridge"],
+	// venueRole null on 2026-12-28, so the nightly sweep (S4) filed it every
+	// night from 2026-12-19. A cross-chain router holds no liquidity of its own,
+	// so a role, not a type or status change, is what the row was missing.
+	it("lunar-finance carries a role, so the nightly guard stops filing it", () => {
+		const row = {
+			slug: "lunar-finance",
+			status: "Live",
+			types: ["DEX", "Bridge"],
+			venueRole: VENUE_ROLE["lunar-finance"] ?? null,
+		};
+		expect(unclassifiedLiveDexRows([row], VENUE_ROLE_UNRESOLVED)).toEqual([]);
+	});
+	it("and the role keeps it out of the independent-venue count", () => {
+		expect(VENUE_ROLE["lunar-finance"]).toBe("aggregator-router");
 	});
 });
 
