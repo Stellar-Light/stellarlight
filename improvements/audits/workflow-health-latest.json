@@ -1,63 +1,68 @@
 {
-	"asOf": "2026-12-21T16:16:10.267Z",
+	"asOf": "2026-12-28T17:17:38.038Z",
 	"source": "scripts/check-workflow-health.ts",
 	"checked": 112,
-	"healthy": 101,
+	"healthy": 100,
 	"broken": [
 		{
 			"file": "api-drift.yml",
 			"state": "standing-signal",
-			"why": "27 run(s) red at its declared signal step since its last green 28d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the red\")"
+			"why": "34 run(s) red at its declared signal step since its last green 35d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the red\")"
 		},
 		{
 			"file": "backfill-knowledge-notes.yml",
 			"state": "standing-signal",
-			"why": "38 run(s) red at its declared signal step since its last green 39d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Backfill (schedule = execute; dispatch = dry run unless execute)\")"
+			"why": "45 run(s) red at its declared signal step since its last green 46d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Backfill (schedule = execute; dispatch = dry run unless execute)\")"
+		},
+		{
+			"file": "engine-c-health.yml",
+			"state": "standing-signal",
+			"why": "3 run(s) red at its declared signal step since its last green 21d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail run on floor breach\")"
 		},
 		{
 			"file": "packet-stamps.yml",
 			"state": "standing-signal",
-			"why": "7 run(s) red at its declared signal step since its last green 54d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Re-check\")"
+			"why": "8 run(s) red at its declared signal step since its last green 61d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Re-check\")"
 		},
 		{
 			"file": "refresh-research-corpus.yml",
 			"state": "standing-signal",
-			"why": "26 run(s) red at its declared signal step since its last green 26d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Idempotence\")"
+			"why": "33 run(s) red at its declared signal step since its last green 33d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Idempotence\")"
 		},
 		{
 			"file": "refresh-rwa.yml",
-			"state": "failing",
-			"why": "88 failed run(s) since its last green 45d ago — it is trying and losing, not idle; dies at \"Run pnpm exec tsx scripts/refresh-rwa.ts --execute\""
+			"state": "always-red",
+			"why": "100 runs since this file was last edited, zero successes — dies at \"Run pnpm exec tsx scripts/refresh-rwa.ts --execute\", not a declared signal step (window capped at 100 runs — any older green is beyond it)"
 		},
 		{
 			"file": "refresh-token-integrations.yml",
 			"state": "failing",
-			"why": "1 failed run(s) since its last green 6d ago — it is trying and losing, not idle; dies at \"Refresh (dry run unless writing)\""
+			"why": "2 failed run(s) since its last green 13d ago — it is trying and losing, not idle; dies at \"Refresh (dry run unless writing)\""
 		},
 		{
 			"file": "sdk-facts.yml",
 			"state": "standing-signal",
-			"why": "4 run(s) red at its declared signal step since its last green 27d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Check\")"
+			"why": "5 run(s) red at its declared signal step since its last green 34d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Check\")"
 		},
 		{
 			"file": "self-audit.yml",
 			"state": "standing-signal",
-			"why": "20 run(s) red at its declared signal step since its last green 21d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail the job so the regression is visible\")"
+			"why": "27 run(s) red at its declared signal step since its last green 28d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail the job so the regression is visible\")"
 		},
 		{
 			"file": "supersession-freshness.yml",
 			"state": "standing-signal",
-			"why": "13 run(s) red at its declared signal step since its last green 97d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the check's exit code\")"
+			"why": "14 run(s) red at its declared signal step since its last green 104d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the check's exit code\")"
 		},
 		{
 			"file": "task-lane.yml",
 			"state": "standing-signal",
-			"why": "52 run(s) red at its declared signal step since its last green 94d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Verify the end state\")"
+			"why": "56 run(s) red at its declared signal step since its last green 101d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Verify the end state\")"
 		},
 		{
 			"file": "workflow-health.yml",
 			"state": "failing",
-			"why": "94 failed run(s) since its last green 96d ago — it is trying and losing, not idle; dies at \"Mirror drift (scout-mcp)\""
+			"why": "95 failed run(s) since its last green 103d ago — it is trying and losing, not idle; dies at \"Mirror drift (scout-mcp)\""
 		}
 	],
 	"rows": [
@@ -66,7 +71,7 @@
 			"name": "Aggregate feedback votes (nightly)",
 			"cron": "40 3 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T11:11:49Z",
+			"lastSuccessAt": "2026-12-28T12:26:56Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -78,10 +83,10 @@
 			"cron": "17 13 * * *",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-11-22T20:20:25Z",
-			"ageDays": 28,
+			"ageDays": 35,
 			"graceDays": 4,
-			"runs": 66,
-			"why": "27 run(s) red at its declared signal step since its last green 28d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the red\")"
+			"runs": 73,
+			"why": "34 run(s) red at its declared signal step since its last green 35d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the red\")"
 		},
 		{
 			"file": "apply-content-pass.yml",
@@ -89,10 +94,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-15T00:01:17Z",
-			"ageDays": 189,
+			"ageDays": 196,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 189d ago (manual tool — age not judged)"
+			"why": "last green 196d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "apply-status-batch.yml",
@@ -100,10 +105,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-14T22:07:42Z",
-			"ageDays": 189,
+			"ageDays": 196,
 			"graceDays": 45,
 			"runs": 4,
-			"why": "last green 189d ago (manual tool — age not judged)"
+			"why": "last green 196d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "award-import.yml",
@@ -111,10 +116,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-07T04:25:48Z",
-			"ageDays": 75,
+			"ageDays": 82,
 			"graceDays": 45,
 			"runs": 21,
-			"why": "last green 75d ago (manual tool — age not judged)"
+			"why": "last green 82d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "award-publish.yml",
@@ -122,17 +127,17 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-07T04:06:50Z",
-			"ageDays": 75,
+			"ageDays": 82,
 			"graceDays": 45,
 			"runs": 7,
-			"why": "last green 75d ago (manual tool — age not judged)"
+			"why": "last green 82d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "award-reconcile.yml",
 			"name": "award reconcile mirror",
 			"cron": "30 5 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T13:19:22Z",
+			"lastSuccessAt": "2026-12-28T14:38:32Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -144,10 +149,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-13T19:38:27Z",
-			"ageDays": 68,
+			"ageDays": 75,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 68d ago (manual tool — age not judged)"
+			"why": "last green 75d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "award-test-setup.yml",
@@ -155,10 +160,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-02T13:56:54Z",
-			"ageDays": 80,
+			"ageDays": 87,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 80d ago (manual tool — age not judged)"
+			"why": "last green 87d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "backfill-code-domains.yml",
@@ -166,10 +171,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-15T22:34:25Z",
-			"ageDays": 127,
+			"ageDays": 134,
 			"graceDays": 45,
 			"runs": 5,
-			"why": "last green 127d ago (manual tool — age not judged)"
+			"why": "last green 134d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "backfill-knowledge-notes.yml",
@@ -177,10 +182,10 @@
 			"cron": "23 3 * * *",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-11-12T11:25:05Z",
-			"ageDays": 39,
+			"ageDays": 46,
 			"graceDays": 4,
 			"runs": 100,
-			"why": "38 run(s) red at its declared signal step since its last green 39d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Backfill (schedule = execute; dispatch = dry run unless execute)\")"
+			"why": "45 run(s) red at its declared signal step since its last green 46d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Backfill (schedule = execute; dispatch = dry run unless execute)\")"
 		},
 		{
 			"file": "backfill-lifecycle.yml",
@@ -188,10 +193,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-05T17:59:48Z",
-			"ageDays": 168,
+			"ageDays": 175,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 168d ago (manual tool — age not judged)"
+			"why": "last green 175d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "backfill-project-github.yml",
@@ -199,10 +204,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-06T17:36:53Z",
-			"ageDays": 105,
+			"ageDays": 112,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 105d ago (manual tool — age not judged)"
+			"why": "last green 112d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "backfill-provenance.yml",
@@ -210,17 +215,17 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-11T22:32:16Z",
-			"ageDays": 131,
+			"ageDays": 138,
 			"graceDays": 45,
 			"runs": 8,
-			"why": "last green 131d ago (manual tool — age not judged)"
+			"why": "last green 138d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "backfill-triage-tags.yml",
 			"name": "Backfill triage tags",
 			"cron": "0 4 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T11:33:04Z",
+			"lastSuccessAt": "2026-12-28T12:50:07Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -232,42 +237,42 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-12T19:16:41Z",
-			"ageDays": 38,
+			"ageDays": 45,
 			"graceDays": 45,
 			"runs": 4,
-			"why": "last green 38d ago (manual tool — age not judged)"
+			"why": "last green 45d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "basis-from-deployment.yml",
 			"name": "Propagate deployment basis to status (manual)",
 			"cron": "30 8 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T03:52:55Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T16:04:28Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 14,
-			"why": "last green 5d ago"
+			"runs": 15,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "basis-from-onchain.yml",
 			"name": "Award onchain-activity basis (manual)",
 			"cron": "0 9 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T04:00:05Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T16:21:38Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 4,
-			"why": "last green 5d ago"
+			"runs": 5,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "basis-from-product.yml",
 			"name": "Award product-integration basis (manual)",
 			"cron": "0 10 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T04:39:18Z",
+			"lastSuccessAt": "2026-12-22T17:23:34Z",
 			"ageDays": 5,
 			"graceDays": 21,
-			"runs": 14,
+			"runs": 15,
 			"why": "last green 5d ago"
 		},
 		{
@@ -275,21 +280,21 @@
 			"name": "Award repo-activity basis (manual)",
 			"cron": "30 9 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T04:28:32Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T17:03:42Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 14,
-			"why": "last green 5d ago"
+			"runs": 15,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "build-source-locators.yml",
 			"name": "Build source locators",
 			"cron": "17 5 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T12:57:15Z",
+			"lastSuccessAt": "2026-12-28T14:14:56Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 58,
+			"runs": 65,
 			"why": "last green 0d ago"
 		},
 		{
@@ -298,20 +303,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-13T23:34:58Z",
-			"ageDays": 190,
+			"ageDays": 197,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 190d ago (manual tool — age not judged)"
+			"why": "last green 197d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "check-links.yml",
 			"name": "Curator Agent — Link health check",
 			"cron": "23 2 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T09:02:36Z",
+			"lastSuccessAt": "2026-12-28T09:53:56Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 94,
+			"runs": 95,
 			"why": "last green 0d ago"
 		},
 		{
@@ -320,17 +325,17 @@
 			"cron": "20 7 1 * *",
 			"state": "ok",
 			"lastSuccessAt": "2026-12-02T04:31:38Z",
-			"ageDays": 19,
+			"ageDays": 26,
 			"graceDays": 75,
 			"runs": 3,
-			"why": "last green 19d ago"
+			"why": "last green 26d ago"
 		},
 		{
 			"file": "consumption-guard.yml",
 			"name": "consumption-guard",
 			"cron": "23 6 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:51:22Z",
+			"lastSuccessAt": "2026-12-28T16:59:44Z",
 			"ageDays": 0,
 			"graceDays": 21,
 			"runs": 100,
@@ -341,7 +346,7 @@
 			"name": "Content freshness guard",
 			"cron": "23 13 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-20T17:50:39Z",
+			"lastSuccessAt": "2026-12-27T18:30:33Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -352,21 +357,21 @@
 			"name": "Contract gate",
 			"cron": null,
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:44:30Z",
-			"ageDays": 0,
+			"lastSuccessAt": "2026-12-22T22:14:16Z",
+			"ageDays": 5,
 			"graceDays": 45,
 			"runs": 100,
-			"why": "last green 0d ago"
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "coverage-watch.yml",
 			"name": "coverage-watch",
 			"cron": "0 8 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-15T04:08:46Z",
+			"lastSuccessAt": "2026-12-21T17:19:28Z",
 			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 5,
+			"runs": 6,
 			"why": "last green 6d ago"
 		},
 		{
@@ -375,21 +380,21 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-12-08T02:46:53Z",
-			"ageDays": 13,
+			"ageDays": 20,
 			"graceDays": 45,
 			"runs": 29,
-			"why": "last green 13d ago (manual tool — age not judged)"
+			"why": "last green 20d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "curate-projects.yml",
 			"name": "Curate projects (manual)",
 			"cron": "30 7 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-19T17:03:08Z",
-			"ageDays": 1,
+			"lastSuccessAt": "2026-12-22T15:09:32Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 86,
-			"why": "last green 1d ago"
+			"runs": 87,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "curated-builds.yml",
@@ -397,10 +402,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-07T22:02:41Z",
-			"ageDays": 43,
+			"ageDays": 50,
 			"graceDays": 45,
 			"runs": 7,
-			"why": "last green 43d ago (manual tool — age not judged)"
+			"why": "last green 50d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "db-space.yml",
@@ -408,10 +413,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-23T16:55:15Z",
-			"ageDays": 150,
+			"ageDays": 158,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 150d ago (manual tool — age not judged)"
+			"why": "last green 158d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "dedupe-repos.yml",
@@ -419,10 +424,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-12T22:10:11Z",
-			"ageDays": 38,
+			"ageDays": 45,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 38d ago (manual tool — age not judged)"
+			"why": "last green 45d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "deepwiki-calibrate.yml",
@@ -430,17 +435,17 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-31T04:05:47Z",
-			"ageDays": 112,
+			"ageDays": 119,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 112d ago (manual tool — age not judged)"
+			"why": "last green 119d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "depth-eval.yml",
 			"name": "codeDepth eval gate",
 			"cron": "41 5 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T13:27:45Z",
+			"lastSuccessAt": "2026-12-28T14:45:31Z",
 			"ageDays": 0,
 			"graceDays": 21,
 			"runs": 100,
@@ -452,39 +457,39 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-31T16:59:53Z",
-			"ageDays": 142,
+			"ageDays": 150,
 			"graceDays": 45,
 			"runs": 7,
-			"why": "last green 142d ago (manual tool — age not judged)"
+			"why": "last green 150d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "engine-c-health.yml",
 			"name": "engine-c-health",
 			"cron": "0 9 * * 0",
-			"state": "ok",
+			"state": "standing-signal",
 			"lastSuccessAt": "2026-12-06T17:39:15Z",
-			"ageDays": 14,
+			"ageDays": 21,
 			"graceDays": 21,
-			"runs": 6,
-			"why": "last green 14d ago"
+			"runs": 7,
+			"why": "3 run(s) red at its declared signal step since its last green 21d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail run on floor breach\")"
 		},
 		{
 			"file": "enrich-builder-repos.yml",
 			"name": "Index builder-owned repos",
 			"cron": "0 5 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T00:56:58Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T12:27:57Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 5,
-			"why": "last green 5d ago"
+			"runs": 6,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "enrich-builders.yml",
 			"name": "Enrich builder profiles (GitHub)",
 			"cron": "30 6 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:54:18Z",
+			"lastSuccessAt": "2026-12-28T17:02:32Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -495,11 +500,11 @@
 			"name": "Enrich on-chain metrics",
 			"cron": "0 6 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T20:04:29Z",
-			"ageDays": 4,
+			"lastSuccessAt": "2026-12-22T13:47:21Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 12,
-			"why": "last green 4d ago"
+			"runs": 13,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "enrich-partner-onchain.yml",
@@ -507,10 +512,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-20T17:18:49Z",
-			"ageDays": 153,
+			"ageDays": 160,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 153d ago (manual tool — age not judged)"
+			"why": "last green 160d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "enrich-partners.yml",
@@ -518,20 +523,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-29T21:52:29Z",
-			"ageDays": 82,
+			"ageDays": 89,
 			"graceDays": 45,
 			"runs": 16,
-			"why": "last green 82d ago (manual tool — age not judged)"
+			"why": "last green 89d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "enrich-repo-activity.yml",
 			"name": "Enrich repo activity (unenriched lane)",
 			"cron": "20 4 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T11:54:42Z",
+			"lastSuccessAt": "2026-12-28T13:15:47Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 37,
+			"runs": 44,
 			"why": "last green 0d ago"
 		},
 		{
@@ -539,10 +544,10 @@
 			"name": "Enrich repos (code-reference index)",
 			"cron": "0 8 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-15T04:12:20Z",
+			"lastSuccessAt": "2026-12-21T17:22:42Z",
 			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 9,
+			"runs": 8,
 			"why": "last green 6d ago"
 		},
 		{
@@ -550,21 +555,21 @@
 			"name": "Enrich SCF data (weekly)",
 			"cron": "40 6 * * 3",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-18T22:15:23Z",
-			"ageDays": 2,
+			"lastSuccessAt": "2026-12-23T14:15:16Z",
+			"ageDays": 5,
 			"graceDays": 21,
-			"runs": 8,
-			"why": "last green 2d ago"
+			"runs": 9,
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "enrich-tvl.yml",
 			"name": "enrich-tvl",
 			"cron": "0 5 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T12:48:41Z",
+			"lastSuccessAt": "2026-12-28T14:00:18Z",
 			"ageDays": 0,
 			"graceDays": 21,
-			"runs": 14,
+			"runs": 15,
 			"why": "last green 0d ago"
 		},
 		{
@@ -573,10 +578,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-18T20:48:32Z",
-			"ageDays": 124,
+			"ageDays": 131,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 124d ago (manual tool — age not judged)"
+			"why": "last green 131d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "fix-research-titles.yml",
@@ -584,10 +589,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-28T18:27:15Z",
-			"ageDays": 114,
+			"ageDays": 121,
 			"graceDays": 45,
 			"runs": 5,
-			"why": "last green 114d ago (manual tool — age not judged)"
+			"why": "last green 121d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "fix-scf-rounds.yml",
@@ -595,10 +600,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-01T03:20:14Z",
-			"ageDays": 111,
+			"ageDays": 118,
 			"graceDays": 45,
 			"runs": 6,
-			"why": "last green 111d ago (manual tool — age not judged)"
+			"why": "last green 118d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "fix-zenex.yml",
@@ -606,20 +611,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-14T03:00:41Z",
-			"ageDays": 190,
+			"ageDays": 197,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 190d ago (manual tool — age not judged)"
+			"why": "last green 197d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "generated-recall.yml",
 			"name": "generated-recall",
 			"cron": "0 7 * * 0",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-20T13:03:56Z",
+			"lastSuccessAt": "2026-12-27T14:15:23Z",
 			"ageDays": 1,
 			"graceDays": 21,
-			"runs": 6,
+			"runs": 7,
 			"why": "last green 1d ago"
 		},
 		{
@@ -628,10 +633,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-22T02:25:42Z",
-			"ageDays": 121,
+			"ageDays": 128,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 121d ago (manual tool — age not judged)"
+			"why": "last green 128d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "ingest-dora-evals.yml",
@@ -639,20 +644,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-19T16:02:36Z",
-			"ageDays": 185,
+			"ageDays": 192,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 185d ago (manual tool — age not judged)"
+			"why": "last green 192d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "ingest-scf-proposals.yml",
 			"name": "Ingest SCF proposals (research corpus)",
 			"cron": "20 4 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T11:51:13Z",
+			"lastSuccessAt": "2026-12-28T13:10:29Z",
 			"ageDays": 0,
 			"graceDays": 21,
-			"runs": 4,
+			"runs": 5,
 			"why": "last green 0d ago"
 		},
 		{
@@ -660,11 +665,11 @@
 			"name": "lane-autonomy",
 			"cron": "41 7 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-15T04:01:31Z",
-			"ageDays": 6,
+			"lastSuccessAt": "2026-12-21T17:11:03Z",
+			"ageDays": 7,
 			"graceDays": 21,
-			"runs": 19,
-			"why": "last green 6d ago"
+			"runs": 20,
+			"why": "last green 7d ago"
 		},
 		{
 			"file": "link-canonical-slug.yml",
@@ -672,10 +677,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-05T17:46:08Z",
-			"ageDays": 168,
+			"ageDays": 175,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 168d ago (manual tool — age not judged)"
+			"why": "last green 175d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "link-partner-projects.yml",
@@ -683,17 +688,17 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-20T17:34:17Z",
-			"ageDays": 153,
+			"ageDays": 160,
 			"graceDays": 45,
 			"runs": 5,
-			"why": "last green 153d ago (manual tool — age not judged)"
+			"why": "last green 160d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "live-canary.yml",
 			"name": "Live canary",
 			"cron": "41 * * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T09:44:19Z",
+			"lastSuccessAt": "2026-12-28T12:27:50Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -704,10 +709,10 @@
 			"name": "live-index-guards",
 			"cron": "0 6 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T13:49:08Z",
+			"lastSuccessAt": "2026-12-28T15:06:58Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 97,
+			"runs": 100,
 			"why": "last green 0d ago"
 		},
 		{
@@ -716,10 +721,10 @@
 			"cron": "0 7 1 * *",
 			"state": "ok",
 			"lastSuccessAt": "2026-12-02T04:13:27Z",
-			"ageDays": 19,
+			"ageDays": 26,
 			"graceDays": 75,
 			"runs": 4,
-			"why": "last green 19d ago"
+			"why": "last green 26d ago"
 		},
 		{
 			"file": "mark-defunct.yml",
@@ -727,10 +732,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-20T00:15:54Z",
-			"ageDays": 184,
+			"ageDays": 191,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 184d ago (manual tool — age not judged)"
+			"why": "last green 191d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "mark-inactive-projects.yml",
@@ -738,10 +743,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-15T19:48:09Z",
-			"ageDays": 96,
+			"ageDays": 103,
 			"graceDays": 45,
 			"runs": 5,
-			"why": "last green 96d ago (manual tool — age not judged)"
+			"why": "last green 103d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "migrate-research-url-host.yml",
@@ -749,31 +754,31 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-05T16:42:16Z",
-			"ageDays": 168,
+			"ageDays": 176,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 168d ago (manual tool — age not judged)"
+			"why": "last green 176d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "next-build-gate.yml",
 			"name": "Next build gate",
 			"cron": null,
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:39:08Z",
-			"ageDays": 0,
+			"lastSuccessAt": "2026-12-22T22:10:17Z",
+			"ageDays": 5,
 			"graceDays": 45,
-			"runs": 98,
-			"why": "last green 0d ago"
+			"runs": 97,
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "nightly-health.yml",
 			"name": "Nightly health (detectors → issue)",
 			"cron": "45 5 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T13:33:55Z",
+			"lastSuccessAt": "2026-12-28T14:51:57Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 38,
+			"runs": 45,
 			"why": "last green 0d ago"
 		},
 		{
@@ -781,7 +786,7 @@
 			"name": "OpenAPI lint",
 			"cron": "0 8 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-20T14:18:14Z",
+			"lastSuccessAt": "2026-12-27T15:14:26Z",
 			"ageDays": 1,
 			"graceDays": 4,
 			"runs": 100,
@@ -793,10 +798,10 @@
 			"cron": "43 7 * * 3",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-10-28T14:31:04Z",
-			"ageDays": 54,
+			"ageDays": 61,
 			"graceDays": 21,
-			"runs": 17,
-			"why": "7 run(s) red at its declared signal step since its last green 54d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Re-check\")"
+			"runs": 18,
+			"why": "8 run(s) red at its declared signal step since its last green 61d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Re-check\")"
 		},
 		{
 			"file": "partner-freshness-report.yml",
@@ -804,10 +809,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-07T17:38:28Z",
-			"ageDays": 166,
+			"ageDays": 173,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 166d ago (manual tool — age not judged)"
+			"why": "last green 173d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "patch-rozo.yml",
@@ -815,21 +820,21 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-14T00:20:04Z",
-			"ageDays": 190,
+			"ageDays": 197,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 190d ago (manual tool — age not judged)"
+			"why": "last green 197d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "pg-atlas.yml",
 			"name": "PG Atlas data upload",
 			"cron": null,
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:44:30Z",
-			"ageDays": 0,
+			"lastSuccessAt": "2026-12-22T22:14:16Z",
+			"ageDays": 5,
 			"graceDays": 45,
 			"runs": 100,
-			"why": "last green 0d ago"
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "post-deploy-eval.yml",
@@ -837,10 +842,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-12-16T19:45:20Z",
-			"ageDays": 4,
+			"ageDays": 11,
 			"graceDays": 45,
 			"runs": 83,
-			"why": "last green 4d ago (nothing under src/lib/openapi-spec.ts, src/app/api/**, src/lib/*search*, src/lib/search/**, src/lib/research-rank.ts, src/lib/confidence.ts, scripts/eval/golden-questions.json has changed since — nothing to do, not stale)"
+			"why": "last green 11d ago (nothing under src/lib/openapi-spec.ts, src/app/api/**, src/lib/*search*, src/lib/search/**, src/lib/research-rank.ts, src/lib/confidence.ts, scripts/eval/golden-questions.json has changed since — nothing to do, not stale)"
 		},
 		{
 			"file": "prune-denied-repos.yml",
@@ -848,10 +853,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-13T03:15:53Z",
-			"ageDays": 38,
+			"ageDays": 45,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 38d ago (manual tool — age not judged)"
+			"why": "last green 45d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "publish-packages.yml",
@@ -859,20 +864,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-24T20:19:47Z",
-			"ageDays": 26,
+			"ageDays": 33,
 			"graceDays": 45,
 			"runs": 7,
-			"why": "last green 26d ago (nothing under api-client/package.json, scout-mcp/package.json has changed since — nothing to do, not stale)"
+			"why": "last green 33d ago (nothing under api-client/package.json, scout-mcp/package.json has changed since — nothing to do, not stale)"
 		},
 		{
 			"file": "quality-ratchets.yml",
 			"name": "quality-ratchets",
 			"cron": "17 5 * * 1,4",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T12:57:45Z",
+			"lastSuccessAt": "2026-12-28T14:15:38Z",
 			"ageDays": 0,
 			"graceDays": 21,
-			"runs": 11,
+			"runs": 13,
 			"why": "last green 0d ago"
 		},
 		{
@@ -880,21 +885,21 @@
 			"name": "Through-Raven category battery",
 			"cron": "0 6 * * 3",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T16:29:34Z",
-			"ageDays": 4,
+			"lastSuccessAt": "2026-12-23T12:53:41Z",
+			"ageDays": 5,
 			"graceDays": 21,
-			"runs": 17,
-			"why": "last green 4d ago"
+			"runs": 18,
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "raven-eval-parity.yml",
 			"name": "raven-eval-parity",
 			"cron": "30 7 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-20T13:38:28Z",
+			"lastSuccessAt": "2026-12-27T14:43:37Z",
 			"ageDays": 1,
 			"graceDays": 4,
-			"runs": 14,
+			"runs": 21,
 			"why": "last green 1d ago"
 		},
 		{
@@ -903,10 +908,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-03T10:03:52Z",
-			"ageDays": 79,
+			"ageDays": 86,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 79d ago (manual tool — age not judged)"
+			"why": "last green 86d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "recent-api-usage.yml",
@@ -914,17 +919,17 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-18T17:02:54Z",
-			"ageDays": 185,
+			"ageDays": 193,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 185d ago (manual tool — age not judged)"
+			"why": "last green 193d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "refresh-ec-snapshot.yml",
 			"name": "Refresh Electric Capital developer snapshot",
 			"cron": "0 15 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-20T18:58:40Z",
+			"lastSuccessAt": "2026-12-27T19:21:07Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -935,10 +940,10 @@
 			"name": "Refresh oracle feeds",
 			"cron": "47 */6 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T06:26:42Z",
+			"lastSuccessAt": "2026-12-28T07:28:30Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 76,
+			"runs": 94,
 			"why": "last green 0d ago"
 		},
 		{
@@ -947,31 +952,31 @@
 			"cron": "0 6 * * *",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-11-24T18:43:21Z",
-			"ageDays": 26,
+			"ageDays": 33,
 			"graceDays": 4,
-			"runs": 27,
-			"why": "26 run(s) red at its declared signal step since its last green 26d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Idempotence\")"
+			"runs": 34,
+			"why": "33 run(s) red at its declared signal step since its last green 33d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Idempotence\")"
 		},
 		{
 			"file": "refresh-rwa.yml",
 			"name": "Refresh RWA measurements",
 			"cron": "37 */6 * * *",
-			"state": "failing",
-			"lastSuccessAt": "2026-11-06T07:19:31Z",
-			"ageDays": 45,
+			"state": "always-red",
+			"lastSuccessAt": null,
+			"ageDays": null,
 			"graceDays": 4,
 			"runs": 100,
-			"why": "88 failed run(s) since its last green 45d ago — it is trying and losing, not idle; dies at \"Run pnpm exec tsx scripts/refresh-rwa.ts --execute\""
+			"why": "100 runs since this file was last edited, zero successes — dies at \"Run pnpm exec tsx scripts/refresh-rwa.ts --execute\", not a declared signal step (window capped at 100 runs — any older green is beyond it)"
 		},
 		{
 			"file": "refresh-stablecoins.yml",
 			"name": "Refresh stablecoins",
 			"cron": "25 */6 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:46:26Z",
+			"lastSuccessAt": "2026-12-28T06:56:11Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 60,
+			"runs": 78,
 			"why": "last green 0d ago"
 		},
 		{
@@ -980,10 +985,10 @@
 			"cron": "23 4 * * 1",
 			"state": "failing",
 			"lastSuccessAt": "2026-12-14T21:01:57Z",
-			"ageDays": 6,
+			"ageDays": 13,
 			"graceDays": 21,
-			"runs": 8,
-			"why": "1 failed run(s) since its last green 6d ago — it is trying and losing, not idle; dies at \"Refresh (dry run unless writing)\""
+			"runs": 9,
+			"why": "2 failed run(s) since its last green 13d ago — it is trying and losing, not idle; dies at \"Refresh (dry run unless writing)\""
 		},
 		{
 			"file": "regrade-repos.yml",
@@ -991,20 +996,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-11-13T22:04:44Z",
-			"ageDays": 37,
+			"ageDays": 44,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 37d ago (manual tool — age not judged)"
+			"why": "last green 44d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "repo-security.yml",
 			"name": "Repo security holds",
 			"cron": "29 */6 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T05:59:56Z",
+			"lastSuccessAt": "2026-12-28T07:09:58Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 99,
+			"runs": 100,
 			"why": "last green 0d ago"
 		},
 		{
@@ -1012,7 +1017,7 @@
 			"name": "Scan repo code (signals-only)",
 			"cron": "17 */2 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:43:59Z",
+			"lastSuccessAt": "2026-12-28T06:54:13Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -1024,21 +1029,21 @@
 			"cron": "17 6 * * 1",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-11-23T18:12:16Z",
-			"ageDays": 27,
+			"ageDays": 34,
 			"graceDays": 21,
-			"runs": 7,
-			"why": "4 run(s) red at its declared signal step since its last green 27d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Check\")"
+			"runs": 8,
+			"why": "5 run(s) red at its declared signal step since its last green 34d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Check\")"
 		},
 		{
 			"file": "secret-scan.yml",
 			"name": "Secret scan",
 			"cron": null,
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:44:31Z",
-			"ageDays": 0,
+			"lastSuccessAt": "2026-12-22T22:14:16Z",
+			"ageDays": 5,
 			"graceDays": 45,
 			"runs": 100,
-			"why": "last green 0d ago"
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "seed-blog-posts.yml",
@@ -1046,10 +1051,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-14T23:41:25Z",
-			"ageDays": 128,
+			"ageDays": 135,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 128d ago (manual tool — age not judged)"
+			"why": "last green 135d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "seed-partners.yml",
@@ -1057,10 +1062,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-07-01T00:17:01Z",
-			"ageDays": 173,
+			"ageDays": 180,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 173d ago (manual tool — age not judged)"
+			"why": "last green 180d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "seed-summit-sp-winners.yml",
@@ -1068,10 +1073,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-08-29T03:29:14Z",
-			"ageDays": 114,
+			"ageDays": 121,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 114d ago (manual tool — age not judged)"
+			"why": "last green 121d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "self-audit.yml",
@@ -1079,10 +1084,10 @@
 			"cron": "0 13 * * *",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-11-29T21:14:02Z",
-			"ageDays": 21,
+			"ageDays": 28,
 			"graceDays": 4,
 			"runs": 99,
-			"why": "20 run(s) red at its declared signal step since its last green 21d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail the job so the regression is visible\")"
+			"why": "27 run(s) red at its declared signal step since its last green 28d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Fail the job so the regression is visible\")"
 		},
 		{
 			"file": "set-project-status.yml",
@@ -1090,10 +1095,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-12-12T02:04:29Z",
-			"ageDays": 9,
+			"ageDays": 16,
 			"graceDays": 45,
 			"runs": 56,
-			"why": "last green 9d ago (manual tool — age not judged)"
+			"why": "last green 16d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "set-prominence.yml",
@@ -1101,10 +1106,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-15T00:02:29Z",
-			"ageDays": 189,
+			"ageDays": 196,
 			"graceDays": 45,
 			"runs": 3,
-			"why": "last green 189d ago (manual tool — age not judged)"
+			"why": "last green 196d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "set-types.yml",
@@ -1112,20 +1117,20 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-06-15T00:33:30Z",
-			"ageDays": 189,
+			"ageDays": 196,
 			"graceDays": 45,
 			"runs": 7,
-			"why": "last green 189d ago (manual tool — age not judged)"
+			"why": "last green 196d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "snapshot-project-status.yml",
 			"name": "Project status snapshot (daily)",
 			"cron": "17 5 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T12:58:27Z",
+			"lastSuccessAt": "2026-12-28T14:16:56Z",
 			"ageDays": 0,
 			"graceDays": 4,
-			"runs": 82,
+			"runs": 89,
 			"why": "last green 0d ago"
 		},
 		{
@@ -1133,11 +1138,11 @@
 			"name": "Status recency queue",
 			"cron": "30 7 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T03:02:35Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T15:11:51Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 18,
-			"why": "last green 5d ago"
+			"runs": 19,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "supersession-freshness.yml",
@@ -1145,10 +1150,10 @@
 			"cron": "47 7 * * 2",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-09-15T12:53:59Z",
-			"ageDays": 97,
+			"ageDays": 104,
 			"graceDays": 21,
-			"runs": 14,
-			"why": "13 run(s) red at its declared signal step since its last green 97d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the check's exit code\")"
+			"runs": 15,
+			"why": "14 run(s) red at its declared signal step since its last green 104d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Propagate the check's exit code\")"
 		},
 		{
 			"file": "sync-scout-skill.yml",
@@ -1156,10 +1161,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-12-13T20:05:34Z",
-			"ageDays": 7,
+			"ageDays": 14,
 			"graceDays": 45,
 			"runs": 8,
-			"why": "last green 7d ago (nothing under public/skills/stellar-scout.md, public/skills/references/** has changed since — nothing to do, not stale)"
+			"why": "last green 14d ago (nothing under public/skills/stellar-scout.md, public/skills/references/** has changed since — nothing to do, not stale)"
 		},
 		{
 			"file": "tag-watch.yml",
@@ -1167,10 +1172,10 @@
 			"cron": "30 7 1 * *",
 			"state": "ok",
 			"lastSuccessAt": "2026-12-02T04:48:42Z",
-			"ageDays": 19,
+			"ageDays": 26,
 			"graceDays": 75,
 			"runs": 4,
-			"why": "last green 19d ago"
+			"why": "last green 26d ago"
 		},
 		{
 			"file": "tansu-anchor.yml",
@@ -1178,10 +1183,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-10-07T09:54:11Z",
-			"ageDays": 75,
+			"ageDays": 82,
 			"graceDays": 45,
 			"runs": 14,
-			"why": "last green 75d ago (manual tool — age not judged)"
+			"why": "last green 82d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "task-lane.yml",
@@ -1189,39 +1194,39 @@
 			"cron": "17 9 * * 2",
 			"state": "standing-signal",
 			"lastSuccessAt": "2026-09-18T13:36:58Z",
-			"ageDays": 94,
+			"ageDays": 101,
 			"graceDays": 21,
-			"runs": 57,
-			"why": "52 run(s) red at its declared signal step since its last green 94d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Verify the end state\")"
+			"runs": 61,
+			"why": "56 run(s) red at its declared signal step since its last green 101d ago — the lane works; what it measures has failed every run and nobody has acted (step \"Verify the end state\")"
 		},
 		{
 			"file": "tests.yml",
 			"name": "Unit tests",
 			"cron": null,
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T15:44:30Z",
-			"ageDays": 0,
+			"lastSuccessAt": "2026-12-22T22:14:16Z",
+			"ageDays": 5,
 			"graceDays": 45,
 			"runs": 100,
-			"why": "last green 0d ago"
+			"why": "last green 5d ago"
 		},
 		{
 			"file": "upgrade-basis-onchain.yml",
 			"name": "Upgrade status basis from on-chain evidence (manual)",
 			"cron": "0 9 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T03:59:57Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T16:21:06Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 13,
-			"why": "last green 5d ago"
+			"runs": 14,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "upgrade-status-basis.yml",
 			"name": "Upgrade status basis from link health",
 			"cron": "23 4 * * *",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-21T12:03:54Z",
+			"lastSuccessAt": "2026-12-28T13:28:57Z",
 			"ageDays": 0,
 			"graceDays": 4,
 			"runs": 100,
@@ -1233,10 +1238,10 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-25T21:06:44Z",
-			"ageDays": 86,
+			"ageDays": 93,
 			"graceDays": 45,
 			"runs": 2,
-			"why": "last green 86d ago (manual tool — age not judged)"
+			"why": "last green 93d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "verification-packets.yml",
@@ -1244,43 +1249,43 @@
 			"cron": null,
 			"state": "ok",
 			"lastSuccessAt": "2026-09-02T17:18:15Z",
-			"ageDays": 109,
+			"ageDays": 116,
 			"graceDays": 45,
 			"runs": 1,
-			"why": "last green 109d ago (manual tool — age not judged)"
+			"why": "last green 116d ago (manual tool — age not judged)"
 		},
 		{
 			"file": "verify-claims.yml",
 			"name": "Verify advertised claims",
 			"cron": "0 7 * * 1",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T16:46:15Z",
-			"ageDays": 4,
+			"lastSuccessAt": "2026-12-21T16:28:43Z",
+			"ageDays": 7,
 			"graceDays": 21,
 			"runs": 100,
-			"why": "last green 4d ago"
+			"why": "last green 7d ago"
 		},
 		{
 			"file": "verify-published-packages.yml",
 			"name": "Verify published packages (manual)",
 			"cron": "40 5 * * 2",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-16T01:29:47Z",
-			"ageDays": 5,
+			"lastSuccessAt": "2026-12-22T12:56:24Z",
+			"ageDays": 6,
 			"graceDays": 21,
-			"runs": 5,
-			"why": "last green 5d ago"
+			"runs": 6,
+			"why": "last green 6d ago"
 		},
 		{
 			"file": "weak-basis-liveness.yml",
 			"name": "weak-basis liveness",
 			"cron": "17 8 * * 4",
 			"state": "ok",
-			"lastSuccessAt": "2026-12-11T01:32:04Z",
-			"ageDays": 10,
+			"lastSuccessAt": "2026-12-24T15:41:33Z",
+			"ageDays": 4,
 			"graceDays": 21,
-			"runs": 15,
-			"why": "last green 10d ago"
+			"runs": 16,
+			"why": "last green 4d ago"
 		},
 		{
 			"file": "workflow-health.yml",
@@ -1288,10 +1293,10 @@
 			"cron": "41 6 * * 1",
 			"state": "failing",
 			"lastSuccessAt": "2026-09-15T18:11:12Z",
-			"ageDays": 96,
+			"ageDays": 103,
 			"graceDays": 21,
 			"runs": 96,
-			"why": "94 failed run(s) since its last green 96d ago — it is trying and losing, not idle; dies at \"Mirror drift (scout-mcp)\""
+			"why": "95 failed run(s) since its last green 103d ago — it is trying and losing, not idle; dies at \"Mirror drift (scout-mcp)\""
 		}
 	]
 }
