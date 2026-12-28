@@ -944,6 +944,15 @@
    "pr": null,
    "costUsd": 2.3654922500000004,
    "note": "pushed repair/nightly-completeness-venuerole-null-lunar-financ-20261227-1539; gh pr create failed: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)"
+  },
+  {
+   "rowId": "nightly-completeness:venuerole-null-lunar-finance",
+   "date": "2026-12-28",
+   "run": "52368402988",
+   "outcome": "error",
+   "pr": null,
+   "costUsd": 2.9129227499999994,
+   "note": "pushed repair/nightly-completeness-venuerole-null-lunar-financ-20261228-1926; gh pr create failed: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)"
   }
  ]
 }
