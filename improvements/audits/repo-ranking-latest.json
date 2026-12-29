@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-28T15:07:37.820Z",
+	"generatedAt": "2026-12-29T14:14:00.179Z",
 	"source": "scripts/check-repo-ranking.ts",
 	"rule": "Written ordering claims about repoScore, graded against the live index. An inversion is a finding for a human; a missing repo is never a pass.",
 	"tally": {
@@ -29,7 +29,7 @@
 			"higher": "blend-capital/blend-contracts",
 			"lower": "iancoleman/bip39",
 			"why": "A live lending protocol on Stellar (21 stars) over a generic mnemonic tool with 4,314 stars and no Stellar code. Popularity elsewhere is not authority here.",
-			"higherScore": 55,
+			"higherScore": 54,
 			"lowerScore": 19,
 			"verdict": "holds"
 		},
@@ -61,7 +61,7 @@
 			"higher": "fazzatti/colibri",
 			"lower": "Andy00L/x402-autopilot",
 			"why": "An unfunded, unstarred TypeScript toolkit — 95 commits in 90 days, a release the same day, tests, CI, a supported SDK pin and six knowledge notes — over a judged hackathon submission. Nobody funded colibri and it has 3 stars, which is exactly why it scored 35 while the hackathon entry scored 68. An award is a past funding decision, not evidence the code works.",
-			"higherScore": 94,
+			"higherScore": 93,
 			"lowerScore": 38,
 			"verdict": "holds"
 		},
