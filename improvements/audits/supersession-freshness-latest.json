@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-12-22T15:19:06.854Z",
+	"generatedAt": "2026-12-29T15:58:02.147Z",
 	"basis": "archived repos from the public repos API (isArchived=true), restricted to the curated pool (project-linked or repoScore >= 60), compared against REPO_SUPERSESSIONS keys",
-	"archivedTotal": 357,
-	"archivedInPool": 97,
+	"archivedTotal": 359,
+	"archivedInPool": 98,
 	"covered": 39,
 	"missing": [
 		{
@@ -222,6 +222,12 @@
 			"url": "https://github.com/idos-network/xrpl-credentials-demo"
 		},
 		{
+			"fullName": "reclaimprotocol/stellar-sdk-onchain-integration",
+			"projectSlug": "reclaim",
+			"repoScore": 19,
+			"url": "https://github.com/reclaimprotocol/stellar-sdk-onchain-integration"
+		},
+		{
 			"fullName": "alternun-development/alternun_deployer",
 			"projectSlug": "alternun",
 			"repoScore": 18,
@@ -230,7 +236,7 @@
 		{
 			"fullName": "ackrate/ackrate-protocol-contracts",
 			"projectSlug": "reapp",
-			"repoScore": 16,
+			"repoScore": 17,
 			"url": "https://github.com/ackrate/ackrate-protocol-contracts"
 		},
 		{
