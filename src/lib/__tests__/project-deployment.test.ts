@@ -363,6 +363,40 @@ describe("deriveNetworks: a positive deployment never sits beside a null network
 		).toEqual(["stellar", "evm"]);
 	});
 
+	it("a curated list that omits stellar beside a sourced deployment gains it (wowmax, helix 2026-12-29)", () => {
+		// A curated list is intended to be complete, so an absent chain is
+		// informative: ["evm"] next to a sourced mainnet claim reads as "not on
+		// Stellar" and contradicts the row's own evidence. Both rows served that
+		// pair on 2026-12-29 and were the record-completeness S5 residuals.
+		const row = {
+			slug: "wowmax",
+			supportedNetworks: ["evm"],
+			deployment: {
+				network: "mainnet",
+				basis: "onchain-activity",
+				sourceUrl:
+					"https://stellar.expert/explorer/public/contract/CBMPYAEOGQUJ3LVMFXPN3X4GVNPPEI6FVG6YC7HYBYSN26KODOLUSNPF",
+				asOf: "2026-12-16T03:05:24.268Z",
+			},
+		};
+		const served = deriveNetworks(row);
+		expect(served).toEqual({
+			supportedNetworks: ["evm", "stellar"],
+			networksBasis: "curated",
+		});
+		// The invariant this closes: a served positive claim carries no gap.
+		expect(deploymentGaps({ ...row, ...served })).toEqual([]);
+		// Curation of other chains is untouched, and an unsourced claim still
+		// proves nothing: helix's list stays ["canton"].
+		expect(
+			deriveNetworks({
+				slug: "helix",
+				supportedNetworks: ["canton"],
+				deployment: { network: "mainnet", basis: "onchain-activity" },
+			}).supportedNetworks,
+		).toEqual(["canton"]);
+	});
+
 	it("is read last: curation and the stronger bases keep their place", () => {
 		expect(
 			deriveNetworks({

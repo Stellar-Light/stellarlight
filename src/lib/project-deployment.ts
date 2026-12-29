@@ -302,16 +302,42 @@ export function pickNetworks(v: unknown): string[] | null {
  * list nothing else derives. Status is not a factor: whether the project runs
  * today is what status says. A derived list is never exhaustive, which is
  * what networksBasis tells a reader.
+ *
+ * A curated list that omits stellar beside the row's OWN positive deployment
+ * record is the one case where curation does not simply win: the spec says a
+ * curated list is intended to be complete, "so an absent chain is
+ * informative", which makes the omission read as "not on Stellar" next to a
+ * sourced mainnet or testnet claim on the same row (sls-024, the invariant
+ * S5 of check-record-completeness asserts). Two rows served that pair on
+ * 2026-12-29: wowmax (["evm"], curated 2026-07-16 as "expanding to Stellar")
+ * and helix (["canton"], curated 2026-07-09 as roadmap), each now carrying a
+ * mainnet contract published by the project's own repo. The dated on-chain
+ * evidence is the newer and the checkable fact, so stellar joins the list
+ * rather than the claim being silently contradicted. Curation of every other
+ * chain is untouched, and the list stays intended-complete, so the basis
+ * stays "curated". Only the row's own deployment counts here, not the weaker
+ * derived bases: those say nothing a curator was asked about.
  */
 export function deriveNetworks(
 	// biome-ignore lint/suspicious/noExplicitAny: payload project doc shape
 	p: any,
 ): { supportedNetworks: string[] | null; networksBasis: NetworksBasis | null } {
-	const curated = pickNetworks(p?.supportedNetworks);
-	if (curated) return { supportedNetworks: curated, networksBasis: "curated" };
-
 	const cov = p?.coverage;
 	const deployment = pickDeployment(p?.deployment, p?.slug);
+	// Same test as the "deployment" basis below: an unsourced claim is no
+	// evidence for the list.
+	const deployed = deployment.network !== "unknown" && !!deployment.sourceUrl;
+
+	const curated = pickNetworks(p?.supportedNetworks);
+	if (curated)
+		return {
+			supportedNetworks:
+				deployed && !curated.includes("stellar")
+					? [...curated, "stellar"]
+					: curated,
+			networksBasis: "curated",
+		};
+
 	const basis: NetworksBasis | null = p?.onchain?.contracts?.length
 		? "onchain-activity"
 		: typeof p?.tvlUSD === "number" && p.tvlUSD > 0
@@ -321,7 +347,7 @@ export function deriveNetworks(
 				? "anchor-coverage"
 				: p?.scf?.awarded
 					? "scf-award"
-					: deployment.network !== "unknown" && deployment.sourceUrl
+					: deployed
 						? "deployment"
 						: null;
 
