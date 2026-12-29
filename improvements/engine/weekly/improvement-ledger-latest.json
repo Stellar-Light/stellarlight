@@ -1,8 +1,8 @@
 {
-	"generatedAt": "2026-12-28T15:04:25.642Z",
-	"total": 1362,
+	"generatedAt": "2026-12-29T14:10:12.667Z",
+	"total": 1363,
 	"open": 149,
-	"refreshQueue": 282,
+	"refreshQueue": 281,
 	"blockedUpstream": 17,
 	"lagPastGrace": {
 		"count": 11,
@@ -19,39 +19,39 @@
 			},
 			{
 				"id": "raven-routing:how-does-the-blend-lending-pool-calculate-intere",
-				"days": 122
+				"days": 123
 			},
 			{
 				"id": "raven-routing:who-gives-out-grants-for-building-on-stellar",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:show-me-some-example-stellar-projects-i-can-copy",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:which-stellar-wallets-support-soroban-contracts",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:which-stellar-projects-had-a-smart-contract-audi",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:how-does-blend-calculate-interest-accrual",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:which-anchors-actually-implement-sep-24",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:how-much-has-the-stellar-community-fund-awarded-",
-				"days": 114
+				"days": 115
 			},
 			{
 				"id": "raven-routing:which-verticals-on-stellar-have-the-least-compet",
-				"days": 114
+				"days": 115
 			}
 		]
 	},
@@ -59,31 +59,31 @@
 		"raven-scorer": 6,
 		"raven-catalog-lag": 11
 	},
-	"closed": 914,
+	"closed": 916,
 	"verified": 7,
-	"cleared": 907,
+	"cleared": 909,
 	"clearedByReprobe": 216,
-	"clearedOnSilence": 691,
+	"clearedOnSilence": 693,
 	"closingRate": 0.16,
 	"silenceShare": 0.51,
 	"recurrence": {
-		"reopened": 28,
+		"reopened": 26,
 		"reopenedShareOfClosures": 0.03,
 		"regressedFromVerified": 0,
 		"recurredAfterSilence": {
 			"last30d": {
-				"newFindings": 289,
-				"recurred": 177,
-				"ratePct": 61.2
+				"newFindings": 290,
+				"recurred": 178,
+				"ratePct": 61.4
 			},
 			"lifetime": {
-				"newFindings": 1362,
-				"recurred": 669,
-				"ratePct": 49.1
+				"newFindings": 1363,
+				"recurred": 670,
+				"ratePct": 49.2
 			}
 		}
 	},
-	"oldestOpenDays": 159,
+	"oldestOpenDays": 160,
 	"inWave": 0,
 	"highOpen": 135,
 	"staleHighOpen": 30,
@@ -91,7 +91,7 @@
 		{
 			"surface": "code",
 			"open": 123,
-			"total": 473
+			"total": 474
 		},
 		{
 			"surface": "directory",
@@ -129,7 +129,7 @@
 		{
 			"source": "raven-routing",
 			"open": 17,
-			"days": 105
+			"days": 106
 		}
 	],
 	"topOpen": [

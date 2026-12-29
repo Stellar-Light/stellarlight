@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T18:04:29.483Z",
+ "generatedAt": "2026-12-29T14:10:21.109Z",
  "surfaces": [
   {
    "surface": "code",
@@ -12,7 +12,7 @@
    "surface": "directory",
    "means": "the project rows themselves, fields, types, provenance",
    "openFindings": 16,
-   "clearedFindings": 277,
+   "clearedFindings": 279,
    "verifiedFindings": 0
   },
   {
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1362,
+  "total": 1363,
   "open": 149,
-  "refreshQueue": 282,
+  "refreshQueue": 281,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -79,13 +79,13 @@
     "raven-routing:which-verticals-on-stellar-have-the-least-compet"
    ]
   },
-  "cleared": 907,
+  "cleared": 909,
   "verified": 7,
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 413,
-    "total": 847
+    "open": 412,
+    "total": 848
    },
    "instrument": {
     "open": 35,
@@ -114,9 +114,9 @@
    {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 34,
+    "refresh": 32,
     "blocked": 0,
-    "cleared": 170,
+    "cleared": 172,
     "verified": 0,
     "surface": "directory"
    },
@@ -195,7 +195,7 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 112,
+    "refresh": 113,
     "blocked": 0,
     "cleared": 9,
     "verified": 0,
@@ -393,6 +393,18 @@
   ],
   "recentlyCleared": [
    {
+    "probe": "https://raissacillero",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-29"
+   },
+   {
+    "probe": "https://No",
+    "surface": "directory",
+    "failureMode": "broken-link",
+    "clearedAt": "2026-12-29"
+   },
+   {
     "probe": "lightgatehq/relaygo",
     "surface": "code",
     "failureMode": "repo-gone",
@@ -427,36 +439,24 @@
     "surface": "directory",
     "failureMode": "status-contradicted",
     "clearedAt": "2026-12-27"
-   },
-   {
-    "probe": "security-program-consolidation",
-    "surface": "retrieval",
-    "failureMode": "golden-fail",
-    "clearedAt": "2026-12-27"
-   },
-   {
-    "probe": "https://github.com/edanteuu",
-    "surface": "directory",
-    "failureMode": "broken-link",
-    "clearedAt": "2026-12-22"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 289,
-     "recurred": 177,
-     "ratePct": 61.2
+     "newFindings": 290,
+     "recurred": 178,
+     "ratePct": 61.4
     },
     "lifetime": {
-     "newFindings": 1362,
-     "recurred": 669,
-     "ratePct": 49.1
+     "newFindings": 1363,
+     "recurred": 670,
+     "ratePct": 49.2
     }
    },
    "reopened": {
-    "count": 28,
+    "count": 26,
     "shareOfClosures": 0.03,
     "regressedFromVerified": 0,
     "note": "a lower bound — re-clearing a reopened finding wipes its reopenedAt stamp, so reopen→reclear cycles are invisible here. regressedFromVerified counts the strongest case: a fix a human asserted had landed that a detector raised again."
@@ -464,20 +464,20 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 289,
-     "repeats": 289,
+     "newFindings": 290,
+     "repeats": 290,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1362,
-     "repeats": 1355,
+     "newFindings": 1363,
+     "repeats": 1356,
      "ratePct": 99.5
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 695,
-      "open": 329,
+      "total": 696,
+      "open": 328,
       "firstSeen": "2026-07-22"
      },
      {
@@ -10257,19 +10257,19 @@
   ]
  },
  "repos": {
-  "read": 19314,
-  "population": 19314,
+  "read": 19398,
+  "population": 19398,
   "coveragePct": 100,
   "duplicateRows": 0,
   "duplicateNote": "no duplicate fullName rows",
   "frame": "Census, not a sample. Every row is enumerated from the unranked Payload listing endpoint (/api/projects, /api/repos), so search ranking cannot move these counts and no row can be excluded by being hard to retrieve.",
-  "sampled": 19314,
+  "sampled": 19398,
   "coverage": {
    "curatedIndex": {
-    "repos": 4567,
+    "repos": 4651,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 4178,
-    "depthPct": 91
+    "withCodeDepth": 4199,
+    "depthPct": 90
    },
    "tail": {
     "repos": 14747,
@@ -10277,10 +10277,10 @@
     "withCodeDepth": 12317
    },
    "knowledgeNotes": {
-    "pool": 463,
+    "pool": 465,
     "poolMeans": "curated-index rows with repoScore >= 50, the set curation actually targets",
-    "withNotes": 382,
-    "triaged": 30,
+    "withNotes": 383,
+    "triaged": 29,
     "triagedMeans": "examined by the curation pass and recorded as yielding no durable, source-citable fact (internal verdict, never served) — re-examined when the repo gains a registry package or a mainnet deployment",
     "missing": [
      "BLNT-Protocol/blnt-sdk-js",
@@ -10291,7 +10291,6 @@
      "EduNodeOrg/website",
      "Etesia-Research/etesia-portfolio-builder",
      "HelixLabsDev/helix-mongolian-spring-testnet",
-     "KeystoneHQ/keystone3-firmware",
      "LuchoLeonel/lendoor-stellar",
      "NectarLabsio/nectar",
      "Neko-Protocol/neko-backend",
@@ -10299,6 +10298,7 @@
      "Neko-Protocol/neko-web",
      "NilaDAO/nila-pwa",
      "NilaDAO/nila-soroban",
+     "Rinku-Labs/Linqfrontend",
      "SoroBuild/sorobuild-server",
      "TrustLine-id/stellar-vault-app",
      "Wadzzo2023/wadzzo",
@@ -10321,15 +10321,17 @@
      "escala-dev/collective-investment-contracts",
      "fuul-protocol/protocol-sdk-stellar",
      "lendwise-fi/lendwise",
+     "lightgatehq/relaygo",
      "lomiafrica/lomi.",
      "near/intents",
      "normalfinance/mobile",
      "rumblefishdev/xdr-corpus-evidence",
      "slimepay/stellar-anchor",
+     "stallionsassemble/stallion-backend",
+     "stallionsassemble/stallion-frontend",
      "stellar-experimental/hilbert-hollow",
      "stellar-experimental/quarterly-ascension",
      "stellar-experimental/walleterm",
-     "stellar-experimental/who-ate-gerald",
      "theahaco/soroban-sim",
      "trezor/trezor-suite",
      "troqpay/private-yield",
@@ -10339,43 +10341,43 @@
    "mainnetJoin": {
     "pool": 9268,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 300
+    "joined": 302
    }
   },
   "curatedShape": {
-   "repos": 4567,
+   "repos": 4651,
    "scoreHistogram": [
     {
      "bucket": "0–9",
-     "count": 1418
+     "count": 1484
     },
     {
      "bucket": "10–19",
-     "count": 951
+     "count": 956
     },
     {
      "bucket": "20–29",
-     "count": 807
+     "count": 810
     },
     {
      "bucket": "30–39",
-     "count": 581
+     "count": 588
     },
     {
      "bucket": "40–49",
-     "count": 347
+     "count": 348
     },
     {
      "bucket": "50–59",
-     "count": 285
+     "count": 286
     },
     {
      "bucket": "60–69",
-     "count": 103
+     "count": 106
     },
     {
      "bucket": "70–79",
-     "count": 29
+     "count": 27
     },
     {
      "bucket": "80–89",
@@ -10389,7 +10391,7 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1564
+     "count": 1568
     },
     {
      "label": "slowing",
@@ -10397,25 +10399,25 @@
     },
     {
      "label": "active",
-     "count": 1226
+     "count": 1242
     },
     {
      "label": "unknown",
-     "count": 241
+     "count": 304
     },
     {
      "label": "archived",
-     "count": 97
+     "count": 98
     }
    ],
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1636
+     "count": 1641
     },
     {
      "label": "unknown",
-     "count": 759
+     "count": 824
     },
     {
      "label": "Rust",
@@ -10423,11 +10425,11 @@
     },
     {
      "label": "JavaScript",
-     "count": 494
+     "count": 496
     },
     {
      "label": "Python",
-     "count": 179
+     "count": 189
     },
     {
      "label": "Go",
@@ -10439,11 +10441,11 @@
     },
     {
      "label": "HTML",
-     "count": 121
+     "count": 122
     },
     {
      "label": "Shell",
-     "count": 51
+     "count": 50
     },
     {
      "label": "PHP",
@@ -10452,9 +10454,9 @@
    ],
    "languageOther": 51
   },
-  "withCodeDepth": 16495,
-  "withNotes": 1119,
-  "withMainnet": 300,
+  "withCodeDepth": 16516,
+  "withNotes": 1121,
+  "withMainnet": 302,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -10522,19 +10524,6 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "fazzatti/colibri",
-    "repoScore": 94,
-    "tier": "community",
-    "source": "project-link",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": "colibri",
-    "notes": 6,
-    "codeDepth": 46,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
     "fullName": "stellar-scaffold/cli",
     "repoScore": 93,
     "tier": "community",
@@ -10545,6 +10534,19 @@
     "notes": 1,
     "codeDepth": 32,
     "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "fazzatti/colibri",
+    "repoScore": 93,
+    "tier": "community",
+    "source": "project-link",
+    "activity": "active",
+    "language": "TypeScript",
+    "projectSlug": "colibri",
+    "notes": 6,
+    "codeDepth": 46,
+    "deployable": true,
     "mainnetJoined": false
    },
    {
@@ -10595,7 +10597,7 @@
     "language": "Go",
     "projectSlug": "microvault",
     "notes": 1,
-    "codeDepth": 100,
+    "codeDepth": 88,
     "deployable": true,
     "mainnetJoined": false
    },
@@ -10678,19 +10680,6 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "stellar/js-stellar-base",
-    "repoScore": 88,
-    "tier": "quality",
-    "source": "project-link",
-    "activity": "slowing",
-    "language": "JavaScript",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 2,
-    "codeDepth": 92,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
     "fullName": "reflector-network/reflector-contract",
     "repoScore": 88,
     "tier": "quality",
@@ -10751,7 +10740,20 @@
     "language": "TypeScript",
     "projectSlug": "creit-tech",
     "notes": 1,
-    "codeDepth": 60,
+    "codeDepth": 62,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "stellar/js-stellar-base",
+    "repoScore": 87,
+    "tier": "quality",
+    "source": "project-link",
+    "activity": "slowing",
+    "language": "JavaScript",
+    "projectSlug": "stellar-development-foundation",
+    "notes": 2,
+    "codeDepth": 92,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10834,19 +10836,6 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "stellar/rs-soroban-env",
-    "repoScore": 86,
-    "tier": "quality",
-    "source": "project-link",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": "stellar-development-foundation",
-    "notes": 2,
-    "codeDepth": 52,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
     "fullName": "stellar/sep45-reference",
     "repoScore": 85,
     "tier": "community",
@@ -10869,6 +10858,19 @@
     "projectSlug": "typescript-wallet-sdk",
     "notes": 2,
     "codeDepth": 100,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "stellar/rs-soroban-env",
+    "repoScore": 85,
+    "tier": "quality",
+    "source": "project-link",
+    "activity": "active",
+    "language": "Rust",
+    "projectSlug": "stellar-development-foundation",
+    "notes": 2,
+    "codeDepth": 52,
     "deployable": false,
     "mainnetJoined": false
    },
@@ -10979,59 +10981,7 @@
   ],
   "thinnest": [
    {
-    "fullName": "DiegoPoveda01/countersign",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 96,
-    "deployable": true,
-    "mainnetJoined": true
-   },
-   {
-    "fullName": "viniciorm/trama-stellar",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 100,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Dione-b/start-kit",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "dormant",
-    "language": "JavaScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "alexanderkoh/star-key",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "C",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 46,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "sergiotechx/StellarBuilderDayMedV1",
+    "fullName": "viniciorm/trama-full-orbit",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11044,59 +10994,7 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "sergiotechx/Cash-now",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 36,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "fazzatti/rattle-soroban",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 77,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "ThaisFReis/lighthouse-store",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "GDScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 89,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "davedumto/hiy",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 56,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "delfinacorr/datarelay",
+    "fullName": "Gabrululu/Aterriza",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11109,241 +11007,7 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "vicentewolde/proof-of-run",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "JavaScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 67,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "samjay8/tessera-agent-pay",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 74,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "kingfavourjudah/soroban-clear-signing",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Python",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "devodii/pub402",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 48,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "chrlstl4n2307-ai/cellbridge-byetery",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "JavaScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 68,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "karagozemin/CODEPIN",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 39,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Chinxolini/receptum",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 74,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "vjr-joseroberto/sep57-compliance-kind-mask-minimal",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 79,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "vjr-joseroberto/sep57-forced-self-fix-minimal",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 79,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Emanuel250YT/lyzard",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 68,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "JayWebtech/stellar-wrapped",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 0,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Investorquab/Podium",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 79,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Gbangbolaoluwagbemiga/no-fake-alert",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 95,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "PugarHuda/titian",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 93,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "PugarHuda/titian-orbit",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 100,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Anekenonso/HouseRules",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 63,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "JafetCHVDev/sameday",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 84,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Caneryy/prova",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 57,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "manukyancloud/Astro-la-Vista",
+    "fullName": "theboycoder/lunch",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11356,33 +11020,7 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "midasbal/Astro-la-Vista",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 83,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "ZenRega38/lunice",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "JavaScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 39,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "Fatihmaull/tempa",
+    "fullName": "Felabs1/last-second",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11395,20 +11033,7 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "akash-mondal-1/orbitcollect",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 71,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "teethaking/Nyx",
+    "fullName": "0xdevcollins/stellar-twin",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11421,59 +11046,7 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "uuzor/aevum",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 84,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "r-json/Tingi402",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 52,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "MitziReese04/StackUp",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 91,
-    "deployable": true,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "armlynobinguar/prova",
-    "repoScore": 0,
-    "tier": "community",
-    "source": "builder-owned",
-    "activity": "active",
-    "language": "TypeScript",
-    "projectSlug": null,
-    "notes": 0,
-    "codeDepth": 59,
-    "deployable": false,
-    "mainnetJoined": false
-   },
-   {
-    "fullName": "r0bops/AI-BORA--STELLAR",
+    "fullName": "NovaCorpAI/kyp-protocol",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
@@ -11486,16 +11059,445 @@
     "mainnetJoined": false
    },
    {
-    "fullName": "Ritesh-Gupta-op/ttl_gaurd",
+    "fullName": "ALIPHATICHYD/convoy",
     "repoScore": 0,
     "tier": "community",
     "source": "builder-owned",
-    "activity": "active",
-    "language": "Rust",
+    "activity": null,
+    "language": null,
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 44,
-    "deployable": true,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "0xVida/confi-trade",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Xoulomon/commend",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "adrianvrj/ramal",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "manny-uncharted/relay-stellar",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Mackenzie-OO7/kahmo",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "emirykl/emerald",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Prashant-Mishra-12569/outlive",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "orjinameh/Pullcord",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "MikeMoulder/ceiling",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Investorquab/carepot",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "jadonamite/ekman",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "KayProject/rossby",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "fexx301/kaabo",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "InnoOkeke/verifai",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "emarc99/backed",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "PugarHuda/cabut",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Anekenonso/ArriveSafe",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "JerryIdoko/orbit-guard",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "JulioMCruz/SplitProof",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "jfacundoayala/nestra",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "soumen0818/CENTRAVA",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Fatihmaull/tyche",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "kivancbeser/stellar-agent-treasury",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "minikwave/stellar-x402-rwa-gate",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "dikikarim2004/forex-xlm",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "egekoca/PactPay",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "vantuann205/STLRemit",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "rbeyzas/sahit",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Foreveranka/Page42",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "AmitabhDey-byte/Syntra",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "Christian0121-stack/Surge",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "NotAditya01/pane-v2",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
+    "mainnetJoined": false
+   },
+   {
+    "fullName": "mryavascann/farfield",
+    "repoScore": 0,
+    "tier": "community",
+    "source": "builder-owned",
+    "activity": null,
+    "language": null,
+    "projectSlug": null,
+    "notes": 0,
+    "codeDepth": null,
+    "deployable": false,
     "mainnetJoined": false
    }
   ]
@@ -11516,7 +11518,7 @@
   {
    "area": "repo knowledge notes",
    "limit": "Curated, dated repo facts (knowledgeNotes) exist on a minority of indexed repositories.",
-   "measurement": "382 of 463 rows in the curation pool (curated index, repoScore >= 50)",
+   "measurement": "383 of 465 rows in the curation pool (curated index, repoScore >= 50)",
    "instead": "Absence of notes is absence of curation, never evidence about the repo; fall back to codeVerified and activity fields."
   }
  ],
@@ -11545,7 +11547,7 @@
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
     "column": 0,
-    "value": 121
+    "value": 122
    },
    {
     "id": "s:engine-d-demand",
@@ -11659,7 +11661,7 @@
     "id": "f:directory",
     "label": "directory",
     "column": 1,
-    "value": 293
+    "value": 295
    },
    {
     "id": "f:contract",
@@ -11689,13 +11691,13 @@
     "id": "o:cleared",
     "label": "Cleared",
     "column": 2,
-    "value": 907
+    "value": 909
    },
    {
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 448
+    "value": 447
    },
    {
     "id": "o:verified",
@@ -11829,7 +11831,7 @@
     "target": 27,
     "sourceId": "f:directory",
     "targetId": "o:cleared",
-    "value": 277
+    "value": 279
    },
    {
     "source": 9,
@@ -11878,14 +11880,14 @@
     "target": 21,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 121
+    "value": 122
    },
    {
     "source": 21,
     "target": 28,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 297
+    "value": 298
    },
    {
     "source": 2,
@@ -11899,7 +11901,7 @@
     "target": 28,
     "sourceId": "f:directory",
     "targetId": "o:open",
-    "value": 124
+    "value": 122
    },
    {
     "source": 1,
@@ -11965,8 +11967,8 @@
    {
     "entity": "repo",
     "field": "knowledgeNotes",
-    "missing": 18195,
-    "of": 19314,
+    "missing": 18277,
+    "of": 19398,
     "share": 94.2,
     "whyItMatters": "Curated dated facts are what let an agent cite a repo claim. Without them only raw scan fields are available.",
     "closedBy": "The repo-intel enrich pass, which writes dated notes with sources.",
@@ -11976,9 +11978,7 @@
     "exampleTruncated": true,
     "examples": [
      "luanlabs/fluxity-interface",
-     "trezor/trezor-suite",
      "SoroWill/sorowill-sdk",
-     "WalletConnect/walletconnect-monorepo",
      "alchemyplatform/rundler",
      "stellar-experimental/walleterm",
      "WritzProtocol/writz",
@@ -11986,19 +11986,21 @@
      "Vellar-Wallet/vellar-sdk",
      "ravendevteam/alternet",
      "hyperledger-cacti/cacti",
-     "CosmosPay/CosmosJS_SDK"
+     "CosmosPay/CosmosJS_SDK",
+     "AbdulmalikAlayande/sorokeep",
+     "NilaDAO/nila-pwa"
     ]
    },
    {
     "entity": "repo",
     "field": "mainnet contract join",
-    "missing": 380,
-    "of": 450,
-    "share": 84.4,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8818 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "missing": 377,
+    "of": 449,
+    "share": 84,
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8819 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
-    "examplePoolSize": 380,
+    "examplePoolSize": 377,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
@@ -12056,28 +12058,28 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2819,
-    "of": 19314,
-    "share": 14.6,
+    "missing": 2882,
+    "of": 19398,
+    "share": 14.9,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2819,
+    "examplePoolSize": 2882,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
-     "sergiotechx/StellarBuilderDayMedV1",
-     "delfinacorr/datarelay",
-     "manukyancloud/Astro-la-Vista",
-     "Fatihmaull/tempa",
-     "teethaking/Nyx",
-     "r0bops/AI-BORA--STELLAR",
-     "RTavera3/StackUp",
-     "abeluciano/aegis",
-     "busrauflaz/tilscan",
-     "Alouzious/stellar-project",
-     "tamaraortega/be-energy",
-     "tamaraortega/samehere"
+     "viniciorm/trama-full-orbit",
+     "Gabrululu/Aterriza",
+     "theboycoder/lunch",
+     "Felabs1/last-second",
+     "0xdevcollins/stellar-twin",
+     "NovaCorpAI/kyp-protocol",
+     "ALIPHATICHYD/convoy",
+     "0xVida/confi-trade",
+     "Xoulomon/commend",
+     "adrianvrj/ramal",
+     "manny-uncharted/relay-stellar",
+     "Mackenzie-OO7/kahmo"
     ]
    },
    {

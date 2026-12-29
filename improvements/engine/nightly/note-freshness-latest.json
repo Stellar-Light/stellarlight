@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-28T15:03:38.969Z",
+	"generatedAt": "2026-12-29T14:09:40.251Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -44,7 +44,7 @@
 		},
 		{
 			"probe": "note-stale:soneso/stellar-php-sdk:packagist:soneso/stellar-php-sdk",
-			"note": "note (asOf 2026-09-02) cites 1.13.0; registry latest is 1.20.0 (published 2026-12-10)",
+			"note": "note (asOf 2026-09-02) cites 1.13.0; registry latest is 1.21.0 (published 2026-12-29)",
 			"surface": "code"
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-28 (published 2026-12-28)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-29 (published 2026-12-29)",
 			"surface": "code"
 		},
 		{
@@ -174,7 +174,7 @@
 		},
 		{
 			"probe": "note-stale:stellar/stellar-disbursement-platform-frontend:docker:stellar/stellar-disbursement-platform-frontend",
-			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-12-09 (published 2026-12-09)",
+			"note": "note (asOf 2026-09-04) cites 2026-09-04; registry latest is 2026-12-29 (published 2026-12-29)",
 			"surface": "code"
 		},
 		{
@@ -248,6 +248,11 @@
 			"surface": "code"
 		},
 		{
+			"probe": "note-stale:Smart-Treasury-Account-STA/sdk:npm:sta-sdk",
+			"note": "note (asOf 2026-09-14) cites 0.2.1; registry latest is 0.2.2 (published 2026-12-28)",
+			"surface": "code"
+		},
+		{
 			"probe": "note-stale:Fundable-Protocol/fundable-sdk:npm:@fundable/sdk",
 			"note": "note (asOf 2026-09-14) cites 0.2.3; registry latest is 0.3.0 (published 2026-09-24)",
 			"surface": "code"
@@ -289,7 +294,7 @@
 		},
 		{
 			"probe": "note-stale:stellar-expert/contract-wasm-interface-parser:npm:@stellar-expert/contract-wasm-interface-parser",
-			"note": "note (asOf 2026-09-14) cites 6.0.1; registry latest is 6.2.0 (published 2026-11-03)",
+			"note": "note (asOf 2026-09-14) cites 6.0.1; registry latest is 6.3.0 (published 2026-12-29)",
 			"surface": "code"
 		},
 		{
