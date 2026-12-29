@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T14:10:21.109Z",
+ "generatedAt": "2026-12-29T15:57:09.648Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 159,
+   "oldestDays": 160,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -10395,11 +10395,11 @@
     },
     {
      "label": "slowing",
-     "count": 1439
+     "count": 1441
     },
     {
      "label": "active",
-     "count": 1242
+     "count": 1240
     },
     {
      "label": "unknown",

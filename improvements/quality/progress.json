@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T18:04:29.916Z",
+ "generatedAt": "2026-12-29T15:57:10.167Z",
  "source": "QUALITY.md",
  "note": "Phase state is derived from QUALITY.md's own phase list, a phase cannot be marked done here without being done there. 'In progress' and 'not started' render as plainly as 'done'.",
  "phases": [
@@ -75,9 +75,9 @@
    "bar": "the curated-pool note floor, examined or noted",
    "origin": 0,
    "current": 412,
-   "target": 463,
+   "target": 465,
    "unit": "curated-pool repos",
-   "pct": 0.8898488120950324,
+   "pct": 0.886021505376344,
    "note": "Counts a repo examined and recorded as yielding no durable public fact — a judged repo is not a gap."
   }
  },
