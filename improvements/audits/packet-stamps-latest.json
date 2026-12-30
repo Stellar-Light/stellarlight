@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-23T15:13:52.434Z",
+	"generatedAt": "2026-12-30T15:34:55.589Z",
 	"source": "scripts/check-packet-stamps.ts",
 	"rule": "Each human-verified packet stamp is re-fetched at its own deciding sourceUrl. A contradiction is a finding for a human, never an auto-flip; a page we could not read is never a contradiction.",
 	"tally": {
@@ -17,7 +17,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 3762 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:40.550Z"
+			"checkedAt": "2026-12-30T15:34:44.837Z"
 		},
 		{
 			"slug": "afriex",
@@ -25,8 +25,8 @@
 			"sourceUrl": "https://apps.apple.com/us/app/afriex-money-transfer/id1492022568",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-12-21 (2d ago) — \"‎Afriex - Money transfer App - App Store\"",
-			"checkedAt": "2026-12-23T15:13:36.467Z"
+			"reason": "store release 2026-12-21 (9d ago) — \"‎Afriex - Money transfer App - App Store\"",
+			"checkedAt": "2026-12-30T15:34:40.942Z"
 		},
 		{
 			"slug": "albedo",
@@ -35,7 +35,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"Albedo\"",
-			"checkedAt": "2026-12-23T15:13:46.307Z"
+			"checkedAt": "2026-12-30T15:34:50.134Z"
 		},
 		{
 			"slug": "alchemy",
@@ -44,7 +44,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "JSON-RPC getHealth: healthy",
-			"checkedAt": "2026-12-23T15:13:34.764Z"
+			"checkedAt": "2026-12-30T15:34:39.522Z"
 		},
 		{
 			"slug": "allbridge",
@@ -53,7 +53,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2859 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:38.570Z"
+			"checkedAt": "2026-12-30T15:34:42.982Z"
 		},
 		{
 			"slug": "alterscope",
@@ -62,7 +62,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"ALTERSCOPE\"",
-			"checkedAt": "2026-12-23T15:13:37.966Z"
+			"checkedAt": "2026-12-30T15:34:42.344Z"
 		},
 		{
 			"slug": "ankr",
@@ -71,7 +71,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "JSON-RPC getHealth: healthy",
-			"checkedAt": "2026-12-23T15:13:33.304Z"
+			"checkedAt": "2026-12-30T15:34:38.088Z"
 		},
 		{
 			"slug": "basement",
@@ -80,7 +80,7 @@
 			"httpStatus": 200,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "redirects off-site (basement.dev → tryelliot.app); another site answering is evidence neither way, a rebrand and a hijack look the same",
-			"checkedAt": "2026-12-23T15:13:40.638Z"
+			"checkedAt": "2026-12-30T15:34:45.044Z"
 		},
 		{
 			"slug": "beans",
@@ -89,7 +89,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 81249 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:50.672Z"
+			"checkedAt": "2026-12-30T15:34:53.855Z"
 		},
 		{
 			"slug": "bitget-wallet",
@@ -97,8 +97,8 @@
 			"sourceUrl": "https://web3.bitget.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 4847 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:51.676Z"
+			"reason": "200, 4802 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:54.983Z"
 		},
 		{
 			"slug": "bitso",
@@ -107,7 +107,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 6216 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:46.262Z"
+			"checkedAt": "2026-12-30T15:34:50.021Z"
 		},
 		{
 			"slug": "blindpay",
@@ -115,8 +115,8 @@
 			"sourceUrl": "https://blindpay.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 6576 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:41.787Z"
+			"reason": "200, 6616 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:46.008Z"
 		},
 		{
 			"slug": "chainsatlas",
@@ -125,7 +125,7 @@
 			"httpStatus": 404,
 			"verdict": "HOLDS",
 			"reason": "HTTP 404",
-			"checkedAt": "2026-12-23T15:13:40.494Z"
+			"checkedAt": "2026-12-30T15:34:44.996Z"
 		},
 		{
 			"slug": "chipper",
@@ -133,8 +133,8 @@
 			"sourceUrl": "https://apps.apple.com/us/app/chipper-cash/id1353631552",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-12-16 (7d ago) — \"‎Chipper Cash App - App Store\"",
-			"checkedAt": "2026-12-23T15:13:38.836Z"
+			"reason": "store release 2026-12-16 (14d ago) — \"‎Chipper Cash App - App Store\"",
+			"checkedAt": "2026-12-30T15:34:43.185Z"
 		},
 		{
 			"slug": "code4rena",
@@ -143,7 +143,7 @@
 			"httpStatus": 200,
 			"verdict": "REVIVED",
 			"reason": "serves 200 with 1906 chars and no wind-down marker — re-grade by hand",
-			"checkedAt": "2026-12-23T15:13:42.532Z"
+			"checkedAt": "2026-12-30T15:34:46.673Z"
 		},
 		{
 			"slug": "dfns",
@@ -152,7 +152,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 18746 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:47.340Z"
+			"checkedAt": "2026-12-30T15:34:51.481Z"
 		},
 		{
 			"slug": "didstellar",
@@ -161,7 +161,7 @@
 			"httpStatus": 404,
 			"verdict": "HOLDS",
 			"reason": "HTTP 404",
-			"checkedAt": "2026-12-23T15:13:33.021Z"
+			"checkedAt": "2026-12-30T15:34:37.971Z"
 		},
 		{
 			"slug": "every-finance",
@@ -170,7 +170,7 @@
 			"httpStatus": 403,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "HTTP 403 — refused this probe, not judged (a 401/405 on a GET is an endpoint's method or auth policy, not a product state)",
-			"checkedAt": "2026-12-23T15:13:32.376Z"
+			"checkedAt": "2026-12-30T15:34:37.219Z"
 		},
 		{
 			"slug": "felix-pago",
@@ -178,8 +178,8 @@
 			"sourceUrl": "https://apps.apple.com/us/app/f%C3%A9lix-pago-env%C3%ADos-de-dinero/id6756128226",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-12-21 (2d ago) — \"‎Félix Pago - Envíos de dinero App - App Store\"",
-			"checkedAt": "2026-12-23T15:13:36.464Z"
+			"reason": "store release 2026-12-21 (9d ago) — \"‎Félix Pago - Envíos de dinero App - App Store\"",
+			"checkedAt": "2026-12-30T15:34:40.958Z"
 		},
 		{
 			"slug": "flutterwave",
@@ -188,7 +188,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 6299 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:39.791Z"
+			"checkedAt": "2026-12-30T15:34:44.274Z"
 		},
 		{
 			"slug": "fonbnk",
@@ -197,7 +197,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"Fonbnk Pay Widget\"",
-			"checkedAt": "2026-12-23T15:13:38.529Z"
+			"checkedAt": "2026-12-30T15:34:42.906Z"
 		},
 		{
 			"slug": "fordefi",
@@ -206,7 +206,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 13200 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:52.427Z"
+			"checkedAt": "2026-12-30T15:34:55.583Z"
 		},
 		{
 			"slug": "gatewayfm",
@@ -215,7 +215,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 10544 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:49.298Z"
+			"checkedAt": "2026-12-30T15:34:52.875Z"
 		},
 		{
 			"slug": "giveth",
@@ -224,7 +224,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 326 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:42.696Z"
+			"checkedAt": "2026-12-30T15:34:47.120Z"
 		},
 		{
 			"slug": "hubble",
@@ -233,7 +233,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 3618 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:44.990Z"
+			"checkedAt": "2026-12-30T15:34:48.939Z"
 		},
 		{
 			"slug": "idos",
@@ -242,7 +242,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 6824 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:45.636Z"
+			"checkedAt": "2026-12-30T15:34:49.439Z"
 		},
 		{
 			"slug": "java-stellar-sdk",
@@ -251,7 +251,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5538 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:48.804Z"
+			"checkedAt": "2026-12-30T15:34:52.343Z"
 		},
 		{
 			"slug": "kale",
@@ -260,7 +260,7 @@
 			"httpStatus": 402,
 			"verdict": "CONTRADICTED",
 			"reason": "HTTP 402",
-			"checkedAt": "2026-12-23T15:13:37.326Z"
+			"checkedAt": "2026-12-30T15:34:41.913Z"
 		},
 		{
 			"slug": "keystone",
@@ -269,7 +269,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 16224 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:43.100Z"
+			"checkedAt": "2026-12-30T15:34:47.165Z"
 		},
 		{
 			"slug": "klever",
@@ -278,7 +278,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 6731 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:52.365Z"
+			"checkedAt": "2026-12-30T15:34:55.508Z"
 		},
 		{
 			"slug": "ledger",
@@ -287,7 +287,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 15980 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:51.359Z"
+			"checkedAt": "2026-12-30T15:34:54.700Z"
 		},
 		{
 			"slug": "lemon",
@@ -295,8 +295,8 @@
 			"sourceUrl": "https://apps.apple.com/ar/app/lemon-billetera-virtual/id1499421511",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-12-17 (6d ago) — \"‎App Lemon - Billetera virtual - App Store\"",
-			"checkedAt": "2026-12-23T15:13:37.341Z"
+			"reason": "store release 2026-12-17 (13d ago) — \"‎App Lemon - Billetera virtual - App Store\"",
+			"checkedAt": "2026-12-30T15:34:41.866Z"
 		},
 		{
 			"slug": "lightsail-network-quasar",
@@ -305,7 +305,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "JSON-RPC getHealth: healthy",
-			"checkedAt": "2026-12-23T15:13:33.869Z"
+			"checkedAt": "2026-12-30T15:34:38.700Z"
 		},
 		{
 			"slug": "moneygram",
@@ -314,7 +314,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 10344 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:45.613Z"
+			"checkedAt": "2026-12-30T15:34:49.465Z"
 		},
 		{
 			"slug": "muwp",
@@ -323,7 +323,7 @@
 			"httpStatus": 451,
 			"verdict": "HOLDS",
 			"reason": "HTTP 451",
-			"checkedAt": "2026-12-23T15:13:32.137Z"
+			"checkedAt": "2026-12-30T15:34:37.165Z"
 		},
 		{
 			"slug": "neovestor",
@@ -332,7 +332,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "fold says \"waitlist\" — consistent with Development",
-			"checkedAt": "2026-12-23T15:13:31.878Z"
+			"checkedAt": "2026-12-30T15:34:36.970Z"
 		},
 		{
 			"slug": "nodies",
@@ -341,7 +341,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4253 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:46.742Z"
+			"checkedAt": "2026-12-30T15:34:50.491Z"
 		},
 		{
 			"slug": "nownodes",
@@ -349,8 +349,8 @@
 			"sourceUrl": "https://nownodes.io/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 6703 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:49.216Z"
+			"reason": "200, 6693 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:52.715Z"
 		},
 		{
 			"slug": "obsrvr",
@@ -359,7 +359,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"Obsrvr — Structured data infrastructure for Stellar and Soroban\"",
-			"checkedAt": "2026-12-23T15:13:47.578Z"
+			"checkedAt": "2026-12-30T15:34:51.355Z"
 		},
 		{
 			"slug": "onekey",
@@ -367,8 +367,8 @@
 			"sourceUrl": "https://onekey.so/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 5012 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:39.771Z"
+			"reason": "200, 4895 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:44.069Z"
 		},
 		{
 			"slug": "onfinality",
@@ -376,8 +376,8 @@
 			"sourceUrl": "https://onfinality.io/en/networks/stellar",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 6239 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:51.319Z"
+			"reason": "200, 6265 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:54.546Z"
 		},
 		{
 			"slug": "ottersec",
@@ -386,7 +386,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5538 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:42.521Z"
+			"checkedAt": "2026-12-30T15:34:46.695Z"
 		},
 		{
 			"slug": "polaris-lend",
@@ -394,8 +394,8 @@
 			"sourceUrl": "https://jetprotocol.io/lander",
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
-			"reason": "fetch failed: ECONNRESET: Client network socket disconnected before secure TLS connection was established",
-			"checkedAt": "2026-12-23T15:13:31.817Z"
+			"reason": "fetch failed: ECONNRESET: read ECONNRESET",
+			"checkedAt": "2026-12-30T15:34:36.945Z"
 		},
 		{
 			"slug": "public-node",
@@ -404,7 +404,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 4197 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:34.788Z"
+			"checkedAt": "2026-12-30T15:34:39.523Z"
 		},
 		{
 			"slug": "python-stellar-sdk",
@@ -413,7 +413,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 7302 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:45.434Z"
+			"checkedAt": "2026-12-30T15:34:49.314Z"
 		},
 		{
 			"slug": "quicknode",
@@ -421,8 +421,8 @@
 			"sourceUrl": "https://status.quicknode.com/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 66417 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:34.832Z"
+			"reason": "200, 45967 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:39.634Z"
 		},
 		{
 			"slug": "rabet",
@@ -431,7 +431,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 3568 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:47.960Z"
+			"checkedAt": "2026-12-30T15:34:51.535Z"
 		},
 		{
 			"slug": "rango",
@@ -439,8 +439,8 @@
 			"sourceUrl": "https://rango.exchange/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 5671 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:44.394Z"
+			"reason": "200, 5829 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:48.412Z"
 		},
 		{
 			"slug": "rarible",
@@ -448,8 +448,8 @@
 			"sourceUrl": "https://rarible.com/all",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 3847 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:44.247Z"
+			"reason": "200, 3789 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:48.281Z"
 		},
 		{
 			"slug": "redswan",
@@ -458,7 +458,7 @@
 			"httpStatus": null,
 			"verdict": "COULD-NOT-CHECK",
 			"reason": "fetch failed: ENOTFOUND: getaddrinfo ENOTFOUND app.redswan.io: the name exists publicly; the lookup failed on this runner only",
-			"checkedAt": "2026-12-23T15:13:37.369Z"
+			"checkedAt": "2026-12-30T15:34:41.717Z"
 		},
 		{
 			"slug": "ripio",
@@ -467,7 +467,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 17572 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:39.555Z"
+			"checkedAt": "2026-12-30T15:34:43.886Z"
 		},
 		{
 			"slug": "rozo",
@@ -476,7 +476,7 @@
 			"httpStatus": 200,
 			"verdict": "CONTRADICTED",
 			"reason": "fold says \"coming soon\"",
-			"checkedAt": "2026-12-23T15:13:39.661Z"
+			"checkedAt": "2026-12-30T15:34:43.968Z"
 		},
 		{
 			"slug": "runtime-verification",
@@ -485,7 +485,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5148 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:43.784Z"
+			"checkedAt": "2026-12-30T15:34:47.741Z"
 		},
 		{
 			"slug": "soundness",
@@ -494,7 +494,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "still says \"winding down\"",
-			"checkedAt": "2026-12-23T15:13:44.292Z"
+			"checkedAt": "2026-12-30T15:34:48.353Z"
 		},
 		{
 			"slug": "spacewalk",
@@ -503,7 +503,7 @@
 			"httpStatus": 404,
 			"verdict": "CONTRADICTED",
 			"reason": "HTTP 404",
-			"checkedAt": "2026-12-23T15:13:38.943Z"
+			"checkedAt": "2026-12-30T15:34:43.286Z"
 		},
 		{
 			"slug": "stellar-disbursement-platform-sdp",
@@ -512,7 +512,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 10162 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:50.092Z"
+			"checkedAt": "2026-12-30T15:34:53.584Z"
 		},
 		{
 			"slug": "stellar-quickstart",
@@ -521,7 +521,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 30114 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:47.789Z"
+			"checkedAt": "2026-12-30T15:34:51.391Z"
 		},
 		{
 			"slug": "stellarbroker",
@@ -530,7 +530,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "body is client-rendered, but the served head names the product: \"StellarBroker - Multi-source liquidity swap router for Stellar, provid\"",
-			"checkedAt": "2026-12-23T15:13:48.681Z"
+			"checkedAt": "2026-12-30T15:34:52.382Z"
 		},
 		{
 			"slug": "streamingfast",
@@ -539,7 +539,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 2702 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:50.048Z"
+			"checkedAt": "2026-12-30T15:34:53.587Z"
 		},
 		{
 			"slug": "transfermole",
@@ -548,7 +548,7 @@
 			"httpStatus": 404,
 			"verdict": "HOLDS",
 			"reason": "HTTP 404",
-			"checkedAt": "2026-12-23T15:13:33.021Z"
+			"checkedAt": "2026-12-30T15:34:37.903Z"
 		},
 		{
 			"slug": "trezor",
@@ -556,8 +556,8 @@
 			"sourceUrl": "https://trezor.io/",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "200, 8859 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:51.423Z"
+			"reason": "200, 8857 chars, no markers",
+			"checkedAt": "2026-12-30T15:34:54.704Z"
 		},
 		{
 			"slug": "typescript-wallet-sdk",
@@ -566,7 +566,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5001 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:50.548Z"
+			"checkedAt": "2026-12-30T15:34:54.015Z"
 		},
 		{
 			"slug": "validation-cloud",
@@ -575,7 +575,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 6597 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:46.497Z"
+			"checkedAt": "2026-12-30T15:34:50.283Z"
 		},
 		{
 			"slug": "walletconnect",
@@ -584,7 +584,7 @@
 			"httpStatus": 200,
 			"verdict": "HOLDS",
 			"reason": "200, 5644 chars, no markers",
-			"checkedAt": "2026-12-23T15:13:35.281Z"
+			"checkedAt": "2026-12-30T15:34:39.966Z"
 		},
 		{
 			"slug": "wave",
@@ -592,8 +592,8 @@
 			"sourceUrl": "https://apps.apple.com/us/app/wave-mobile-money/id1523884528",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-12-09 (14d ago) — \"‎Wave - Mobile Money App - App Store\"",
-			"checkedAt": "2026-12-23T15:13:36.496Z"
+			"reason": "store release 2026-12-09 (21d ago) — \"‎Wave - Mobile Money App - App Store\"",
+			"checkedAt": "2026-12-30T15:34:41.039Z"
 		},
 		{
 			"slug": "wirex-pay",
@@ -601,8 +601,8 @@
 			"sourceUrl": "https://apps.apple.com/us/app/wirex-one/id6762381032",
 			"httpStatus": 200,
 			"verdict": "HOLDS",
-			"reason": "store release 2026-11-19 (34d ago) — \"‎Wirex One App - App Store\"",
-			"checkedAt": "2026-12-23T15:13:36.506Z"
+			"reason": "store release 2026-11-19 (41d ago) — \"‎Wirex One App - App Store\"",
+			"checkedAt": "2026-12-30T15:34:40.967Z"
 		}
 	]
 }
