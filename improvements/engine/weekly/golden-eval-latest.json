@@ -117,7 +117,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8283331394195557,
+      "topScore": 0.8279436826705933,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -135,7 +135,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8239376544952393,
+      "topScore": 0.8239288330078125,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -171,7 +171,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8310980796813965,
+      "topScore": 0.8308069705963135,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -243,7 +243,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.8266752362251282,
+      "topScore": 0.8268011212348938,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -333,7 +333,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7690494060516357,
+      "topScore": 0.7691511511802673,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": null,
@@ -711,7 +711,7 @@
       "matched": true,
       "missingRegexes": [],
       "forbiddenHits": [],
-      "topScore": 0.7373288869857788,
+      "topScore": 0.7380453944206238,
       "urlOk": null,
       "scoreOk": null,
       "top1Ok": true,
@@ -960,5 +960,5 @@
       "sample": "Publish events from a smart contract"
     }
   ],
-  "generatedAt": "2026-12-29T14:02:57Z"
+  "generatedAt": "2026-12-30T13:15:27Z"
 }

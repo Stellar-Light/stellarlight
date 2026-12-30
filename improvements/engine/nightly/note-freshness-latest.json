@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-29T14:09:40.251Z",
+	"generatedAt": "2026-12-30T13:21:54.971Z",
 	"detector": "note-freshness",
 	"failures": [
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			"probe": "note-stale:keybase/client:docker:keybaseio/client",
-			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-29 (published 2026-12-29)",
+			"note": "note (asOf 2026-09-02) cites 2026-06-05; registry latest is 2026-12-30 (published 2026-12-30)",
 			"surface": "code"
 		},
 		{
@@ -144,7 +144,7 @@
 		},
 		{
 			"probe": "note-stale:allbridge-io/allbridge-core-js-sdk:npm:@allbridge/bridge-core-sdk",
-			"note": "note (asOf 2026-09-13) cites 3.35.0; registry latest is 3.40.0 (published 2026-11-25)",
+			"note": "note (asOf 2026-09-13) cites 3.35.0; registry latest is 3.41.0 (published 2026-12-30)",
 			"surface": "code"
 		},
 		{
@@ -420,6 +420,11 @@
 		{
 			"probe": "note-predates-archival:MetaMask/snap-stellar-wallet",
 			"note": "public note asOf 2026-09-14; repo archived 2026-10-09 — the note describes a live repo",
+			"surface": "code"
+		},
+		{
+			"probe": "note-predates-archival:pendulum-chain/spacewalk",
+			"note": "public note asOf 2026-09-14; repo archived 2026-12-30 — the note describes a live repo",
 			"surface": "code"
 		},
 		{
