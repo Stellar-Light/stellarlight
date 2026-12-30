@@ -6565,7 +6565,17 @@ export const SUPPORTED_NETWORKS: Record<string, string[]> = {
 	// wowmax once the first four cleared: preempting every remaining Live
 	// Bridge-typed row with empty networks in one pass (full type=Bridge sweep,
 	// not the window).
-	wowmax: ["evm"], // wowmax.exchange: multi-chain EVM DEX/bridge aggregator; its own description says "EXPANDING to Stellar": stellar deliberately NOT asserted until the deployment is live
+	// 2026-12-30: the condition this entry set in 2026-07-16 ("not until the
+	// deployment is live") is met, so stellar joins the list. wowmax-exchange's
+	// own repo publishes public/mainnet.contracts.json (read 2026-12-30:
+	// "network": "mainnet", passphrase "Public Global Stellar Network ;
+	// September 2015") naming executor CBMPYAEOGQUJ3LVMFXPN3X4GVNPPEI6FVG6YC7HYBYSN26KODOLUSNPF,
+	// the same contract the hand-verified join in src/data/onchain-contracts.ts
+	// carries and the same one the row's deployment fact cites (network
+	// mainnet, basis onchain-activity, asOf 2026-12-16). Until this edit the
+	// row served a mainnet Stellar deployment beside a curated list saying it
+	// runs on evm only (nightly-completeness, 2026-12-19 to 2026-12-30).
+	wowmax: ["stellar", "evm"], // wowmax.exchange: multi-chain EVM DEX/bridge aggregator, live on Stellar mainnet
 	usher: ["stellar"], // usher.so: "Enhancing Stellar's Anchors with the T Node": Stellar-native anchor infrastructure
 	"soroban-polygon-interop": ["stellar", "evm"], // EEA crosschain spec: Soroban ↔ Polygon (EVM) asset transfers
 	"one-click": ["stellar"], // oneclick.fi: DeFi onboarding listed for its Stellar corridor; other chains not per-chain verified
