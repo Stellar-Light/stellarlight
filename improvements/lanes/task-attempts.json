@@ -2182,6 +2182,19 @@
 			"pr": null,
 			"costUsd": 0.94298225,
 			"note": "agent run failed: "
+		},
+		{
+			"task": "claims",
+			"unit": "aggregate-feedback",
+			"items": [
+				"aggregate-feedback"
+			],
+			"date": "2026-12-30",
+			"run": "52797109719",
+			"outcome": "error",
+			"pr": null,
+			"costUsd": 5.602065249999998,
+			"note": "pushed task/aggregate-feedback-20261230-1658; gh pr create failed: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)"
 		}
 	]
 }
