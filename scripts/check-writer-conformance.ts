@@ -68,6 +68,9 @@ const WRITERS: Record<string, "read-back" | string> = {
 	// The one writer of tvlUSD, tvlAsOf, tvlUnavailable, llamaSlugs, tvlSource,
 	// tvlMethod and llamaListing on the rows LLAMA_MAP links (#1912).
 	"scripts/enrich-tvl.ts": "read-back",
+	// The one writer of projects.feedbackSignal; reads every written row back
+	// in bulk against the exact payload sent (its end-state claim).
+	"scripts/aggregate-feedback.ts": "read-back",
 };
 for (const [file, expectation] of Object.entries(WRITERS)) {
 	let src = "";
