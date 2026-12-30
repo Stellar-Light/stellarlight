@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-29T14:14:00.179Z",
+	"generatedAt": "2026-12-30T13:25:05.928Z",
 	"source": "scripts/check-repo-ranking.ts",
 	"rule": "Written ordering claims about repoScore, graded against the live index. An inversion is a finding for a human; a missing repo is never a pass.",
 	"tally": {
