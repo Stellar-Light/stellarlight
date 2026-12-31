@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T15:28:39.753Z",
+ "generatedAt": "2026-12-31T15:38:46.535Z",
  "surfaces": [
   {
    "surface": "code",
@@ -64,7 +64,7 @@
   "lagPastGrace": {
    "count": 11,
    "graceDays": 20,
-   "oldestDays": 161,
+   "oldestDays": 162,
    "probes": [
     "raven-routing:reflector-oracle-on-stellar",
     "raven-routing:jobs-bounties-and-freelance-work-for-stellar-con",
@@ -445,9 +445,9 @@
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 292,
-     "recurred": 179,
-     "ratePct": 61.3
+     "newFindings": 289,
+     "recurred": 176,
+     "ratePct": 60.9
     },
     "lifetime": {
      "newFindings": 1365,
@@ -464,8 +464,8 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 292,
-     "repeats": 292,
+     "newFindings": 289,
+     "repeats": 289,
      "ratePct": 100
     },
     "lifetime": {
@@ -522,7 +522,7 @@
  },
  "projects": {
   "read": 1151,
-  "population": 1329,
+  "population": 1330,
   "servedPopulation": 1151,
   "populationNote": "population counts every stored row; the quality census reads only the SERVED ones (Draft rows and folded lineage shadows excluded, matching every public surface).",
   "coveragePct": 100,
@@ -10337,7 +10337,7 @@
    "mainnetJoin": {
     "pool": 9313,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 305
+    "joined": 306
    }
   },
   "curatedShape": {
@@ -10387,15 +10387,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1569
+     "count": 1570
     },
     {
      "label": "slowing",
-     "count": 1447
+     "count": 1457
     },
     {
      "label": "active",
-     "count": 1292
+     "count": 1281
     },
     {
      "label": "unknown",
@@ -10409,19 +10409,19 @@
    "languageMix": [
     {
      "label": "TypeScript",
-     "count": 1680
+     "count": 1683
     },
     {
      "label": "unknown",
-     "count": 768
+     "count": 767
     },
     {
      "label": "Rust",
-     "count": 647
+     "count": 646
     },
     {
      "label": "JavaScript",
-     "count": 507
+     "count": 506
     },
     {
      "label": "Python",
@@ -10452,7 +10452,7 @@
   },
   "withCodeDepth": 16574,
   "withNotes": 1121,
-  "withMainnet": 305,
+  "withMainnet": 306,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11091,7 +11091,7 @@
     "notes": 0,
     "codeDepth": 100,
     "deployable": true,
-    "mainnetJoined": false
+    "mainnetJoined": true
    },
    {
     "fullName": "adrianvrj/ramal",
@@ -11310,7 +11310,7 @@
     "language": "TypeScript",
     "projectSlug": null,
     "notes": 0,
-    "codeDepth": 76,
+    "codeDepth": 98,
     "deployable": true,
     "mainnetJoined": false
    },
