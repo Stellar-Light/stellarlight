@@ -1,0 +1,1411 @@
+{
+	"consumer": "raven",
+	"label": "Raven (agents.stellar.buzz)",
+	"buckets": [
+		"other"
+	],
+	"caveat": "Raven's adapter sends no User-Agent, so its traffic is the residual `other` bucket — other UA-less clients land here too. Figures are an upper bound on Raven's own traffic.",
+	"generatedAt": "2027-01-01T15:51:42.720Z",
+	"window": {
+		"since": "2026-12-02T15:51:42.720Z",
+		"days": 30
+	},
+	"totals": {
+		"calls": 59709,
+		"activeDays": 31,
+		"endpoints": 37
+	},
+	"byEndpoint": [
+		{
+			"endpoint": "/api/projects/search",
+			"calls": 26465,
+			"zeroResultCalls": 36,
+			"avgResultCount": 24.9
+		},
+		{
+			"endpoint": "/api/hackathons/builds",
+			"calls": 9094,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/research",
+			"calls": 6717,
+			"zeroResultCalls": 7,
+			"avgResultCount": 7.5
+		},
+		{
+			"endpoint": "/api/repos/search",
+			"calls": 5455,
+			"zeroResultCalls": 185,
+			"avgResultCount": 36.2
+		},
+		{
+			"endpoint": "/api/hackathons/builds/[id]",
+			"calls": 2643,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/hackathons/[slug]",
+			"calls": 1236,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/builders",
+			"calls": 1049,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/projects/resolve",
+			"calls": 830,
+			"zeroResultCalls": 476,
+			"avgResultCount": 0.4
+		},
+		{
+			"endpoint": "/api/vet-idea",
+			"calls": 751,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/repos/explain",
+			"calls": 645,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/repos/trust",
+			"calls": 605,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/contracts",
+			"calls": 576,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/tokens/integrations",
+			"calls": 554,
+			"zeroResultCalls": 317,
+			"avgResultCount": 6.7
+		},
+		{
+			"endpoint": "/api/hackathons",
+			"calls": 544,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/partners",
+			"calls": 400,
+			"zeroResultCalls": 82,
+			"avgResultCount": 7.6
+		},
+		{
+			"endpoint": "/api/hackathon-brief",
+			"calls": 298,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/analyze",
+			"calls": 287,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/rfps",
+			"calls": 260,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/skills/[name]",
+			"calls": 209,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/scf-pitch",
+			"calls": 197,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/stablecoins",
+			"calls": 168,
+			"zeroResultCalls": 24,
+			"avgResultCount": 15.8
+		},
+		{
+			"endpoint": "/api/leaderboard",
+			"calls": 151,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/audits",
+			"calls": 144,
+			"zeroResultCalls": 53,
+			"avgResultCount": 11.6
+		},
+		{
+			"endpoint": "/api/rwa",
+			"calls": 90,
+			"zeroResultCalls": 1,
+			"avgResultCount": 32.6
+		},
+		{
+			"endpoint": "/api/skills",
+			"calls": 71,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/clusters",
+			"calls": 66,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/changes",
+			"calls": 63,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/hackathons/analyze",
+			"calls": 40,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/projects/scf-rounds",
+			"calls": 31,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/hackathons/compare",
+			"calls": 27,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/sources/locate",
+			"calls": 15,
+			"zeroResultCalls": 2,
+			"avgResultCount": 8.7
+		},
+		{
+			"endpoint": "/api/partners/[slug]",
+			"calls": 12,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/verify",
+			"calls": 5,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/quality",
+			"calls": 4,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/hackathons/review",
+			"calls": 3,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/partners/match",
+			"calls": 3,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		},
+		{
+			"endpoint": "/api/people",
+			"calls": 1,
+			"zeroResultCalls": 0,
+			"avgResultCount": null
+		}
+	],
+	"queryTerms": {
+		"basis": "single terms asked in at least 5 calls per endpoint, top 20; stopwords and key, hash or address shaped tokens dropped; no query text is published",
+		"minTermCount": 5,
+		"byEndpoint": [
+			{
+				"endpoint": "/api/projects/search",
+				"termBasis": 14405,
+				"terms": [
+					{
+						"term": "wallet",
+						"calls": 566
+					},
+					{
+						"term": "soroban",
+						"calls": 288
+					},
+					{
+						"term": "x402",
+						"calls": 268
+					},
+					{
+						"term": "agent",
+						"calls": 245
+					},
+					{
+						"term": "contract",
+						"calls": 245
+					},
+					{
+						"term": "payments",
+						"calls": 230
+					},
+					{
+						"term": "pay",
+						"calls": 216
+					},
+					{
+						"term": "blend",
+						"calls": 215
+					},
+					{
+						"term": "smart",
+						"calls": 209
+					},
+					{
+						"term": "payment",
+						"calls": 199
+					},
+					{
+						"term": "account",
+						"calls": 191
+					},
+					{
+						"term": "lending",
+						"calls": 190
+					},
+					{
+						"term": "escrow",
+						"calls": 172
+					},
+					{
+						"term": "ramp",
+						"calls": 170
+					},
+					{
+						"term": "sdk",
+						"calls": 162
+					},
+					{
+						"term": "stablecoin",
+						"calls": 152
+					},
+					{
+						"term": "finance",
+						"calls": 149
+					},
+					{
+						"term": "token",
+						"calls": 147
+					},
+					{
+						"term": "usdc",
+						"calls": 138
+					},
+					{
+						"term": "off",
+						"calls": 132
+					}
+				]
+			},
+			{
+				"endpoint": "/api/hackathons/builds",
+				"termBasis": 7955,
+				"terms": [
+					{
+						"term": "escrow",
+						"calls": 418
+					},
+					{
+						"term": "payment",
+						"calls": 406
+					},
+					{
+						"term": "agent",
+						"calls": 344
+					},
+					{
+						"term": "contract",
+						"calls": 287
+					},
+					{
+						"term": "proof",
+						"calls": 272
+					},
+					{
+						"term": "wallet",
+						"calls": 262
+					},
+					{
+						"term": "payments",
+						"calls": 215
+					},
+					{
+						"term": "account",
+						"calls": 205
+					},
+					{
+						"term": "x402",
+						"calls": 205
+					},
+					{
+						"term": "pay",
+						"calls": 198
+					},
+					{
+						"term": "ai",
+						"calls": 178
+					},
+					{
+						"term": "deposit",
+						"calls": 173
+					},
+					{
+						"term": "treasury",
+						"calls": 172
+					},
+					{
+						"term": "smart",
+						"calls": 167
+					},
+					{
+						"term": "invoice",
+						"calls": 166
+					},
+					{
+						"term": "savings",
+						"calls": 166
+					},
+					{
+						"term": "refund",
+						"calls": 146
+					},
+					{
+						"term": "oracle",
+						"calls": 145
+					},
+					{
+						"term": "soroban",
+						"calls": 140
+					},
+					{
+						"term": "token",
+						"calls": 140
+					}
+				]
+			},
+			{
+				"endpoint": "/api/research",
+				"termBasis": 6717,
+				"terms": [
+					{
+						"term": "soroban",
+						"calls": 701
+					},
+					{
+						"term": "contract",
+						"calls": 510
+					},
+					{
+						"term": "instawards",
+						"calls": 500
+					},
+					{
+						"term": "cap",
+						"calls": 471
+					},
+					{
+						"term": "scf",
+						"calls": 410
+					},
+					{
+						"term": "award",
+						"calls": 299
+					},
+					{
+						"term": "2026",
+						"calls": 282
+					},
+					{
+						"term": "blend",
+						"calls": 274
+					},
+					{
+						"term": "account",
+						"calls": 268
+					},
+					{
+						"term": "eligibility",
+						"calls": 256
+					},
+					{
+						"term": "smart",
+						"calls": 254
+					},
+					{
+						"term": "rules",
+						"calls": 244
+					},
+					{
+						"term": "sep",
+						"calls": 239
+					},
+					{
+						"term": "quantum",
+						"calls": 209
+					},
+					{
+						"term": "authorization",
+						"calls": 201
+					},
+					{
+						"term": "30",
+						"calls": 193
+					},
+					{
+						"term": "contracts",
+						"calls": 187
+					},
+					{
+						"term": "wallet",
+						"calls": 187
+					},
+					{
+						"term": "official",
+						"calls": 170
+					},
+					{
+						"term": "mainnet",
+						"calls": 169
+					}
+				]
+			},
+			{
+				"endpoint": "/api/repos/search",
+				"termBasis": 4020,
+				"terms": [
+					{
+						"term": "soroban",
+						"calls": 258
+					},
+					{
+						"term": "oracle",
+						"calls": 162
+					},
+					{
+						"term": "x402",
+						"calls": 153
+					},
+					{
+						"term": "account",
+						"calls": 148
+					},
+					{
+						"term": "smart",
+						"calls": 136
+					},
+					{
+						"term": "blend",
+						"calls": 123
+					},
+					{
+						"term": "contract",
+						"calls": 104
+					},
+					{
+						"term": "escrow",
+						"calls": 93
+					},
+					{
+						"term": "sdk",
+						"calls": 92
+					},
+					{
+						"term": "wallet",
+						"calls": 92
+					},
+					{
+						"term": "agent",
+						"calls": 86
+					},
+					{
+						"term": "contracts",
+						"calls": 85
+					},
+					{
+						"term": "network",
+						"calls": 84
+					},
+					{
+						"term": "payment",
+						"calls": 71
+					},
+					{
+						"term": "kit",
+						"calls": 66
+					},
+					{
+						"term": "token",
+						"calls": 66
+					},
+					{
+						"term": "payments",
+						"calls": 64
+					},
+					{
+						"term": "zk",
+						"calls": 61
+					},
+					{
+						"term": "proof",
+						"calls": 60
+					},
+					{
+						"term": "vault",
+						"calls": 57
+					}
+				]
+			},
+			{
+				"endpoint": "/api/vet-idea",
+				"termBasis": 751,
+				"terms": [
+					{
+						"term": "soroban",
+						"calls": 77
+					},
+					{
+						"term": "contract",
+						"calls": 64
+					},
+					{
+						"term": "wallet",
+						"calls": 57
+					},
+					{
+						"term": "payment",
+						"calls": 47
+					},
+					{
+						"term": "lending",
+						"calls": 46
+					},
+					{
+						"term": "usdc",
+						"calls": 46
+					},
+					{
+						"term": "ai",
+						"calls": 45
+					},
+					{
+						"term": "payments",
+						"calls": 42
+					},
+					{
+						"term": "agent",
+						"calls": 40
+					},
+					{
+						"term": "smart",
+						"calls": 40
+					},
+					{
+						"term": "escrow",
+						"calls": 38
+					},
+					{
+						"term": "chain",
+						"calls": 34
+					},
+					{
+						"term": "rwas",
+						"calls": 34
+					},
+					{
+						"term": "non",
+						"calls": 33
+					},
+					{
+						"term": "custodial",
+						"calls": 32
+					},
+					{
+						"term": "trading",
+						"calls": 32
+					},
+					{
+						"term": "derivatives",
+						"calls": 31
+					},
+					{
+						"term": "stablecoin",
+						"calls": 31
+					},
+					{
+						"term": "perpetuals",
+						"calls": 30
+					},
+					{
+						"term": "account",
+						"calls": 27
+					}
+				]
+			},
+			{
+				"endpoint": "/api/builders",
+				"termBasis": 662,
+				"terms": [
+					{
+						"term": "rust",
+						"calls": 12
+					},
+					{
+						"term": "soroban",
+						"calls": 8
+					}
+				]
+			},
+			{
+				"endpoint": "/api/repos/explain",
+				"termBasis": 645,
+				"terms": [
+					{
+						"term": "blend",
+						"calls": 96
+					},
+					{
+						"term": "contract",
+						"calls": 82
+					},
+					{
+						"term": "pool",
+						"calls": 81
+					},
+					{
+						"term": "policy",
+						"calls": 71
+					},
+					{
+						"term": "smart",
+						"calls": 67
+					},
+					{
+						"term": "account",
+						"calls": 66
+					},
+					{
+						"term": "v0",
+						"calls": 65
+					},
+					{
+						"term": "rc",
+						"calls": 61
+					},
+					{
+						"term": "ml",
+						"calls": 59
+					},
+					{
+						"term": "recovery",
+						"calls": 59
+					},
+					{
+						"term": "dsa",
+						"calls": 58
+					},
+					{
+						"term": "flash",
+						"calls": 57
+					},
+					{
+						"term": "loan",
+						"calls": 57
+					},
+					{
+						"term": "call",
+						"calls": 53
+					},
+					{
+						"term": "horizon",
+						"calls": 52
+					},
+					{
+						"term": "contracts",
+						"calls": 46
+					},
+					{
+						"term": "social",
+						"calls": 46
+					},
+					{
+						"term": "v2",
+						"calls": 46
+					},
+					{
+						"term": "context",
+						"calls": 44
+					},
+					{
+						"term": "swap",
+						"calls": 42
+					}
+				]
+			},
+			{
+				"endpoint": "/api/repos/trust",
+				"termBasis": 605,
+				"terms": [
+					{
+						"term": "contract",
+						"calls": 44
+					},
+					{
+						"term": "blend",
+						"calls": 40
+					},
+					{
+						"term": "network",
+						"calls": 38
+					},
+					{
+						"term": "reflector",
+						"calls": 37
+					},
+					{
+						"term": "contracts",
+						"calls": 31
+					},
+					{
+						"term": "kit",
+						"calls": 22
+					},
+					{
+						"term": "sdk",
+						"calls": 21
+					},
+					{
+						"term": "soroswap",
+						"calls": 21
+					},
+					{
+						"term": "trustlesswork",
+						"calls": 21
+					},
+					{
+						"term": "trustless",
+						"calls": 20
+					},
+					{
+						"term": "capital",
+						"calls": 19
+					},
+					{
+						"term": "backend",
+						"calls": 17
+					},
+					{
+						"term": "v2",
+						"calls": 17
+					},
+					{
+						"term": "protocols",
+						"calls": 15
+					},
+					{
+						"term": "soroban",
+						"calls": 15
+					},
+					{
+						"term": "zenith",
+						"calls": 15
+					},
+					{
+						"term": "paltalabs",
+						"calls": 14
+					},
+					{
+						"term": "tech",
+						"calls": 13
+					},
+					{
+						"term": "account",
+						"calls": 12
+					},
+					{
+						"term": "openzeppelin",
+						"calls": 12
+					}
+				]
+			},
+			{
+				"endpoint": "/api/contracts",
+				"termBasis": 313,
+				"terms": [
+					{
+						"term": "reflector",
+						"calls": 35
+					},
+					{
+						"term": "blend",
+						"calls": 7
+					}
+				]
+			},
+			{
+				"endpoint": "/api/hackathon-brief",
+				"termBasis": 298,
+				"terms": [
+					{
+						"term": "escrow",
+						"calls": 55
+					},
+					{
+						"term": "smart",
+						"calls": 34
+					},
+					{
+						"term": "soroban",
+						"calls": 31
+					},
+					{
+						"term": "account",
+						"calls": 29
+					},
+					{
+						"term": "payment",
+						"calls": 29
+					},
+					{
+						"term": "contract",
+						"calls": 26
+					},
+					{
+						"term": "deposit",
+						"calls": 26
+					},
+					{
+						"term": "payments",
+						"calls": 26
+					},
+					{
+						"term": "passkey",
+						"calls": 24
+					},
+					{
+						"term": "x402",
+						"calls": 24
+					},
+					{
+						"term": "usdc",
+						"calls": 22
+					},
+					{
+						"term": "wallet",
+						"calls": 20
+					},
+					{
+						"term": "pay",
+						"calls": 19
+					},
+					{
+						"term": "agent",
+						"calls": 18
+					},
+					{
+						"term": "ai",
+						"calls": 17
+					},
+					{
+						"term": "oracle",
+						"calls": 17
+					},
+					{
+						"term": "mpp",
+						"calls": 16
+					},
+					{
+						"term": "treasury",
+						"calls": 16
+					},
+					{
+						"term": "quantum",
+						"calls": 15
+					},
+					{
+						"term": "accounts",
+						"calls": 14
+					}
+				]
+			},
+			{
+				"endpoint": "/api/partners",
+				"termBasis": 223,
+				"terms": [
+					{
+						"term": "audit",
+						"calls": 37
+					},
+					{
+						"term": "contract",
+						"calls": 37
+					},
+					{
+						"term": "firms",
+						"calls": 37
+					},
+					{
+						"term": "smart",
+						"calls": 37
+					},
+					{
+						"term": "soroban",
+						"calls": 37
+					},
+					{
+						"term": "9999",
+						"calls": 30
+					},
+					{
+						"term": "flurbomatic",
+						"calls": 30
+					},
+					{
+						"term": "nonexistent",
+						"calls": 30
+					},
+					{
+						"term": "quantifold",
+						"calls": 30
+					},
+					{
+						"term": "widgetron",
+						"calls": 30
+					},
+					{
+						"term": "zzqqxx",
+						"calls": 30
+					},
+					{
+						"term": "argentina",
+						"calls": 11
+					},
+					{
+						"term": "ramp",
+						"calls": 10
+					},
+					{
+						"term": "philippines",
+						"calls": 8
+					},
+					{
+						"term": "off",
+						"calls": 7
+					},
+					{
+						"term": "brazil",
+						"calls": 6
+					},
+					{
+						"term": "colombia",
+						"calls": 6
+					},
+					{
+						"term": "turkey",
+						"calls": 5
+					},
+					{
+						"term": "usdc",
+						"calls": 5
+					}
+				]
+			},
+			{
+				"endpoint": "/api/skills/[name]",
+				"termBasis": 209,
+				"terms": [
+					{
+						"term": "scf",
+						"calls": 120
+					},
+					{
+						"term": "contracts",
+						"calls": 32
+					},
+					{
+						"term": "smart",
+						"calls": 32
+					},
+					{
+						"term": "anchors",
+						"calls": 30
+					},
+					{
+						"term": "drafter",
+						"calls": 20
+					},
+					{
+						"term": "reviewer",
+						"calls": 20
+					},
+					{
+						"term": "scout",
+						"calls": 15
+					},
+					{
+						"term": "analyst",
+						"calls": 10
+					},
+					{
+						"term": "budget",
+						"calls": 10
+					},
+					{
+						"term": "builder",
+						"calls": 10
+					},
+					{
+						"term": "checker",
+						"calls": 10
+					},
+					{
+						"term": "claim",
+						"calls": 10
+					},
+					{
+						"term": "competitor",
+						"calls": 10
+					},
+					{
+						"term": "context",
+						"calls": 10
+					},
+					{
+						"term": "doc",
+						"calls": 10
+					},
+					{
+						"term": "external",
+						"calls": 10
+					},
+					{
+						"term": "fetch",
+						"calls": 10
+					},
+					{
+						"term": "form",
+						"calls": 10
+					},
+					{
+						"term": "interest",
+						"calls": 10
+					},
+					{
+						"term": "live",
+						"calls": 10
+					}
+				]
+			},
+			{
+				"endpoint": "/api/scf-pitch",
+				"termBasis": 197,
+				"terms": [
+					{
+						"term": "usdc",
+						"calls": 37
+					},
+					{
+						"term": "escrow",
+						"calls": 34
+					},
+					{
+						"term": "lending",
+						"calls": 34
+					},
+					{
+						"term": "soroban",
+						"calls": 34
+					},
+					{
+						"term": "rwas",
+						"calls": 32
+					},
+					{
+						"term": "contract",
+						"calls": 13
+					},
+					{
+						"term": "payments",
+						"calls": 13
+					},
+					{
+						"term": "chain",
+						"calls": 12
+					},
+					{
+						"term": "payout",
+						"calls": 12
+					},
+					{
+						"term": "sdk",
+						"calls": 12
+					},
+					{
+						"term": "quantum",
+						"calls": 11
+					},
+					{
+						"term": "verifiable",
+						"calls": 11
+					},
+					{
+						"term": "verified",
+						"calls": 10
+					},
+					{
+						"term": "payment",
+						"calls": 9
+					},
+					{
+						"term": "platform",
+						"calls": 9
+					},
+					{
+						"term": "agent",
+						"calls": 8
+					},
+					{
+						"term": "ai",
+						"calls": 8
+					},
+					{
+						"term": "community",
+						"calls": 8
+					},
+					{
+						"term": "drand",
+						"calls": 8
+					},
+					{
+						"term": "infrastructure",
+						"calls": 8
+					}
+				]
+			},
+			{
+				"endpoint": "/api/audits",
+				"termBasis": 119,
+				"terms": [
+					{
+						"term": "openzeppelin",
+						"calls": 15
+					},
+					{
+						"term": "account",
+						"calls": 11
+					},
+					{
+						"term": "blend",
+						"calls": 11
+					},
+					{
+						"term": "smart",
+						"calls": 11
+					},
+					{
+						"term": "defindex",
+						"calls": 8
+					},
+					{
+						"term": "trustless",
+						"calls": 6
+					},
+					{
+						"term": "soroswap",
+						"calls": 5
+					}
+				]
+			},
+			{
+				"endpoint": "/api/rfps",
+				"termBasis": 36,
+				"terms": [
+					{
+						"term": "xdr",
+						"calls": 8
+					},
+					{
+						"term": "cap",
+						"calls": 6
+					}
+				]
+			},
+			{
+				"endpoint": "/api/hackathons/compare",
+				"termBasis": 27,
+				"terms": [
+					{
+						"term": "hacks",
+						"calls": 21
+					},
+					{
+						"term": "zk",
+						"calls": 13
+					},
+					{
+						"term": "agents",
+						"calls": 11
+					},
+					{
+						"term": "hackmeridian",
+						"calls": 11
+					},
+					{
+						"term": "2026",
+						"calls": 10
+					},
+					{
+						"term": "mpp",
+						"calls": 10
+					},
+					{
+						"term": "stripe",
+						"calls": 10
+					},
+					{
+						"term": "x402",
+						"calls": 10
+					},
+					{
+						"term": "gaming",
+						"calls": 8
+					},
+					{
+						"term": "hackathon",
+						"calls": 6
+					},
+					{
+						"term": "blockchain",
+						"calls": 5
+					},
+					{
+						"term": "challenge",
+						"calls": 5
+					},
+					{
+						"term": "innovation",
+						"calls": 5
+					},
+					{
+						"term": "kale",
+						"calls": 5
+					},
+					{
+						"term": "reflector",
+						"calls": 5
+					},
+					{
+						"term": "scaffoldstellar",
+						"calls": 5
+					}
+				]
+			},
+			{
+				"endpoint": "/api/sources/locate",
+				"termBasis": 15,
+				"terms": []
+			},
+			{
+				"endpoint": "/api/partners/[slug]",
+				"termBasis": 12,
+				"terms": [
+					{
+						"term": "anchor",
+						"calls": 5
+					}
+				]
+			},
+			{
+				"endpoint": "/api/hackathons/review",
+				"termBasis": 3,
+				"terms": []
+			},
+			{
+				"endpoint": "/api/partners/match",
+				"termBasis": 3,
+				"terms": []
+			},
+			{
+				"endpoint": "/api/people",
+				"termBasis": 1,
+				"terms": []
+			}
+		]
+	},
+	"replayByEndpoint": [
+		{
+			"endpoint": "/api/projects/search",
+			"graded": 20,
+			"ok": 20,
+			"advisory": 0,
+			"empty": 0,
+			"weak": 0,
+			"failed": 0
+		},
+		{
+			"endpoint": "/api/research",
+			"graded": 2,
+			"ok": 2,
+			"advisory": 0,
+			"empty": 0,
+			"weak": 0,
+			"failed": 0
+		},
+		{
+			"endpoint": "/api/repos/search",
+			"graded": 2,
+			"ok": 2,
+			"advisory": 0,
+			"empty": 0,
+			"weak": 0,
+			"failed": 0
+		},
+		{
+			"endpoint": "/api/partners",
+			"graded": 1,
+			"ok": 1,
+			"advisory": 0,
+			"empty": 0,
+			"weak": 0,
+			"failed": 0
+		}
+	],
+	"replaySummary": {
+		"graded": 25,
+		"ok": 25,
+		"okRate": 100,
+		"misses": 0
+	},
+	"contractChangesInWindow": 16
+}
