@@ -980,6 +980,15 @@
    "pr": null,
    "costUsd": 1.4991625,
    "note": "agent run failed: "
+  },
+  {
+   "rowId": "nightly-completeness:wallet-coverage-borderless-wallet",
+   "date": "2027-01-01",
+   "run": "53169241980",
+   "outcome": "error",
+   "pr": null,
+   "costUsd": 0,
+   "note": "agent run failed: "
   }
  ]
 }
