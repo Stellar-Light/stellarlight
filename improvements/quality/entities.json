@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-31T15:38:46.535Z",
+ "generatedAt": "2027-01-01T14:10:03.619Z",
  "surfaces": [
   {
    "surface": "code",
    "means": "repo scanning, code depth, symbol extraction",
-   "openFindings": 123,
+   "openFindings": 143,
    "clearedFindings": 176,
    "verifiedFindings": 0
   },
@@ -53,9 +53,9 @@
  ],
  "findings": {
   "states": "open + refreshQueue + blockedUpstream + cleared + verified = total, disjoint. `open` is the DEFECT backlog we can act on here; `refreshQueue` is open rows that are a refresh rather than a fix (a curated note citing a version upstream has since bumped — true on its asOf date, so not a defect); `blockedUpstream` is open rows an upstream consumer decides (Raven has not re-read our text, or its scorer decides regardless of our text) — carried and re-classified every run, never folded into `open` and never dropped. Kept apart so `open` means work.",
-  "total": 1365,
-  "open": 149,
-  "refreshQueue": 284,
+  "total": 1386,
+  "open": 169,
+  "refreshQueue": 285,
   "blockedUpstream": 17,
   "blockedBy": {
    "raven-catalog-lag": 11,
@@ -84,8 +84,8 @@
   "byKind": {
    "definition": "world = the detector compared our record with the ecosystem and the ecosystem differs or moved (a dead link, a stale note, a project that shut down, a duplicate row, an overstated SCF claim) — the product WORKING, repaired by curation. instrument = our own measurement or serving broke (a golden question we fail, a spec that lies about live behaviour, a promised field served empty). open counts every still-open row across the three open buckets: world.open + instrument.open = open + refreshQueue + blockedUpstream.",
    "world": {
-    "open": 415,
-    "total": 850
+    "open": 436,
+    "total": 871
    },
    "instrument": {
     "open": 35,
@@ -93,6 +93,15 @@
    }
   },
   "byFailureMode": [
+   {
+    "mode": "repo-gone",
+    "open": 143,
+    "refresh": 0,
+    "blocked": 0,
+    "cleared": 162,
+    "verified": 0,
+    "surface": "code"
+   },
    {
     "mode": "recall-miss",
     "open": 0,
@@ -103,20 +112,11 @@
     "surface": "retrieval"
    },
    {
-    "mode": "repo-gone",
-    "open": 123,
-    "refresh": 0,
-    "blocked": 0,
-    "cleared": 162,
-    "verified": 0,
-    "surface": "code"
-   },
-   {
     "mode": "broken-link",
     "open": 0,
-    "refresh": 33,
+    "refresh": 34,
     "blocked": 0,
-    "cleared": 171,
+    "cleared": 170,
     "verified": 0,
     "surface": "directory"
    },
@@ -195,7 +195,7 @@
    {
     "mode": "note-stale",
     "open": 0,
-    "refresh": 114,
+    "refresh": 115,
     "blocked": 0,
     "cleared": 9,
     "verified": 0,
@@ -247,6 +247,15 @@
     "surface": "contract"
    },
    {
+    "mode": "link-not-the-product",
+    "open": 0,
+    "refresh": 3,
+    "blocked": 0,
+    "cleared": 5,
+    "verified": 0,
+    "surface": "directory"
+   },
+   {
     "mode": "population-miss",
     "open": 0,
     "refresh": 0,
@@ -270,15 +279,6 @@
     "refresh": 0,
     "blocked": 0,
     "cleared": 1,
-    "verified": 0,
-    "surface": "directory"
-   },
-   {
-    "mode": "link-not-the-product",
-    "open": 0,
-    "refresh": 4,
-    "blocked": 0,
-    "cleared": 4,
     "verified": 0,
     "surface": "directory"
    },
@@ -376,15 +376,15 @@
   "openByAge": [
    {
     "bucket": "≤7d",
-    "count": 27
+    "count": 47
    },
    {
     "bucket": "8–30d",
-    "count": 91
+    "count": 90
    },
    {
     "bucket": "31–60d",
-    "count": 29
+    "count": 30
    },
    {
     "bucket": ">60d",
@@ -392,6 +392,12 @@
    }
   ],
   "recentlyCleared": [
+   {
+    "probe": "https://deonhq.xyz",
+    "surface": "directory",
+    "failureMode": "link-not-the-product",
+    "clearedAt": "2027-01-01"
+   },
    {
     "probe": "https://raissacillero",
     "surface": "directory",
@@ -433,26 +439,20 @@
     "surface": "directory",
     "failureMode": "stamp-contradicted",
     "clearedAt": "2026-12-27"
-   },
-   {
-    "probe": "humantech",
-    "surface": "directory",
-    "failureMode": "status-contradicted",
-    "clearedAt": "2026-12-27"
    }
   ],
   "closure": {
    "definition": "recurredAfterSilence is the metric that steers: the share of NEW findings repeating a (surface, failureMode) pair we had already closed ON SILENCE — closed without repairing, and it came back in kind. reopened is the exact-id version: a finding a detector raised again after closure. classRecurrence is context only.",
    "recurredAfterSilence": {
     "last30d": {
-     "newFindings": 289,
-     "recurred": 176,
-     "ratePct": 60.9
+     "newFindings": 302,
+     "recurred": 191,
+     "ratePct": 63.2
     },
     "lifetime": {
-     "newFindings": 1365,
-     "recurred": 671,
-     "ratePct": 49.2
+     "newFindings": 1386,
+     "recurred": 692,
+     "ratePct": 49.9
     }
    },
    "reopened": {
@@ -464,20 +464,20 @@
    "classRecurrence": {
     "note": "structurally near 100% with 8 broad classes — context, not a target",
     "last30d": {
-     "newFindings": 289,
-     "repeats": 289,
+     "newFindings": 302,
+     "repeats": 302,
      "ratePct": 100
     },
     "lifetime": {
-     "newFindings": 1365,
-     "repeats": 1358,
+     "newFindings": 1386,
+     "repeats": 1379,
      "ratePct": 99.5
     },
     "byClass": [
      {
       "class": "cross-surface-consistency",
-      "total": 698,
-      "open": 331,
+      "total": 719,
+      "open": 353,
       "firstSeen": "2026-07-22"
      },
      {
@@ -495,7 +495,7 @@
      {
       "class": "unclassified",
       "total": 93,
-      "open": 86,
+      "open": 85,
       "firstSeen": "2026-10-26"
      },
      {
@@ -10264,13 +10264,13 @@
    "curatedIndex": {
     "repos": 4651,
     "means": "rows a directory record or tracked builder claims (source: project-link, builder-owned)",
-    "withCodeDepth": 4257,
+    "withCodeDepth": 4258,
     "depthPct": 92
    },
    "tail": {
     "repos": 14747,
     "means": "Electric Capital taxonomy rows, indexed for completeness, scanned opportunistically — low coverage here is intended",
-    "withCodeDepth": 12317
+    "withCodeDepth": 12320
    },
    "knowledgeNotes": {
     "pool": 465,
@@ -10335,9 +10335,9 @@
     ]
    },
    "mainnetJoin": {
-    "pool": 9313,
+    "pool": 9317,
     "poolMeans": "rows the scanner marked as deployable contracts, the only rows a mainnet join applies to",
-    "joined": 306
+    "joined": 307
    }
   },
   "curatedShape": {
@@ -10387,15 +10387,15 @@
    "activityMix": [
     {
      "label": "dormant",
-     "count": 1570
+     "count": 1571
     },
     {
      "label": "slowing",
-     "count": 1457
+     "count": 1458
     },
     {
      "label": "active",
-     "count": 1281
+     "count": 1279
     },
     {
      "label": "unknown",
@@ -10450,9 +10450,9 @@
    ],
    "languageOther": 51
   },
-  "withCodeDepth": 16574,
+  "withCodeDepth": 16578,
   "withNotes": 1121,
-  "withMainnet": 306,
+  "withMainnet": 307,
   "top": [
    {
     "fullName": "stellar/go-stellar-sdk",
@@ -11522,16 +11522,16 @@
   "definition": "Every finding traced detector -> surface -> outcome. Whole-ledger counts, not a sample. Read it to see which detector produces which defects, where they land, and whether they close.",
   "nodes": [
    {
+    "id": "s:gone-repos",
+    "label": "gone-repos",
+    "column": 0,
+    "value": 305
+   },
+   {
     "id": "s:engine-a-recall",
     "label": "engine-a-recall",
     "column": 0,
     "value": 289
-   },
-   {
-    "id": "s:gone-repos",
-    "label": "gone-repos",
-    "column": 0,
-    "value": 285
    },
    {
     "id": "s:link-health",
@@ -11543,7 +11543,7 @@
     "id": "s:nightly-note-freshness",
     "label": "nightly-note-freshness",
     "column": 0,
-    "value": 123
+    "value": 124
    },
    {
     "id": "s:engine-d-demand",
@@ -11651,7 +11651,7 @@
     "id": "f:code",
     "label": "code",
     "column": 1,
-    "value": 299
+    "value": 319
    },
    {
     "id": "f:directory",
@@ -11693,7 +11693,7 @@
     "id": "o:open",
     "label": "Open",
     "column": 2,
-    "value": 450
+    "value": 471
    },
    {
     "id": "o:verified",
@@ -11732,7 +11732,7 @@
     "value": 54
    },
    {
-    "source": 0,
+    "source": 1,
     "target": 20,
     "sourceId": "s:engine-a-recall",
     "targetId": "f:retrieval",
@@ -11876,14 +11876,14 @@
     "target": 21,
     "sourceId": "s:nightly-note-freshness",
     "targetId": "f:code",
-    "value": 123
+    "value": 124
    },
    {
     "source": 21,
     "target": 28,
     "sourceId": "f:code",
     "targetId": "o:open",
-    "value": 300
+    "value": 321
    },
    {
     "source": 2,
@@ -11900,11 +11900,11 @@
     "value": 123
    },
    {
-    "source": 1,
+    "source": 0,
     "target": 21,
     "sourceId": "s:gone-repos",
     "targetId": "f:code",
-    "value": 285
+    "value": 305
    },
    {
     "source": 6,
@@ -11993,7 +11993,7 @@
     "missing": 377,
     "of": 449,
     "share": 84,
-    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8864 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
+    "whyItMatters": "Without a verified contract join we can say code exists, never that it is USED on mainnet. Denominator is the expected tier only — 8868 further low-signal deployable repos (demos/tutorials/experiments) are deliberately excluded: absence of a mainnet join there is expected-normal, and sweeping them in overstated this gap ~10×.",
     "closedBy": "Contract attribution during the scan wave. Absence is absence of a join, never proof of disuse.",
     "exampleSource": "expected-tier deployable contracts (project-linked or repoScore >= 60, not archived) without a join",
     "examplePoolSize": 377,
@@ -12054,13 +12054,13 @@
    {
     "entity": "repo",
     "field": "code depth reading",
-    "missing": 2824,
+    "missing": 2820,
     "of": 19398,
-    "share": 14.6,
+    "share": 14.5,
     "whyItMatters": "No depth reading means the repo was never scanned for real implementation signal.",
     "closedBy": "A scan wave pass over the unscanned tail.",
     "exampleSource": "all rows missing this field",
-    "examplePoolSize": 2824,
+    "examplePoolSize": 2820,
     "exampleCap": 12,
     "exampleTruncated": true,
     "examples": [
